@@ -93,6 +93,7 @@ export interface SakugaMessages {
   /** "not in the story at this point" · CastAvatar muted */ notInStory?: SakugaMessage;
   /** "Remind me" · PremiereSlot */ remindMe?: SakugaMessage;
   /** "Remind me when {title} premieres" · PremiereSlot */ remindMeWhen?: SakugaMessage;
+  /** "Reminder on" · PremiereSlot */ reminderOn?: SakugaMessage;
   /** one: "{count} second" · other: "{count} seconds" · a time said aloud */ seconds?: SakugaMessage;
   /** one: "{count} minute" · other: "{count} minutes" · a time said aloud */ minutes?: SakugaMessage;
   /** "{minutes} {seconds}" · a time said aloud: "1 minute 5 seconds" */ minutesSeconds?: SakugaMessage;

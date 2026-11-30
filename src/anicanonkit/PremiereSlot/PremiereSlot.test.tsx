@@ -26,6 +26,22 @@ describe('PremiereSlot', () => {
     expect(onRemind).toHaveBeenCalledTimes(1);
   });
 
+  it('reminded reads "Reminder on" with a check, pressed under the same name, and a press runs onRemind to turn it off', () => {
+    const onRemind = vi.fn();
+    const { rerender } = render(<PremiereSlot when="Fri · 21:00" title="Episode 4" onRemind={onRemind} />);
+    const off = screen.getByRole('button', { name: 'Remind me when Episode 4 premieres' });
+    expect(off.getAttribute('aria-pressed')).toBe('false');
+    expect(off.querySelector('svg.sk-icon')).toBeNull();
+    rerender(<PremiereSlot when="Fri · 21:00" title="Episode 4" onRemind={onRemind} reminded />);
+    const on = screen.getByRole('button', { name: 'Remind me when Episode 4 premieres', pressed: true });
+    expect(on.textContent).toBe('Reminder on');
+    expect(on.querySelector('svg.sk-icon use')!.getAttribute('href')).toContain('check');
+    fireEvent.click(on);
+    expect(onRemind).toHaveBeenCalledTimes(1);
+    rerender(<PremiereSlot compact when="Fri · 21:00" title="Episode 4" onRemind={onRemind} reminded />);
+    expect(screen.getByRole('button').querySelector('svg.sk-icon use')!.getAttribute('href')).toContain('check');
+  });
+
   it('remindLabel names the button; null hides it, undefined keeps it', () => {
     const { rerender } = render(<PremiereSlot when="Fri" title="Issue 3" remindLabel="Remind me about Issue 3" />);
     expect(screen.getByRole('button', { name: 'Remind me about Issue 3' })).toBeTruthy();

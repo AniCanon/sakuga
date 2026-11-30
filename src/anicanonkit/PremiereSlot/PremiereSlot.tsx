@@ -21,6 +21,8 @@ export interface PremiereSlotProps {
   compact?: boolean;
   /** null hides Remind me. */
   onRemind?: MouseEventHandler | null;
+  /** The reminder is on: the button reads "Reminder on" with a check and is pressed; pressing it again turns it off. */
+  reminded?: boolean;
   /** Names Remind me for screen readers; by default built from `title` ("Remind me when Episode 4 premieres"). */
   remindLabel?: string;
   /** Extra class on the root element. */
@@ -34,12 +36,13 @@ export interface PremiereSlotProps {
  * where there is nothing to show yet (`EmptyState`).
  *
  * Accessibility: When, title and subtitle read as text and the picture is hidden. Tab reaches the Remind me button, announced
- * by `remindLabel` or one built from `title` ("Remind me when Episode 4 premieres"), and Enter or Space runs `onRemind`.
+ * by `remindLabel` or one built from `title` ("Remind me when Episode 4 premieres"), and Enter or Space runs `onRemind`. It
+ * reads as pressed while the reminder is on, under the same name.
  *
- * @version 1.0
+ * @version 1.1
  * @see README.md for when to use it, its states and its accessibility in full.
  */
-export function PremiereSlot({ when, title, image, subtitle, compact, onRemind, remindLabel, className }: PremiereSlotProps) {
+export function PremiereSlot({ when, title, image, subtitle, compact, onRemind, reminded, remindLabel, className }: PremiereSlotProps) {
   const tx = useWords(ownWords);
   return (
     <div className={cx('sk-prem', className)}>
@@ -51,7 +54,19 @@ export function PremiereSlot({ when, title, image, subtitle, compact, onRemind, 
         <span className="sk-prem__title">{title}</span>
         {subtitle && <span className="sk-prem__sub">{subtitle}</span>}
       </div>
-      {onRemind !== null && <Button variant="outline" shape="pill" icon={compact ? 'bell' : undefined} aria-label={remindLabel || tx('remindMeWhen', { title })} onClick={onRemind}>{tx('remindMe')}</Button>}
+      {/* A toggle: on, it says so with a check, and a second press turns it off; its name stays the same */}
+      {onRemind !== null && (
+        <Button
+          variant="outline"
+          shape="pill"
+          icon={reminded ? 'check' : compact ? 'bell' : undefined}
+          aria-pressed={reminded ? 'true' : 'false'}
+          aria-label={remindLabel || tx('remindMeWhen', { title })}
+          onClick={onRemind}
+        >
+          {reminded ? tx('reminderOn') : tx('remindMe')}
+        </Button>
+      )}
     </div>
   );
 }

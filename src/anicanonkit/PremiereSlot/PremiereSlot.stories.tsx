@@ -17,7 +17,9 @@ export const Artwork: Story = () => (
   </div>
 );
 
+export const Reminded: Story = () => <div style={col}><PremiereSlot when="Premieres Friday · 21:00" title="Episode 2" subtitle="Title revealed at premiere" reminded /></div>;
+
 export const NoReminder: Story = () => <div style={col}><PremiereSlot when="Premieres Friday · 21:00" title="Issue 3" onRemind={null} /></div>;
 
 export const Playground: Story<PremiereSlotProps> = (args) => <div style={col}><PremiereSlot {...args} /></div>;
-Playground.args = { when: 'Premieres Friday · 21:00', title: 'Episode 2', subtitle: 'Title revealed at premiere', compact: false };
+Playground.args = { when: 'Premieres Friday · 21:00', title: 'Episode 2', subtitle: 'Title revealed at premiere', compact: false, reminded: false };

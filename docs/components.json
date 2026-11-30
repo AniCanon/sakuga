@@ -1,6 +1,6 @@
 {
  "system": "Sakuga",
- "version": "264",
+ "version": "265",
  "site": "https://sakuga.design",
  "components": [
   {
@@ -2783,7 +2783,7 @@
     "iOS",
     "Android"
    ],
-   "version": "1.0",
+   "version": "1.1",
    "url": "https://sakuga.design/components#PremiereSlot",
    "accessibility": {
     "standard": "WCAG 2.2 A and AA",
@@ -2793,7 +2793,7 @@
     "reviewed": []
    },
    "accessibility_declared": {
-    "design": "When, title and subtitle read as text and the picture is hidden. Tab reaches the Remind me button, announced by `remindLabel` or one built from `title` (\"Remind me when Episode 4 premieres\"), and Enter or Space runs `onRemind`.",
+    "design": "When, title and subtitle read as text and the picture is hidden. Tab reaches the Remind me button, announced by `remindLabel` or one built from `title` (\"Remind me when Episode 4 premieres\"), and Enter or Space runs `onRemind`. It reads as pressed while the reminder is on, under the same name.",
     "gap": ""
    }
   },
