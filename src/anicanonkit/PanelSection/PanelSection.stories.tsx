@@ -25,6 +25,14 @@ export const Footer: Story = () => (
   </div>
 );
 
+export const Action: Story = () => (
+  <div style={col}>
+    <PanelSection label="Bonds" count={2} action={{ label: 'New bond', icon: 'plus', onClick: () => {} }}>
+      <EntityRow visual={{ kind: 'avatar', image: kiko }} name="Kiko" after="Rivals" afterVariant="alert" afterIcon="bolt" chip="Ep 4" />
+    </PanelSection>
+  </div>
+);
+
 export const Playground: Story<PanelSectionProps> = (args) => (
   <div style={col}><PanelSection {...args}><EntityRow visual={{ kind: 'place' }} name="Sé station" after="Burning" chip="Ep 3" /></PanelSection></div>
 );

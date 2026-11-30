@@ -195,7 +195,11 @@ function focus(m: StoryMapShape, size: StoryMapSize, o?: StoryMapViewOptions): S
   const ov = overviewOf(o), r = room(size, o, ov ? ov.h : chromeOf(o).bottom), rw = r.x1 - r.x0, rh = r.y1 - r.y0;
   const k = mapClamp(Math.min(STORY_MAP_FIT_MAX, Math.max(floorOf(o), Math.min(rw / Math.max(1, b.x1 - b.x0), rh / Math.max(1, b.y1 - b.y0)))));
   const hold = (c: number, lo: number, hi: number, a0: number, a1: number) => { const v = (a0 + a1) / 2 - c * k; return Math.max(a0 - lo * k, Math.min(a1 - hi * k, v)); };
-  const x = hold((b.x0 + b.x1) / 2, own.x0, own.x1, r.x0, r.x1), y = hold((b.y0 + b.y1) / 2, own.y0, own.y1, r.y0, r.y1);
+  let x = hold((b.x0 + b.x1) / 2, own.x0, own.x1, r.x0, r.x1), y = hold((b.y0 + b.y1) / 2, own.y0, own.y1, r.y0, r.y1);
+  // An event picked with characters far from it: the event stays whole, its hubs as room allows
+  const ev = cover((m.events || []).filter((n) => on[n.id]).map(boxOf));
+  if (ev && (ev.x1 - ev.x0) * k <= rw) x = Math.min(r.x1 - ev.x1 * k, Math.max(r.x0 - ev.x0 * k, x));
+  if (ev && (ev.y1 - ev.y0) * k <= rh) y = Math.min(r.y1 - ev.y1 * k, Math.max(r.y0 - ev.y0 * k, y));
   return { x, y: y + clearOfChip(m, o, k, x, y, { y0: b.y0 * k, y1: b.y1 * k }, r.y1, { y0: own.y0 * k, y1: own.y1 * k }), k };
 }
 /* A stretch the map opens on (`frame`, the ids named): centred at `zoom` (1), the map's own edge held at the pane's edge rather

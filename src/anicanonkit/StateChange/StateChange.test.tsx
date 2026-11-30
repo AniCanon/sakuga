@@ -29,4 +29,10 @@ describe('StateChange', () => {
     rerender(<StateChange before="Calm" after="Burning" />);
     expect(container.querySelector('.sk-state__after')!.className).toBe('sk-state__after is-fresh');
   });
+
+  it('shows each word in sentence case, only its first letter raised, so a name inside stays as written', () => {
+    const { container } = render(<StateChange before="friends" after="uneasy bargain with Kiko" />);
+    expect(container.querySelector('.sk-state__before .sk-badge')!.textContent).toBe('Friends');
+    expect(container.querySelector('.sk-state__after .sk-badge')!.textContent).toBe('Uneasy bargain with Kiko');
+  });
 });

@@ -6,6 +6,9 @@ import { words as ownWords } from './words';
 import '../../base.css';
 import './StateChange.css';
 
+/** A series' own word ('uneasy bargain') beside the fixed states ('Broken up'): only the first letter is raised, so a name inside stays. */
+const sentenceCase = (s: string) => (s ? s.charAt(0).toLocaleUpperCase() + s.slice(1) : s);
+
 export interface StateChangeProps {
   /** The state it was; left out for one with no prior value. */
   before?: string;
@@ -28,18 +31,18 @@ export interface StateChangeProps {
  * Accessibility: Not focusable; read as "Changed from", the before badge, "to" and the after badge, with the arrow itself
  * hidden, and with no `before` it reads the after badge alone.
  *
- * @version 1.1
+ * @version 1.2
  * @see README.md for when to use it, its states and its accessibility in full.
  */
 export function StateChange({ before, after, afterVariant, afterIcon, beforeIcon }: StateChangeProps) {
   const tx = useWords(ownWords);
   const fresh = useFresh();
-  const shown = <span key={after} className={cx('sk-state__after', fresh('0', after) && 'is-fresh')}><Badge variant={afterVariant} icon={afterIcon}>{after}</Badge></span>;
+  const shown = <span key={after} className={cx('sk-state__after', fresh('0', after) && 'is-fresh')}><Badge variant={afterVariant} icon={afterIcon}>{sentenceCase(after)}</Badge></span>;
   if (!before) return <span className="sk-state">{shown}</span>;
   return (
     <span className="sk-state">
       <span className="sk-sr">{tx('changedFrom') + ' '}</span>
-      <span className="sk-state__before"><Badge icon={beforeIcon}>{before}</Badge></span>
+      <span className="sk-state__before"><Badge icon={beforeIcon}>{sentenceCase(before)}</Badge></span>
       <span className="sk-state__arrow"><Icon name="forward" size="var(--state-arrow-icon-size)" /><span className="sk-sr">{' ' + tx('changedTo') + ' '}</span></span>
       {shown}
     </span>

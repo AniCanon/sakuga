@@ -1,6 +1,6 @@
 {
  "system": "Sakuga",
- "version": "263",
+ "version": "264",
  "site": "https://sakuga.design",
  "components": [
   {
@@ -3317,7 +3317,7 @@
    "used_on": [
     "Web"
    ],
-   "version": "1.0",
+   "version": "1.1",
    "url": "https://sakuga.design/components#PanelSection",
    "accessibility": {
     "standard": "WCAG 2.2 A and AA",
@@ -3327,7 +3327,7 @@
     "reviewed": []
    },
    "accessibility_declared": {
-    "design": "Not focusable itself; the label and its count are a level-3 heading (\"Changes 3\"), then the rows and the footer read in order.",
+    "design": "Not focusable itself; the label and its count are a level-3 heading (\"Changes 3\"), then the action's button, then the rows and the footer in order.",
     "gap": ""
    }
   },
@@ -3399,7 +3399,7 @@
    "used_on": [
     "Web"
    ],
-   "version": "1.1",
+   "version": "1.2",
    "url": "https://sakuga.design/components#StateChange",
    "accessibility": {
     "standard": "WCAG 2.2 A and AA",
@@ -3473,7 +3473,7 @@
    "used_on": [
     "Web"
    ],
-   "version": "2.12",
+   "version": "2.13",
    "url": "https://sakuga.design/components#StoryMap",
    "accessibility": {
     "standard": "WCAG 2.2 A and AA",

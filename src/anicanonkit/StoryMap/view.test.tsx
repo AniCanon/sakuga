@@ -33,6 +33,20 @@ describe('storyMapView', () => {
     expect(storyMapView.focus(map(), size)).toBeNull();
   });
 
+  it('focus keeps a picked event whole when its characters stand too far apart to fit beside it; they are kept as room allows', () => {
+    // Event 20 picked, its two characters far to the left and right, both marked as the page marks a selection's hubs
+    const far: StoryMapShape = {
+      hubs: [{ id: 'mio', kind: 'character', x: 118, y: 40, label: 'Mio', state: 'focus' }, { id: 'ken', kind: 'character', x: 2418, y: 40, label: 'Ken', state: 'focus' }],
+      events: events.map((e) => (e.id === 'e20' ? { ...e, state: 'focus' as const } : e)),
+      links: [{ from: 'mio', to: 'e20' }, { from: 'ken', to: 'e20' }],
+    };
+    const v = storyMapView.focus(far, size)!;
+    const e = events[20];
+    const left = (e.x - 92) * v.k + v.x, right = (e.x + 92) * v.k + v.x;
+    expect(left).toBeGreaterThanOrEqual(-0.5);
+    expect(right).toBeLessThanOrEqual(size.w + 0.5);
+  });
+
   it('held: one name per edge; several out of view the same way are one label, "N more"', () => {
     const view = { x: -500, y: 0, k: 1 };
     const held = storyMapView.held(map(), view, size, { overview: false }, (n) => n + ' more');
