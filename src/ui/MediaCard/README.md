@@ -26,6 +26,10 @@ Use it for one episode, short or manga issue: its art at its real shape (16:9, 9
 - `preview` is what a card says before it is opened. Where a pointer hovers, resting on the card for `media-card-preview-delay` (560 ms), or keyboard focus waiting as long, grows a raised surface out of it on `duration-open` with `ease-arrive`: the picture, or a muted `video` that loops (never under reduced motion, where the surface fades in on `motion-instant`), the series' `logo` over it, the `title`, `facts` ("E4", "22 min") joined by a middle dot, three lines of `text` and the card's own `actions` (Play, Follow, More info). It is half as wide again as the card and never narrower than 320 px, kept 16 px inside the window. It sits in the card's wrapper, so Tab goes from the card into its actions and leaving both closes it; Escape closes it and gives focus back to the card; a scroll or a resize closes it. Where nothing hovers (a phone, a tablet) it never opens: a tap follows the card, and the app opens its own sheet or page. `previewOpen` draws it open for a board. It is the one raised surface on a shelf: flat, one hairline, the overlay shadow, no gradient.
 - `menu` (`{ items }`, as a `Menu` takes them) gives the card its own ⋯ in a creator's list: Rename, and Delete in the danger tone set apart. It sits on the art's top corner on a media disc, beside the card's link and never inside it, and opens the menu under it; a short's `duration` moves to the art's foot so the ⋯ has the corner. Delete opens a `Dialog` that names what goes and what stays before anything is deleted.
 
+### Differs from the design
+
+- A preview waiting to open stops when the page scrolls, and opens only for the card still under the pointer or holding focus. The design's wait runs on through a scroll and can open over a card the page has moved away from the pointer.
+
 ## Props
 
 | Prop | Type | Default | What it does |

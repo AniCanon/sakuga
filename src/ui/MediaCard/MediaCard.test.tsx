@@ -196,6 +196,41 @@ describe('MediaCard as a series, and its preview', () => {
     }
   });
 
+  it('a scroll while it waits to open ends the wait, so it never opens on a card the page moved away', () => {
+    vi.useFakeTimers();
+    try {
+      const { container } = render(<MediaCard kind="series" image="/p.jpg" title="EBA" href="/series/eba" preview={{ text: 'A family name.' }} />);
+      const wrap = container.querySelector('.sk-preview-wrap')!;
+      fireEvent.pointerEnter(wrap, { pointerType: 'mouse' });
+      act(() => { vi.advanceTimersByTime(300); });
+      fireEvent.scroll(window);
+      act(() => { vi.advanceTimersByTime(600); });
+      expect(screen.queryByRole('group')).toBeNull();
+    } finally {
+      vi.useRealTimers();
+    }
+  });
+
+  it('opens only for the card still under the pointer: one left before the wait ends opens nothing', () => {
+    vi.useFakeTimers();
+    try {
+      const { container } = render(
+        <>
+          <MediaCard kind="series" image="/a.jpg" title="Harbor Bell" href="/series/a" preview={{ text: 'A.' }} />
+          <MediaCard kind="series" image="/b.jpg" title="Ember Tide" href="/series/b" preview={{ text: 'B.' }} />
+        </>,
+      );
+      const [first, second] = Array.from(container.querySelectorAll('.sk-preview-wrap'));
+      fireEvent.pointerEnter(first!, { pointerType: 'mouse' });
+      fireEvent.pointerLeave(first!, { pointerType: 'mouse' });
+      fireEvent.pointerEnter(second!, { pointerType: 'mouse' });
+      act(() => { vi.advanceTimersByTime(600); });
+      expect(screen.getAllByRole('group').map((g) => g.getAttribute('aria-label'))).toEqual(['Preview of Ember Tide']);
+    } finally {
+      vi.useRealTimers();
+    }
+  });
+
   it('previewOpen draws it open and still, for a board', () => {
     render(<MediaCard kind="episode" image="/e.jpg" title="E4" href="/w" previewOpen preview={{ title: 'Last orders' }} />);
     expect(screen.getByRole('group', { name: 'Preview of E4' }).className).toBe('sk-preview is-still');

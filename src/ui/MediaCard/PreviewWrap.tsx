@@ -57,6 +57,9 @@ export function PreviewWrap({
   now.current = state;
   const [pos, setPos] = useState<(CSSProperties & { top: number; transformOrigin: string }) | null>(null);
   const quiet = prefersReducedMotion();
+  // Whether the pointer is over the card's wrap now; a wait opens the preview only if it still is
+  const inside = useRef(false);
+  const waitingScroll = useRef(() => stopWaiting());
   const card = () => wrap.current?.querySelector<HTMLElement>('.sk-card') ?? null;
 
   function place(): boolean {
@@ -75,18 +78,28 @@ export function PreviewWrap({
     });
     return true;
   }
+  /* Only ever for the card under the pointer or holding focus: a wait that ends after the page moved the card away opens nothing */
+  function here(): boolean {
+    return inside.current || !!wrap.current?.contains(document.activeElement);
+  }
   function open() {
+    stopWaiting();
+    if (here() && place()) set('open');
+  }
+  /* A scroll while waiting moves the card from under the pointer: the wait ends */
+  function stopWaiting() {
     window.clearTimeout(timer.current);
-    if (place()) set('open');
+    timer.current = 0;
+    window.removeEventListener('scroll', waitingScroll.current, true);
   }
   function later() {
-    window.clearTimeout(timer.current);
+    stopWaiting();
     if (now.current === 'open' || now.current === 'still') return;
+    window.addEventListener('scroll', waitingScroll.current, true);
     timer.current = window.setTimeout(open, tokenMs('--media-card-preview-delay', 560));
   }
   function shut(back: boolean) {
-    window.clearTimeout(timer.current);
-    timer.current = 0;
+    stopWaiting();
     if (back) card()?.focus();
     if (now.current !== 'open' && now.current !== 'still') return;
     if (quiet || now.current === 'still') {
@@ -122,7 +135,7 @@ export function PreviewWrap({
     };
     // shut reads only refs and setters
   }, [state]);
-  useEffect(() => () => window.clearTimeout(timer.current), []);
+  useEffect(() => () => stopWaiting(), []);
 
   const hovers = typeof window === 'undefined' || !window.matchMedia || window.matchMedia('(hover: hover)').matches;
   const facts = (preview.facts || []).filter(Boolean);
@@ -178,10 +191,14 @@ export function PreviewWrap({
       className={cx('sk-preview-wrap', className)}
       style={style}
       onPointerEnter={(e) => {
-        if (hovers && e.pointerType !== 'touch') later();
+        if (e.pointerType === 'touch') return;
+        inside.current = true;
+        if (hovers) later();
       }}
       onPointerLeave={(e) => {
-        if (e.pointerType !== 'touch') shut(false);
+        if (e.pointerType === 'touch') return;
+        inside.current = false;
+        shut(false);
       }}
       onFocus={(e) => {
         const c = card();
