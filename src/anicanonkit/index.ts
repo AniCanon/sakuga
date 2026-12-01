@@ -1,6 +1,7 @@
 export { FragmentSoul, type FragmentSoulProps } from './FragmentSoul/FragmentSoul';
 export { SpendButton, type SpendButtonProps } from './SpendButton/SpendButton';
 export { AniCanonLoader as Loader, type AniCanonLoaderProps as LoaderProps } from './AniCanonLoader/AniCanonLoader';
+export { Mark, type MarkProps } from './Mark/Mark';
 export { SpendTiles, type SpendTilesProps } from './SpendTiles/SpendTiles';
 export { FragmentBalance, type FragmentBalanceProps } from './FragmentBalance/FragmentBalance';
 export { ActivityRow, type ActivityRowProps } from './ActivityRow/ActivityRow';

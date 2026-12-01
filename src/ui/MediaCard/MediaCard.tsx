@@ -5,6 +5,8 @@ import { tokenPx } from '../../internal/size';
 import { Badge } from '../Badge/Badge';
 import { Progress } from '../Progress/Progress';
 import { textOf } from '../../internal/text';
+import { useLoader } from '../../internal/loader';
+import { useMark } from '../../internal/mark';
 import { useWords } from '../../internal/words';
 import { words as ownWords } from './words';
 import { MoreWrap, type CardMenu } from '../MoreWrap/MoreWrap';
@@ -15,9 +17,10 @@ import './MediaCard.css';
 export interface MediaCardProps {
   /** Sets the frame ratio: episode 16:9, short 9:16, manga 1:1.414. */
   kind: 'episode' | 'short' | 'manga';
-  /** The artwork. Leave it out while there is no picture: the frame is a flat well with `placeholder` in it. */
+  /** The artwork. Leave it out while there is no picture: the frame is a well with the app's mark (`<Sakuga mark>`) over
+   *  `placeholder` (default "No picture yet", a manga "No cover yet"), or the series' `logo` when given. */
   image?: string;
-  /** The words in the well while there is no image. Default "No cover yet". */
+  /** The words in the well while there is no image. */
   placeholder?: string;
   /** Names the artwork; decorative without it. */
   alt?: string;
@@ -37,10 +40,12 @@ export interface MediaCardProps {
   count?: string;
   /** A Badge over the art (manga pass New). */
   badge?: ReactNode;
-  /** The series logo laid over the artwork (Continue watching). */
+  /** The series logo laid over the artwork (Continue watching); with no image it fills the well in place of the mark and words. */
   logo?: string;
   /** Names the series logo. */
   logoAlt?: string;
+  /** Its picture is on the way: the well holds the app's loader, no words, and the card is busy. */
+  loading?: boolean;
   /** 0–1 watched. */
   progress?: number;
   /** The meta line says this one waits for you (takes to review, a plan to approve, ready to publish): it reads in the text colour with the accent dot. */
@@ -66,30 +71,35 @@ export interface MediaCardProps {
  * Accessibility: With `href` it is a link that Tab reaches and Enter follows, named by `label` if given, else by its content
  * in order (any artwork and logo alt text, badge, duration, count, title, meta) ending with "waiting for you" when `attention`
  * is set and "watched 40%" from `progress`; without `href` the same reads as text. The artwork's alt is `alt` and the logo's
- * `logoAlt` (both empty by default), and the spine, scrim, light and progress bar are hidden. With no `image`, the well's words
- * are read with the card. With `menu`, its ⋯ is a button after the link, named "More for" and the title, with a menu popup: Tab reaches it after the card.
+ * `logoAlt` (both empty by default), and the spine, scrim, light and progress bar are hidden. With no `image`, the well's words,
+ * or the logo's `logoAlt`, are read with the card; the mark is hidden. With `loading` the card is `aria-busy` and the loader in
+ * the well is hidden; the page says once that it is loading. With `menu`, its ⋯ is a button after the link, named "More for" and the title, with a menu popup: Tab reaches it after the card.
  *
- * @version 1.3
+ * @version 1.4
  * @see README.md for when to use it, its states and its accessibility in full.
  */
 export function MediaCard(props: MediaCardProps) {
   const tx = useWords(ownWords);
+  const Waiting = useLoader(), Brand = useMark();
   const kind = props.kind || 'episode', crop = props.imagePosition ? { objectPosition: props.imagePosition } : undefined;
   const frameRef = useRef<HTMLDivElement>(null), lit = props.light !== false && !!props.lightMap && !!props.image;
   const Tag = props.href ? 'a' : 'div';
   const small = typeof props.width === 'number' && kind !== 'manga'
     && (props.width <= tokenPx('--media-card-frame-xs-max', 64) ? 'sk-card__frame--xs' : props.width <= tokenPx('--media-card-frame-sm-max', 160) ? 'sk-card__frame--sm' : null);
   const card = (
-    <Tag className={cx('sk-card', 'sk-card--' + kind, !props.menu && props.className)} href={props.href} aria-label={props.label} style={props.width && !props.menu ? { width: props.width } : undefined}
+    <Tag className={cx('sk-card', 'sk-card--' + kind, !props.menu && props.className)} href={props.href} aria-label={props.label} aria-busy={props.loading ? 'true' : undefined} style={props.width && !props.menu ? { width: props.width } : undefined}
       onFocus={lit ? () => lightRest(frameRef.current) : undefined}>
       <div ref={frameRef} className={cx('sk-card__frame', small, lit && 'has-light')} onPointerEnter={lit ? lightAt : undefined} onPointerMove={lit ? lightAt : undefined}>
         <span className="sk-clip">
           {props.image ? <img className="sk-card__img" src={props.image} alt={props.alt || ''} style={crop} />
-            : <span className="sk-card__none">{props.placeholder || tx('noCoverYet')}</span>}
+            // No picture: the well says so, with the app's mark; the series' logo when the card knows it; the loader while it comes
+            : props.loading ? <span className="sk-card__none" aria-hidden="true"><Waiting size="var(--card-none-mark-size)" /></span>
+            : props.logo ? <span className="sk-card__none"><img className="sk-card__none-logo" src={props.logo} alt={props.logoAlt || ''} /></span>
+            : <span className="sk-card__none">{Brand && <Brand size="var(--card-none-mark-size)" />}<span>{props.placeholder || tx(kind === 'manga' ? 'noCoverYet' : 'noPictureYet')}</span></span>}
           {lit && lightLayer(props.lightMap!, crop)}
-          {kind === 'manga' && <span className="sk-card__spine" aria-hidden="true" />}
-          {props.logo && <span className="sk-card__scrim" aria-hidden="true" />}
-          {props.logo && <img className="sk-card__logo" src={props.logo} alt={props.logoAlt || ''} />}
+          {kind === 'manga' && props.image && <span className="sk-card__spine" aria-hidden="true" />}
+          {props.logo && props.image && <span className="sk-card__scrim" aria-hidden="true" />}
+          {props.logo && props.image && <img className="sk-card__logo" src={props.logo} alt={props.logoAlt || ''} />}
           {props.badge && <span className="sk-card__tl">{props.badge}</span>}
           {props.duration && <span className={kind === 'short' && !props.menu ? 'sk-card__tl' : 'sk-card__br'}><Badge>{props.duration}</Badge></span>}
           {props.count && <span className="sk-card__bl"><Badge>{props.count}</Badge></span>}

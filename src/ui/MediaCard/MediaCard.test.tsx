@@ -2,6 +2,10 @@ import { cleanup, fireEvent, render, screen } from '@testing-library/react';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { Badge } from '../Badge/Badge';
 import { MediaCard } from './MediaCard';
+import { Sakuga } from '../Sakuga';
+
+/* The app's mark, as AniCanon's Mark draws it: hidden, at its size */
+const Mark = ({ size }: { size?: number | string }) => <span className="sk-mark" aria-hidden="true" style={{ width: size }} />;
 
 afterEach(() => { cleanup(); vi.restoreAllMocks(); });
 
@@ -83,15 +87,50 @@ describe('MediaCard', () => {
   });
 });
 
-describe('MediaCard with no cover', () => {
-  it('is a flat well that says "No cover yet", read with the card, never a broken picture or the loader\'s mark', () => {
+describe('MediaCard with no picture', () => {
+  it('is a well that says "No picture yet", read with the card, with no mark until the app sets one and never a broken picture', () => {
     const { container } = render(<MediaCard kind="episode" image="" title="The Burning" meta="Episode 3" href="/p/3" />);
     expect(container.querySelector('img.sk-card__img')).toBeNull();
     const well = container.querySelector('.sk-card__none')!;
     expect(well.getAttribute('aria-hidden')).toBeNull();
-    expect(well.textContent).toBe('No cover yet');
+    expect(well.textContent).toBe('No picture yet');
     expect(well.querySelector('svg')).toBeNull();
-    expect(screen.getByRole('link').textContent).toContain('No cover yet');
+    expect(screen.getByRole('link').textContent).toContain('No picture yet');
+    expect(screen.getByRole('link').getAttribute('aria-busy')).toBeNull();
+  });
+
+  it('a manga with no picture says "No cover yet", with no spine over the well', () => {
+    const { container } = render(<MediaCard kind="manga" title="The Winter" />);
+    expect(container.querySelector('.sk-card__none')!.textContent).toBe('No cover yet');
+    expect(container.querySelector('.sk-card__spine')).toBeNull();
+  });
+
+  it('draws the app\'s mark over its words, hidden, when <Sakuga mark> sets one', () => {
+    const { container } = render(<Sakuga icons="" mark={Mark}><MediaCard kind="episode" title="The Burning" href="/p/3" /></Sakuga>);
+    const well = container.querySelector('.sk-card__none')!;
+    expect(well.querySelector('.sk-mark')!.getAttribute('aria-hidden')).toBe('true');
+    expect(well.textContent).toBe('No picture yet');
+    expect(screen.getByRole('link').textContent).toBe('No picture yetThe Burning');
+  });
+
+  it('fills the well with the series\' logo when it knows it, named by logoAlt, with no scrim and no logo over art', () => {
+    const { container } = render(<Sakuga icons="" mark={Mark}><MediaCard kind="episode" title="E1" logo="/eba.png" logoAlt="EBA" href="/p/1" /></Sakuga>);
+    const well = container.querySelector('.sk-card__none')!;
+    expect(well.querySelector('img.sk-card__none-logo')!.getAttribute('alt')).toBe('EBA');
+    expect(well.querySelector('.sk-mark')).toBeNull();
+    expect(well.textContent).toBe('');
+    expect(container.querySelector('.sk-card__scrim')).toBeNull();
+    expect(container.querySelector('img.sk-card__logo')).toBeNull();
+    expect(screen.getByRole('link', { name: 'EBA E1' })).toBeTruthy();
+  });
+
+  it('while loading holds the app\'s loader, hidden and with no words, and the card is busy', () => {
+    const { container } = render(<Sakuga icons="" mark={Mark}><MediaCard kind="short" title="Ash" logo="/eba.png" loading href="/p/ash" /></Sakuga>);
+    const well = container.querySelector('.sk-card__none')!;
+    expect(well.getAttribute('aria-hidden')).toBe('true');
+    expect(well.querySelector('.sk-load')).not.toBeNull();
+    expect(well.textContent).toBe('');
+    expect(screen.getByRole('link').getAttribute('aria-busy')).toBe('true');
   });
 
   it('says the app\'s placeholder in the well when given', () => {

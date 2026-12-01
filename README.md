@@ -99,13 +99,15 @@ Missing keys fall back to Sakuga's English. Each component carries only its own 
 the parts it uses. To translate them all, read the English from `messages`: `@anicanon/sakuga/anicanonkit` exports every word,
 and `@anicanon/sakuga/ui` the core's.
 
-### The loader
+### The loader and the mark
 
 Every core part that waits (a busy `Button`, a `DropZone` reading a file, a `VideoPlayer` loading, a `Thumb` whose picture is
-being drawn) draws one loader. It's Sakuga's own `Loader` unless the app passes its own to `<Sakuga loader>`:
+being drawn) draws one loader. It's Sakuga's own `Loader` unless the app passes its own to `<Sakuga loader>`. A `MediaCard`
+with no picture shows the app's mark over its words when the app passes one to `<Sakuga mark>`; without one the well holds
+its words alone, so the core never draws a brand:
 
 ```tsx
-<Sakuga icons={icons} loader={Loader /* from '@anicanon/sakuga/anicanonkit' */}>
+<Sakuga icons={icons} loader={Loader} mark={Mark} /* both from '@anicanon/sakuga/anicanonkit' */>
 ```
 
 ### View transitions

@@ -4,5 +4,6 @@ import type { SakugaMessages } from '../../internal/words';
 export const words = Object.freeze({
   "watched": "Watched",
   "watchedPercent": "watched {percent}%",
-  "noCoverYet": "No cover yet"
+  "noCoverYet": "No cover yet",
+  "noPictureYet": "No picture yet"
 } satisfies SakugaMessages);

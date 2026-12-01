@@ -1,6 +1,7 @@
 import { createContext, useCallback, useContext, useLayoutEffect, useMemo, useState, type ReactNode } from 'react';
 import { liveRegion } from '../internal/live';
 import { LoaderContext, type SakugaLoader } from '../internal/loader';
+import { MarkContext, type SakugaMark } from '../internal/mark';
 import { WordsContext, wordsOf, type SakugaMessages, type SakugaTranslate } from '../internal/words';
 import { setIconSprite } from './Icon/sprite';
 import { install } from './install';
@@ -20,6 +21,9 @@ export interface SakugaProps {
   /** The loader every core part that waits draws (Button busy, DropZone busy, VideoPlayer loading, Thumb drawing): AniCanon
    *  passes `AniCanonKit.Loader`. Sakuga's own `Loader` when left out. */
   loader?: SakugaLoader;
+  /** The mark an empty picture shows over its words (MediaCard with no image): AniCanon passes `AniCanonKit.Mark`. Without
+   *  one the well holds its words alone. */
+  mark?: SakugaMark;
   /** The app. */
   children?: ReactNode;
 }
@@ -38,10 +42,10 @@ const ThemeContext = createContext<ThemeControl | null>(null);
    restored in a layout effect, before the first paint. Unmounting stops following other tabs and turns sound off. */
 /**
  * Sakuga around an app, once, at its root: it sets the icon sprite, the locale and its words, the loader that core parts draw
- * while they wait, and the theme, and gives every
+ * while they wait, the mark an empty picture shows, and the theme, and gives every
  * component the page's one live region. @see docs/USING.md
  */
-export function Sakuga({ icons, locale, messages, t, loader, children }: SakugaProps) {
+export function Sakuga({ icons, locale, messages, t, loader, mark, children }: SakugaProps) {
   setIconSprite(icons);
   useState(liveRegion);
   const [theme, follow] = useState<Theme>(storedTheme);
@@ -52,7 +56,7 @@ export function Sakuga({ icons, locale, messages, t, loader, children }: SakugaP
   }, []);
   const control = useMemo(() => ({ theme, setTheme }), [theme, setTheme]);
   const words = useMemo(() => wordsOf(locale || (typeof document !== 'undefined' && document.documentElement.lang) || 'en', messages, t), [locale, messages, t]);
-  return <ThemeContext.Provider value={control}><WordsContext.Provider value={words}><LoaderContext.Provider value={loader ?? null}>{children}</LoaderContext.Provider></WordsContext.Provider></ThemeContext.Provider>;
+  return <ThemeContext.Provider value={control}><WordsContext.Provider value={words}><LoaderContext.Provider value={loader ?? null}><MarkContext.Provider value={mark ?? null}>{children}</MarkContext.Provider></LoaderContext.Provider></WordsContext.Provider></ThemeContext.Provider>;
 }
 
 /* The theme, for a component that shows or switches it; it re-renders when the theme changes here or in another tab */

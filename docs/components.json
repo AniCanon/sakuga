@@ -1,6 +1,6 @@
 {
  "system": "Sakuga",
- "version": "270",
+ "version": "271",
  "site": "https://sakuga.design",
  "components": [
   {
@@ -1317,7 +1317,7 @@
     "iOS",
     "Android"
    ],
-   "version": "1.3",
+   "version": "1.4",
    "url": "https://sakuga.design/components#MediaCard",
    "accessibility": {
     "standard": "WCAG 2.2 A and AA",
@@ -1327,7 +1327,7 @@
     "reviewed": []
    },
    "accessibility_declared": {
-    "design": "With `href` it is a link that Tab reaches and Enter follows, named by `label` if given, else by its content in order (any artwork and logo alt text, badge, duration, count, title, meta) ending with \"waiting for you\" when `attention` is set and \"watched 40%\" from `progress`; without `href` the same reads as text. The artwork's alt is `alt` and the logo's `logoAlt` (both empty by default), and the spine, scrim, light and progress bar are hidden. With no `image`, the well's words are read with the card. With `menu`, its ⋯ is a button after the link, named \"More for\" and the title, with a menu popup: Tab reaches it after the card.",
+    "design": "With `href` it is a link that Tab reaches and Enter follows, named by `label` if given, else by its content in order (any artwork and logo alt text, badge, duration, count, title, meta) ending with \"waiting for you\" when `attention` is set and \"watched 40%\" from `progress`; without `href` the same reads as text. The artwork's alt is `alt` and the logo's `logoAlt` (both empty by default), and the spine, scrim, light and progress bar are hidden. With no `image`, the well's words, or the logo's `logoAlt`, are read with the card; the mark is hidden. With `loading` the card is `aria-busy` and the loader in the well is hidden; the page says once that it is loading. With `menu`, its ⋯ is a button after the link, named \"More for\" and the title, with a menu popup: Tab reaches it after the card.",
     "gap": ""
    }
   },
@@ -5355,6 +5355,31 @@
    "version": "1.0",
    "used_on": [
     "Web"
+   ]
+  },
+  {
+   "name": "Mark",
+   "title": "Mark",
+   "library": "Kit",
+   "package": "@anicanon/sakuga/anicanonkit",
+   "summary": "AniCanon's mark, still and whole in the text's colour: what an empty picture shows. The loader is the same mark with its ring tracing.",
+   "use": "where a picture is missing for good and the well says so: set it as the app's mark and `MediaCard` draws it over its words.",
+   "instead": [
+    {
+     "when": "anything that waits",
+     "use": "Loader"
+    }
+   ],
+   "url": "https://sakuga.design/components#Mark",
+   "accessibility_declared": {
+    "design": "Hidden from screen readers; the words beside it say what it stands for.",
+    "gap": ""
+   },
+   "version": "1.0",
+   "used_on": [
+    "Web",
+    "iOS",
+    "Android"
    ]
   }
  ]

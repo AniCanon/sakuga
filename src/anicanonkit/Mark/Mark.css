@@ -1,0 +1,7 @@
+/* Mark: split from Sakuga Version 257's bundle.css. Its stroke is the loader's track width, so the two marks match. */
+:root{--mark-ring-stroke-width:8}
+.sk-mark{display:inline-flex;flex:none}
+.sk-mark svg{display:block}
+.sk-mark__ring{fill:none;stroke:currentColor;stroke-width:var(--mark-ring-stroke-width)}
+.sk-mark__moon{fill:currentColor}
+@media (forced-colors:active){.sk-mark__ring{stroke:CanvasText}.sk-mark__moon{fill:CanvasText}}

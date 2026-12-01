@@ -243,7 +243,7 @@ export interface SakugaMessages {
   /** "Kept on purpose" · MakiFinding kept */ keptOnPurpose?: SakugaMessage;
   /** "Kept on purpose by {name} · {date}" · MakiFinding kept */ keptBy?: SakugaMessage;
   /** "Timeline" · Timeline */ timeline?: SakugaMessage;
-  /** "no picture yet" · Timeline gap */ noPictureYet?: SakugaMessage;
+  /** "no picture yet" · Timeline gap; "No picture yet" · MediaCard with no image, in its well */ noPictureYet?: SakugaMessage;
   /** "storyboard" · Timeline board item */ storyboard?: SakugaMessage;
   /** one: "{count} frame" · other: "{count} frames" · Timeline trim, after the seconds */ frames?: SakugaMessage;
   /** "this item" · Timeline item without a label */ thisItem?: SakugaMessage;
