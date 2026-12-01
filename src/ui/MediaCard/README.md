@@ -24,6 +24,10 @@ Use it for one episode, short or manga issue: its art at its real shape (16:9, 9
 - With no `image` (a production with no picture yet), the frame is a well with a hairline edge that says so: the app's mark, still and whole (AniCanon sets its own with `<Sakuga mark={AniCanonKit.Mark}>`), over "No picture yet" (a manga "No cover yet") or the app's `placeholder`. When the card knows its series, its `logo` fills the well instead. While the picture is on the way, `loading` puts the app's loader in the well with no words: the words are what tell a missing picture from a coming one. Never a broken picture.
 - `menu` (`{ items }`, as a `Menu` takes them) gives the card its own ⋯ in a creator's list: Rename, and Delete in the danger tone set apart. It sits on the art's top corner on a media disc, beside the card's link and never inside it, and opens the menu under it; a short's `duration` moves to the art's foot so the ⋯ has the corner. Delete opens a `Dialog` that names what goes and what stays before anything is deleted.
 
+### Differs from the design
+
+- The well's "No picture yet" is its own word, `noPictureYetWell`. The design names it `noPictureYet`, the key the Timeline's gap already says in the middle of a sentence ("no picture yet"); one key can't carry both, and a word has one owner, so an app translates the two apart.
+
 ## Props
 
 | Prop | Type | Default | What it does |

@@ -95,7 +95,7 @@ export function MediaCard(props: MediaCardProps) {
             // No picture: the well says so, with the app's mark; the series' logo when the card knows it; the loader while it comes
             : props.loading ? <span className="sk-card__none" aria-hidden="true"><Waiting size="var(--card-none-mark-size)" /></span>
             : props.logo ? <span className="sk-card__none"><img className="sk-card__none-logo" src={props.logo} alt={props.logoAlt || ''} /></span>
-            : <span className="sk-card__none">{Brand && <Brand size="var(--card-none-mark-size)" />}<span>{props.placeholder || tx(kind === 'manga' ? 'noCoverYet' : 'noPictureYet')}</span></span>}
+            : <span className="sk-card__none">{Brand && <Brand size="var(--card-none-mark-size)" />}<span>{props.placeholder || tx(kind === 'manga' ? 'noCoverYet' : 'noPictureYetWell')}</span></span>}
           {lit && lightLayer(props.lightMap!, crop)}
           {kind === 'manga' && props.image && <span className="sk-card__spine" aria-hidden="true" />}
           {props.logo && props.image && <span className="sk-card__scrim" aria-hidden="true" />}

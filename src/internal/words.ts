@@ -90,6 +90,7 @@ export interface SakugaMessages {
   /** "Watched" · MediaCard progress */ watched?: SakugaMessage;
   /** "watched {percent}%" · MediaCard progress, said */ watchedPercent?: SakugaMessage;
   /** "No cover yet" · MediaCard with no image, in its well */ noCoverYet?: SakugaMessage;
+  /** "No picture yet" · MediaCard with no image, an episode or a short, in its well */ noPictureYetWell?: SakugaMessage;
   /** "not in the story at this point" · CastAvatar muted */ notInStory?: SakugaMessage;
   /** "Remind me" · PremiereSlot */ remindMe?: SakugaMessage;
   /** "Remind me when {title} premieres" · PremiereSlot */ remindMeWhen?: SakugaMessage;
@@ -243,7 +244,7 @@ export interface SakugaMessages {
   /** "Kept on purpose" · MakiFinding kept */ keptOnPurpose?: SakugaMessage;
   /** "Kept on purpose by {name} · {date}" · MakiFinding kept */ keptBy?: SakugaMessage;
   /** "Timeline" · Timeline */ timeline?: SakugaMessage;
-  /** "no picture yet" · Timeline gap; "No picture yet" · MediaCard with no image, in its well */ noPictureYet?: SakugaMessage;
+  /** "no picture yet" · Timeline gap */ noPictureYet?: SakugaMessage;
   /** "storyboard" · Timeline board item */ storyboard?: SakugaMessage;
   /** one: "{count} frame" · other: "{count} frames" · Timeline trim, after the seconds */ frames?: SakugaMessage;
   /** "this item" · Timeline item without a label */ thisItem?: SakugaMessage;

@@ -5,5 +5,5 @@ export const words = Object.freeze({
   "watched": "Watched",
   "watchedPercent": "watched {percent}%",
   "noCoverYet": "No cover yet",
-  "noPictureYet": "No picture yet"
+  "noPictureYetWell": "No picture yet"
 } satisfies SakugaMessages);
