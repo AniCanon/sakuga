@@ -8,12 +8,13 @@ Use it for one episode, short or manga issue: its art at its real shape (16:9, 9
 
 - Not for a picture in a frame, such as a take or a library item: use `Thumb`.
 - Not for an episode or an issue announced but not out yet: use `PremiereSlot`.
+- Not for a row of cards that pages sideways: put the cards in a `Shelf`.
 - Not for a page of an issue in the editor: use `MangaPage`.
 - Not for a cast member on the cast page: use `CastCard`.
 
 ## How it works
 
-- `kind` sets the frame: **episode** 16:9, **short** 9:16, **manga** 1:1.414 with a paper corner and a spine shadow. Never put one kind's art in another's frame.
+- `kind` sets the frame: **episode** 16:9, **short** 9:16, **manga** 1:1.414 with a paper corner and a spine shadow, **series** 2:3: the series' poster with its `logo` centred at the foot over a scrim. Never put one kind's art in another's frame, and never crop key art into a poster in the product: a series with no poster shows its logo in the well.
 - Continue watching passes `logo` (the series logo laid over the art) and `progress` (0–1).
 - Shorts pass `duration` and `count`; episodes pass `duration`; manga pass `badge` for New.
 - `meta` joins facts with a middle dot: "EBA · Season 1 · Episode 1". In a creator's list it says where the production is ("Cut · 3 takes", "14 Oct · 3.4K views"); `attention` marks the ones waiting for the creator with the accent dot, below the art, never over it.
@@ -21,18 +22,15 @@ Use it for one episode, short or manga issue: its art at its real shape (16:9, 9
 - `lightMap` is the art's baked light map: its own highlights glow where the pointer is, and at the centre under keyboard focus (light on art). It is on wherever there is a map; `light={false}` turns it off on a surface that must stay still.
 - Give the card a width from the layout (a grid column or a fixed shelf width); the frame keeps its ratio.
 - The corner follows the size: thumbnails 160px wide or less use `radius-sm`, 64px or less `radius-xs`, so a small frame never turns into a pill.
-- With no `image` (a production with no picture yet), the frame is a well with a hairline edge that says so: the app's mark, still and whole (AniCanon sets its own with `<Sakuga mark={AniCanonKit.Mark}>`), over "No picture yet" (a manga "No cover yet") or the app's `placeholder`. When the card knows its series, its `logo` fills the well instead. While the picture is on the way, `loading` puts the app's loader in the well with no words: the words are what tell a missing picture from a coming one. Never a broken picture.
+- With no `image` (a production with no picture yet), the frame is a well with a hairline edge that says so: the app's mark, still and whole (AniCanon sets its own with `<Sakuga mark={AniCanonKit.Mark}>`), over "No picture yet" (a manga "No cover yet") or the app's `placeholder`. When the card knows its series, its `logo` fills the well instead, on the art's own dark (`card-none-logo-bg`) in both themes, since a series logo is drawn for its art; a series with neither says "No poster yet". While the picture is on the way, `loading` puts the app's loader in the well with no words: the words are what tell a missing picture from a coming one. Never a broken picture.
+- `preview` is what a card says before it is opened. Where a pointer hovers, resting on the card for `media-card-preview-delay` (560 ms), or keyboard focus waiting as long, grows a raised surface out of it on `duration-open` with `ease-arrive`: the picture, or a muted `video` that loops (never under reduced motion, where the surface fades in on `motion-instant`), the series' `logo` over it, the `title`, `facts` ("E4", "22 min") joined by a middle dot, three lines of `text` and the card's own `actions` (Play, Follow, More info). It is half as wide again as the card and never narrower than 320 px, kept 16 px inside the window. It sits in the card's wrapper, so Tab goes from the card into its actions and leaving both closes it; Escape closes it and gives focus back to the card; a scroll or a resize closes it. Where nothing hovers (a phone, a tablet) it never opens: a tap follows the card, and the app opens its own sheet or page. `previewOpen` draws it open for a board. It is the one raised surface on a shelf: flat, one hairline, the overlay shadow, no gradient.
 - `menu` (`{ items }`, as a `Menu` takes them) gives the card its own ⋯ in a creator's list: Rename, and Delete in the danger tone set apart. It sits on the art's top corner on a media disc, beside the card's link and never inside it, and opens the menu under it; a short's `duration` moves to the art's foot so the ⋯ has the corner. Delete opens a `Dialog` that names what goes and what stays before anything is deleted.
-
-### Differs from the design
-
-- The well's "No picture yet" is its own word, `noPictureYetWell`. The design names it `noPictureYet`, the key the Timeline's gap already says in the middle of a sentence ("no picture yet"); one key can't carry both, and a word has one owner, so an app translates the two apart.
 
 ## Props
 
 | Prop | Type | Default | What it does |
 |---|---|---|---|
-| `kind` | `'episode' \| 'short' \| 'manga'` | required | Sets the frame ratio: episode 16:9, short 9:16, manga 1:1.414. |
+| `kind` | `'episode' \| 'short' \| 'manga' \| 'series'` | required | Sets the frame ratio: episode 16:9, short 9:16, manga 1:1.414, series 2:3 (the series' poster, its `logo` at the foot). |
 | `image` | `string` |  | The artwork. Leave it out while there is no picture: the frame is a well with the app's mark (`<Sakuga mark>`) over `placeholder` (default "No picture yet", a manga "No cover yet"), or the series' `logo` when given. |
 | `placeholder` | `string` |  | The words in the well while there is no image. |
 | `alt` | `string` |  | Names the artwork; decorative without it. |
@@ -52,6 +50,17 @@ Use it for one episode, short or manga issue: its art at its real shape (16:9, 9
 | `href` | `string` |  | Where it opens; without it the card reads as text. |
 | `label` | `string` |  | The link's name, when its content in order does not say it. |
 | `width` | `number \| string` |  | The card's width, in px or CSS; a small number px gives a smaller frame. |
+| `preview` | `CardPreview` |  | Where a pointer hovers: resting on the card, or keyboard focus waiting as long, opens a raised surface grown out of it with a muted `video` (never under reduced motion) or the picture, the title, `facts` joined by a middle dot, `text` (three lines) and the card's own `actions`. Tab goes from the card into the actions; Escape closes it. Never where nothing hovers. |
+| `preview.video` | `string` |  | A muted clip that loops; never under reduced motion, where the still picture shows. |
+| `preview.image` | `string` |  | The picture; the card's own when left out. |
+| `preview.imagePosition` | `string` |  | Where the picture's subject sits, as CSS object-position. |
+| `preview.logo` | `string` |  | The series' logo over the picture. |
+| `preview.title` | `ReactNode` |  | What it is: the episode's or the series' name. |
+| `preview.facts` | `string[]` |  | Joined by a middle dot: "E4", "22 min", "13+". |
+| `preview.text` | `string` |  | Three lines of what it is. |
+| `preview.actions` | `ReactNode` |  | The card's own actions: Play, Follow, More info. |
+| `preview.label` | `string` |  | Names the surface. Default "Preview of" and the title. |
+| `previewOpen` | `boolean` |  | Draws the preview open and still, for a board. |
 | `menu` | `CardMenu` |  | Its ⋯ (Rename, Delete): on the picture's top corner, beside the card's link and never inside it, opening a Menu; a short's time moves to the picture's foot. |
 | `menu.label` | `string` |  |  |
 | `menu.items` | `MenuProps['items']` | required |  |
@@ -78,7 +87,7 @@ export function EpisodeCard({ still }: { still: string }) {
 
 ## Accessibility
 
-With `href` it is a link that Tab reaches and Enter follows, named by `label` if given, else by its content in order (any artwork and logo alt text, badge, duration, count, title, meta) ending with "waiting for you" when `attention` is set and "watched 40%" from `progress`; without `href` the same reads as text. The artwork's alt is `alt` and the logo's `logoAlt` (both empty by default), and the spine, scrim, light and progress bar are hidden. With no `image`, the well's words, or the logo's `logoAlt`, are read with the card; the mark is hidden. With `loading` the card is `aria-busy` and the loader in the well is hidden; the page says once that it is loading. With `menu`, its ⋯ is a button after the link, named "More for" and the title, with a menu popup: Tab reaches it after the card.
+With `href` it is a link that Tab reaches and Enter follows, named by `label` if given, else by its content in order (any artwork and logo alt text, badge, duration, count, title, meta) ending with "waiting for you" when `attention` is set and "watched 40%" from `progress`; without `href` the same reads as text. The artwork's alt is `alt` and the logo's `logoAlt` (both empty by default), and the spine, scrim, light and progress bar are hidden. With no `image`, the well's words, or the logo's `logoAlt`, are read with the card; the mark is hidden. With `preview`, the surface is a group named "Preview of" and the title, after the card in the Tab order, its picture and clip hidden; it opens on focus as on hover, and Escape closes it. Gap: a screen reader user isn't told the preview opened. With `loading` the card is `aria-busy` and the loader in the well is hidden; the page says once that it is loading. With `menu`, its ⋯ is a button after the link, named "More for" and the title, with a menu popup: Tab reaches it after the card.
 
 Used on: Web, iOS, Android
-Version: 1.4
+Version: 1.5

@@ -45,3 +45,28 @@ a.sk-card:focus-visible .sk-card__frame>.sk-clip>.sk-light{transform:scale(var(-
 /* No picture is a flat well that says so, never the loader's ring */
 .sk-card__none{background:var(--card-none-bg);font:var(--card-none-font);color:var(--card-none-fg);text-align:center;padding:0 var(--card-none-padding-x);box-sizing:border-box}
 @media (forced-colors:active){.sk-card__none{outline:var(--line-hairline) solid CanvasText;outline-offset:calc(-1 * var(--line-hairline))}}
+
+/* The series poster, its logo well on the art's dark, and the preview (Sakuga Version 258) */
+:root{--media-card-series-frame-aspect-ratio:var(--ratio-poster);--media-card-series-logo-bottom:var(--inset-lg);--media-card-series-logo-height:24%;--media-card-series-logo-max-width:80%;--media-card-series-scrim-height:45%;--media-card-preview-delay:var(--motion-slower);--media-card-preview-grow:1.5;--media-card-preview-min-width:calc(var(--space-base) * 80);--media-card-preview-edge:var(--inset-lg);--media-card-preview-radius:var(--radius-card);--media-card-preview-ring-width:var(--line-hairline);--media-card-preview-padding:var(--inset-md);--media-card-preview-gap:var(--gap-sm);--media-card-preview-actions-gap:var(--gap-sm);--media-card-preview-title-font:var(--text-label-bold);--media-card-preview-facts-font:var(--text-small);--media-card-preview-facts-gap:var(--gap-xs);--media-card-preview-frame-aspect-ratio:var(--ratio-video);--media-card-preview-body-font:var(--text-caption);--media-card-preview-body-lines:3;--media-card-preview-logo-height:30%;--media-card-preview-logo-max-width:55%;--media-card-preview-logo-inset:var(--inset-md);--media-card-preview-in-duration:var(--duration-open);--media-card-preview-in-easing:var(--ease-arrive);--media-card-preview-out-duration:calc(var(--duration-open) * .7);--media-card-preview-out-easing:var(--ease-leave);--media-card-preview-quiet-duration:var(--motion-instant);--media-card-preview-z:40;}
+:root,[data-theme]{--card-none-logo-bg:var(--bg-scrim-art);--media-card-preview-bg:var(--bg-surface-raised);--media-card-preview-border:var(--border-divider);--media-card-preview-shadow-overlay:var(--shadow-overlay);--media-card-preview-frame-bg:var(--bg-fill);--media-card-preview-title:var(--text-primary);--media-card-preview-facts:var(--text-muted);--media-card-preview-body:var(--text-secondary)}
+.sk-card--series .sk-card__frame{aspect-ratio:var(--media-card-series-frame-aspect-ratio)}
+.sk-card--series .sk-card__logo{left:50%;right:auto;transform:translateX(-50%);bottom:var(--media-card-series-logo-bottom);height:var(--media-card-series-logo-height);max-width:var(--media-card-series-logo-max-width);object-position:center bottom}
+.sk-card--series .sk-card__scrim{height:var(--media-card-series-scrim-height)}
+.sk-card__none--logo{background:var(--card-none-logo-bg)}
+.sk-preview-wrap{position:relative;min-width:0}
+.sk-preview{position:fixed;z-index:var(--media-card-preview-z);display:flex;flex-direction:column;overflow:hidden;border-radius:var(--media-card-preview-radius);background:var(--media-card-preview-bg);box-shadow:0 0 0 var(--media-card-preview-ring-width) var(--media-card-preview-border),var(--media-card-preview-shadow-overlay);font-family:var(--media-card-font-family);animation:sk-preview-grow var(--media-card-preview-in-duration) var(--media-card-preview-in-easing) both}
+.sk-preview.is-leaving{animation:sk-preview-shrink var(--media-card-preview-out-duration) var(--media-card-preview-out-easing) both;pointer-events:none}
+.sk-preview.is-still{animation:none}
+.sk-preview__frame{position:relative;aspect-ratio:var(--media-card-preview-frame-aspect-ratio);background:var(--media-card-preview-frame-bg);overflow:hidden}
+.sk-preview__frame>img,.sk-preview__frame>video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.sk-preview__frame>.sk-preview__logo{inset:auto auto var(--media-card-preview-logo-inset) var(--media-card-preview-logo-inset);width:auto;height:var(--media-card-preview-logo-height);max-width:var(--media-card-preview-logo-max-width);object-fit:contain;object-position:left bottom;filter:var(--media-card-logo-shadow)}
+.sk-preview__body{display:flex;flex-direction:column;gap:var(--media-card-preview-gap);padding:var(--media-card-preview-padding)}
+.sk-preview__title{font:var(--media-card-preview-title-font);color:var(--media-card-preview-title)}
+.sk-preview__facts{display:flex;flex-wrap:wrap;align-items:center;gap:0 var(--media-card-preview-facts-gap);font:var(--media-card-preview-facts-font);color:var(--media-card-preview-facts)}
+.sk-preview__text{margin:0;font:var(--media-card-preview-body-font);color:var(--media-card-preview-body);display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:var(--media-card-preview-body-lines);overflow:hidden}
+.sk-preview__actions{display:flex;flex-wrap:wrap;align-items:center;gap:var(--media-card-preview-actions-gap)}
+@keyframes sk-preview-grow{from{transform:scale(var(--media-card-preview-from,.66));opacity:0}40%{opacity:1}to{transform:none;opacity:1}}
+@keyframes sk-preview-shrink{to{transform:scale(var(--media-card-preview-from,.66));opacity:0}}
+@keyframes sk-preview-fade{from{opacity:0}}
+@media (prefers-reduced-motion:reduce){.sk-preview{animation:sk-preview-fade var(--media-card-preview-quiet-duration) linear both}.sk-preview.is-leaving{animation:none;opacity:0}.sk-preview.is-still{animation:none}}
+@media (forced-colors:active){.sk-preview{outline:var(--media-card-preview-ring-width) solid CanvasText}}

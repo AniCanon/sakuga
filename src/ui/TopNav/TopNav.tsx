@@ -1,7 +1,8 @@
-import { useEffect, useRef, type MouseEventHandler, type ReactNode } from 'react';
+import { useEffect, useRef, useState, type MouseEventHandler, type ReactNode } from 'react';
 import { cx } from '../../internal/cx';
 import { Glide, useGlide } from '../../internal/glide';
 import { GoLink } from '../../internal/link';
+import { tokenPx } from '../../internal/size';
 import { slots } from '../../internal/slots';
 import { Button } from '../Button/Button';
 import { IconButton } from '../IconButton/IconButton';
@@ -49,6 +50,14 @@ export interface TopNavProps {
   onSearch?: MouseEventHandler;
   /** Only slot="actions" is read. */
   children?: ReactNode;
+  /** Stays at the top of the window as the page scrolls: a full-width band on the page's surface with a hairline under it. */
+  pinned?: boolean;
+  /** With pinned, on a page that opens on art: clear over the art (on its dark) until the page moves, then the band in the page's theme. */
+  overArt?: boolean;
+  /** Sets the clear or solid state from outside (a board, or a page that scrolls a box of its own). */
+  scrolled?: boolean;
+  /** With pinned: the page's side gutter inside the band, px or a length. */
+  gutter?: number | string;
 }
 
 /**
@@ -65,7 +74,7 @@ export interface TopNavProps {
  * search" take the links' place and Search is gone), then Create and the account button ("Your account, Aiko Mori", running
  * `account.onClick`).
  *
- * @version 1.3
+ * @version 1.4
  * @see README.md for when to use it, its states and its accessibility in full.
  */
 export function TopNav(props: TopNavProps) {
@@ -81,8 +90,25 @@ export function TopNav(props: TopNavProps) {
     was.current = finding;
   }, [finding]);
   useGlide(links, '[aria-current="page"]', false, [props.links, finding, props.className]);
+  /* Pinned, the bar stays at the top of the window. Over art it is clear, on the art's dark, until the page moves; then it takes
+     the page's surface and theme. `scrolled` sets it from outside (a board, or an app that scrolls a box) */
+  const pin = !!props.pinned, over = pin && !!props.overArt;
+  const [moved, setMoved] = useState(false);
+  useEffect(() => {
+    if (!over || props.scrolled !== undefined) return undefined;
+    const on = () => setMoved(window.scrollY > tokenPx('--topnav-pinned-threshold', 1) - 1);
+    on();
+    window.addEventListener('scroll', on, { passive: true });
+    return () => window.removeEventListener('scroll', on);
+  }, [over, props.scrolled]);
+  const solid = !over || (props.scrolled !== undefined ? !!props.scrolled : moved);
+  const band = pin ? { paddingLeft: props.gutter, paddingRight: props.gutter } : undefined;
   return (
-    <header className={cx('sk-nav', finding && 'is-searching', props.className)}>
+    <header
+      className={cx('sk-nav', finding && 'is-searching', pin && 'sk-nav--pinned', pin && (solid ? 'is-solid' : 'is-clear'), props.className)}
+      data-theme={over && !solid ? 'dark' : undefined}
+      style={band}
+    >
       {/* A brand with no address is only the mark, never a link to # */}
       {brand.href
         ? <a className="sk-nav__brand" href={brand.href}>{brand.logo && <img src={brand.logo} alt="" />}{brand.name || 'AniCanon'}</a>

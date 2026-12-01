@@ -56,3 +56,21 @@ export const WithMenu: Story = () => (
     <MediaCard kind="short" width={150} image={short} imagePosition="62% center" duration="0:42" title="Red Line" meta="Script" href="#" menu={cardMenu('Red Line')} />
   </div>
 );
+
+/* A series: its 2:3 poster with the logo at the foot; with no poster its logo in the well on the art's dark, else No poster yet */
+export const Series: Story = () => (
+  <div style={row}>
+    <MediaCard kind="series" width={150} image={manga} imagePosition="50% center" logo={logo} logoAlt="EBA" title="EBA" meta="10 episodes · Drama" href="#" />
+    <MediaCard kind="series" width={150} logo={logo} logoAlt="EBA" title="EBA" meta="No poster yet" href="#" />
+    <MediaCard kind="series" width={150} title="Night Market Ghosts" href="#" />
+  </div>
+);
+
+/* What a card says before it is opened, drawn open and still as a board draws it */
+export const Preview: Story = () => (
+  <div style={{ ...row, minHeight: 400, padding: "100px 0 0 120px" }}>
+    <MediaCard kind="episode" width={280} image={episode} title="E4 · Last orders" meta="Pub Club" href="#" previewOpen
+      preview={{ logo, title: 'Last orders', facts: ['E4', '22 min'], text: 'A neighbourhood pub, a regular crowd, and the nights nobody wants to end.' }} />
+  </div>
+);
+

@@ -15,7 +15,7 @@ Use it for the desktop header: the AniCanon mark, up to five main sections (Home
 
 - Five links at most: Home, Series, Shorts, Manga, Creators. Mark the current one with `current`; it gets `aria-current="page"`.
 - Each link is SideNav's item laid flat: `bg-fill-subtle` under the pointer, a press that sinks, and the focus ring from the keyboard. The current link's state dot sits after its word, as in SideNav. Every link keeps the same slot for it, so the words are evenly spaced whichever is current and marking one moves nothing; when the current link changes, the dot travels to it (still under reduced motion).
-- It sits on the page or over the hero's top scrim, never in a filled bar.
+- On the viewer's pages it is `pinned`: it stays at the top of the window as the page scrolls, a full-width band on `bg-canvas` with a hairline under it, the page's side gutter inside (`gutter`). Where the page opens on art (Home, a series page), `overArt` keeps it clear on the art's dark over the hero's top scrim until the page moves at all; then it takes the band and the page's theme, the band and the words changing on `topnav-pin-duration` (`duration-move`, 240 ms) with `ease-move`, and clearing again at the top. Under reduced motion the change takes `motion-instant`. Pages that open on content (Series, Search, Creators) are pinned and solid from the start. `scrolled` sets the clear or solid state from outside (a board, or a page that scrolls a box of its own). Unpinned, it sits on the page or over the hero's top scrim.
 - Phones never show TopNav; they use TabBar.
 - `actions` (a prop, or children with `slot="actions"`) sit before search and the account: the notifications bell, an `IconButton` with `attention` while something is unread.
 - `onSearch` runs when Search is pressed and `account.onClick` when the account is; `search={false}` drops Search.
@@ -50,6 +50,10 @@ Use it for the desktop header: the AniCanon mark, up to five main sections (Home
 | `search` | `boolean \| (SearchFieldProps & { open?: boolean; onOpen?: () => void })` |  | false drops the Search button, which shows with an account or create. An object holds the bar's SearchField: Search calls onOpen, and while open the field takes the links' place with Close search (onClose) after it. |
 | `onSearch` | `MouseEventHandler` |  | Runs when Search is pressed. |
 | `children` | `ReactNode` |  | Only slot="actions" is read. |
+| `pinned` | `boolean` |  | Stays at the top of the window as the page scrolls: a full-width band on the page's surface with a hairline under it. |
+| `overArt` | `boolean` |  | With pinned, on a page that opens on art: clear over the art (on its dark) until the page moves, then the band in the page's theme. |
+| `scrolled` | `boolean` |  | Sets the clear or solid state from outside (a board, or a page that scrolls a box of its own). |
+| `gutter` | `number \| string` |  | With pinned: the page's side gutter inside the band, px or a length. |
 
 ## Example
 
@@ -77,4 +81,4 @@ export function SiteHeader({ mark, face }: { mark: string; face: string }) {
 A header whose brand link reads the name (the logo is hidden; without `brand.href` the brand is the name alone, not a link), then a navigation named by `label` (default "Main") whose links mark the current page (a link without `href` is a button running its `onClick`, never a link to #); Tab moves through them, then the `actions`, then, when there is an account or Create, "Search" (running `onSearch`, or `search.onOpen`; while searching, the search landmark and "Close search" take the links' place and Search is gone), then Create and the account button ("Your account, Aiko Mori", running `account.onClick`).
 
 Used on: Web
-Version: 1.3
+Version: 1.4

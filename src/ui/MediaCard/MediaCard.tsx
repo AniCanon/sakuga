@@ -10,13 +10,14 @@ import { useMark } from '../../internal/mark';
 import { useWords } from '../../internal/words';
 import { words as ownWords } from './words';
 import { MoreWrap, type CardMenu } from '../MoreWrap/MoreWrap';
+import { PreviewWrap, type CardPreview } from './PreviewWrap';
 import '../../base.css';
 import '../MoreWrap/MoreWrap.css';
 import './MediaCard.css';
 
 export interface MediaCardProps {
-  /** Sets the frame ratio: episode 16:9, short 9:16, manga 1:1.414. */
-  kind: 'episode' | 'short' | 'manga';
+  /** Sets the frame ratio: episode 16:9, short 9:16, manga 1:1.414, series 2:3 (the series' poster, its `logo` at the foot). */
+  kind: 'episode' | 'short' | 'manga' | 'series';
   /** The artwork. Leave it out while there is no picture: the frame is a well with the app's mark (`<Sakuga mark>`) over
    *  `placeholder` (default "No picture yet", a manga "No cover yet"), or the series' `logo` when given. */
   image?: string;
@@ -56,6 +57,12 @@ export interface MediaCardProps {
   label?: string;
   /** The card's width, in px or CSS; a small number px gives a smaller frame. */
   width?: number | string;
+  /** Where a pointer hovers: resting on the card, or keyboard focus waiting as long, opens a raised surface grown out of it with a
+   *  muted `video` (never under reduced motion) or the picture, the title, `facts` joined by a middle dot, `text` (three lines) and
+   *  the card's own `actions`. Tab goes from the card into the actions; Escape closes it. Never where nothing hovers. */
+  preview?: CardPreview;
+  /** Draws the preview open and still, for a board. */
+  previewOpen?: boolean;
   /** Its ⋯ (Rename, Delete): on the picture's top corner, beside the card's link and never inside it, opening a Menu; a short's time moves to the picture's foot. */
   menu?: CardMenu;
   /** Extra class on the root element. */
@@ -73,9 +80,10 @@ export interface MediaCardProps {
  * is set and "watched 40%" from `progress`; without `href` the same reads as text. The artwork's alt is `alt` and the logo's
  * `logoAlt` (both empty by default), and the spine, scrim, light and progress bar are hidden. With no `image`, the well's words,
  * or the logo's `logoAlt`, are read with the card; the mark is hidden. With `loading` the card is `aria-busy` and the loader in
- * the well is hidden; the page says once that it is loading. With `menu`, its ⋯ is a button after the link, named "More for" and the title, with a menu popup: Tab reaches it after the card.
+ * the well is hidden; the page says once that it is loading. With `preview`, the surface is a group named "Preview of" and the
+ * title, after the card in the Tab order; it opens on focus as on hover, and Escape closes it. With `menu`, its ⋯ is a button after the link, named "More for" and the title, with a menu popup: Tab reaches it after the card.
  *
- * @version 1.4
+ * @version 1.5
  * @see README.md for when to use it, its states and its accessibility in full.
  */
 export function MediaCard(props: MediaCardProps) {
@@ -87,15 +95,15 @@ export function MediaCard(props: MediaCardProps) {
   const small = typeof props.width === 'number' && kind !== 'manga'
     && (props.width <= tokenPx('--media-card-frame-xs-max', 64) ? 'sk-card__frame--xs' : props.width <= tokenPx('--media-card-frame-sm-max', 160) ? 'sk-card__frame--sm' : null);
   const card = (
-    <Tag className={cx('sk-card', 'sk-card--' + kind, !props.menu && props.className)} href={props.href} aria-label={props.label} aria-busy={props.loading ? 'true' : undefined} style={props.width && !props.menu ? { width: props.width } : undefined}
+    <Tag className={cx('sk-card', 'sk-card--' + kind, !props.menu && !props.preview && props.className)} href={props.href} aria-label={props.label} aria-busy={props.loading ? 'true' : undefined} style={props.width && !props.menu && !props.preview ? { width: props.width } : undefined}
       onFocus={lit ? () => lightRest(frameRef.current) : undefined}>
       <div ref={frameRef} className={cx('sk-card__frame', small, lit && 'has-light')} onPointerEnter={lit ? lightAt : undefined} onPointerMove={lit ? lightAt : undefined}>
         <span className="sk-clip">
           {props.image ? <img className="sk-card__img" src={props.image} alt={props.alt || ''} style={crop} />
             // No picture: the well says so, with the app's mark; the series' logo when the card knows it; the loader while it comes
             : props.loading ? <span className="sk-card__none" aria-hidden="true"><Waiting size="var(--card-none-mark-size)" /></span>
-            : props.logo ? <span className="sk-card__none"><img className="sk-card__none-logo" src={props.logo} alt={props.logoAlt || ''} /></span>
-            : <span className="sk-card__none">{Brand && <Brand size="var(--card-none-mark-size)" />}<span>{props.placeholder || tx(kind === 'manga' ? 'noCoverYet' : 'noPictureYetWell')}</span></span>}
+            : props.logo ? <span className="sk-card__none sk-card__none--logo"><img className="sk-card__none-logo" src={props.logo} alt={props.logoAlt || ''} /></span>
+            : <span className="sk-card__none">{Brand && <Brand size="var(--card-none-mark-size)" />}<span>{props.placeholder || tx(kind === 'manga' ? 'noCoverYet' : kind === 'series' ? 'noPosterYet' : 'cardNoPicture')}</span></span>}
           {lit && lightLayer(props.lightMap!, crop)}
           {kind === 'manga' && props.image && <span className="sk-card__spine" aria-hidden="true" />}
           {props.logo && props.image && <span className="sk-card__scrim" aria-hidden="true" />}
@@ -112,10 +120,20 @@ export function MediaCard(props: MediaCardProps) {
       {props.progress !== undefined && <span className="sk-sr">{', ' + tx('watchedPercent', { percent: Math.round(props.progress * 100) })}</span>}
     </Tag>
   );
+  const named = typeof props.title === 'string' ? props.title : textOf(props.title);
+  // With a preview the card sits in the preview's wrap, which takes its class and width; a ⋯ sits beside the link inside it
+  if (props.preview) {
+    return (
+      <PreviewWrap preview={props.preview} open={props.previewOpen} name={named || props.logoAlt || props.alt} image={props.image}
+        className={cx('sk-card-wrap', props.className)} style={props.width ? { width: props.width } : undefined}>
+        {props.menu ? <MoreWrap menu={props.menu} name={named} className="" variant="media" align="end">{card}</MoreWrap> : card}
+      </PreviewWrap>
+    );
+  }
   if (!props.menu) return card;
   // The ⋯ sits beside the link, on the wrap, which takes the card's class and width
   return (
-    <MoreWrap menu={props.menu} name={typeof props.title === 'string' ? props.title : textOf(props.title)} className={cx('sk-card-wrap', props.className)} variant="media" align="end"
+    <MoreWrap menu={props.menu} name={named} className={cx('sk-card-wrap', props.className)} variant="media" align="end"
       style={props.width ? { width: props.width } : undefined}>
       {card}
     </MoreWrap>

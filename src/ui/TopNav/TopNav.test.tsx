@@ -1,4 +1,4 @@
-import { cleanup, fireEvent, render, screen } from '@testing-library/react';
+import { act, cleanup, fireEvent, render, screen } from '@testing-library/react';
 import { useState } from 'react';
 import { readFileSync } from 'node:fs';
 import { afterEach, describe, expect, it, vi } from 'vitest';
@@ -116,5 +116,31 @@ describe('TopNav', () => {
     fireEvent.keyDown(field, { key: 'Escape' });
     expect(screen.queryByRole('search')).toBeNull();
     expect(document.activeElement).toBe(screen.getByRole('button', { name: 'Search' }));
+  });
+
+  it('pinned, stays at the top as a band on the page\'s surface; over art it is clear in the dark theme until the page moves', () => {
+    const { container, rerender } = render(<TopNav links={links} pinned gutter={56} />);
+    const bar = container.querySelector('header')!;
+    expect(bar.className).toBe('sk-nav sk-nav--pinned is-solid');
+    expect(bar.style.paddingLeft).toBe('56px');
+    rerender(<TopNav links={links} pinned overArt />);
+    expect(bar.className).toBe('sk-nav sk-nav--pinned is-clear');
+    expect(bar.getAttribute('data-theme')).toBe('dark');
+    Object.defineProperty(window, 'scrollY', { configurable: true, value: 40 });
+    act(() => { window.dispatchEvent(new Event('scroll')); });
+    expect(bar.className).toBe('sk-nav sk-nav--pinned is-solid');
+    expect(bar.getAttribute('data-theme')).toBeNull();
+    Object.defineProperty(window, 'scrollY', { configurable: true, value: 0 });
+    act(() => { window.dispatchEvent(new Event('scroll')); });
+    expect(bar.className).toBe('sk-nav sk-nav--pinned is-clear');
+  });
+
+  it('scrolled sets the clear or solid state from outside; unpinned it is neither', () => {
+    const { container, rerender } = render(<TopNav links={links} pinned overArt scrolled />);
+    expect(container.querySelector('header')!.className).toBe('sk-nav sk-nav--pinned is-solid');
+    rerender(<TopNav links={links} pinned overArt scrolled={false} />);
+    expect(container.querySelector('header')!.className).toBe('sk-nav sk-nav--pinned is-clear');
+    rerender(<TopNav links={links} overArt />);
+    expect(container.querySelector('header')!.className).toBe('sk-nav');
   });
 });

@@ -1,0 +1,15 @@
+/* Shelf: split from Sakuga Version 258's bundle.css. --shelf-bleed is set on the shelf by `bleed`; 0 until then. */
+:root{--shelf-bleed:0px;--shelf-gap:var(--gap-md);--shelf-track-padding-y:var(--inset-sm);--shelf-turn-offset:var(--gap-sm);--shelf-turn-duration:var(--duration-reveal);--shelf-turn-easing:var(--ease-move);--shelf-turn-fade-duration:var(--duration-state);--shelf-turn-fade-easing:var(--ease-move);}
+.sk-shelf{position:relative;min-width:0}
+.sk-shelf__track{display:grid;grid-auto-flow:column;grid-auto-columns:calc((100% - (var(--shelf-columns) - 1) * var(--shelf-gap)) / var(--shelf-columns));gap:var(--shelf-gap);overflow-x:auto;overflow-y:hidden;overscroll-behavior-x:contain;scroll-snap-type:x mandatory;scrollbar-width:none;padding-block:var(--shelf-track-padding-y);margin-block:calc(-1 * var(--shelf-track-padding-y))}
+.sk-shelf__track::-webkit-scrollbar{display:none}
+.sk-shelf--bleed .sk-shelf__track{margin-inline:calc(-1 * var(--shelf-bleed));padding-inline:var(--shelf-bleed);scroll-padding-inline:var(--shelf-bleed)}
+.sk-shelf__item{scroll-snap-align:start;min-width:0;display:flex;flex-direction:column}
+.sk-shelf__item>*{min-width:0}
+.sk-shelf__turn{position:absolute;top:0;bottom:0;display:flex;align-items:center;opacity:0;transition:opacity var(--shelf-turn-fade-duration) var(--shelf-turn-fade-easing)}
+.sk-shelf__turn--back{right:100%;margin-right:var(--shelf-turn-offset)}
+.sk-shelf__turn--more{left:100%;margin-left:var(--shelf-turn-offset)}
+.sk-shelf__turn[hidden]{display:none}
+@media (hover:hover){.sk-shelf:hover .sk-shelf__turn,.sk-shelf:focus-within .sk-shelf__turn{opacity:1}}
+@media (hover:none){.sk-shelf__turn{display:none}}
+@media (prefers-reduced-motion:reduce){.sk-shelf__turn{transition:none}}

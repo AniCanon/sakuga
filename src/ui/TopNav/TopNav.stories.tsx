@@ -36,5 +36,15 @@ export const Searching: Story = () => {
   );
 };
 
+/* Pinned: the band on the page's surface; over art, clear on its dark until the page moves (scrolled sets it for a board) */
+export const Pinned: Story = () => (
+  <div style={{ display: 'flex', flexDirection: 'column', gap: 24 }}>
+    <TopNav pinned brand={{ logo: mark, name: 'AniCanon' }} links={names.map((label) => ({ label, current: label === 'Series' }))} account={{ name: 'Aiko Mori', image: face }} />
+    <div style={{ background: '#1d1830', paddingBlock: 12 }}>
+      <TopNav pinned overArt scrolled={false} brand={{ logo: mark, name: 'AniCanon' }} links={names.map((label) => ({ label, current: label === 'Home' }))} account={{ name: 'Aiko Mori', image: face }} />
+    </div>
+  </div>
+);
+
 export const Playground: Story<TopNavProps> = (args) => <TopNav {...args} />;
 Playground.args = { brand: { name: 'AniCanon' }, links: names.map((label) => ({ label, current: label === 'Series' })), account: { name: 'Aiko Mori' }, search: true, label: 'Main' };

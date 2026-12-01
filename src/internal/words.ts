@@ -90,7 +90,11 @@ export interface SakugaMessages {
   /** "Watched" · MediaCard progress */ watched?: SakugaMessage;
   /** "watched {percent}%" · MediaCard progress, said */ watchedPercent?: SakugaMessage;
   /** "No cover yet" · MediaCard with no image, in its well */ noCoverYet?: SakugaMessage;
-  /** "No picture yet" · MediaCard with no image, an episode or a short, in its well */ noPictureYetWell?: SakugaMessage;
+  /** "No picture yet" · MediaCard with no image */ cardNoPicture?: SakugaMessage;
+  /** "No poster yet" · MediaCard, a series with no poster or logo */ noPosterYet?: SakugaMessage;
+  /** "Preview of {name}" · MediaCard preview, said */ previewOf?: SakugaMessage;
+  /** "Back" · Shelf */ shelfBack?: SakugaMessage;
+  /** "More" · Shelf */ shelfMore?: SakugaMessage;
   /** "not in the story at this point" · CastAvatar muted */ notInStory?: SakugaMessage;
   /** "Remind me" · PremiereSlot */ remindMe?: SakugaMessage;
   /** "Remind me when {title} premieres" · PremiereSlot */ remindMeWhen?: SakugaMessage;

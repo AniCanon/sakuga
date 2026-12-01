@@ -1,4 +1,4 @@
-import { cleanup, fireEvent, render, screen } from '@testing-library/react';
+import { act, cleanup, fireEvent, render, screen } from '@testing-library/react';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { Badge } from '../Badge/Badge';
 import { MediaCard } from './MediaCard';
@@ -159,3 +159,46 @@ describe('MediaCard with no picture', () => {
   });
 
 });
+
+describe('MediaCard as a series, and its preview', () => {
+  it('a series is its 2:3 poster with its logo at the foot; with no poster its logo fills the well on the art\'s dark, else "No poster yet"', () => {
+    const { container, rerender } = render(<MediaCard kind="series" image="/p.jpg" logo="/l.png" logoAlt="EBA" title="EBA" href="/series/eba" />);
+    expect(container.querySelector('.sk-card')!.className).toBe('sk-card sk-card--series');
+    expect(container.querySelector('img.sk-card__logo')!.getAttribute('alt')).toBe('EBA');
+    rerender(<MediaCard kind="series" logo="/l.png" logoAlt="EBA" title="EBA" href="/series/eba" />);
+    expect(container.querySelector('.sk-card__none')!.className).toBe('sk-card__none sk-card__none--logo');
+    rerender(<MediaCard kind="series" title="EBA" href="/series/eba" />);
+    expect(container.querySelector('.sk-card__none')!.textContent).toBe('No poster yet');
+  });
+
+  it('opens its preview after resting on it, named "Preview of" and the title, with facts, text and actions; Escape closes it and focus goes back', () => {
+    vi.useFakeTimers();
+    try {
+      const { container } = render(
+        <MediaCard kind="series" image="/p.jpg" title="EBA" href="/series/eba" width={150}
+          preview={{ facts: ['10 episodes', '', 'Drama'], text: 'A family name.', actions: <button type="button">Play</button> }} />,
+      );
+      const wrap = container.querySelector('.sk-preview-wrap')!;
+      expect(wrap.className).toBe('sk-preview-wrap sk-card-wrap');
+      fireEvent.pointerEnter(wrap, { pointerType: 'mouse' });
+      expect(screen.queryByRole('group')).toBeNull();
+      act(() => { vi.advanceTimersByTime(600); });
+      const preview = screen.getByRole('group', { name: 'Preview of EBA' });
+      expect(preview.querySelector('.sk-preview__facts')!.textContent).toBe('10 episodes·Drama');
+      expect(preview.textContent).toContain('A family name.');
+      expect(screen.getByRole('button', { name: 'Play' })).toBeTruthy();
+      fireEvent.keyDown(wrap, { key: 'Escape' });
+      act(() => { vi.advanceTimersByTime(400); });
+      expect(screen.queryByRole('group')).toBeNull();
+      expect(document.activeElement).toBe(screen.getByRole('link'));
+    } finally {
+      vi.useRealTimers();
+    }
+  });
+
+  it('previewOpen draws it open and still, for a board', () => {
+    render(<MediaCard kind="episode" image="/e.jpg" title="E4" href="/w" previewOpen preview={{ title: 'Last orders' }} />);
+    expect(screen.getByRole('group', { name: 'Preview of E4' }).className).toBe('sk-preview is-still');
+  });
+});
+

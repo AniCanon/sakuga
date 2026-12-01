@@ -66,6 +66,8 @@ export { Cropper, type CropperProps, type CropRegion } from './Cropper/Cropper';
 export { cropStyle, type CropValue, type CropView, type RectCrop } from './Cropper/crop';
 export { CastStack, type CastStackProps } from './CastStack/CastStack';
 export { MediaCard, type MediaCardProps } from './MediaCard/MediaCard';
+export type { CardPreview } from './MediaCard/PreviewWrap';
+export { Shelf, type ShelfProps } from './Shelf/Shelf';
 export { Scrubber, type ScrubberProps } from './Scrubber/Scrubber';
 export { VideoPlayer, type VideoPlayerProps } from './VideoPlayer/VideoPlayer';
 export { Waveform, type WaveformProps } from './Waveform/Waveform';

@@ -18,6 +18,9 @@ const owners = walk(src).filter((f) => f.endsWith('/words.ts') && !f.endsWith('i
 });
 const declared = [...readFileSync(join(src, 'internal/words.ts'), 'utf8').matchAll(/\*\/ (\w+)\?: SakugaMessage;/g)].map((m) => m[1]);
 
+/* A quoted name that is a value, not the word of the same name: MediaCard's kind="series" is not SideNav's word `series` */
+const NOT_A_WORD: Record<string, string[]> = { series: ['ui/MediaCard'] };
+
 describe('the words, split by owner', () => {
   it('says every declared word once: in the core or in exactly one component', () => {
     const all = [...Object.keys(core), ...owners.flatMap((o) => o.keys)];
@@ -31,7 +34,7 @@ describe('the words, split by owner', () => {
     for (const o of owners) {
       for (const key of o.keys) {
         const quoted = new RegExp(`['"]${key}['"]`);
-        for (const f of sources.filter((s) => quoted.test(readFileSync(s, 'utf8')))) {
+        for (const f of sources.filter((s) => quoted.test(readFileSync(s, 'utf8')) && !NOT_A_WORD[key]?.includes(folderOf(s)))) {
           if (folderOf(f) !== o.folder) { strays.push(`${key} (${o.folder}) is named in ${relative(src, f)}`); continue; }
           // In a table the file exports, another folder can say it with its own words, as StoryMap said EventGlyph's EVENT_WORD
           const chunks = readFileSync(f, 'utf8').split(/\n(?=\S)/);

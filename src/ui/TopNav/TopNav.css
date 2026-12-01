@@ -47,3 +47,11 @@
 @keyframes sk-topnav-dot{from{transform:scale(0)}to{transform:scale(1)}}
 @media (prefers-reduced-motion:reduce){.sk-nav__links a[aria-current="page"]::after,.sk-nav__links>button[aria-current="page"]::after{animation:none}.sk-nav__links>a:active,.sk-nav__links>button:active{transform:none}}
 @media (forced-colors:active){.sk-nav__links>a:hover,.sk-nav__links>button:hover{background:transparent}}
+/* Pinned (Sakuga Version 258): at the top of the window, clear over art until the page moves */
+:root{--topnav-pinned-z:20;--topnav-pinned-threshold:1px;--topnav-pin-duration:var(--duration-move);--topnav-pin-easing:var(--ease-move);--topnav-pinned-edge-width:var(--line-hairline)}
+:root,[data-theme]{--topnav-pinned-bg:var(--bg-canvas);--topnav-pinned-edge:var(--border-hairline)}
+.sk-nav--pinned{position:sticky;top:0;z-index:var(--topnav-pinned-z);box-sizing:border-box;background-color:var(--topnav-pinned-bg);box-shadow:0 var(--topnav-pinned-edge-width) 0 var(--topnav-pinned-edge);transition:background-color var(--topnav-pin-duration) var(--topnav-pin-easing),box-shadow var(--topnav-pin-duration) var(--topnav-pin-easing)}
+.sk-nav--pinned.is-clear{background-color:transparent;box-shadow:none}
+.sk-nav--pinned .sk-nav__brand{transition:color var(--topnav-pin-duration) var(--topnav-pin-easing)}
+@media (prefers-reduced-motion:reduce){.sk-nav--pinned,.sk-nav--pinned .sk-nav__brand{transition-duration:var(--motion-instant)}}
+@media (forced-colors:active){.sk-nav--pinned.is-solid{border-bottom:var(--topnav-pinned-edge-width) solid CanvasText}}
