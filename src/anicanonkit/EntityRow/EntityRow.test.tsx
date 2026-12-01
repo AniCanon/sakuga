@@ -63,15 +63,22 @@ describe('EntityRow', () => {
   });
 });
 
-describe('EntityRow 1.1', () => {
-  it('source is quiet text under the name, read after it; a chip longer than 14 characters shows as the source instead', () => {
+describe('EntityRow 1.3', () => {
+  it('source is the row\'s own words under the name; a chip longer than 14 characters keeps its pill, on a line of its own under the state', () => {
     const { container, rerender } = render(<EntityRow name="Fire at Sé" source="Lantern Tide · series bible · Prologue" chip="Ep 2" />);
     expect(container.querySelector('.sk-erow__source')!.textContent).toBe('Lantern Tide · series bible · Prologue');
     expect(container.querySelector('.sk-erow__chip')!.textContent).toBe('Ep 2');
     // The full-words tip shows a cut chip whole; the chip carries no native title of its own
     expect(container.querySelector('.sk-erow__chip')!.hasAttribute('title')).toBe(false);
-    rerender(<EntityRow name="Fire at Sé" chip="Episode 2 — Salt and Ash" />);
-    expect(container.querySelector('.sk-erow__chip')).toBeNull();
-    expect(container.querySelector('.sk-erow__source')!.textContent).toBe('Episode 2 — Salt and Ash');
+    rerender(<EntityRow name="Nao & Sen" source="Nao is their friend" after="Friends" chip="Lantern Tide — series bible" />);
+    // Never the text under the name, which stays the row's own words
+    expect(container.querySelector('.sk-erow__source')!.textContent).toBe('Nao is their friend');
+    const below = container.querySelector('.sk-erow__chip--below')!;
+    expect(below.textContent).toBe('Lantern Tide — series bible');
+    expect(below.getAttribute('title')).toBe('Lantern Tide — series bible');
+    // Under the state, inside the row's words, and not at the row's end
+    expect(below.parentElement!.classList.contains('sk-erow__text')).toBe(true);
+    expect(below.previousElementSibling!.textContent).toContain('Friends');
+    expect(container.querySelectorAll('.sk-erow__chip')).toHaveLength(1);
   });
 });

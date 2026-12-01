@@ -33,6 +33,8 @@ export const StateSlot: Story = () => (
   </div>
 );
 
+export const LongChip: Story = () => <div style={col}><EntityRow visual={{ kind: 'pair', images: [kiko, face] }} name="Nao & Sen" source="Nao is their friend" after="Friends" afterIcon="bond-friends" chip="Lantern Tide — series bible" /></div>;
+
 export const Playground: Story<EntityRowProps> = (args) => <div style={col}><EntityRow {...args} /></div>;
 Playground.args = { visual: { kind: 'question', stage: 2 }, name: 'Cure, or the next threat?', before: '', after: 'Escalated', chip: 'Ep 1', faded: false };
 Playground.argTypes = { afterVariant: { options: ['new', 'alert'], control: { type: 'radio' } } };

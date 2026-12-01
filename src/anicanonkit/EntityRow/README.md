@@ -14,8 +14,8 @@ Use it for every row on Story: a character, a bond, a place, an event or a quest
 ## How it works
 
 - **The name gets the width.** It wraps to a second line before it is ever cut, and nothing at the row's end may take its room.
-- `chip` is a short label at the end ("Ep 2", "Manga"): it yields first, cut with its whole words in a tip on hover and focus, never wider than 40% of the row. A chip longer than 14 characters is shown as the source instead.
-- `source` is where it was told in full ("Lantern Tide · series bible · Prologue"): quiet secondary text under the name. Pass a long source here, never as the chip.
+- `chip` is a short label at the end ("Ep 2", "Manga"): it yields first, cut with its whole words in a tip on hover and focus, never wider than 40% of the row. A chip keeps that look at any length: longer than 14 characters ("Lantern Tide — series bible"), the same pill sits on a line of its own under the state, never as text under the name.
+- `source` is the row's own words, quiet secondary text under the name ("Since #5", a bond's "Mio Arata is their sister"). The work that told it is always the chip, never the source.
 - `visual` picks the picture: a portrait (`avatar`), two overlapping portraits for a bond (`pair`), a place's art (`place`), an event's shape (`event`), a question's three-step track (`question`).
 - State is `before`/`after` (drawn as `StateChange`) or any badges in `slot="state"`.
 - `faded` for something that no longer counts at this moment.
@@ -31,8 +31,8 @@ Use it for every row on Story: a character, a bond, a place, an event or a quest
 | `afterVariant` | `'new' \| 'alert'` |  | `alert` for a change for the worse; `new` for one just added. |
 | `afterIcon` | `IconName` |  | An icon before the new state. |
 | `beforeIcon` | `IconName` |  | An icon before the old state. |
-| `chip` | `string` |  | A short label at the end ("Ep 2", "Manga"); it yields before the title does. Longer than 14 characters, it shows as the source. |
-| `source` | `string` |  | Where it was told, in full ("Lantern Tide · series bible · Prologue"): quiet text under the name. |
+| `chip` | `string` |  | The work that told it ("Ep 2", "Manga", "Lantern Tide — series bible"), a hairline pill: at the end, or under the state when longer than 14 characters. |
+| `source` | `string` |  | The row's own words, quiet under the name ("Since #5", a bond's "Mio Arata is their sister"). |
 | `faded` | `boolean` |  | Something that no longer counts at this moment. |
 | `state` | `ReactNode` |  | The state in place of before/after (as slot="state"). |
 | `end` | `ReactNode` |  | What sits at the end (as slot="end"). |
@@ -53,7 +53,7 @@ export function EntityRowExample() {
 
 ## Accessibility
 
-Not focusable; the name, "not at this moment" when `faded`, its source, its state and the chip read as text in order, then whatever sits at the end. Pictures and initials are hidden, and a faded row dims its picture while its words stay readable.
+Not focusable; the name, "not at this moment" when `faded`, its source, its state and the chip (under the state or at the end) read as text in order, then whatever sits at the end. Pictures and initials are hidden, and a faded row dims its picture while its words stay readable.
 
 Used on: Web
-Version: 1.2
+Version: 1.3

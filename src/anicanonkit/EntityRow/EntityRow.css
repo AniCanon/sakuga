@@ -8,6 +8,7 @@
 .sk-erow__text b{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:var(--entity-name-lines);overflow:hidden;font:var(--entity-words-b-font);color:var(--entity-name);overflow-wrap:anywhere}
 .sk-erow__source{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:var(--entity-name-lines);overflow:hidden;font:var(--entity-source-font);color:var(--entity-source)}
 .sk-erow__chip{flex:0 1 auto;min-width:0;max-width:var(--entity-chip-max-width);display:block;overflow:hidden;text-overflow:ellipsis;line-height:var(--entity-chip-height);height:var(--entity-chip-height);padding:0 var(--entity-chip-padding-x);border-radius:var(--entity-chip-radius);box-shadow:inset 0 0 0 var(--entity-chip-inset-ring-width) var(--entity-chip-border);font:var(--entity-chip-font);color:var(--entity-chip-fg);white-space:nowrap}
+.sk-erow__chip.sk-erow__chip--below{align-self:flex-start;max-width:100%}
 .sk-ev{flex:none;display:block;object-fit:cover;background:var(--entity-visual-bg)}
 .sk-ev--avatar{border-radius:50%;object-position:top}
 .sk-ev--initial{display:inline-flex;align-items:center;justify-content:center;font:var(--entity-visual-initial-font);color:var(--entity-visual-fg)}

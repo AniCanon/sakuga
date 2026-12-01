@@ -24,6 +24,7 @@ Use it for one glyph from AniCanon's outline set inside a control or beside word
 - `lock` is a closed padlock: something only some accounts open.
 - `download` is `upload`'s twin, the arrow into the tray: saving a copy to the device.
 - `sound` is a waveform: a sound effect, and the Cut's Sound tool that makes them. It is never `mic` (a voice, recording), `volume` (the Audio tool, loudness) or `effect-particles` (a visual effect).
+- A bond's state has its own glyph, on its tag: `bond-strangers` (two figures apart), `bond-friends` (the two side by side), `bond-dating` (the heart), `bond-together` (two linked rings), `bond-family` (a house), `bond-rivals` (crossed blades), `bond-enemies` (two arrows head-on), `bond-broken-up` (the heart, cracked) and `bond-custom` (the link) for a word a series adds itself. The heart means love only: friends is never `heart`. `bond-dating` draws as `heart` and `bond-custom` as `link`, so a bond's tag always names its state, not the glyph.
 - `heart-filled` is the liked state of `heart`. `captions`, `volume-off`, `clock` and `sliders` cover player and reader controls.
 - The set now holds AniCanon's own drawn icons, copied exactly from the portal: shot, angle, depth, movement, composition, lens, mood, lighting, weather, effects, frames, and the registry icons (`camera`, `characters`, `backdrops`, `collection`, `folder`, `video`…). `auto` marks every Auto option, where the director chooses for you: four framing marks around the subject, like a viewfinder. It is never a sparkle.
 - Character pickers use filled silhouettes that follow the world's morphology: human (`body-*`, `height-*`, `age-*`, `figure-*`), anthro (`anthro-*`) and creature (`creature-age-*`, `creature-build-*`, `creature-size-*`). Pick the set from the project's morphology, never mix them. `gender-*`, `faction-*` and `trait-*` are shared.
@@ -55,4 +56,4 @@ export function IconExample() {
 Decorative by default: hidden from screen readers and never focusable. With `title` it is an image named by that title.
 
 Used on: Web, iOS, Android
-Version: 1.5
+Version: 1.6

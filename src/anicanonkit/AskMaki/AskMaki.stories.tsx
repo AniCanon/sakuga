@@ -12,6 +12,8 @@ export const Handed: Story = () => <div style={row}><AskMaki avatar={maki} /><As
 
 export const Header: Story = () => <div style={row}><AskMaki avatar={maki} label="Maki" size="md" shape="pill" count="3" open={false} /><AskMaki avatar={maki} label="Maki" size="md" shape="pill" open={false} /></div>;
 
+export const Counts: Story = () => <div style={row}><AskMaki avatar={maki} label="Maki" size="md" shape="pill" count="1" /><AskMaki avatar={maki} label="Maki" size="md" shape="pill" count="12" /><AskMaki avatar={maki} label="Maki" size="md" shape="pill" count="99+" /></div>;
+
 export const Open: Story = () => <div style={row}><AskMaki avatar={maki} label="Maki" size="md" shape="pill" count="3" open /></div>;
 
 export const Link: Story = () => <div style={row}><AskMaki avatar={maki} href="#maki" /></div>;

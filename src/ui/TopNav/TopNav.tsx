@@ -65,7 +65,7 @@ export interface TopNavProps {
  * search" take the links' place and Search is gone), then Create and the account button ("Your account, Aiko Mori", running
  * `account.onClick`).
  *
- * @version 1.2
+ * @version 1.3
  * @see README.md for when to use it, its states and its accessibility in full.
  */
 export function TopNav(props: TopNavProps) {
@@ -80,7 +80,7 @@ export function TopNav(props: TopNavProps) {
     if (was.current && !finding && gone && btn) btn.focus();
     was.current = finding;
   }, [finding]);
-  useGlide(links, '[aria-current="page"]', true, [props.links, finding, props.className]);
+  useGlide(links, '[aria-current="page"]', false, [props.links, finding, props.className]);
   return (
     <header className={cx('sk-nav', finding && 'is-searching', props.className)}>
       {/* A brand with no address is only the mark, never a link to # */}

@@ -31,7 +31,7 @@ export interface StateChangeProps {
  * Accessibility: Not focusable; read as "Changed from", the before badge, "to" and the after badge, with the arrow itself
  * hidden, and with no `before` it reads the after badge alone.
  *
- * @version 1.2
+ * @version 1.3
  * @see README.md for when to use it, its states and its accessibility in full.
  */
 export function StateChange({ before, after, afterVariant, afterIcon, beforeIcon }: StateChangeProps) {

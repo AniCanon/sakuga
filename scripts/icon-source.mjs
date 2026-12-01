@@ -11,6 +11,9 @@ export function readIconSource() {
     for (; i < src.length; i++) {
       const c = src[i];
       if (quote) { if (c === '\\') i++; else if (c === quote) quote = null; continue; }
+      /* A comment's words are not code: "A bond's state" opens no string */
+      if (c === '/' && src[i + 1] === '*') { i = src.indexOf('*/', i + 2) + 1; continue; }
+      if (c === '/' && src[i + 1] === '/') { i = src.indexOf('\n', i); continue; }
       if (c === '"' || c === "'") quote = c;
       else if (c === '{') depth++;
       else if (c === '}' && --depth === 0) break;

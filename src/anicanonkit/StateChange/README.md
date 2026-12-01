@@ -14,7 +14,8 @@ Use it for a change written as before and after, two badges with the before fade
 
 - A word shows in sentence case: a series' own word ("uneasy bargain", stored as the series typed it) reads "Uneasy bargain" beside the fixed states ("Broken up"). Only its first letter is raised, so a name inside it stays as written; what is stored never changes.
 - `afterVariant="alert"` for a change for the worse (burning, dead, rivals). Leave `before` out for a state with no prior value.
-- `afterIcon` and `beforeIcon` are the state's own glyph (Held a lock, Ransacked the chaos mark, Friends a heart), never the warning triangle: a state is something that happened in the story, not a fault in the work. A state with no glyph of its own goes without one.
+- `afterIcon` and `beforeIcon` are the state's own glyph (Held a lock, Ransacked the chaos mark), never the warning triangle: a state is something that happened in the story, not a fault in the work. A state with no glyph of its own goes without one.
+- A bond's state always has one: its `bond-*` icon (Friends `bond-friends`, Dating `bond-dating`, Rivals `bond-rivals`, Broken up `bond-broken-up`…), and a word the series added itself ("Allies", "Wary", "Student") `bond-custom`. The same tag goes on the bond's row in the World panel's Bonds list, in a character's Bonds section and in the bond's history.
 
 ## Props
 
@@ -43,4 +44,4 @@ export function StateChangeExample() {
 Not focusable; read as "Changed from", the before badge, "to" and the after badge, with the arrow itself hidden, and with no `before` it reads the after badge alone.
 
 Used on: Web
-Version: 1.2
+Version: 1.3

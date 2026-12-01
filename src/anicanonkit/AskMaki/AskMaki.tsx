@@ -4,6 +4,7 @@ import { cx } from '../../internal/cx';
 import { useWords } from '../../internal/words';
 import { words as ownWords } from './words';
 import '../../base.css';
+import '../../ui/Button/Button.css';
 import './AskMaki.css';
 
 /** Maki's one button. sm: handed a conflict or a selection. md with shape 'pill' and label 'Maki': Maki in a view's header, with `count` and `open`. */
@@ -40,7 +41,7 @@ export interface AskMakiProps {
  * reader hears "Ask Maki" (or `label`), "Ask Maki, 3 to look at" with `count`, and expanded or collapsed when `open` is set;
  * Maki's face is hidden.
  *
- * @version 1.0
+ * @version 1.1
  * @see README.md for when to use it, its states and its accessibility in full.
  */
 export function AskMaki({ avatar, label: given, variant, size, shape, count, open, href, onClick }: AskMakiProps) {

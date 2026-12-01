@@ -40,6 +40,15 @@ export type IconName =
   | 'body-petite'
   | 'body-slim'
   | 'bolt'
+  | 'bond-broken-up'
+  | 'bond-custom'
+  | 'bond-dating'
+  | 'bond-enemies'
+  | 'bond-family'
+  | 'bond-friends'
+  | 'bond-rivals'
+  | 'bond-strangers'
+  | 'bond-together'
   | 'bookmark'
   | 'calendar'
   | 'camera'
@@ -292,6 +301,15 @@ export const iconNames: readonly IconName[] = [
   'users',
   'lock',
   'heart-filled',
+  'bond-strangers',
+  'bond-friends',
+  'bond-dating',
+  'bond-together',
+  'bond-family',
+  'bond-rivals',
+  'bond-enemies',
+  'bond-broken-up',
+  'bond-custom',
   'angle-birds-eye',
   'angle-dutch',
   'angle-eye-level',

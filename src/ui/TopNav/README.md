@@ -14,7 +14,7 @@ Use it for the desktop header: the AniCanon mark, up to five main sections (Home
 ## How it works
 
 - Five links at most: Home, Series, Shorts, Manga, Creators. Mark the current one with `current`; it gets `aria-current="page"`.
-- Each link is SideNav's item laid flat: `bg-fill-subtle` under the pointer, a press that sinks, and the focus ring from the keyboard. The current link's state dot sits in the link's own padding and arrives by scale, so marking a link never moves the ones after it.
+- Each link is SideNav's item laid flat: `bg-fill-subtle` under the pointer, a press that sinks, and the focus ring from the keyboard. The current link's state dot sits after its word, as in SideNav. Every link keeps the same slot for it, so the words are evenly spaced whichever is current and marking one moves nothing; when the current link changes, the dot travels to it (still under reduced motion).
 - It sits on the page or over the hero's top scrim, never in a filled bar.
 - Phones never show TopNav; they use TabBar.
 - `actions` (a prop, or children with `slot="actions"`) sit before search and the account: the notifications bell, an `IconButton` with `attention` while something is unread.
@@ -77,4 +77,4 @@ export function SiteHeader({ mark, face }: { mark: string; face: string }) {
 A header whose brand link reads the name (the logo is hidden; without `brand.href` the brand is the name alone, not a link), then a navigation named by `label` (default "Main") whose links mark the current page (a link without `href` is a button running its `onClick`, never a link to #); Tab moves through them, then the `actions`, then, when there is an account or Create, "Search" (running `onSearch`, or `search.onOpen`; while searching, the search landmark and "Close search" take the links' place and Search is gone), then Create and the account button ("Your account, Aiko Mori", running `account.onClick`).
 
 Used on: Web
-Version: 1.2
+Version: 1.3
