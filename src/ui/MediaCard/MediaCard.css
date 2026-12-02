@@ -70,3 +70,28 @@ a.sk-card:focus-visible .sk-card__frame>.sk-clip>.sk-light{transform:scale(var(-
 @keyframes sk-preview-fade{from{opacity:0}}
 @media (prefers-reduced-motion:reduce){.sk-preview{animation:sk-preview-fade var(--media-card-preview-quiet-duration) linear both}.sk-preview.is-leaving{animation:none;opacity:0}.sk-preview.is-still{animation:none}}
 @media (forced-colors:active){.sk-preview{outline:var(--media-card-preview-ring-width) solid CanvasText}}
+
+/* MediaCard summary and row (Sakuga 259) */
+:root{--media-card-summary-font:var(--text-caption);--media-card-summary-lines:2;--media-card-summary-margin-top:var(--gap-xs);--media-card-row-frame-width:calc(var(--space-base) * 60);--media-card-row-frame-width-sm:calc(var(--space-base) * 34);--media-card-row-narrow:520px;--media-card-row-gap:var(--gap-xl);--media-card-row-padding:var(--inset-sm);--media-card-row-radius:var(--radius-card);--media-card-row-words-gap:var(--gap-xs);--media-card-row-hover-duration:var(--duration-state)}
+:root,[data-theme]{--media-card-summary:var(--text-secondary);--media-card-row-hover-bg:var(--bg-fill-subtle)}
+.sk-card__summary{font:var(--media-card-summary-font);color:var(--media-card-summary);margin-top:var(--media-card-summary-margin-top);display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:var(--media-card-summary-lines);overflow:hidden}
+.sk-cardrow{container-type:inline-size;min-width:0;margin-inline:calc(-1 * var(--media-card-row-padding))}
+.sk-cardrow__in{display:flex;align-items:center;gap:var(--media-card-row-gap)}
+.sk-cardrow__in>.sk-card{flex:1;min-width:0}
+.sk-cardrow__action{flex:none;display:flex;align-items:center}
+.sk-card--row{display:grid;grid-template-columns:var(--media-card-row-frame-width) minmax(0,1fr);grid-template-areas:"f w" "f s";grid-template-rows:auto 1fr;column-gap:var(--media-card-row-gap);row-gap:0;align-items:start;padding:var(--media-card-row-padding);border-radius:var(--media-card-row-radius);transition:background-color var(--media-card-row-hover-duration) linear}
+.sk-card--row>.sk-card__frame{grid-area:f}
+.sk-card--row>.sk-card__words{grid-area:w;display:flex;flex-direction:column;gap:var(--media-card-row-words-gap);min-width:0;padding-top:var(--media-card-row-words-gap)}
+.sk-card--row>.sk-card__summary{grid-area:s}
+@media (hover:hover){a.sk-card--row:hover{background-color:var(--media-card-row-hover-bg)}}
+@container (max-width:520px){.sk-card--row{grid-template-columns:var(--media-card-row-frame-width-sm) minmax(0,1fr);grid-template-areas:"f w" "s s";grid-template-rows:auto auto;row-gap:var(--gap-sm);align-items:center}.sk-card--row>.sk-card__words{padding-top:0}.sk-cardrow__in{flex-wrap:wrap;row-gap:0}.sk-cardrow__action{flex-basis:100%;padding:0 var(--media-card-row-padding) var(--media-card-row-padding)}}
+@media (forced-colors:active){a.sk-card--row:hover{outline:var(--line-hairline) solid CanvasText}}
+
+/* MediaCard play mark (Sakuga 259) */
+:root{--media-card-play-size:var(--size-control-lg);--media-card-play-icon-size:var(--icon-size-md);--media-card-play-blur:var(--blur-glass);--media-card-play-ring-width:var(--line-hairline);--media-card-play-from-scale:.85;--media-card-play-duration:var(--duration-state)}
+:root,[data-theme]{--media-card-play-bg:var(--bg-glass-media);--media-card-play-fg:var(--text-on-media);--media-card-play-border:var(--border-glass-media)}
+.sk-card__play{position:absolute;left:50%;top:50%;width:var(--media-card-play-size);height:var(--media-card-play-size);margin:calc(-.5 * var(--media-card-play-size)) 0 0 calc(-.5 * var(--media-card-play-size));border-radius:50%;display:flex;align-items:center;justify-content:center;color:var(--media-card-play-fg);background:var(--media-card-play-bg);-webkit-backdrop-filter:var(--media-card-play-blur);backdrop-filter:var(--media-card-play-blur);box-shadow:inset 0 0 0 var(--media-card-play-ring-width) var(--media-card-play-border);opacity:0;transform:scale(var(--media-card-play-from-scale));transition:opacity var(--media-card-play-duration) var(--ease-arrive),transform var(--media-card-play-duration) var(--ease-arrive);pointer-events:none}
+@media (hover:hover){a.sk-card:hover .sk-card__play{opacity:1;transform:none}}
+a.sk-card:focus-visible .sk-card__play{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){.sk-card__play{transform:none;transition-duration:var(--motion-instant)}}
+@media (forced-colors:active){.sk-card__play{border:var(--media-card-play-ring-width) solid CanvasText}}

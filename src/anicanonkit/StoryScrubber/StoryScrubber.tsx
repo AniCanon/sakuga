@@ -1,5 +1,5 @@
 import { Fragment, useEffect, useLayoutEffect, useRef, useState, type PointerEvent as ReactPointerEvent } from 'react';
-import { Icon, IconButton, SegmentedControl, type IconName } from '@anicanon/sakuga/ui';
+import { Icon, IconButton, SegmentedControl, Select, type IconName } from '@anicanon/sakuga/ui';
 import { cx } from '../../internal/cx';
 import { sliderProps } from '../../internal/slider';
 import { EVENT_WORD, EventGlyph, type EventType } from '../EventGlyph/EventGlyph';
@@ -36,6 +36,12 @@ export interface StoryScrubberProps {
   onChange?: (at: number) => void;
   /** A filter button pressed: all, ep, manga or shorts. */
   onFilter?: (filter: string) => void;
+  /** With filter "ep": the story's episodes, for the picker beside the filter ("All episodes" comes first by itself). */
+  episodes?: { label: string; value: string }[];
+  /** The episode picked; "all" or left out for all of them. The page shows its events on the map and passes the rest with inside false. */
+  episode?: string;
+  /** An episode picked, or "all". */
+  onEpisode?: (episode: string) => void;
   /** What a screen reader says for the moment shown; the first handle's label when left out. */
   valueText?: string;
   /** A long track opens at this event instead of with the first handle in view, for a page that keeps where it was scrolled. */
@@ -70,9 +76,10 @@ const TOLD_KEY: [IconName, WordKey][] = [['play', 'toldEpisode'], ['manga', 'tol
  * story order (type, title, the events at the same time, by each mark's `label` when it has one, "in the moment shown") and the arcs as
  * lists, and, on a long story, buttons around it in the order drawn: "Earlier events" before it, then a held label ("Show
  * Now") and "Later events" after it, each only while there is something that way; below it a group named "Show events told by"
- * holds filter buttons that read "pressed" on the current one and run `onFilter`.
+ * holds filter buttons that read "pressed" on the current one and run `onFilter`; with Episodes on and `episodes` given, a
+ * select named "Which episode" follows them and runs `onEpisode`.
  *
- * @version 1.7
+ * @version 1.8
  * @see README.md for when to use it, its states and its accessibility in full.
  */
 export function StoryScrubber(props: StoryScrubberProps) {
@@ -272,7 +279,15 @@ export function StoryScrubber(props: StoryScrubberProps) {
       {said}
       {props.filter === false ? null : (
         <div className="sk-scrub2__foot">
-          <SegmentedControl label={tx('showEventsBy')} value={props.filter || 'all'} onChange={props.onFilter} options={[{ label: tx('filterAll'), value: 'all' }, { label: tx('filterEpisodes'), value: 'ep' }, { label: tx('filterManga'), value: 'manga' }, { label: tx('filterShorts'), value: 'shorts' }]} />
+          {/* With Episodes on and the story's episodes given, a picker beside it narrows to one episode */}
+          <span className="sk-scrub2__filters">
+            <SegmentedControl label={tx('showEventsBy')} value={props.filter || 'all'} onChange={props.onFilter} options={[{ label: tx('filterAll'), value: 'all' }, { label: tx('filterEpisodes'), value: 'ep' }, { label: tx('filterManga'), value: 'manga' }, { label: tx('filterShorts'), value: 'shorts' }]} />
+            {props.filter === 'ep' && props.episodes && props.episodes.length > 0 && (
+              <span className="sk-scrub2__episode">
+                <Select placeholder={tx('whichEpisode')} value={props.episode || 'all'} onChange={props.onEpisode} options={[{ label: tx('allEpisodes'), value: 'all' }, ...props.episodes]} />
+              </span>
+            )}
+          </span>
           <span className="sk-scrub2__key">{TOLD_KEY.map((k) => <span key={k[0]}><Icon name={k[0]} size="var(--scrub-key-icon-size)" />{tx(k[1])}</span>)}</span>
         </div>
       )}

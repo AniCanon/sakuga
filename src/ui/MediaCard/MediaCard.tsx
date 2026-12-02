@@ -3,6 +3,7 @@ import { cx } from '../../internal/cx';
 import { lightAt, lightLayer, lightRest } from '../../internal/light';
 import { tokenPx } from '../../internal/size';
 import { Badge } from '../Badge/Badge';
+import { Icon } from '../Icon/Icon';
 import { Progress } from '../Progress/Progress';
 import { textOf } from '../../internal/text';
 import { useLoader } from '../../internal/loader';
@@ -61,6 +62,14 @@ export interface MediaCardProps {
    *  muted `video` (never under reduced motion) or the picture, the title, `facts` joined by a middle dot, `text` (three lines) and
    *  the card's own `actions`. Tab goes from the card into the actions; Escape closes it. Never where nothing hovers. */
   preview?: CardPreview;
+  /** Two lines of what happens (an episode's synopsis), under the meta; the rest is cut. */
+  summary?: string;
+  /** A linked episode or short shows a play disc at its frame's centre under the pointer and keyboard focus; false leaves it out (a card that opens a page, not the player). */
+  play?: boolean;
+  /** row: the frame beside its title, meta and summary (an episode list); below a 520 px row the frame shrinks and the summary runs under both. */
+  layout?: 'card' | 'row';
+  /** With layout="row": at the row's end, outside the card's link (Remind me on a premiere). */
+  action?: ReactNode;
   /** Draws the preview open and still, for a board. */
   previewOpen?: boolean;
   /** Its ⋯ (Rename, Delete): on the picture's top corner, beside the card's link and never inside it, opening a Menu; a short's time moves to the picture's foot. */
@@ -81,9 +90,10 @@ export interface MediaCardProps {
  * `logoAlt` (both empty by default), and the spine, scrim, light and progress bar are hidden. With no `image`, the well's words,
  * or the logo's `logoAlt`, are read with the card; the mark is hidden. With `loading` the card is `aria-busy` and the loader in
  * the well is hidden; the page says once that it is loading. With `preview`, the surface is a group named "Preview of" and the
- * title, after the card in the Tab order; it opens on focus as on hover, and Escape closes it. With `menu`, its ⋯ is a button after the link, named "More for" and the title, with a menu popup: Tab reaches it after the card.
+ * title, after the card in the Tab order; it opens on focus as on hover, and Escape closes it. With `summary`, its text is read after
+ * the meta, all of it. With `layout="row"`, `action` is its own Tab stop after the card. With `menu`, its ⋯ is a button after the link, named "More for" and the title, with a menu popup: Tab reaches it after the card.
  *
- * @version 1.5
+ * @version 1.7
  * @see README.md for when to use it, its states and its accessibility in full.
  */
 export function MediaCard(props: MediaCardProps) {
@@ -91,11 +101,19 @@ export function MediaCard(props: MediaCardProps) {
   const Waiting = useLoader(), Brand = useMark();
   const kind = props.kind || 'episode', crop = props.imagePosition ? { objectPosition: props.imagePosition } : undefined;
   const frameRef = useRef<HTMLDivElement>(null), lit = props.light !== false && !!props.lightMap && !!props.image;
-  const Tag = props.href ? 'a' : 'div';
+  const Tag = props.href ? 'a' : 'div', row = props.layout === 'row';
   const small = typeof props.width === 'number' && kind !== 'manga'
     && (props.width <= tokenPx('--media-card-frame-xs-max', 64) ? 'sk-card__frame--xs' : props.width <= tokenPx('--media-card-frame-sm-max', 160) ? 'sk-card__frame--sm' : null);
+  const words = (
+    <>
+      {props.title && <span className="sk-card__title">{props.title}</span>}
+      {props.meta && <span className={cx('sk-card__meta', props.attention && 'is-attention')}>{props.meta}</span>}
+      {props.attention && <span className="sk-sr">{', ' + tx('waitingForYou')}</span>}
+      {props.progress !== undefined && <span className="sk-sr">{', ' + tx('watchedPercent', { percent: Math.round(props.progress * 100) })}</span>}
+    </>
+  );
   const card = (
-    <Tag className={cx('sk-card', 'sk-card--' + kind, !props.menu && !props.preview && props.className)} href={props.href} aria-label={props.label} aria-busy={props.loading ? 'true' : undefined} style={props.width && !props.menu && !props.preview ? { width: props.width } : undefined}
+    <Tag className={cx('sk-card', 'sk-card--' + kind, row && 'sk-card--row', !props.menu && !props.preview && !row && props.className)} href={props.href} aria-label={props.label} aria-busy={props.loading ? 'true' : undefined} style={props.width && !props.menu && !props.preview && !row ? { width: props.width } : undefined}
       onFocus={lit ? () => lightRest(frameRef.current) : undefined}>
       <div ref={frameRef} className={cx('sk-card__frame', small, lit && 'has-light')} onPointerEnter={lit ? lightAt : undefined} onPointerMove={lit ? lightAt : undefined}>
         <span className="sk-clip">
@@ -108,18 +126,26 @@ export function MediaCard(props: MediaCardProps) {
           {kind === 'manga' && props.image && <span className="sk-card__spine" aria-hidden="true" />}
           {props.logo && props.image && <span className="sk-card__scrim" aria-hidden="true" />}
           {props.logo && props.image && <img className="sk-card__logo" src={props.logo} alt={props.logoAlt || ''} />}
+          {/* A linked episode or short says it plays: a play disc at the frame's centre under the pointer and keyboard focus */}
+          {props.href && props.image && props.play !== false && (kind === 'episode' || kind === 'short') && <span className="sk-card__play" aria-hidden="true"><Icon name="play" size="var(--media-card-play-icon-size)" /></span>}
           {props.badge && <span className="sk-card__tl">{props.badge}</span>}
           {props.duration && <span className={kind === 'short' && !props.menu ? 'sk-card__tl' : 'sk-card__br'}><Badge>{props.duration}</Badge></span>}
           {props.count && <span className="sk-card__bl"><Badge>{props.count}</Badge></span>}
           {props.progress !== undefined && <span className="sk-card__progress" aria-hidden="true"><Progress value={Math.round(props.progress * 100)} tone="media" label={tx('watched')} /></span>}
         </span>
       </div>
-      {props.title && <span className="sk-card__title">{props.title}</span>}
-      {props.meta && <span className={cx('sk-card__meta', props.attention && 'is-attention')}>{props.meta}</span>}
-      {props.attention && <span className="sk-sr">{', ' + tx('waitingForYou')}</span>}
-      {props.progress !== undefined && <span className="sk-sr">{', ' + tx('watchedPercent', { percent: Math.round(props.progress * 100) })}</span>}
+      {row ? <span className="sk-card__words">{words}</span> : words}
+      {props.summary && <span className="sk-card__summary">{props.summary}</span>}
     </Tag>
   );
+  // row: the frame beside its words (an episode list), and the row's action outside the card's link
+  if (row) {
+    return (
+      <div className={cx('sk-cardrow', props.className)} style={props.width ? { width: props.width } : undefined}>
+        <div className="sk-cardrow__in">{card}{props.action && <div className="sk-cardrow__action">{props.action}</div>}</div>
+      </div>
+    );
+  }
   const named = typeof props.title === 'string' ? props.title : textOf(props.title);
   // With a preview the card sits in the preview's wrap, which takes its class and width; a ⋯ sits beside the link inside it
   if (props.preview) {

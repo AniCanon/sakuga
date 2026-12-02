@@ -1,6 +1,6 @@
 {
  "system": "Sakuga",
- "version": "272",
+ "version": "273",
  "site": "https://sakuga.design",
  "components": [
   {
@@ -1317,7 +1317,7 @@
     "iOS",
     "Android"
    ],
-   "version": "1.5",
+   "version": "1.7",
    "url": "https://sakuga.design/components#MediaCard",
    "accessibility": {
     "standard": "WCAG 2.2 A and AA",
@@ -1327,7 +1327,7 @@
     "reviewed": []
    },
    "accessibility_declared": {
-    "design": "With `href` it is a link that Tab reaches and Enter follows, named by `label` if given, else by its content in order (any artwork and logo alt text, badge, duration, count, title, meta) ending with \"waiting for you\" when `attention` is set and \"watched 40%\" from `progress`; without `href` the same reads as text. The artwork's alt is `alt` and the logo's `logoAlt` (both empty by default), and the spine, scrim, light and progress bar are hidden. With no `image`, the well's words, or the logo's `logoAlt`, are read with the card; the mark is hidden. With `preview`, the surface is a group named \"Preview of\" and the title, after the card in the Tab order, its picture and clip hidden; it opens on focus as on hover, and Escape closes it. Gap: a screen reader user isn't told the preview opened. With `loading` the card is `aria-busy` and the loader in the well is hidden; the page says once that it is loading. With `menu`, its ⋯ is a button after the link, named \"More for\" and the title, with a menu popup: Tab reaches it after the card.",
+    "design": "With `href` it is a link that Tab reaches and Enter follows, named by `label` if given, else by its content in order (any artwork and logo alt text, badge, duration, count, title, meta) ending with \"waiting for you\" when `attention` is set and \"watched 40%\" from `progress`; without `href` the same reads as text. The artwork's alt is `alt` and the logo's `logoAlt` (both empty by default), and the spine, scrim, light and progress bar are hidden. With no `image`, the well's words, or the logo's `logoAlt`, are read with the card; the mark is hidden. With `preview`, the surface is a group named \"Preview of\" and the title, after the card in the Tab order, its picture and clip hidden; it opens on focus as on hover, and Escape closes it. Gap: a screen reader user isn't told the preview opened. With `loading` the card is `aria-busy` and the loader in the well is hidden; the page says once that it is loading. With `summary`, its text is read after the meta, all of it. With `layout=\"row\"`, `action` is its own Tab stop after the card. With `menu`, its ⋯ is a button after the link, named \"More for\" and the title, with a menu popup: Tab reaches it after the card.",
     "gap": ""
    }
   },
@@ -3516,7 +3516,7 @@
    "used_on": [
     "Web"
    ],
-   "version": "1.7",
+   "version": "1.8",
    "url": "https://sakuga.design/components#StoryScrubber",
    "accessibility": {
     "standard": "WCAG 2.2 A and AA",
@@ -5398,6 +5398,43 @@
    "url": "https://sakuga.design/components#Shelf",
    "accessibility_declared": {
     "design": "A region named by `label` holding a list; each card is a list item, and Tab walks every card while the browser brings it into view. Back and More are buttons named \"Back\" and \"More\" for the pointer, kept out of the Tab order because Tab already reaches every card.",
+    "gap": ""
+   },
+   "version": "1.0",
+   "used_on": [
+    "Web",
+    "iOS",
+    "Android"
+   ]
+  },
+  {
+   "name": "SlideBars",
+   "title": "SlideBars",
+   "library": "Core",
+   "package": "@anicanon/sakuga/ui",
+   "summary": "SlideBars picks the slide a slideshow shows: a bar per slide, at the hero's foot, with the slideshow's pause beside them.",
+   "use": "picking the slide of a slideshow that turns by itself: Home's featured series.",
+   "instead": [
+    {
+     "when": "pages of a list",
+     "use": "Pagination"
+    },
+    {
+     "when": "moving through a video",
+     "use": "Scrubber"
+    },
+    {
+     "when": "steps of a flow",
+     "use": "Stepper"
+    },
+    {
+     "when": "a row of cards that pages sideways",
+     "use": "Shelf"
+    }
+   ],
+   "url": "https://sakuga.design/components#SlideBars",
+   "accessibility_declared": {
+    "design": "A group named by `label` (default \"Slides\"); each bar is a button named \"Show\" and the slide's label, `aria-pressed` on the current one; the bars are one Tab stop that the arrow keys, Home and End move through, showing each slide as they go; the pause is a button after them, \"Pause slideshow\" or \"Play slideshow\". Gap: the slide that shows is not announced; the page's hero region says it.",
     "gap": ""
    },
    "version": "1.0",

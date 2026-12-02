@@ -25,6 +25,8 @@ Use it for moving through the story in story order, when things happen in the wo
 - **Whole columns.** While the track scrolls it shows a whole number of columns, the rest of the width left beside the chevron; columns snap at their start and every scroll lands on one, so a node is never cut at either edge.
 - **Press and drag.** A press on a node moves the moment through that event. The Now handle drags once the pointer has travelled 4 px, the moment following it column by column with no easing; a drag elsewhere scrolls the track. The keys do all of it as before.
 
+- **One episode.** With the Episodes filter on and `episodes` given, a picker stands beside it: "All episodes", then each episode. The page shows that episode's events on the map and passes every other event with `inside: false`, so it keeps its column, muted. `onEpisode` runs on a pick.
+
 ## Props
 
 | Prop | Type | Default | What it does |
@@ -55,6 +57,11 @@ Use it for moving through the story in story order, when things happen in the wo
 | `filter` | `string \| false` |  | The filter shown pressed (all, ep, manga, shorts); `false` hides the filter. |
 | `onChange` | `(at: number) => void` |  | Arrow keys, Page and Home/End on the track: the new place, 0 to the number of events. |
 | `onFilter` | `(filter: string) => void` |  | A filter button pressed: all, ep, manga or shorts. |
+| `episodes` | `object[]` |  | With filter "ep": the story's episodes, for the picker beside the filter ("All episodes" comes first by itself). |
+| `episodes[].label` | `string` | required |  |
+| `episodes[].value` | `string` | required |  |
+| `episode` | `string` |  | The episode picked; "all" or left out for all of them. The page shows its events on the map and passes the rest with inside false. |
+| `onEpisode` | `(episode: string) => void` |  | An episode picked, or "all". |
 | `valueText` | `string` |  | What a screen reader says for the moment shown; the first handle's label when left out. |
 | `start` | `number` |  | A long track opens at this event instead of with the first handle in view, for a page that keeps where it was scrolled. |
 | `className` | `string` |  | Extra class on the root element. |
@@ -88,4 +95,4 @@ export function AfterTheFire() {
 A slider that Tab reaches, named "Show the world at a moment in the story" and read as `valueText` (else the first handle's label, else "After event 3 of 12"); with `onChange` arrows move it an event, Page Up and Page Down a tenth of the story and Home and End to either end, and without it it reads as read-only. Beside it, screen readers get the events in story order (type, title, the events at the same time, by each mark's `label` when it has one, "in the moment shown") and the arcs as lists, and, on a long story, buttons around it in the order drawn: "Earlier events" before it, then a held label ("Show Now") and "Later events" after it, each only while there is something that way; below it a group named "Show events told by" holds filter buttons that read "pressed" on the current one and run `onFilter`.
 
 Used on: Web
-Version: 1.7
+Version: 1.8

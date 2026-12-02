@@ -61,3 +61,8 @@
 .sk-scrub2__scroll.is-over .sk-scrub2__col{scroll-snap-align:start}
 .sk-scrub2__node.is-together{width:auto;min-width:var(--scrub-node-size);gap:var(--scrub-together-gap);padding:0 var(--scrub-together-padding-x);border-radius:var(--radius-pill)}
 .sk-scrub2__more{font:var(--scrub-more-font);color:var(--scrub-label)}
+
+/* StoryScrubber episode picker (Sakuga 260) */
+:root{--scrub-filters-gap:var(--gap-md);--scrub-episode-width:calc(var(--space-base) * 50)}
+.sk-scrub2__filters{display:flex;align-items:center;gap:var(--scrub-filters-gap);min-width:0}
+.sk-scrub2__episode{flex:none;width:var(--scrub-episode-width)}

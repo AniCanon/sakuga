@@ -1,0 +1,14 @@
+/* SlideBars: split from Sakuga Version 261's bundle.css. */
+:root{--slides-gap:var(--gap-md);--slides-bars-gap:var(--gap-xs);--slides-bar-width:calc(var(--space-base) * 10);--slides-bar-height:calc(var(--space-base) * 7);--slides-track-height:var(--progress-height);--slides-track-radius:var(--radius-full);--slides-pause-icon-size:var(--icon-size-sm);--slides-duration:9s;--slides-bar-radius:var(--radius-sm);--slides-bar-height-touch:var(--size-target)}
+:root,[data-theme]{--slides-track:var(--bg-unplayed-media);--slides-fill:var(--text-on-media)}
+.sk-slides{display:flex;align-items:center;gap:var(--slides-gap)}
+.sk-slides__bars{display:flex;align-items:center;gap:var(--slides-bars-gap)}
+.sk-slides__bar{flex:none;width:var(--slides-bar-width);height:var(--slides-bar-height);border:0;padding:0;margin:0;background:transparent;display:flex;align-items:center;cursor:pointer;border-radius:var(--slides-bar-radius)}
+.sk-slides__bar:focus-visible{outline:var(--focus-ring-width) solid var(--focus-ring);outline-offset:var(--focus-ring-offset)}
+.sk-slides__track{display:block;width:100%;height:var(--slides-track-height);border-radius:var(--slides-track-radius);background:var(--slides-track);overflow:hidden}
+.sk-slides__fill{display:block;height:100%;background:var(--slides-fill);transform-origin:left center}
+.sk-slides__fill.is-running{animation:sk-slides-fill var(--slides-duration) linear both}
+@keyframes sk-slides-fill{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+@media (pointer:coarse){.sk-slides__bar{height:var(--slides-bar-height-touch)}}
+@media (prefers-reduced-motion:reduce){.sk-slides__fill.is-running{animation:none}}
+@media (forced-colors:active){.sk-slides__track{outline:var(--line-hairline) solid CanvasText}.sk-slides__fill{background:CanvasText}}

@@ -26,9 +26,9 @@ Use it for one episode, short or manga issue: its art at its real shape (16:9, 9
 - `preview` is what a card says before it is opened. Where a pointer hovers, resting on the card for `media-card-preview-delay` (560 ms), or keyboard focus waiting as long, grows a raised surface out of it on `duration-open` with `ease-arrive`: the picture, or a muted `video` that loops (never under reduced motion, where the surface fades in on `motion-instant`), the series' `logo` over it, the `title`, `facts` ("E4", "22 min") joined by a middle dot, three lines of `text` and the card's own `actions` (Play, Follow, More info). It is half as wide again as the card and never narrower than 320 px, kept 16 px inside the window. It sits in the card's wrapper, so Tab goes from the card into its actions and leaving both closes it; Escape closes it and gives focus back to the card; a scroll or a resize closes it. Where nothing hovers (a phone, a tablet) it never opens: a tap follows the card, and the app opens its own sheet or page. `previewOpen` draws it open for a board. It is the one raised surface on a shelf: flat, one hairline, the overlay shadow, no gradient.
 - `menu` (`{ items }`, as a `Menu` takes them) gives the card its own ⋯ in a creator's list: Rename, and Delete in the danger tone set apart. It sits on the art's top corner on a media disc, beside the card's link and never inside it, and opens the menu under it; a short's `duration` moves to the art's foot so the ⋯ has the corner. Delete opens a `Dialog` that names what goes and what stays before anything is deleted.
 
-### Differs from the design
-
-- A preview waiting to open stops when the page scrolls, and opens only for the card still under the pointer or holding focus. The design's wait runs on through a scroll and can open over a card the page has moved away from the pointer.
+- A linked episode or short says it plays: under the pointer and keyboard focus a play disc (the media glass) settles in at the frame's centre on `duration-state` with `ease-arrive`, from 85%. A manga issue and a series show none; `play={false}` leaves it out of a card that opens a page instead of the player.
+- `summary` is two lines of what happens (an episode's synopsis), under the meta, cut after the second line.
+- `layout="row"` lays the frame beside its words, for a series' episode list: the frame 240 px wide (`media-card-row-frame-width`), the title, the meta and the summary beside it. Below a 520 px row the frame is 136 px and the summary runs under both. `action` sits at the row's end, outside the link: a premiere's Remind me. A premiere is the same row without `href`. A linked row takes `bg-fill-subtle` under the pointer.
 
 ## Props
 
@@ -64,6 +64,10 @@ Use it for one episode, short or manga issue: its art at its real shape (16:9, 9
 | `preview.text` | `string` |  | Three lines of what it is. |
 | `preview.actions` | `ReactNode` |  | The card's own actions: Play, Follow, More info. |
 | `preview.label` | `string` |  | Names the surface. Default "Preview of" and the title. |
+| `summary` | `string` |  | Two lines of what happens (an episode's synopsis), under the meta; the rest is cut. |
+| `play` | `boolean` |  | A linked episode or short shows a play disc at its frame's centre under the pointer and keyboard focus; false leaves it out (a card that opens a page, not the player). |
+| `layout` | `'card' \| 'row'` |  | row: the frame beside its title, meta and summary (an episode list); below a 520 px row the frame shrinks and the summary runs under both. |
+| `action` | `ReactNode` |  | With layout="row": at the row's end, outside the card's link (Remind me on a premiere). |
 | `previewOpen` | `boolean` |  | Draws the preview open and still, for a board. |
 | `menu` | `CardMenu` |  | Its ⋯ (Rename, Delete): on the picture's top corner, beside the card's link and never inside it, opening a Menu; a short's time moves to the picture's foot. |
 | `menu.label` | `string` |  |  |
@@ -91,7 +95,7 @@ export function EpisodeCard({ still }: { still: string }) {
 
 ## Accessibility
 
-With `href` it is a link that Tab reaches and Enter follows, named by `label` if given, else by its content in order (any artwork and logo alt text, badge, duration, count, title, meta) ending with "waiting for you" when `attention` is set and "watched 40%" from `progress`; without `href` the same reads as text. The artwork's alt is `alt` and the logo's `logoAlt` (both empty by default), and the spine, scrim, light and progress bar are hidden. With no `image`, the well's words, or the logo's `logoAlt`, are read with the card; the mark is hidden. With `preview`, the surface is a group named "Preview of" and the title, after the card in the Tab order, its picture and clip hidden; it opens on focus as on hover, and Escape closes it. Gap: a screen reader user isn't told the preview opened. With `loading` the card is `aria-busy` and the loader in the well is hidden; the page says once that it is loading. With `menu`, its ⋯ is a button after the link, named "More for" and the title, with a menu popup: Tab reaches it after the card.
+With `href` it is a link that Tab reaches and Enter follows, named by `label` if given, else by its content in order (any artwork and logo alt text, badge, duration, count, title, meta) ending with "waiting for you" when `attention` is set and "watched 40%" from `progress`; without `href` the same reads as text. The artwork's alt is `alt` and the logo's `logoAlt` (both empty by default), and the spine, scrim, light and progress bar are hidden. With no `image`, the well's words, or the logo's `logoAlt`, are read with the card; the mark is hidden. With `preview`, the surface is a group named "Preview of" and the title, after the card in the Tab order, its picture and clip hidden; it opens on focus as on hover, and Escape closes it. Gap: a screen reader user isn't told the preview opened. With `loading` the card is `aria-busy` and the loader in the well is hidden; the page says once that it is loading. With `summary`, its text is read after the meta, all of it. With `layout="row"`, `action` is its own Tab stop after the card. With `menu`, its ⋯ is a button after the link, named "More for" and the title, with a menu popup: Tab reaches it after the card.
 
 Used on: Web, iOS, Android
-Version: 1.5
+Version: 1.7

@@ -95,6 +95,10 @@ export interface SakugaMessages {
   /** "Preview of {name}" · MediaCard preview, said */ previewOf?: SakugaMessage;
   /** "Back" · Shelf */ shelfBack?: SakugaMessage;
   /** "More" · Shelf */ shelfMore?: SakugaMessage;
+  /** "Slides" · SlideBars group */ slides?: SakugaMessage;
+  /** "Show {name}" · SlideBars bar */ showSlide?: SakugaMessage;
+  /** "Pause slideshow" · SlideBars */ pauseSlides?: SakugaMessage;
+  /** "Play slideshow" · SlideBars */ playSlides?: SakugaMessage;
   /** "not in the story at this point" · CastAvatar muted */ notInStory?: SakugaMessage;
   /** "Remind me" · PremiereSlot */ remindMe?: SakugaMessage;
   /** "Remind me when {title} premieres" · PremiereSlot */ remindMeWhen?: SakugaMessage;
@@ -195,6 +199,8 @@ export interface SakugaMessages {
   /** "Episodes" · StoryScrubber filter */ filterEpisodes?: SakugaMessage;
   /** "Manga" · StoryScrubber filter */ filterManga?: SakugaMessage;
   /** "Shorts" · StoryScrubber filter */ filterShorts?: SakugaMessage;
+  /** "Which episode" · StoryScrubber's episode picker */ whichEpisode?: SakugaMessage;
+  /** "All episodes" · StoryScrubber's episode picker */ allEpisodes?: SakugaMessage;
   /** "card open" · Mention */ cardOpen?: SakugaMessage;
   /** one: "{count} word" · other: "{count} words" · ManuscriptSection */ wordCount?: SakugaMessage;
   /** "Accept" · ProposalCard */ accept?: SakugaMessage;
