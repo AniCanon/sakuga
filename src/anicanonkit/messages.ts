@@ -1,6 +1,7 @@
 import { messages as coreMessages } from '../internal/allWords';
 import type { SakugaMessages } from '../internal/words';
 import { words as w0 } from './ActivityPanel/words';
+import { words as wAppView } from './AppView/words';
 import { words as w1 } from './ActivityRow/words';
 import { words as w2 } from './AskMaki/words';
 import { words as w3 } from './CanvasStage/words';
@@ -43,4 +44,4 @@ import { words as w41 } from './VolumeControl/words';
 
 /** Every word Sakuga says in English, by key: the core's and AniCanonKit's. An app reads it to translate them all; a component
  *  carries only its own. */
-export const messages: Readonly<Required<SakugaMessages>> = Object.freeze({ ...coreMessages, ...w0, ...w1, ...w2, ...w3, ...w4, ...w5, ...w6, ...w7, ...w8, ...w10, ...w11, ...w12, ...w13, ...w15, ...w16, ...w17, ...w18, ...w19, ...w20, ...w21, ...w22, ...w23, ...w24, ...w25, ...w26, ...w27, ...w28, ...w29, ...w30, ...w31, ...w32, ...w33, ...w34, ...w35, ...w36, ...w37, ...w38, ...w39, ...w40, ...w41 } as Required<SakugaMessages>);
+export const messages: Readonly<Required<SakugaMessages>> = Object.freeze({ ...wAppView, ...coreMessages, ...w0, ...w1, ...w2, ...w3, ...w4, ...w5, ...w6, ...w7, ...w8, ...w10, ...w11, ...w12, ...w13, ...w15, ...w16, ...w17, ...w18, ...w19, ...w20, ...w21, ...w22, ...w23, ...w24, ...w25, ...w26, ...w27, ...w28, ...w29, ...w30, ...w31, ...w32, ...w33, ...w34, ...w35, ...w36, ...w37, ...w38, ...w39, ...w40, ...w41 } as Required<SakugaMessages>);

@@ -7,6 +7,7 @@ export { FragmentBalance, type FragmentBalanceProps } from './FragmentBalance/Fr
 export { ActivityRow, type ActivityRowProps } from './ActivityRow/ActivityRow';
 export { ActivityPanel, type ActivityPanelProps, type ActivityJob } from './ActivityPanel/ActivityPanel';
 export { PremiereSlot, type PremiereSlotProps } from './PremiereSlot/PremiereSlot';
+export { AppView, type AppViewProps } from './AppView/AppView';
 export { Stages, type StagesProps } from './Stages/Stages';
 export { Readiness, type ReadinessProps } from './Readiness/Readiness';
 export { CharacterStats, type CharacterStatsProps, type CharacterStat } from './CharacterStats/CharacterStats';

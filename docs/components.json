@@ -1,6 +1,6 @@
 {
  "system": "Sakuga",
- "version": "273",
+ "version": "281",
  "site": "https://sakuga.design",
  "components": [
   {
@@ -5442,6 +5442,51 @@
     "Web",
     "iOS",
     "Android"
+   ]
+  },
+  {
+   "name": "Skeleton",
+   "title": "Skeleton",
+   "library": "Core",
+   "package": "@anicanon/sakuga/ui",
+   "summary": "Skeleton stands where content will come, in its shape: flat blocks on the fill that pulse slowly until the content arrives.",
+   "use": "where a view inside another app's chat (an MCP App) waits for its content: the hosts ask for skeletons, not spinners.",
+   "instead": [],
+   "url": "https://sakuga.design/components#Skeleton",
+   "accessibility_declared": {
+    "gap": "",
+    "design": "Hidden from screen readers; the region holding it is busy and says once that it is loading."
+   },
+   "version": "1.0",
+   "used_on": [
+    "Web"
+   ]
+  },
+  {
+   "name": "AppView",
+   "title": "AppView",
+   "library": "Kit",
+   "package": "@anicanon/sakuga/anicanonkit",
+   "summary": "AppView is the frame an AniCanon view sits in when it appears inside another app's chat, as an MCP App in Claude or ChatGPT.",
+   "use": "every AniCanon view inside another app's chat: an episode, its script, a price to confirm, a story check, a job, a plan, a cut, a release.",
+   "instead": [
+    {
+     "when": "a panel inside AniCanon",
+     "use": "Panel"
+    },
+    {
+     "when": "a dialog inside AniCanon",
+     "use": "Dialog"
+    }
+   ],
+   "url": "https://sakuga.design/components#AppView",
+   "accessibility_declared": {
+    "gap": "",
+    "design": "A region named by `label` or the title, busy while it loads; the header's names are text, Open in AniCanon a link that says which episode; the actions are buttons after the body in reading order."
+   },
+   "version": "1.0",
+   "used_on": [
+    "Web"
    ]
   }
  ]

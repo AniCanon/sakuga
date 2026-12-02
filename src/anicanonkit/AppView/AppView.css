@@ -1,0 +1,19 @@
+/* AppView: split from Sakuga Version 221's bundle.css by scripts/css-split.mjs. */
+:root{--app-view-padding:var(--inset-md);--app-view-padding-full:var(--inset-lg);--app-view-gap:var(--gap-lg);--app-view-head-gap:var(--gap-md);--app-view-names-gap:var(--gap-2xs);--app-view-still-width:calc(var(--space-base) * 16);--app-view-radius:var(--radius-card);--app-view-border-width:var(--line-hairline);--app-view-eyebrow-font:var(--text-small);--app-view-title-font:var(--text-label-bold);--app-view-note-font:var(--text-small);--app-view-acts-gap:var(--gap-sm);--app-view-still-radius:var(--radius-sm)}
+:root,[data-theme]{--app-view-border:var(--border-hairline);--app-view-title:var(--text-primary);--app-view-eyebrow:var(--text-muted);--app-view-note:var(--text-muted)}
+.sk-appview{container-type:inline-size;display:flex;flex-direction:column;gap:var(--app-view-gap);padding:var(--app-view-padding);background:transparent;color:var(--app-view-title);min-width:0;box-sizing:border-box}
+.sk-appview--border{border-radius:var(--app-view-radius);box-shadow:inset 0 0 0 var(--app-view-border-width) var(--app-view-border)}
+.sk-appview--full{padding:var(--app-view-padding-full);min-height:100%}
+.sk-appview__head{display:flex;align-items:center;gap:var(--app-view-head-gap);min-width:0}
+.sk-appview__still{flex:none;width:var(--app-view-still-width);aspect-ratio:var(--ratio-video);object-fit:cover;border-radius:var(--app-view-still-radius)}
+.sk-appview__names{flex:1;min-width:0;display:flex;flex-direction:column;gap:var(--app-view-names-gap)}
+.sk-appview__eyebrow{font:var(--app-view-eyebrow-font);color:var(--app-view-eyebrow);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.sk-appview__title{font:var(--app-view-title-font);color:var(--app-view-title);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.sk-appview__open{flex:none}
+.sk-appview__body{display:flex;flex-direction:column;gap:var(--app-view-gap);min-width:0}
+.sk-appview__foot{display:flex;align-items:center;flex-wrap:wrap;gap:var(--app-view-acts-gap) var(--app-view-gap)}
+.sk-appview__note{flex:1 1 180px;min-width:0;font:var(--app-view-note-font);color:var(--app-view-note)}
+.sk-appview__acts{display:flex;flex-wrap:wrap;gap:var(--app-view-acts-gap);margin-left:auto}
+@container (max-width:420px){.sk-appview__acts{width:100%}}
+@container (max-width:420px){.sk-appview__acts>*{flex:1 1 auto}}
+@media (forced-colors:active){.sk-appview--border{outline:var(--app-view-border-width) solid CanvasText}}

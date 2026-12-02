@@ -96,6 +96,8 @@ export interface SakugaMessages {
   /** "Back" · Shelf */ shelfBack?: SakugaMessage;
   /** "More" · Shelf */ shelfMore?: SakugaMessage;
   /** "Slides" · SlideBars group */ slides?: SakugaMessage;
+  /** "Open in AniCanon" · AppView */ openInApp?: SakugaMessage;
+  /** "Loading" · AppView, a busy region */ loadingContent?: SakugaMessage;
   /** "Show {name}" · SlideBars bar */ showSlide?: SakugaMessage;
   /** "Pause slideshow" · SlideBars */ pauseSlides?: SakugaMessage;
   /** "Play slideshow" · SlideBars */ playSlides?: SakugaMessage;

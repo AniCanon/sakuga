@@ -1,0 +1,10 @@
+/* Skeleton: split from Sakuga Version 221's bundle.css by scripts/css-split.mjs. */
+:root{--skeleton-radius:var(--radius-sm);--skeleton-line-height:calc(var(--space-base) * 3);--skeleton-lines-gap:var(--gap-sm);--skeleton-last-line-width:60%;--skeleton-pulse-duration:calc(var(--motion-slower) * 2);--skeleton-pulse-low:.55}
+:root,[data-theme]{--skeleton-bg:var(--bg-fill)}
+.sk-skeleton{display:block;background:var(--skeleton-bg);border-radius:var(--skeleton-radius);animation:sk-skeleton-pulse var(--skeleton-pulse-duration) var(--ease-move) infinite alternate}
+.sk-skeleton--round{border-radius:var(--radius-full)}
+.sk-skeleton-lines{display:flex;flex-direction:column;gap:var(--skeleton-lines-gap);width:100%}
+.sk-skeleton--line{height:var(--skeleton-line-height);width:100%}
+.sk-skeleton--line.is-last{width:var(--skeleton-last-line-width)}
+@media (prefers-reduced-motion:reduce){.sk-skeleton{animation:none}}
+@media (forced-colors:active){.sk-skeleton{outline:var(--line-hairline) solid GrayText}}
