@@ -40,4 +40,16 @@ describe('SlideBars', () => {
     expect(screen.getByRole('button', { name: 'Play slideshow' })).toBeTruthy();
     expect(container.querySelector('.sk-slides__fill.is-running')).toBeNull();
   });
+  it('held stops the fill where it is and keeps the viewer\'s Pause; the viewer\'s pause still turns it to Play', () => {
+    const { container, rerender } = render(<SlideBars slides={slides} current={0} onPause={() => {}} held />);
+    const fill = container.querySelector('.sk-slides__fill')!;
+    expect(fill.classList.contains('is-running')).toBe(true);
+    expect(fill.classList.contains('is-held')).toBe(true);
+    expect(screen.getByRole('button', { name: 'Pause slideshow' })).toBeTruthy();
+    rerender(<SlideBars slides={slides} current={0} onPause={() => {}} />);
+    expect(container.querySelector('.sk-slides__fill')!.classList.contains('is-held')).toBe(false);
+    rerender(<SlideBars slides={slides} current={0} onPause={() => {}} held paused />);
+    expect(container.querySelector('.sk-slides__fill.is-held')).toBeNull();
+    expect(screen.getByRole('button', { name: 'Play slideshow' })).toBeTruthy();
+  });
 });

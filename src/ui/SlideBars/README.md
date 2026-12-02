@@ -16,7 +16,9 @@ Use it for picking the slide of a slideshow that turns by itself: Home's feature
 - The current bar is pressed and fills over the slide's time (`duration`, 9 s by default, linear: it is time passing). Paused, it is full and still. The page moves to the next slide when its time is up; SlideBars only draws it.
 - Pressing a bar shows that slide. The bars are one Tab stop: Tab reaches the current one, Left and Right (Up and Down too) move to the previous or next slide and show it, Home and End the first and last.
 - `onPause` puts the pause button after the bars; it reads "Pause slideshow", then "Play slideshow". `children` sit after it (Unmute trailer).
-- The page holds the slideshow while the pointer or focus is on the hero, while a layer is open over it and while the tab is hidden, and passes `paused` while it holds. Under reduced motion the page never moves on by itself: pass `paused`.
+- `paused` is the viewer's own pause, from the pause button: the bar is full and still and the button reads "Play slideshow".
+- `held` is the page's hold, while the pointer or focus is on the hero, while a layer is open over it (More info) and while the tab is hidden: the bar stops filling where it is and goes on from there when the hold ends. The button keeps the viewer's own state; a hold never turns it to Play. The page stops its own timer for the hold too, and keeps the time left.
+- Under reduced motion the page never moves on by itself: pass `paused`, and the current bar is full and still.
 - It sits on art: the track is `bg-unplayed-media` and the fill `text-on-media`, as a player's played line.
 - Tokens: `slides-gap`, `slides-bars-gap`, `slides-bar-width` (40, the hit area), `slides-bar-height` (28; `slides-bar-height-touch`, 44, on a touch screen), `slides-track-height`, `slides-duration`, `slides-pause-icon-size`.
 
@@ -28,7 +30,8 @@ Use it for picking the slide of a slideshow that turns by itself: Home's feature
 | `slides[].label` | `string` | required |  |
 | `current` | `number` | required | The slide showing. |
 | `onPick` | `(index: number) => void` |  | A bar pressed, or the arrows, Home or End: the slide to show. |
-| `paused` | `boolean` |  | Still: the current bar full, nothing filling. |
+| `paused` | `boolean` |  | The viewer paused: the current bar full and still, the button reads Play. |
+| `held` | `boolean` |  | The page holds the slideshow (pointer or focus on the hero, a layer open over it, the tab hidden): the fill stops where it is and goes on from there when the hold ends; the button keeps the viewer's own state. |
 | `onPause` | `() => void` |  | With it, the pause (and play) button sits after the bars. |
 | `duration` | `number` |  | The slide's time in ms; default 9000 (`slides-duration`). |
 | `cycle` | `number` |  | Restarts the current bar's fill when the same slide shows again. |
@@ -51,4 +54,4 @@ export function SlideBarsExample() {
 A group named by `label` (default "Slides"); each bar is a button named "Show" and the slide's label, `aria-pressed` on the current one; the bars are one Tab stop that the arrow keys, Home and End move through, showing each slide as they go; the pause is a button after them, "Pause slideshow" or "Play slideshow". Gap: the slide that shows is not announced; the page's hero region says it.
 
 Used on: Web, iOS, Android
-Version: 1.0
+Version: 1.1

@@ -1,6 +1,6 @@
 {
  "system": "Sakuga",
- "version": "281",
+ "version": "283",
  "site": "https://sakuga.design",
  "components": [
   {
@@ -3473,7 +3473,7 @@
    "used_on": [
     "Web"
    ],
-   "version": "2.13",
+   "version": "2.14",
    "url": "https://sakuga.design/components#StoryMap",
    "accessibility": {
     "standard": "WCAG 2.2 A and AA",
@@ -3483,7 +3483,7 @@
     "reviewed": []
    },
    "accessibility_declared": {
-    "design": "A group named by `label` (default \"Story map: characters and places as hubs, events between them\") whose hubs and events are one Tab stop the arrows move through, each read with what the drawing shows (an event's type, \"proposed\", \"new\", \"not at this moment\", \"not placed\", \"current\" on the focus) and, when `interactive`, as \"movable\". Dragging has a keyboard way: Shift and an arrow moves the hub or event in focus, and + and − zoom. With `onSelect` each is a button. Tab then reaches the held labels (\"Show Mio\"), the chip (\"Remove\" and its words), then the controls in the order drawn: \"Zoom in\", \"Zoom out\", \"Fit the map\" and \"Key\", which says whether the key is expanded. The overview is a picture named \"The whole map, with the part in view framed\"; the arrows and Fit reach everything it does. A dimmed, ghost or muted node fades only its picture or shape; its name and quiet line keep their contrast.",
+    "design": "A group named by `label` (default \"Story map: characters and places as hubs, events between them\") whose hubs and events are one Tab stop the arrows move through, each read with what the drawing shows (an event's type, \"proposed\", \"new\", \"not at this moment\", \"not placed\", \"current\" on the focus) and, when `interactive`, as \"movable\". Dragging has a keyboard way: Shift and an arrow moves the hub or event in focus, and + and − zoom. With `onSelect` each is a button. Tab then reaches the held labels (\"Show Mio\"), the chip (\"Remove\" and its words), then the controls in the order drawn: \"Zoom in\", \"Zoom out\", \"Fit the map\", \"Arrange the map\" with `onArrange` (the group then read as \"Map tools\") and \"Key\", which says whether the key is expanded. The overview is a picture named \"The whole map, with the part in view framed\"; the arrows and Fit reach everything it does. A dimmed, ghost or muted node fades only its picture or shape; its name and quiet line keep their contrast.",
     "gap": ""
    }
   },
@@ -5437,7 +5437,7 @@
     "design": "A group named by `label` (default \"Slides\"); each bar is a button named \"Show\" and the slide's label, `aria-pressed` on the current one; the bars are one Tab stop that the arrow keys, Home and End move through, showing each slide as they go; the pause is a button after them, \"Pause slideshow\" or \"Play slideshow\". Gap: the slide that shows is not announced; the page's hero region says it.",
     "gap": ""
    },
-   "version": "1.0",
+   "version": "1.1",
    "used_on": [
     "Web",
     "iOS",

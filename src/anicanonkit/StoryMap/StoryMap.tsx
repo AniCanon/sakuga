@@ -195,6 +195,8 @@ export interface StoryMapProps {
   onZoomIn?: () => void;
   /** Called after Fit the map. */
   onFit?: MouseEventHandler;
+  /** Arrange the map: every card back where the layout puts it. With it, the tools gain Arrange after Fit and are named "Map tools". */
+  onArrange?: MouseEventHandler;
   /** The chip's close. */
   onChipRemove?: MouseEventHandler;
   /** Characters and places, placed in px, with their badges and states. */
@@ -357,6 +359,8 @@ export interface StoryMapToolsProps {
   onZoomOut: () => void;
   /** Fit the map. */
   onFit: MouseEventHandler;
+  /** Arrange the map: with it, Arrange joins the tools after Fit and the group is named "Map tools". */
+  onArrange?: MouseEventHandler;
   /** `false` leaves out the key's button. */
   legend?: boolean;
   /** Whether the key is shown. */
@@ -366,21 +370,23 @@ export interface StoryMapToolsProps {
 }
 
 /**
- * StoryMap's controls, as React Flow's, stacked in the bottom corner: zoom in, zoom out, Fit and the key.
+ * StoryMap's controls, as React Flow's, stacked in the bottom corner: zoom in, zoom out, Fit, Arrange with `onArrange`, and the
+ * key.
  *
- * Accessibility: A group named "Zoom" holding "Zoom in", "Zoom out", "Fit the map" and "Key", a toggle that says whether the key
- * is expanded.
+ * Accessibility: A group named "Zoom" ("Map tools" with `onArrange`) holding "Zoom in", "Zoom out", "Fit the map", "Arrange the
+ * map" with `onArrange`, and "Key", a toggle that says whether the key is expanded.
  *
  * @version 2.4
  * @see README.md for when to use it, its states and its accessibility in full.
  */
-export function StoryMapTools({ onZoomIn, onZoomOut, onFit, legend, keyOpen, onKey }: StoryMapToolsProps) {
+export function StoryMapTools({ onZoomIn, onZoomOut, onFit, onArrange, legend, keyOpen, onKey }: StoryMapToolsProps) {
   const tx = useWords(ownWords);
   return (
-    <div className="sk-map__tools" role="group" aria-label={tx('mapZoom')}>
+    <div className="sk-map__tools" role="group" aria-label={tx(onArrange ? 'mapTools' : 'mapZoom')}>
       <IconButton variant="plain" icon="plus" label={tx('zoomIn')} onClick={onZoomIn} />
       <IconButton variant="plain" icon="minus" label={tx('zoomOut')} onClick={onZoomOut} />
       <IconButton variant="plain" icon="fullscreen" label={tx('fitMap')} onClick={onFit} />
+      {onArrange && <IconButton variant="plain" icon="sliders" label={tx('arrangeMap')} onClick={onArrange} />}
       {legend !== false && <IconButton variant="plain" icon="info" label={tx('mapKey')} pressed={keyOpen} aria-expanded={keyOpen ? 'true' : 'false'} onClick={onKey} />}
     </div>
   );
@@ -548,11 +554,12 @@ export function StoryMapHeldNames(props: StoryMapHeldNamesProps) {
  * and events are one Tab stop the arrows move through, each read with what the drawing shows (an event's type, "proposed",
  * "new", "not at this moment", "not placed", "current" on the focus) and, when `interactive`, as "movable". Dragging has a
  * keyboard way: Shift and an arrow moves the hub or event in focus, and + and − zoom. With `onSelect` each is a button. Tab then
- * reaches the held labels ("Show Mio"), the chip, the zoom group ("Zoom in", "Zoom out"), "Fit the map" and "Key", which says whether the key is expanded. The
+ * reaches the held labels ("Show Mio"), the chip, the zoom group ("Zoom in", "Zoom out"), "Fit the map", "Arrange the map" with `onArrange` (the
+ * group then read as "Map tools") and "Key", which says whether the key is expanded. The
  * overview is a picture named "The whole map, with the part in view framed". A dimmed, ghost or muted one fades its art and
  * marks while its words stay readable.
  *
- * @version 2.13
+ * @version 2.14
  * @see README.md for when to use it, its states and its accessibility in full.
  */
 export function StoryMap(props: StoryMapProps) {
@@ -769,7 +776,7 @@ export function StoryMap(props: StoryMapProps) {
       </div>
       {held}
       {props.chip && <div className="sk-map__chip"><Chip variant="soft" removable icon="close" onClick={props.onChipRemove}>{props.chip}</Chip></div>}
-      {props.tools === false ? null : <StoryMapTools onZoomIn={() => zoomBy(1.25)} onZoomOut={() => zoomBy(1 / 1.25)} onFit={fit} legend={props.legend} keyOpen={keyOpen} onKey={() => setKeyOpen(!keyOpen)} />}
+      {props.tools === false ? null : <StoryMapTools onZoomIn={() => zoomBy(1.25)} onZoomOut={() => zoomBy(1 / 1.25)} onFit={fit} onArrange={props.onArrange} legend={props.legend} keyOpen={keyOpen} onKey={() => setKeyOpen(!keyOpen)} />}
       {props.legend === false ? null : <StoryMapKey open={keyOpen} id={(props.id || 'sk-map') + '-key'} />}
       {overview}
     </div>

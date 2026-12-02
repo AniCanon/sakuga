@@ -1,6 +1,6 @@
 import { cleanup, fireEvent, render, screen } from '@testing-library/react';
 import { afterEach, beforeAll, describe, expect, it, vi } from 'vitest';
-import { StoryMap, StoryMapNode, type StoryMapProps } from './StoryMap';
+import { StoryMap, StoryMapNode, StoryMapTools, type StoryMapProps } from './StoryMap';
 
 afterEach(cleanup);
 
@@ -135,6 +135,24 @@ describe('StoryMap', () => {
     expect(onSelect).toHaveBeenLastCalledWith('f', 'event');
     expect(screen.getByRole('button', { name: 'Clue: A ticket, New, new' })).toBeTruthy();
     expect(screen.getByRole('button', { name: 'Kiko, not at this moment' })).toBeTruthy();
+  });
+
+  it('with onArrange, Arrange the map joins the tools after Fit and the group is named Map tools, on the map and on the web part', () => {
+    const onArrange = vi.fn();
+    render(<StoryMap {...data} onArrange={onArrange} />);
+    const tools = screen.getByRole('group', { name: 'Map tools' });
+    const names = [...tools.querySelectorAll('button')].map((b) => b.getAttribute('aria-label') ?? b.textContent);
+    expect(names.slice(0, 4)).toEqual(['Zoom in', 'Zoom out', 'Fit the map', 'Arrange the map']);
+    fireEvent.click(screen.getByRole('button', { name: 'Arrange the map' }));
+    expect(onArrange).toHaveBeenCalledTimes(1);
+    cleanup();
+    render(<StoryMapTools onZoomIn={() => {}} onZoomOut={() => {}} onFit={() => {}} onArrange={onArrange} keyOpen={false} onKey={() => {}} />);
+    fireEvent.click(screen.getByRole('button', { name: 'Arrange the map' }));
+    expect(onArrange).toHaveBeenCalledTimes(2);
+    cleanup();
+    render(<StoryMapTools onZoomIn={() => {}} onZoomOut={() => {}} onFit={() => {}} keyOpen={false} onKey={() => {}} />);
+    expect(screen.getByRole('group', { name: 'Zoom' })).toBeTruthy();
+    expect(screen.queryByRole('button', { name: 'Arrange the map' })).toBeNull();
   });
 
   it('then Tab reaches the chip ("Remove Smith", a removable chip, not a pressed toggle), the zoom group, Fit the map and the key; tools and the key can be left out', () => {

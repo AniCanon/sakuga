@@ -16,8 +16,13 @@ export interface SlideBarsProps {
   current: number;
   /** A bar pressed, or the arrows, Home or End: the slide to show. */
   onPick?: (index: number) => void;
-  /** Still: the current bar full, nothing filling. */
+  /** The viewer paused: the current bar full and still, the button reads Play. */
   paused?: boolean;
+  /**
+   * The page holds the slideshow (pointer or focus on the hero, a layer open over it, the tab hidden): the fill stops where it is
+   * and goes on from there when the hold ends; the button keeps the viewer's own state.
+   */
+  held?: boolean;
   /** With it, the pause (and play) button sits after the bars. */
   onPause?: () => void;
   /** The slide's time in ms; default 9000 (`slides-duration`). */
@@ -43,7 +48,7 @@ export interface SlideBarsProps {
  * slide as they go; the pause is a button after them, "Pause slideshow" or "Play slideshow". Gap: the slide that shows is not
  * announced; the page's hero region says it.
  *
- * @version 1.0
+ * @version 1.1
  * @see README.md for when to use it, its states and its accessibility in full.
  */
 export function SlideBars(props: SlideBarsProps) {
@@ -75,7 +80,7 @@ export function SlideBars(props: SlideBarsProps) {
               aria-pressed={on} aria-label={tx('showSlide', { name: s.label })} onClick={() => pick(i)}>
               <span className="sk-slides__track" aria-hidden="true">
                 {/* A new key restarts the fill: a new slide, the same one shown again (`cycle`), or the slideshow running again */}
-                {on && <span key={run ? `run${i}-${props.cycle || 0}` : 'still'} className={cx('sk-slides__fill', run && 'is-running')}
+                {on && <span key={run ? `run${i}-${props.cycle || 0}` : 'still'} className={cx('sk-slides__fill', run && 'is-running', run && props.held && 'is-held')}
                   style={run && props.duration ? { animationDuration: props.duration + 'ms' } : undefined} />}
               </span>
             </button>

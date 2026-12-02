@@ -167,6 +167,8 @@ export interface SakugaMessages {
   /** "Zoom in" · StoryMap, Timeline onView */ zoomIn?: SakugaMessage;
   /** "Fit the map" · StoryMap */ fitMap?: SakugaMessage;
   /** "Zoom" · StoryMap zoom group */ mapZoom?: SakugaMessage;
+  /** "Map tools" · StoryMap, its tools with Arrange */ mapTools?: SakugaMessage;
+  /** "Arrange the map" · StoryMap tools */ arrangeMap?: SakugaMessage;
   /** "Key" · StoryMap */ mapKey?: SakugaMessage;
   /** "The whole map, with the part in view framed" · StoryMap overview */ mapOverview?: SakugaMessage;
   /** "movable" · StoryMap hubs and events */ mapMovable?: SakugaMessage;

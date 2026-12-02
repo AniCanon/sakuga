@@ -10,6 +10,8 @@ export const words = Object.freeze({
   "storyMap": "Story map: characters and places as hubs, events between them",
   "fitMap": "Fit the map",
   "mapZoom": "Zoom",
+  "mapTools": "Map tools",
+  "arrangeMap": "Arrange the map",
   "mapKey": "Key",
   "mapOverview": "The whole map, with the part in view framed",
   "mapMovable": "movable",

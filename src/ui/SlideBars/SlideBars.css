@@ -8,6 +8,7 @@
 .sk-slides__track{display:block;width:100%;height:var(--slides-track-height);border-radius:var(--slides-track-radius);background:var(--slides-track);overflow:hidden}
 .sk-slides__fill{display:block;height:100%;background:var(--slides-fill);transform-origin:left center}
 .sk-slides__fill.is-running{animation:sk-slides-fill var(--slides-duration) linear both}
+.sk-slides__fill.is-held{animation-play-state:paused}
 @keyframes sk-slides-fill{from{transform:scaleX(0)}to{transform:scaleX(1)}}
 @media (pointer:coarse){.sk-slides__bar{height:var(--slides-bar-height-touch)}}
 @media (prefers-reduced-motion:reduce){.sk-slides__fill.is-running{animation:none}}
