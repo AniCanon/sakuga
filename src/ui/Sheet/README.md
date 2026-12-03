@@ -12,7 +12,7 @@ Use it for choices that belong to the current phone screen: audio and subtitles,
 
 ## How it works
 
-- It slides up from the bottom edge on `motion-slow` with `ease-enter`, over a dim `sheet-scrim`, with a grab handle and a Done button. On the web it sits on the screen, not on the page, so it rises from the screen's foot however far the page is scrolled. Tapping the scrim closes it; it slides back down on `motion-base` with `ease-exit`.
+- It slides up from the bottom edge on `motion-slow` with `ease-enter`, over a dim `sheet-scrim`, with a grab handle and a Done button. On the web it sits on the screen, not on the page, so it rises from the screen's foot however far the page is scrolled. It and its scrim lie on `sheet-layer` (as `Dialog` does), over the page's own bars: the web `TabBar` never draws on a sheet. Tapping the scrim closes it; it slides back down on `motion-base` with `ease-exit`.
 - The selected option's fill slides within its group, and its check settles in.
 - Group options with `Sheet.Group` (a short heading) and `Sheet.Option` (one choice, check on the selected one).
 - It is never taller than the screen less a band of scrim to tap away; its groups scroll between the handle and Done, which stay put.
@@ -61,4 +61,4 @@ export function AudioAndSubtitles({ open, onClose }: { open: boolean; onClose: (
 A modal dialog named by `title`: focus moves to the chosen option, a selected Sheet.Option or else a selected Chip (else the first control), Tab and Shift+Tab stay inside it, Escape, Done or a tap on the scrim run `onClose`, and focus goes back to what opened it. Sheet.Group is a group named by its `title`, and each Sheet.Option is a toggle button, "pressed" when selected, with its check hidden.
 
 Used on: iOS, Android
-Version: 1.5
+Version: 1.6
