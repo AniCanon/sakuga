@@ -7,6 +7,5 @@ export const words = Object.freeze({
   "commentMore": "More for {name}’s comment",
   "readMore": "Read more",
   "posting": "Posting…",
-  "postFailed": "Couldn’t post it.",
-  "tryAgain": "Try again"
+  "postFailed": "Couldn’t post it."
 } satisfies SakugaMessages);
