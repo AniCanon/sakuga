@@ -32,3 +32,7 @@
 .sk-dialog__foot{flex-wrap:wrap}
 .sk-dialog__foot>*{max-width:100%}
 :is(.sk-dialog,.sk-panel,.sk-monitorbar) .sk-scrub-wrap{--scrubber-track:var(--bg-fill);--scrubber-marker:var(--text-secondary);--scrubber-time:var(--text-secondary);--scrubber-thumb:var(--text-primary)}
+/* An overlay holds its own scroll: a drag on it never scrolls the page behind */
+.sk-dialog{overscroll-behavior:contain}
+.sk-dialog-scrim{touch-action:none;overscroll-behavior:contain}
+.sk-dialog__body{touch-action:pan-y;overscroll-behavior:contain}

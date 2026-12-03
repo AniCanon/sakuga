@@ -2,6 +2,7 @@ import { useRef, type CSSProperties, type KeyboardEvent, type KeyboardEventHandl
 import { cx } from '../../internal/cx';
 import { useFocusScope } from '../../internal/focus';
 import { usePresence } from '../../internal/presence';
+import { isPhone, usePageLock } from '../../internal/pageLock';
 import '../../base.css';
 import './Popover.css';
 
@@ -45,11 +46,12 @@ export interface PopoverProps {
  * control, else itself), and a press on its words keeps focus inside; Escape, a press outside or Tab out of it runs `onClose`,
  * and after Escape focus goes back to what opened it; without `onClose` it never moves focus.
  *
- * @version 1.0
+ * @version 1.1
  * @see README.md for when to use it, its states and its accessibility in full.
  */
 export function Popover({ id, open, onKeyDown, onClose, anchored, align, label, role, style, children, className }: PopoverProps) {
   const p = usePresence(open !== false, '--popover-leaving-drop-out-animation'), box = useRef<HTMLDivElement>(null);
+  usePageLock(p.mounted && anchored !== false && isPhone());
   const keys = useFocusScope(box, { open: open !== false && !!onClose, onClose, outside: true });
   if (!p.mounted) return null;
   const onKey = onKeyDown || onClose ? (e: KeyboardEvent) => { if (onKeyDown) onKeyDown(e); if (onClose) keys(e); } : undefined;

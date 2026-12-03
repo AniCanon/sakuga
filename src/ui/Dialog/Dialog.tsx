@@ -2,6 +2,7 @@ import { useRef, type CSSProperties, type ReactNode } from 'react';
 import { cx } from '../../internal/cx';
 import { focusables, useFocusScope } from '../../internal/focus';
 import { usePresence } from '../../internal/presence';
+import { usePageLock } from '../../internal/pageLock';
 import { slots } from '../../internal/slots';
 import { useUid } from '../../internal/uid';
 import { IconButton } from '../IconButton/IconButton';
@@ -40,12 +41,13 @@ export interface DialogProps {
  * Tab and Shift+Tab stay inside it, a press on its words keeps focus inside, and Escape, "Close" or a click on the scrim run
  * `onClose`. When it closes, focus goes back to what opened it.
  *
- * @version 1.7
+ * @version 1.8
  * @see README.md for when to use it, its states and its accessibility in full.
  */
 export function Dialog({ open, title, description, footer, width, onClose, children, className }: DialogProps) {
   const tx = useWords();
   const p = usePresence(!!open, '--dialog-scrim-leaving-out-animation'), sl = slots(children), foot = footer || sl.get('footer');
+  usePageLock(p.mounted);
   const box = useRef<HTMLDivElement>(null), desc = useUid('sk-dialog') + '-desc';
   /* Focus starts in the field a form leads with, so typing starts there; anything else opens on the dialog itself, which draws
      no ring, and the first Tab reaches its first control */

@@ -20,6 +20,7 @@ Use it for choices that belong to the current phone screen: audio and subtitles,
 - Desktop uses a popover menu for the same choices, not a sheet.
 - It stays silent, on the web and in the apps (README · Sound).
 - An option can hold a lead (a `CastAvatar`, a `Thumb`) and two lines of `Text`; the row grows past its 48 px when it needs to. `doneLabel={null}` drops Done when an option or a button below is the action.
+- While it is open the page behind it holds still: a drag on the scrim, on its head or foot, or on a body that fits never scrolls the page, and the page is where it was when it closes. One lock for every open overlay, so a second one on top never releases the first's.
 
 ## Props
 
@@ -60,4 +61,4 @@ export function AudioAndSubtitles({ open, onClose }: { open: boolean; onClose: (
 A modal dialog named by `title`: focus moves to the chosen option, a selected Sheet.Option or else a selected Chip (else the first control), Tab and Shift+Tab stay inside it, Escape, Done or a tap on the scrim run `onClose`, and focus goes back to what opened it. Sheet.Group is a group named by its `title`, and each Sheet.Option is a toggle button, "pressed" when selected, with its check hidden.
 
 Used on: iOS, Android
-Version: 1.4
+Version: 1.5

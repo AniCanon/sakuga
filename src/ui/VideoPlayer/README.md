@@ -1,27 +1,38 @@
 # VideoPlayer
 
-VideoPlayer is a clip played where it is shown: its picture, with play, the track, sound and full screen over it.
+VideoPlayer plays a clip or an episode where it is shown: its picture, with play, the track, sound and full screen over it.
 
 ## When to use
 
-Use it for a clip that plays where it is shown: a Library item, a landed take on Studio's stage.
+Use it for a clip that plays where it is shown (a Library item, a landed take on Studio's stage) and for an episode on its watch page.
 
 - Not for the frame being edited, with its guides: use `Monitor`.
 - Not for a clip in a grid or a strip: use `MediaCard` or `Thumb`.
 - Not for only the playhead under a picture: use `Scrubber`.
 - Not for hearing a voice line or a take's sound: use `AudioPlayer`.
+- Not for a manga issue, video panels and all: use `MangaReader`.
 
 ## How it works
 
-- `src` is the video and `poster` the frame shown before it plays; `name` names it in every control ("Play Red Line fight") and `alt` describes the picture.
-- The controls sit over the picture's foot on a legibility scrim: the `Scrubber` across with the time and length, then play or pause, and at the end mute and full screen. Media surfaces, so they stay dark in both themes.
-- Paused, a large play sits in the middle, or, on a player too short for both, just above the track, so the two never meet; a press anywhere on the picture plays or pauses, the scrim between the controls included (only the controls themselves take a press, and none while they are hidden). Playing, the controls fade after the pointer rests and come back on a move, a press or focus. Waiting for frames, the picture dims under the app's loader (`Loader` unless the app sets one; AniCanon's mark in AniCanon). Ended, it rests on the last frame and play says "Play Red Line fight again", until it plays or is moved back along the track.
-- `fill` takes its column's height and makes the player as large as its shape allows, centred (Studio's stage); `ratio` is that shape as a number, 16:9 by default.
-- `loop` plays it again from the start. `muted` starts it silent.
+- `src` is the video and `poster` the frame shown before it plays; `name` (or `title`) names it in every control ("Play The Legacy of Blood") and `alt` describes the picture.
+- The controls sit over the picture's foot: the `Scrubber` across with the time and length, then play or pause, and at the end mute and full screen. While they show, the picture dims under a flat scrim, never a gradient. Media surfaces, so they stay dark in both themes.
+- Paused, a large play sits in the middle, or, on a player too short for both, just above the track, so the two never meet; a press anywhere on the picture plays or pauses (only the controls themselves take a press, and none while they are hidden). Playing, the controls fade after the pointer rests and come back on a move, a press or focus. Waiting for frames, the picture dims under the app's loader (`Loader` unless the app sets one; AniCanon's mark in AniCanon). Ended, it rests on the last frame and play says "Play The Legacy of Blood again", until it plays or is moved back along the track.
+- `fill` takes its column's height and makes the player as large as its shape allows, centred (Studio's stage); `ratio` is that shape as a number, 16:9 by default. `loop` plays it again from the start; `muted` starts it silent.
 - Without `src`, the poster shows and `playing`, `time`, `duration`, `loading` and `ended` say what state it is in (a board, or a page that drives its own video). With no poster either, the player is its dark frame, never a broken picture.
 - `onToggle`, `onSeek` and `onMute` hear the controls; with `src` the player plays its own video.
-- A clip's actions (Use in a production, Continue from the last frame) sit under the player, never over the picture.
-- The Library grid shows a clip as a `MediaCard`, its poster and length, and a press opens its page, where the clip plays in this player.
+- What the viewer does about an episode (Follow, Save, Share) sits under the player in the page, never over the picture.
+
+### An episode
+
+The same player with what a viewer watching a series needs. Any of these makes it one:
+
+- `step` (10) adds back and forward by that many seconds beside play; J and L do the same, Left and Right move 5.
+- `title` and `chapters` (`{ at, title }`, in seconds) name what plays in the bar ("The Legacy of Blood · Chapter: The toast"), and each chapter after the first is a mark on the track.
+- `cues` (`{ start, end, text }`) are the subtitle lines, drawn as `Caption` above the controls (lower when they hide); `caption` is one fixed line for a board. Captions are on by default; the captions toggle and C turn them off (`captions`, `onCaptions`).
+- `skip` (`{ label, from, to }`) shows "Skip intro" while the time is inside it; a press moves to `to` (`onSkip`).
+- `tracks` (`{ audio, subtitles }`, each `{ label, value }`) add Audio and subtitles: a `Picker` over the picture's corner, the chosen ones checked (`audio`, `subtitles`, `onTrack(kind, value)`). A press outside or Escape closes it, and focus goes back to its button.
+- An episode shows the large play only before it starts and once it has ended; paused partway, play is in the bar.
+- **Phone form.** Below 600 px of its own width (`compact` forces it) an episode puts back, play and forward in the middle, `start` at the top left (Minimise), Skip intro, captions and the tracks at the top right, and the time, the track and full screen along the foot; a press on the picture shows or hides the controls instead of playing. Audio and subtitles open as a `Dialog` from the foot.
 
 ## Props
 
@@ -44,6 +55,38 @@ Use it for a clip that plays where it is shown: a Library item, a landed take on
 | `onToggle` | `(playing: boolean) => void` |  | Called with the state play or pause asks for. |
 | `onSeek` | `(seconds: number) => void` |  | Called with the new playhead, in seconds. |
 | `onMute` | `(muted: boolean) => void` |  | Called with the new mute. |
+| `step` | `number` |  | An episode: back and forward by this many seconds (J and L), Left and Right by 5. |
+| `title` | `string` |  | Named in the bar, with the chapter it is in. |
+| `chapters` | `object[]` |  | Where each chapter starts, in seconds, and its name: marks on the track, and the chapter named in the bar. |
+| `chapters[].at` | `number` | required |  |
+| `chapters[].title` | `string` | required |  |
+| `cues` | `object[]` |  | The subtitle lines; captions are on unless `captions` is false. |
+| `cues[].start` | `number` | required |  |
+| `cues[].end` | `number` | required |  |
+| `cues[].text` | `string` | required |  |
+| `caption` | `string` |  | One fixed subtitle line, for a board. |
+| `captions` | `boolean` |  | Whether captions show; with onCaptions. |
+| `onCaptions` | `(on: boolean) => void` |  | Called with captions on or off. |
+| `skip` | `object` |  | Skip intro: shown from `from` until `to`, where a press takes it. |
+| `skip.label` | `string` | required |  |
+| `skip.from` | `number` |  |  |
+| `skip.to` | `number` | required |  |
+| `onSkip` | `() => void` |  | Called when Skip is pressed, after the seek. |
+| `tracks` | `object` |  | Audio and subtitles to choose from. |
+| `tracks.audio` | `object[]` |  |  |
+| `tracks.audio[].label` | `string` | required |  |
+| `tracks.audio[].value` | `string` | required |  |
+| `tracks.subtitles` | `object[]` |  |  |
+| `tracks.subtitles[].label` | `string` | required |  |
+| `tracks.subtitles[].value` | `string` | required |  |
+| `audio` | `string` |  | The audio track chosen. |
+| `subtitles` | `string` |  | The subtitles chosen. |
+| `onTrack` | `(kind: 'audio' \| 'subtitles', value: string) => void` |  | Called with a track chosen. |
+| `tracksOpen` | `boolean` |  | Drives whether Audio and subtitles is open; with onTracksOpen. |
+| `onTracksOpen` | `(open: boolean) => void` |  | Called when Audio and subtitles opens or closes. |
+| `start` | `ReactNode` |  | The phone form's top-left control (Minimise). Or a child with slot="start". |
+| `compact` | `boolean` |  | Forces the phone form; otherwise below 600 px of its own width. |
+| `children` | `ReactNode` |  | Only slot="start" is read. |
 | `className` | `string` |  | Extra class on the player. |
 | `style` | `CSSProperties` |  | Inline style on the player. |
 
@@ -57,9 +100,10 @@ export function TakePreview({ src, still }: { src: string; still: string }) {
 }
 ```
 
+
 ## Accessibility
 
-A group named "{name}, video". Tab reaches play or pause (a button named "Play {name}", "Pause {name}" or "Play {name} again"), the seek slider ("Seek in {name}", a second per arrow), mute (a toggle, "Mute {name}") and full screen (a toggle, "Full screen"). With focus anywhere in the player, Space or K plays and pauses, M mutes, F goes full screen and Left and Right step a second; keyboard focus inside keeps the controls shown (a pointer's focus lets them fade), and the large play and the picture's press do what play does; the large play goes as it plays, and hands its focus to play or pause. The loader is named "Loading {name}". Gap: the time is read through the slider only, with no live update while it plays.
+A group named "{name}, video". Tab reaches play or pause ("Play {name}", "Pause {name}" or "Play {name} again"), an episode's back and forward ("Back 10 seconds"), the seek slider ("Seek in {name}"), mute, the captions toggle ("Captions", pressed while on), Audio and subtitles (expanded while open; the Picker is a listbox in two groups, the chosen ones selected) and full screen. With focus anywhere in the player, Space or K plays and pauses, M mutes, F goes full screen, C turns captions on and off, J and L step, Left and Right move; keyboard focus inside keeps the controls shown (a pointer's focus lets them fade); the large play hands its focus to play or pause. The loader is named "Loading {name}". Gaps: the time is read through the slider only, with no live update while it plays; captions are drawn text, not a text track a screen reader's own captions can read.
 
 Used on: Web
-Version: 1.3
+Version: 2.0

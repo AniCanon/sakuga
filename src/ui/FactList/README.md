@@ -13,6 +13,7 @@ Use it for measured facts as a quiet name and its value (a colour match across a
 ## How it works
 
 - For measured facts (a colour match across a join, the length of a trimmed cut), never for things the creator edits. `layout="grid"` sets each fact as a small block, its name over its value, with an optional `note` under it ("since Fire at Sé"): who a character is at a point in the story. The blocks in a row share one height, their content at the top, so a fact without a note sits level with the ones that have one.
+- In a cell taller than its rows (beside a long synopsis) the rows pack at the top, never spread down it.
 
 ## Props
 
@@ -52,4 +53,4 @@ export function WhoSheIs() {
 Not focusable; a description list, so each name is read as a term and its value, with any `note`, as its description.
 
 Used on: Web, iOS, Android
-Version: 1.1
+Version: 1.2

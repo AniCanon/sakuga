@@ -1,4 +1,4 @@
-import { useContext, useLayoutEffect, useRef, useState, type FocusEvent, type MouseEventHandler, type ReactNode } from 'react';
+import { useContext, useLayoutEffect, useRef, useState, type CSSProperties, type FocusEvent, type MouseEventHandler, type ReactNode } from 'react';
 import { cx } from '../../internal/cx';
 import { insertProps, type InsertData } from '../../internal/insert';
 import { lightRest } from '../../internal/light';
@@ -28,6 +28,8 @@ export interface ListRowProps {
   insertInner?: boolean;
   /** The quiet line under it. */
   sub?: ReactNode;
+  /** Clamps the quiet line to this many lines, ending in an ellipsis: an episode's synopsis in More info takes 2. */
+  subLines?: number;
   /** An icon before the words. */
   icon?: IconName;
   /** A picture before the words, as a Thumb. */
@@ -78,8 +80,8 @@ export interface ListRowProps {
 /**
  * ListRow is one row of a `List`: a title and a quiet line under it, with an optional `icon` or `image` before it, a `meta`
  * column (a timecode) and whatever sits at the end (a switch, a button, a check). `selected` marks the current row the way
- * every list and nav does: its title in ink weight with the small `state-dot` beside it, no fill and no edge; `href` makes it a
- * link; `loose` gives it more room (settings lists).
+ * every list and nav does: its title in ink and bold while the other rows' titles go a step quieter, no dot, no fill and no edge;
+ * `href` makes it a link; `loose` gives it more room (settings lists). Every row stands at least as tall as a row with a quiet line.
  *
  * Not for a quiet action inside a line of text (`TextLink`); a row on Story with a picture, a state and the work that told it
  * (`EntityRow`); each kind of setting with its value, opening the full choice (`PropertyList`); measured facts, a name and its
@@ -96,7 +98,7 @@ export interface ListRowProps {
  * hidden. With `href` the row is a link, with only `onClick` a link-role row, and either way Tab reaches it and Enter follows
  * it. An action beside the link is the next Tab stop, with its own ring; `linkLabel`, when set, is the link's name.
  *
- * @version 1.6
+ * @version 1.7
  * @see README.md for when to use it, its states and its accessibility in full.
  */
 export function ListRow(props: ListRowProps) {
@@ -127,7 +129,11 @@ export function ListRow(props: ListRowProps) {
       {sl.get('main') ? <span className="sk-listrow__main">{sl.get('main')}</span> : (
         <span className="sk-listrow__text">
           <b>{props.title}</b>
-          {props.sub && <small className={props.attention ? 'is-attention' : undefined}>{props.sub}</small>}
+          {props.sub && (
+            <small className={props.attention ? 'is-attention' : undefined}>
+              {props.subLines ? <span className="sk-listrow__sub" style={{ '--list-row-sub-lines': props.subLines } as CSSProperties}>{props.sub}</span> : props.sub}
+            </small>
+          )}
           {props.attention && <span className="sk-sr">{', ' + tx('waitingForYou')}</span>}
         </span>
       )}

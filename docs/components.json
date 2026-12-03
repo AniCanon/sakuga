@@ -1,6 +1,6 @@
 {
  "system": "Sakuga",
- "version": "283",
+ "version": "285",
  "site": "https://sakuga.design",
  "components": [
   {
@@ -120,7 +120,7 @@
     "iOS",
     "Android"
    ],
-   "version": "1.2",
+   "version": "1.3",
    "url": "https://sakuga.design/components#IconButton",
    "accessibility": {
     "standard": "WCAG 2.2 A and AA",
@@ -926,7 +926,7 @@
    "used_on": [
     "Web"
    ],
-   "version": "1.4",
+   "version": "1.5",
    "url": "https://sakuga.design/components#TopNav",
    "accessibility": {
     "standard": "WCAG 2.2 A and AA",
@@ -969,7 +969,7 @@
    "used_on": [
     "Web"
    ],
-   "version": "1.7",
+   "version": "1.9",
    "url": "https://sakuga.design/components#SideNav",
    "accessibility": {
     "standard": "WCAG 2.2 A and AA",
@@ -1010,7 +1010,7 @@
     "Android",
     "web (phone)"
    ],
-   "version": "1.1",
+   "version": "1.2",
    "url": "https://sakuga.design/components#TabBar",
    "accessibility": {
     "standard": "WCAG 2.2 A and AA",
@@ -1317,7 +1317,7 @@
     "iOS",
     "Android"
    ],
-   "version": "1.7",
+   "version": "1.8",
    "url": "https://sakuga.design/components#MediaCard",
    "accessibility": {
     "standard": "WCAG 2.2 A and AA",
@@ -1509,7 +1509,7 @@
     "iOS",
     "Android"
    ],
-   "version": "1.7",
+   "version": "1.8",
    "url": "https://sakuga.design/components#Thumb",
    "accessibility": {
     "standard": "WCAG 2.2 A and AA",
@@ -1599,7 +1599,7 @@
     "iOS",
     "Android"
    ],
-   "version": "1.6",
+   "version": "1.7",
    "url": "https://sakuga.design/components#ListRow",
    "accessibility": {
     "standard": "WCAG 2.2 A and AA",
@@ -1640,7 +1640,7 @@
     "iOS",
     "Android"
    ],
-   "version": "1.1",
+   "version": "1.2",
    "url": "https://sakuga.design/components#FactList",
    "accessibility": {
     "standard": "WCAG 2.2 A and AA",
@@ -2219,7 +2219,7 @@
     "iOS",
     "Android"
    ],
-   "version": "1.4",
+   "version": "1.5",
    "url": "https://sakuga.design/components#Sheet",
    "accessibility": {
     "standard": "WCAG 2.2 A and AA",
@@ -2262,7 +2262,7 @@
    "used_on": [
     "Web (desktop and phone)"
    ],
-   "version": "1.7",
+   "version": "1.8",
    "url": "https://sakuga.design/components#Dialog",
    "accessibility": {
     "standard": "WCAG 2.2 A and AA",
@@ -2301,7 +2301,7 @@
    "used_on": [
     "Web"
    ],
-   "version": "1.0",
+   "version": "1.1",
    "url": "https://sakuga.design/components#Popover",
    "accessibility": {
     "standard": "WCAG 2.2 A and AA",
@@ -2547,7 +2547,7 @@
     "iOS",
     "Android"
    ],
-   "version": "1.0",
+   "version": "1.1",
    "url": "https://sakuga.design/components#Text",
    "accessibility": {
     "standard": "WCAG 2.2 A and AA",
@@ -4265,7 +4265,7 @@
    "used_on": [
     "Web"
    ],
-   "version": "1.6",
+   "version": "1.7",
    "url": "https://sakuga.design/components#ProductionNav",
    "accessibility": {
     "standard": "WCAG 2.2 A and AA",
@@ -4275,7 +4275,7 @@
     "reviewed": []
    },
    "accessibility_declared": {
-    "design": "A complementary region named by `label` (default \"Production\"): Tab moves through Back, the links of a navigation named \"Views\" (the current one \"current page\", with its note; a `disabled` view is a disabled link, out of the tab order, still read with its note: \"Plan, After the script, dimmed\"), the scene links (\"current\" on the selected one) and the balance link, while the production's title is a level-2 heading, the scenes' title a level-3 one, and each fact reads its value and percent. Collapsed, the rail's links are named by their titles (\"Cast · 3 waiting\"), a `disabled` one the same way and out of the tab order, the tools sit in a navigation named \"Tools\" and are named by their `label` (not the short word under them), and the balance is the mark alone, still a link named \"Fragments balance: 1,240\"; pictures, icons and the attention dot are hidden. With `production.menu`, the ⋯ is a button after the production's heading, named \"More for\" and the title, with a menu popup.",
+    "design": "A complementary region named by `label` (default \"Production\"): Tab moves through Back, the links of a navigation named \"Views\" (the current one \"current page\", with its note; a `disabled` view is a disabled link, out of the tab order, still read with its note: \"Plan, After the script, dimmed\"), the scene links (\"current\" on the selected one) and the balance link, while the production's title is a level-2 heading, the scenes' title a level-3 one, and each fact reads its value and percent; a fragments fact adds \"fragments\" after its amount, and one that opens something is a link or button named by `linkLabel` (\"Spent 3,420 of about 4,100 fragments planned: see what it went on\"). Collapsed, the rail's links are named by their titles (\"Cast · 3 waiting\"), a `disabled` one the same way and out of the tab order, the tools sit in a navigation named \"Tools\" and are named by their `label` (not the short word under them), and the balance is the mark alone, still a link named \"Fragments balance: 1,240\"; pictures, icons and the attention dot are hidden. With `production.menu`, the ⋯ is a button after the production's heading, named \"More for\" and the title, with a menu popup.",
     "gap": ""
    }
   },
@@ -5114,8 +5114,8 @@
    "library": "Core",
    "group": "Media",
    "package": "@anicanon/sakuga/ui",
-   "summary": "VideoPlayer is a clip played where it is shown: its picture, with play, the track, sound and full screen over it.",
-   "use": "a clip that plays where it is shown: a Library item, a landed take on Studio's stage.",
+   "summary": "VideoPlayer plays a clip or an episode where it is shown: its picture, with play, the track, sound and full screen over it.",
+   "use": "a clip that plays where it is shown (a Library item, a landed take on Studio's stage) and for an episode on its watch page.",
    "instead": [
     {
      "when": "the frame being edited, with its guides",
@@ -5132,14 +5132,18 @@
     {
      "when": "hearing a voice line or a take's sound",
      "use": "AudioPlayer"
+    },
+    {
+     "when": "a manga issue, video panels and all",
+     "use": "MangaReader"
     }
    ],
    "url": "https://sakuga.design/components#VideoPlayer",
    "accessibility_declared": {
-    "design": "A group named \"{name}, video\". Tab reaches play or pause (a button named \"Play {name}\", \"Pause {name}\" or \"Play {name} again\"), the seek slider (\"Seek in {name}\", a second per arrow), mute (a toggle, \"Mute {name}\") and full screen (a toggle, \"Full screen\"). With focus anywhere in the player, Space or K plays and pauses, M mutes, F goes full screen and Left and Right step a second; keyboard focus inside keeps the controls shown (a pointer's focus lets them fade), and the large play and the picture's press do what play does; the large play goes as it plays, and hands its focus to play or pause. The loader is named \"Loading {name}\". Gap: the time is read through the slider only, with no live update while it plays.",
+    "design": "A group named \"{name}, video\". Tab reaches play or pause (\"Play {name}\", \"Pause {name}\" or \"Play {name} again\"), an episode's back and forward (\"Back 10 seconds\"), the seek slider (\"Seek in {name}\"), mute, the captions toggle (\"Captions\", pressed while on), Audio and subtitles (expanded while open; the Picker is a listbox in two groups, the chosen ones selected) and full screen. With focus anywhere in the player, Space or K plays and pauses, M mutes, F goes full screen, C turns captions on and off, J and L step, Left and Right move; keyboard focus inside keeps the controls shown (a pointer's focus lets them fade); the large play hands its focus to play or pause. The loader is named \"Loading {name}\". Gaps: the time is read through the slider only, with no live update while it plays; captions are drawn text, not a text track a screen reader's own captions can read.",
     "gap": ""
    },
-   "version": "1.3",
+   "version": "2.0",
    "used_on": [
     "Web"
    ]
@@ -5483,6 +5487,37 @@
    "accessibility_declared": {
     "gap": "",
     "design": "A region named by `label` or the title, busy while it loads; the header's names are text, Open in AniCanon a link that says which episode; the actions are buttons after the body in reading order."
+   },
+   "version": "1.0",
+   "used_on": [
+    "Web"
+   ]
+  },
+  {
+   "name": "MangaReader",
+   "title": "MangaReader",
+   "library": "Kit",
+   "package": "@anicanon/sakuga/anicanonkit",
+   "summary": "MangaReader is an issue read by a viewer: page by page or spread by spread, in the issue's reading direction, on a dark surface in both themes.",
+   "use": "a published issue on its reading page, on a desk and on a phone.",
+   "instead": [
+    {
+     "when": "the issue as the editor sees it, with its page turns",
+     "use": "IssueStrip"
+    },
+    {
+     "when": "one page at its trim in the editor",
+     "use": "MangaPage"
+    },
+    {
+     "when": "an episode",
+     "use": "VideoPlayer"
+    }
+   ],
+   "url": "https://sakuga.design/components#MangaReader",
+   "accessibility_declared": {
+    "design": "A region named \"{title}, reader\", taking the keys while focus is in it. The open page or pages are a group named for them, each picture named by its `alt`; the count is said through Sakuga's live region as it changes. Close, the turns (\"Next page\", \"Previous page\", named for the direction they go; at the first or last page they say they are unavailable and keep focus), the direction (a group of two pressed buttons), full screen and each strip thumbnail (\"Go to page 3\", the open one pressed) are buttons; the strip keeps the open page in view. On a phone, the middle of the page is a button that shows or hides the controls, and Reading options is a dialog. Video panels are silent; under reduced motion they do not play until asked.",
+    "gap": ""
    },
    "version": "1.0",
    "used_on": [

@@ -39,4 +39,13 @@ describe('Text', () => {
     expect(t.id).toBe('t');
     expect(t.className).toBe('sk-text sk-text--title-2 is-accent is-numeric');
   });
+
+  it('lines clamps it to that many lines and keeps the whole text for a screen reader', () => {
+    const synopsis = 'Kiko leads the last train out of the city, and the Professor follows with what he knows.';
+    render(<Text variant="body" lines={3}>{synopsis}</Text>);
+    const el = screen.getByText(synopsis);
+    expect(el.classList.contains('is-clamped')).toBe(true);
+    expect(el.style.getPropertyValue('--txt-lines')).toBe('3');
+    expect(el.textContent).toBe(synopsis);
+  });
 });

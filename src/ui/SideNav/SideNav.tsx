@@ -46,7 +46,7 @@ export interface SideNavProps {
 
 /**
  * The creator sidebar: product, a switcher for the current workspace, grouped sections, a footer slot and the signed-in account
- * at the bottom. The account is always shown. The current item reads in ink weight with the small state dot beside its name: no
+ * at the bottom. The account is always shown. The current item reads in ink and bold, the others a step quieter: no dot, no
  * fill, no edge.
  *
  * Not for the main sections a viewer moves between on desktop (`TopNav`); the views and scenes inside a production
@@ -60,7 +60,7 @@ export interface SideNavProps {
  * are hidden. Compact keeps every name: the switcher and the account are named as above, each item by its name under its icon,
  * and the group titles stay as the groups' names.
  *
- * @version 1.7
+ * @version 1.9
  * @see README.md for when to use it, its states and its accessibility in full.
  */
 export function SideNav({ brand, switcher: sw, groups, account: acct, label, children, compact, collapsed, onToggle, className }: SideNavProps) {

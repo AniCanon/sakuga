@@ -14,3 +14,5 @@
 :root,[data-theme]{--popover-shadow-overlay:var(--shadow-overlay)}
 :root{--picker-aligned-max-width:min(440px, var(--popover-aligned-max-width))}
 .sk-popover.sk-picker.is-anchored:is(.is-start,.is-end){max-width:var(--picker-aligned-max-width)}
+.sk-popover{overscroll-behavior:contain}
+.sk-popover .sk-picker__list{touch-action:pan-y;overscroll-behavior:contain}

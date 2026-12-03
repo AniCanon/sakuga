@@ -124,3 +124,65 @@ describe('VideoPlayer', () => {
     expect(document.querySelector('.sk-video video')).toBeNull();
   });
 });
+
+const episode = { title: 'The Legacy of Blood', poster: '/still.jpg', duration: 600, step: 10 };
+
+describe('VideoPlayer, an episode', () => {
+  it('adds back and forward by its step beside play; J and L step, Left and Right move 5', () => {
+    const onSeek = vi.fn();
+    render(<VideoPlayer {...episode} time={100} onSeek={onSeek} />);
+    fireEvent.click(screen.getByRole('button', { name: 'Back 10 seconds' }));
+    expect(onSeek).toHaveBeenLastCalledWith(90);
+    fireEvent.click(screen.getByRole('button', { name: 'Forward 10 seconds' }));
+    expect(onSeek).toHaveBeenLastCalledWith(110);
+    const group = screen.getByRole('group', { name: 'The Legacy of Blood, video' });
+    fireEvent.keyDown(group, { key: 'l' });
+    expect(onSeek).toHaveBeenLastCalledWith(110);
+    fireEvent.keyDown(group, { key: 'ArrowLeft' });
+    expect(onSeek).toHaveBeenLastCalledWith(95);
+  });
+
+  it('names the chapter it is in, and draws captions until the toggle or C turns them off', () => {
+    render(<VideoPlayer {...episode} time={130} chapters={[{ at: 0, title: 'Cold open' }, { at: 120, title: 'The toast' }]}
+      cues={[{ start: 125, end: 135, text: 'To the people who did what I couldn’t do alone.' }]} />);
+    expect(screen.getByText(/Chapter: The toast/)).toBeTruthy();
+    expect(screen.getByText('To the people who did what I couldn’t do alone.')).toBeTruthy();
+    const cc = screen.getByRole('button', { name: 'Captions' });
+    expect(cc.getAttribute('aria-pressed')).toBe('true');
+    fireEvent.keyDown(screen.getByRole('group', { name: 'The Legacy of Blood, video' }), { key: 'c' });
+    expect(screen.queryByText('To the people who did what I couldn’t do alone.')).toBeNull();
+    expect(cc.getAttribute('aria-pressed')).toBe('false');
+  });
+
+  it('shows Skip intro only inside its span, and a press moves past it', () => {
+    const onSeek = vi.fn(), onSkip = vi.fn();
+    const { rerender } = render(<VideoPlayer {...episode} time={20} skip={{ label: 'Skip intro', from: 5, to: 90 }} onSeek={onSeek} onSkip={onSkip} />);
+    fireEvent.click(screen.getByRole('button', { name: 'Skip intro' }));
+    expect(onSeek).toHaveBeenLastCalledWith(90);
+    expect(onSkip).toHaveBeenCalledTimes(1);
+    rerender(<VideoPlayer {...episode} time={95} skip={{ label: 'Skip intro', from: 5, to: 90 }} />);
+    expect(screen.queryByRole('button', { name: 'Skip intro' })).toBeNull();
+  });
+
+  it('opens Audio and subtitles with the chosen tracks selected, and hands a choice to onTrack', () => {
+    const onTrack = vi.fn();
+    render(<VideoPlayer {...episode} time={30} tracks={{ audio: [{ label: 'Japanese', value: 'ja' }], subtitles: [{ label: 'English', value: 'en' }, { label: 'Off', value: 'off' }] }}
+      audio="ja" subtitles="en" onTrack={onTrack} />);
+    const lang = screen.getByRole('button', { name: 'Audio and subtitles' });
+    expect(lang.getAttribute('aria-expanded')).toBe('false');
+    fireEvent.click(lang);
+    expect(lang.getAttribute('aria-expanded')).toBe('true');
+    fireEvent.click(screen.getByRole('option', { name: /Off/ }));
+    expect(onTrack).toHaveBeenCalledWith('subtitles', 'off');
+  });
+
+  it('paused partway shows play in the bar, not the large play; the phone form puts back, play and forward in the middle', () => {
+    const { rerender } = render(<VideoPlayer {...episode} time={30} />);
+    expect(document.querySelector('.sk-video__big')).toBeNull();
+    rerender(<VideoPlayer {...episode} time={30} compact />);
+    const transport = document.querySelector('.sk-video__transport')!;
+    expect(Array.from(transport.querySelectorAll('button')).map((b) => b.getAttribute('aria-label'))).toEqual(['Back 10 seconds', 'Play The Legacy of Blood', 'Forward 10 seconds']);
+    expect(document.querySelector('.sk-video.is-compact')).not.toBeNull();
+  });
+});
+

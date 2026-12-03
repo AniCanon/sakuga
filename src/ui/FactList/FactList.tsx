@@ -27,7 +27,7 @@ export interface FactListProps {
  * Accessibility: Not focusable; a description list, so each name is read as a term and its value, with any `note`, as its
  * description.
  *
- * @version 1.1
+ * @version 1.2
  * @see README.md for when to use it, its states and its accessibility in full.
  */
 export function FactList({ items, layout, columns, className }: FactListProps) {

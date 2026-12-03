@@ -17,3 +17,4 @@
 :root,[data-theme]{--menu-item-check-fg:var(--text-accent)}
 .sk-menu__item>.sk-menu__check{flex:none;color:var(--menu-item-check-fg)}
 @media (forced-colors:active){.sk-menu__item>.sk-menu__check{color:Highlight}}
+.sk-menu__items{touch-action:pan-y;overscroll-behavior:contain}

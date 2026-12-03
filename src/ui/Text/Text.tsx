@@ -1,4 +1,4 @@
-import type { ElementType, ReactNode } from 'react';
+import type { CSSProperties, ElementType, ReactNode } from 'react';
 import { cx } from '../../internal/cx';
 import '../../base.css';
 import './Text.css';
@@ -15,6 +15,8 @@ export interface TextProps {
   numeric?: boolean;
   /** Highlights the words: what a check flagged or a selection (true); what writing states or implies ('stated', 'inferred'). */
   mark?: boolean | 'stated' | 'inferred';
+  /** Clamps to this many lines, ending in an ellipsis: a synopsis on a hero. The whole text stays for a screen reader. */
+  lines?: number;
   /** The element it renders as (default by variant: p, span, a heading). */
   as?: ElementType;
   /** The root element's id. */
@@ -38,15 +40,16 @@ const TEXT_TAGS: Record<TextVariant, ElementType> = { display: 'h1', lead: 'p', 
  * Accessibility: Not focusable; read as text, with display and title variants rendered as headings (h1 to h3), lead, body and
  * caption as paragraphs, and `mark` as highlighted text, unless `as` sets the element. `tone` changes only the colour.
  *
- * @version 1.0
+ * @version 1.1
  * @see README.md for when to use it, its states and its accessibility in full.
  */
-export function Text({ variant: v, tone, numeric, mark, as, id, children, className }: TextProps) {
+export function Text({ variant: v, tone, numeric, mark, lines, as, id, children, className }: TextProps) {
   const Tag: ElementType = as || (mark ? 'mark' : v ? TEXT_TAGS[v] || 'span' : 'span');
   return (
     <Tag
       id={id}
-      className={cx('sk-text', v && 'sk-text--' + v, tone && 'is-' + tone, numeric && 'is-numeric', mark && 'is-mark', typeof mark === 'string' && 'is-mark--' + mark, className)}
+      className={cx('sk-text', v && 'sk-text--' + v, tone && 'is-' + tone, numeric && 'is-numeric', mark && 'is-mark', typeof mark === 'string' && 'is-mark--' + mark, lines && 'is-clamped', className)}
+      style={lines ? ({ '--txt-lines': lines } as CSSProperties) : undefined}
     >
       {children}
     </Tag>

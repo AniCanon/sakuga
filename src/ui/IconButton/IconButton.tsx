@@ -1,4 +1,4 @@
-import { useState, type AnchorHTMLAttributes, type ButtonHTMLAttributes, type ReactNode } from 'react';
+import { forwardRef, useState, type AnchorHTMLAttributes, type ButtonHTMLAttributes, type ReactNode } from 'react';
 import { cx } from '../../internal/cx';
 import { Icon, type IconName } from '../Icon/Icon';
 import '../../base.css';
@@ -37,12 +37,16 @@ export interface IconButtonProps extends Native {
  * Accessibility: A button (a link with `href`): Tab reaches it, Enter activates it, and Space does too on a button; the icon is
  * hidden. Name it with `label`; without one it has no name, and with `pressed` set it is a toggle announced "pressed" or "not
  * pressed". A link is never a toggle: a pressed link is said to be the current one (`aria-current`) and keeps the pressed look.
- * With `href` and `disabled` it is a disabled button. In forced colours it keeps an edge, and pressed takes Highlight.
+ * With `href` and `disabled` it is a disabled button. In forced colours it keeps an edge, and pressed takes Highlight. A `ref` reaches
+ * the button (or link), so a part can hand focus back to it.
  *
- * @version 1.2
+ * @version 1.3
  * @see README.md for when to use it, its states and its accessibility in full.
  */
-export function IconButton({ icon, label, variant, size, className, iconSize, pressed, attention, children, ...rest }: IconButtonProps) {
+export const IconButton = forwardRef<HTMLButtonElement & HTMLAnchorElement, IconButtonProps>(function IconButton(
+  { icon, label, variant, size, className, iconSize, pressed, attention, children, ...rest },
+  ref,
+) {
   /* The glyph settles in once each time it is turned on: a new key mounts a new icon with is-flip */
   const [flip, setFlip] = useState({ on: !!pressed, n: 0 });
   if (!!pressed !== flip.on) setFlip({ on: !!pressed, n: flip.n + (pressed ? 1 : 0) });
@@ -55,6 +59,7 @@ export function IconButton({ icon, label, variant, size, className, iconSize, pr
   const Tag = link ? 'a' : 'button';
   return (
     <Tag
+      ref={ref}
       className={cx('sk-ib', 'sk-ib--' + (variant || 'solid'), size === 'lg' && 'sk-ib--lg', attention && 'is-attention', link && pressed && 'is-pressed', className)}
       aria-label={label}
       {...rest}
@@ -62,4 +67,4 @@ export function IconButton({ icon, label, variant, size, className, iconSize, pr
       {children || <Icon key={flip.n} className={flip.n ? 'is-flip' : undefined} name={icon!} size={iconSize || 'var(--icon-button-icon-size)'} />}
     </Tag>
   );
-}
+});

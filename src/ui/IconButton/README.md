@@ -21,6 +21,7 @@ Use it for an action that one glyph says better than a word: back, share, like, 
 - The label names the object: "Share EBA", "Next page", "Remind me about episode 2".
 - With `href` it renders a link, for an icon that goes somewhere (Back, Open in Cut); without it, a button.
 - **primary**: the one action as an icon alone, filled (a phone's floating New). One per screen.
+- A `ref` reaches the button (or link), so a part can hand focus back to it, as VideoPlayer does when Audio and subtitles closes.
 - `attention`: something waits behind it, such as unread notifications on the bell. The state dot, the same one a current row and a waiting line use, sits on the glyph's upper corner. The label says how many: "Notifications, 3 new".
 
 ## Props
@@ -57,4 +58,4 @@ export function IconButtonExample() {
 A button (a link with `href`): Tab reaches it, Enter activates it, and Space does too on a button; the icon is hidden. Name it with `label`; without one it has no name, and with `pressed` set it is a toggle announced "pressed" or "not pressed". A link is never a toggle: a pressed link is said to be the current one (`aria-current`) and keeps the pressed look. With `href` and `disabled` it is a disabled button. In forced colours it keeps an edge, and pressed takes Highlight.
 
 Used on: Web, iOS, Android
-Version: 1.2
+Version: 1.3

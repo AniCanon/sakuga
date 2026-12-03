@@ -31,3 +31,6 @@
 .sk-sheet__handle,.sk-sheet__done{flex:none}
 .sk-sheet__body{flex:1 1 auto;min-height:0;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:none;margin:calc(-1 * var(--sheet-body-ring-room)) calc(-1 * var(--sheet-padding-x)) 0;padding:var(--sheet-body-ring-room) var(--sheet-padding-x) 0}
 .sk-sheet__body+.sk-sheet__done{margin-top:0}
+.sk-sheet{overscroll-behavior:contain}
+.sk-sheet-scrim{touch-action:none;overscroll-behavior:contain}
+.sk-sheet__body{touch-action:pan-y;overscroll-behavior:contain}

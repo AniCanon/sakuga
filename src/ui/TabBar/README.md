@@ -26,6 +26,7 @@ Use it for the phone's main navigation: four destinations (Home, Shorts, Manga, 
 - Put it as the last child of the page; it sticks to the foot. The page's viewport meta needs `viewport-fit=cover`.
 - `hidden` takes it out of the box tree. Use it in the player, the reader and a short playing. It also hides itself while a phone's keyboard is up, because a fixed bar can stay offset after the keyboard closes.
 - Search and the account sit in the phone header above, never in the bar.
+- While the page moves to another tab, or forward and back, the bar stays solid where it is: the pages never draw over it, and the current item's fill slides to the new one.
 
 ## Props
 
@@ -73,4 +74,4 @@ export function PhoneWebTabs({ onCreate }: { onCreate: () => void }) {
 A navigation named by `label` (default "Tabs"): Tab moves through each destination, a link read by its text with the current one marked "current page", then the round Create button, named by `createLabel` (default "Create"). In the web form Create is the fifth link, marked "current page" when `createCurrent`. An item with no address is a button. Icons are hidden.
 
 Used on: iOS, Android, web (phone)
-Version: 1.1
+Version: 1.2

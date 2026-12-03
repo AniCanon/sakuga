@@ -28,9 +28,9 @@ Use it for a choice whose cards carry fragments: the Fragments packs and plans, 
 | `label` | `string` |  | The choice's label, over the tiles; it names the group. |
 | `columns` | `number` |  | Tiles to a row. |
 | `size` | `'lg'` |  | lg: choice cards with description, footnote and badge. |
+| `iconSize` | `number` |  | Each tile's icon size in px. |
 | `multiple` | `boolean` |  | Several can be chosen; `value` is then a list. |
 | `art` | `'stage' \| 'fill'` |  | Large tiles with `image`: "fill" lays each option's picture across the top of its tile, edge to edge, cropped to 3:2 (a scene, such as who lives in a series); left out, the image is art on a stage (a Fragments pack). |
-| `iconSize` | `number` |  | Each tile's icon size in px. |
 | `help` | `object` |  | An ⓘ beside the label that explains the choice (a FieldHelp). |
 | `help.title` | `string` | required |  |
 | `help.text` | `ReactNode` | required |  |

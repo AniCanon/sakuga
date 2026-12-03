@@ -25,3 +25,4 @@
 .sk-text.is-mark--stated{background:var(--text-bg-fill-subtle)}
 .sk-text.is-mark--inferred{padding:0;border-radius:0;background:none;text-decoration:underline dotted;text-underline-offset:var(--txt-mark-inferred-underline-offset)}
 :root,[data-theme]{--text-accent-subtle:var(--accent-subtle);--text-text-primary:var(--text-primary);--text-bg-fill-subtle:var(--bg-fill-subtle)}
+.sk-text.is-clamped{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:var(--txt-lines);line-clamp:var(--txt-lines);overflow:hidden}

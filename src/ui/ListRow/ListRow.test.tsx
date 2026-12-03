@@ -156,4 +156,12 @@ describe('ListRow with onInsert', () => {
     fireEvent.doubleClick(screen.getByText('2C · take 3'));
     expect(insert).toHaveBeenCalledTimes(1);
   });
+
+  it('subLines clamps the quiet line to that many lines, the whole line still in the row', () => {
+    const synopsis = 'The ministry hands Kiko the last train, and she learns who drove it before her.';
+    render(<List label="Episodes"><ListRow title="The Lantern" sub={synopsis} subLines={2} /></List>);
+    const clamp = document.querySelector<HTMLElement>('.sk-listrow__sub')!;
+    expect(clamp.textContent).toBe(synopsis);
+    expect(clamp.style.getPropertyValue('--list-row-sub-lines')).toBe('2');
+  });
 });

@@ -4,10 +4,9 @@
 .sk-nav{display:flex;align-items:center;gap:var(--topnav-gap);width:100%;height:var(--topnav-height);font-family:var(--topnav-font-family)}
 .sk-nav__brand{display:flex;align-items:center;gap:var(--topnav-brand-gap);color:var(--topnav-brand-fg);text-decoration:none;font-family:var(--topnav-brand-font-family);font-weight:var(--topnav-brand-font-weight);font-size:var(--topnav-brand-font-size)}
 .sk-nav__brand img{width:var(--topnav-brand-img-size);height:var(--topnav-brand-img-size)}
-.sk-nav__links{display:flex;margin-left:calc(-1 * var(--topnav-link-padding-x))}
+.sk-nav__links{display:flex;margin-left:calc(-1 * var(--topnav-link-padding-x));flex:none}
 .sk-nav__links a{color:var(--topnav-link-fg);text-decoration:none;font-size:var(--topnav-links-a-font-size);font-weight:var(--topnav-links-a-font-weight);padding:var(--topnav-links-a-padding-top) 0 var(--topnav-links-a-padding-bottom);transition:color var(--topnav-links-a-duration) var(--topnav-links-a-easing)}
 .sk-nav__links a[aria-current="page"]{color:var(--topnav-link-active-fg)}
-.sk-nav__links a[aria-current="page"]::after,.sk-nav__links>button[aria-current="page"]::after{content:"";display:inline-block;width:var(--state-dot-size);height:var(--state-dot-size);margin-left:var(--state-dot-margin-left);border-radius:var(--state-dot-radius);background:var(--state-dot);vertical-align:middle}
 .sk-nav__actions{margin-left:auto;display:flex;align-items:center;gap:var(--topnav-actions-gap)}
 .sk-nav__account{width:var(--topnav-account-size);height:var(--topnav-account-size);padding:0;border:0;border-radius:50%;overflow:hidden;background:var(--nav-accent);color:var(--nav-text-inverse);font:var(--topnav-account-font);cursor:pointer;display:flex;align-items:center;justify-content:center;box-shadow:0 0 0 var(--topnav-account-ring-width) var(--nav-bg-canvas),0 0 0 var(--topnav-account-outer-ring-width) var(--nav-border-divider);transition:transform var(--topnav-account-duration) var(--topnav-account-easing)}
 .sk-nav__account img{width:100%;height:100%;object-fit:cover;object-position:top}
@@ -15,37 +14,30 @@
 :root{--topnav-account-active-scale:var(--scale-press-sm);--topnav-account-active-duration:var(--duration-press)}
 .sk-nav__account:active{transform:scale(var(--topnav-account-active-scale));transition-duration:var(--topnav-account-active-duration)}
 .sk-nav__links{position:relative;isolation:isolate}
-/* Every link keeps a slot for the dot after its word, so the words sit evenly whichever is current; the dot is the glide mark,
-   and it travels to the new current link as SideNav's marks do, drawn at the link's dot slot */
-.sk-nav__links{position:relative}.sk-nav__links>.sk-glide{display:block}.sk-nav__links>.sk-glide::after{content:"";position:absolute;right:var(--topnav-link-padding-x);top:calc(50% + (var(--topnav-links-a-padding-top) - var(--topnav-links-a-padding-bottom)) / 2);width:var(--state-dot-size);height:var(--state-dot-size);margin:calc(-.5 * var(--state-dot-size)) 0 0;border-radius:var(--state-dot-radius);background:var(--state-dot)}.sk-nav__links[data-glide="live"]>.sk-glide{transition:transform var(--glide-live-duration) var(--glide-live-easing),width var(--glide-live-duration) var(--glide-live-easing)}.sk-nav__links[data-glide] a[aria-current="page"]::after,.sk-nav__links[data-glide]>button[aria-current="page"]::after{content:none}@media (prefers-reduced-motion:reduce){.sk-nav__links[data-glide="live"]>.sk-glide{transition:none}}@media (forced-colors:active){.sk-nav__links>.sk-glide::after{forced-color-adjust:none;background:CanvasText}}
-.sk-nav__links[data-glide] a[aria-current="page"]{box-shadow:none}
 @media (prefers-reduced-motion:reduce){.sk-nav__links a{transition-property:opacity,color,background-color,box-shadow!important;transition-duration:var(--motion-reduced-duration)!important;transition-timing-function:linear!important}}
 @media (prefers-reduced-motion:reduce){.sk-nav__account:active{transform:none}}
 :root{--topnav-forced-current-width:var(--line-strong)}
-@media (forced-colors:active){.sk-nav__links a[aria-current="page"],.sk-nav__links[data-glide] a[aria-current="page"]{text-decoration:underline;text-decoration-thickness:var(--topnav-forced-current-width);text-underline-offset:var(--focus-ring-offset)}}
+@media (forced-colors:active){.sk-nav__links a[aria-current="page"]{text-decoration:underline;text-decoration-thickness:var(--topnav-forced-current-width);text-underline-offset:var(--focus-ring-offset)}}
 .sk-nav__links>button{color:var(--topnav-link-fg);font-size:var(--topnav-links-a-font-size);font-weight:var(--topnav-links-a-font-weight);padding:var(--topnav-links-a-padding-top) 0 var(--topnav-links-a-padding-bottom);transition:color var(--topnav-links-a-duration) var(--topnav-links-a-easing)}
 .sk-nav__links>button[aria-current="page"]{color:var(--topnav-link-active-fg)}
-.sk-nav__links[data-glide]>button[aria-current="page"]{box-shadow:none}
 .sk-nav__links>button:focus-visible{outline:var(--focus-ring-width) solid var(--focus-ring);outline-offset:var(--focus-ring-offset)}
 @media (prefers-reduced-motion:reduce){.sk-nav__links>button{transition-property:opacity,color,background-color,box-shadow!important;transition-duration:var(--motion-reduced-duration)!important;transition-timing-function:linear!important}}
-@media (forced-colors:active){.sk-nav__links>button[aria-current="page"],.sk-nav__links[data-glide]>button[aria-current="page"]{text-decoration:underline;text-decoration-thickness:var(--topnav-forced-current-width);text-underline-offset:var(--focus-ring-offset)}}
+@media (forced-colors:active){.sk-nav__links>button[aria-current="page"]{text-decoration:underline;text-decoration-thickness:var(--topnav-forced-current-width);text-underline-offset:var(--focus-ring-offset)}}
 .sk-nav__links[hidden]{display:none}
 .sk-nav__search{flex:1;display:flex;align-items:center;gap:var(--search-nav-gap);max-width:var(--search-nav-max-width)}
 .sk-nav__search>.sk-search{flex:1}
 :root{--topnav-links-a-line-height:normal}
 .sk-nav__links>a,.sk-nav__links>button{line-height:var(--topnav-links-a-line-height)}
 :root,[data-theme]{--nav-accent:var(--accent);--nav-text-inverse:var(--text-inverse);--nav-bg-canvas:var(--bg-canvas);--nav-border-divider:var(--border-divider)}
-/* TopNav: each link is SideNav's item laid flat: a fill on hover, a press, and the current one's dot after its word, in a slot every
-   link keeps, so marking one moves nothing. The dot arrives by scale, as SideNav's does, never as an underline */
-:root,[data-theme]{--topnav-link-padding-x:var(--inset-lg);--topnav-link-padding-y:calc((var(--inset-sm) + var(--inset-xs)) / 2);--topnav-link-radius:var(--radius-item);--topnav-link-hover-bg:var(--bg-fill-subtle);--topnav-link-active-scale:var(--scale-press-lg);--topnav-link-active-duration:var(--duration-press);--topnav-dot-duration:var(--duration-state);--topnav-dot-slot:calc(var(--state-dot-margin-left) + var(--state-dot-size));--topnav-dot-easing:var(--ease-move)}
-.sk-nav__links>a,.sk-nav__links>button{position:relative;padding-left:var(--topnav-link-padding-x);padding-right:calc(var(--topnav-link-padding-x) + var(--topnav-dot-slot));border-radius:var(--topnav-link-radius);transition:color var(--topnav-links-a-duration) var(--topnav-links-a-easing),background-color var(--topnav-links-a-duration) linear,transform var(--topnav-link-active-duration) var(--topnav-links-a-easing)}
-/* The hover fill hugs what the link shows: the word alone, or the word and its dot, so either sits centred in it */
-.sk-nav__links>a,.sk-nav__links>button{isolation:isolate}.sk-nav__links>a::before,.sk-nav__links>button::before{content:"";position:absolute;inset:0 var(--topnav-dot-slot) 0 0;z-index:-1;border-radius:var(--topnav-link-radius);transition:background-color var(--topnav-links-a-duration) linear}.sk-nav__links>a[aria-current="page"]::before,.sk-nav__links>button[aria-current="page"]::before{right:0}@media (hover:hover){.sk-nav__links>a:hover,.sk-nav__links>button:hover{color:var(--topnav-link-active-fg)}.sk-nav__links>a:hover::before,.sk-nav__links>button:hover::before{background:var(--topnav-link-hover-bg)}}
+/* TopNav: each link is SideNav's item laid flat: a fill on hover and a press. The current one is its word in ink and bold, never an
+   underline or a dot */
+:root,[data-theme]{--topnav-link-padding-x:var(--inset-lg);--topnav-link-padding-y:calc((var(--inset-sm) + var(--inset-xs)) / 2);--topnav-link-radius:var(--radius-item);--topnav-link-hover-bg:var(--bg-fill-subtle);--topnav-link-active-scale:var(--scale-press-lg);--topnav-link-active-duration:var(--duration-press);--topnav-link-current-font-weight:var(--weight-bold);--topnav-more-gap:var(--gap-xs);--topnav-more-icon-size:var(--icon-size-sm)}
+.sk-nav__links>a,.sk-nav__links>button{position:relative;padding-left:var(--topnav-link-padding-x);padding-right:var(--topnav-link-padding-x);border-radius:var(--topnav-link-radius);transition:color var(--topnav-links-a-duration) var(--topnav-links-a-easing),background-color var(--topnav-links-a-duration) linear,transform var(--topnav-link-active-duration) var(--topnav-links-a-easing)}
+/* The hover fill is the link's whole box */
+.sk-nav__links>a,.sk-nav__links>button{isolation:isolate}.sk-nav__links>a::before,.sk-nav__links>button::before{content:"";position:absolute;inset:0;z-index:-1;border-radius:var(--topnav-link-radius);transition:background-color var(--topnav-links-a-duration) linear}.sk-nav__links>a[aria-current="page"]::before,.sk-nav__links>button[aria-current="page"]::before{right:0}@media (hover:hover){.sk-nav__links>a:hover,.sk-nav__links>button:hover{color:var(--topnav-link-active-fg)}.sk-nav__links>a:hover::before,.sk-nav__links>button:hover::before{background:var(--topnav-link-hover-bg)}}
 .sk-nav__links>a:active,.sk-nav__links>button:active{transform:scale(var(--topnav-link-active-scale))}
 .sk-nav__links>a:focus-visible{outline:var(--focus-ring-width) solid var(--focus-ring);outline-offset:var(--focus-ring-offset)}
-.sk-nav__links a[aria-current="page"]::after,.sk-nav__links>button[aria-current="page"]::after{position:absolute;top:calc(50% + (var(--topnav-links-a-padding-top) - var(--topnav-links-a-padding-bottom)) / 2);right:var(--topnav-link-padding-x);margin:calc(-.5 * var(--state-dot-size)) 0 0;animation:sk-topnav-dot var(--topnav-dot-duration) var(--topnav-dot-easing)}
-@keyframes sk-topnav-dot{from{transform:scale(0)}to{transform:scale(1)}}
-@media (prefers-reduced-motion:reduce){.sk-nav__links a[aria-current="page"]::after,.sk-nav__links>button[aria-current="page"]::after{animation:none}.sk-nav__links>a:active,.sk-nav__links>button:active{transform:none}}
+@media (prefers-reduced-motion:reduce){.sk-nav__links>a:active,.sk-nav__links>button:active{transform:none}}
 @media (forced-colors:active){.sk-nav__links>a:hover,.sk-nav__links>button:hover{background:transparent}}
 /* Pinned (Sakuga Version 258): at the top of the window, clear over art until the page moves */
 :root{--topnav-pinned-z:20;--topnav-pinned-threshold:1px;--topnav-pin-duration:var(--duration-move);--topnav-pin-easing:var(--ease-move);--topnav-pinned-edge-width:var(--line-hairline)}
@@ -55,3 +47,15 @@
 .sk-nav--pinned .sk-nav__brand{transition:color var(--topnav-pin-duration) var(--topnav-pin-easing)}
 @media (prefers-reduced-motion:reduce){.sk-nav--pinned,.sk-nav--pinned .sk-nav__brand{transition-duration:var(--motion-instant)}}
 @media (forced-colors:active){.sk-nav--pinned.is-solid{border-bottom:var(--topnav-pinned-edge-width) solid CanvasText}}
+.sk-nav__links>a[aria-current="page"],.sk-nav__links>button[aria-current="page"]{font-weight:var(--topnav-link-current-font-weight)}
+/* Links that don't fit fold into More: every part keeps its words on one line, the links and More are measured unseen */
+.sk-nav:not(.sk-nav--pinned){position:relative}
+.sk-nav__links>a,.sk-nav__links>button,.sk-nav__brand,.sk-nav__actions{flex:none;white-space:nowrap}
+.sk-nav__links.sk-nav__measure{position:absolute;top:0;left:0;height:0;overflow:hidden;visibility:hidden;pointer-events:none;white-space:nowrap}
+.sk-nav__more{display:inline-flex;align-items:center;gap:var(--topnav-more-gap)}
+.sk-nav__more[aria-expanded="true"]{color:var(--topnav-link-active-fg)}
+.sk-nav__links>.sk-popover{position:absolute}
+/* Pinned, the bar stays put while a page moves (transition), drawn over the page's stills; only its live new state shows */
+html[data-sk-move=page] .sk-nav--pinned{view-transition-name:sk-topnav}
+html[data-sk-move]::view-transition-group(sk-topnav),html[data-sk-move]::view-transition-old(sk-topnav),html[data-sk-move]::view-transition-new(sk-topnav){animation:none}
+html[data-sk-move]::view-transition-old(sk-topnav){display:none}

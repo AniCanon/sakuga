@@ -3,6 +3,7 @@ import { cx } from '../../internal/cx';
 import { useFocusScope } from '../../internal/focus';
 import { Glide, useGlide } from '../../internal/glide';
 import { usePresence } from '../../internal/presence';
+import { usePageLock } from '../../internal/pageLock';
 import { useWords } from '../../internal/words';
 import { Button } from '../Button/Button';
 import { Icon } from '../Icon/Icon';
@@ -57,12 +58,13 @@ const CHOSEN = '.sk-sheet-row[aria-pressed="true"]';
  * goes back to what opened it. Sheet.Group is a group named by its `title`, and each Sheet.Option is a toggle button, "pressed"
  * when selected, with its check hidden.
  *
- * @version 1.4
+ * @version 1.5
  * @see README.md for when to use it, its states and its accessibility in full.
  */
 export function Sheet({ open, title, onClose, media, doneLabel, children, className }: SheetProps) {
   const tx = useWords();
   const p = usePresence(!!open, '--sheet-leaving-out-animation');
+  usePageLock(p.mounted);
   const box = useRef<HTMLDivElement>(null);
   const keys = useFocusScope(box, { open: !!open, onClose, trap: true, first: (b) => b.querySelector<HTMLElement>(CHOSEN) || b.querySelector<HTMLElement>('[aria-pressed="true"],[aria-checked="true"]') });
   if (!p.mounted) return null;

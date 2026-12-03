@@ -25,6 +25,7 @@ Use it for a task or a check that needs the page's whole attention on desktop: c
 - The body stacks what it holds in one column, `dialog-body-gap` (16) apart: a drop area, the files, a notice, a field. Pass them as they are; don't wrap them to space them. A group that sits closer, such as a list of options, goes in one block of its own.
 - A body taller than the dialog scrolls between the head and the footer, which stay put; once it has scrolled a hairline parts the head from it, as the footer's does. Never shrink what the body holds to make it fit.
 - The footer wraps at every width: actions wider than the dialog take a second line, kept to the end, so the primary stays last on the last line and a lead action first on the first.
+- While it is open the page behind it holds still: a drag on the scrim, on its head or foot, or on a body that fits never scrolls the page, and the page is where it was when it closes. One lock for every open overlay, so a second one on top never releases the first's.
 
 ## Props
 
@@ -72,4 +73,4 @@ export function DeleteScene({ onDelete }: { onDelete: () => void }) {
 A modal dialog named by `title` and described by `description`: focus moves to the field a form leads with, else to the dialog itself, which draws no ring and is announced by its title and description; the first Tab reaches its first control, Tab and Shift+Tab stay inside it, a press on its words keeps focus inside, and Escape, "Close" or a click on the scrim run `onClose`. When it closes, focus goes back to what opened it.
 
 Used on: Web (desktop and phone)
-Version: 1.7
+Version: 1.8

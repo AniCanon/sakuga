@@ -93,7 +93,7 @@ export interface MediaCardProps {
  * title, after the card in the Tab order; it opens on focus as on hover, and Escape closes it. With `summary`, its text is read after
  * the meta, all of it. With `layout="row"`, `action` is its own Tab stop after the card. With `menu`, its ⋯ is a button after the link, named "More for" and the title, with a menu popup: Tab reaches it after the card.
  *
- * @version 1.7
+ * @version 1.8
  * @see README.md for when to use it, its states and its accessibility in full.
  */
 export function MediaCard(props: MediaCardProps) {

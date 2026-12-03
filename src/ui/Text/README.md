@@ -18,6 +18,7 @@ Use it for words on a board or in a component, set in Sakuga's type scale: title
 - `tone`: `primary`, `secondary`, `muted`, `accent`, and `on-media` or `on-media-muted` over a picture. Bold words inside body, caption and small read in the strong colour.
 - With no variant it only sets a tone, inside other text. `numeric` lines figures up (timecodes, seconds).
 - `mark` highlights the words a check flagged inside a sentence (the part of a prompt the story contradicts), or the words a person selected. Writing read by Maki takes a kind: `mark="stated"` (said in the text: a quiet fill), `mark="inferred"` (read between the lines: a dotted underline); a conflict keeps the plain `mark`.
+- `lines` clamps the text to that many lines and ends it with an ellipsis: a series' synopsis on a hero or a card. The whole text is still in the page for a screen reader; show it in full where the series opens (More info), never behind a hover.
 - `as` picks the element; titles default to headings, body and caption to paragraphs, the rest to spans.
 - Never set type by hand on a board or in a component: if a size is missing from the scale, it is missing from Sakuga.
 - `display` (64 px) is a name that is the whole page, as a character's; `lead` (18/28) is the paragraph that introduces it. One of each per page at most.
@@ -30,6 +31,7 @@ Use it for words on a board or in a component, set in Sakuga's type scale: title
 | `tone` | `'primary' \| 'secondary' \| 'muted' \| 'accent' \| 'on-media' \| 'on-media-muted'` |  | Its colour: primary, secondary, muted, accent, or on-media and on-media-muted over art. |
 | `numeric` | `boolean` |  | Tabular figures. |
 | `mark` | `boolean \| 'stated' \| 'inferred'` |  | Highlights the words: what a check flagged or a selection (true); what writing states or implies ('stated', 'inferred'). |
+| `lines` | `number` |  | Clamps to this many lines, ending in an ellipsis: a synopsis on a hero. The whole text stays for a screen reader. |
 | `as` | `ElementType` |  | The element it renders as (default by variant: p, span, a heading). |
 | `id` | `string` |  | The root element's id. |
 | `children` | `ReactNode` |  | The words. |
@@ -52,4 +54,4 @@ export function TextExample() {
 Not focusable; read as text, with display and title variants rendered as headings (h1 to h3), lead, body and caption as paragraphs, and `mark` as highlighted text, unless `as` sets the element. `tone` changes only the colour.
 
 Used on: Web, iOS, Android
-Version: 1.0
+Version: 1.1

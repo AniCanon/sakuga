@@ -1,0 +1,31 @@
+import type { Story, StoryDefault } from '@ladle/react';
+import cover from '@design/blobs/a6c677d20d5362900fb4fc56f7761a27.jpg';
+import page3 from '@design/blobs/58712152b2bba652710113a4960adac9.jpg';
+import page4 from '@design/blobs/944d9f8fbc4c3282ba308bf4409eae96.jpg';
+import page5 from '@design/blobs/a924b4bf4b743d882e42a4c72699080d.jpg';
+import { MangaReader, type MangaReaderProps } from './MangaReader';
+
+export default { title: 'AniCanonKit / Manga / MangaReader' } satisfies StoryDefault;
+
+const art = [page3, page4, page5];
+const pages = [{ image: cover, alt: 'The Winter, cover' }, ...Array.from({ length: 14 }, (_, k) => ({ image: art[k % 3] }))];
+const issue = { title: 'The Winter', meta: 'Issue 1 · Raul Menezes', series: 'Bad Memories', pages, total: 14,
+  next: { title: 'The Winter — Issue 2', meta: 'Bad Memories · 12 pages', image: cover, href: '/bad-memories/issues/issue-2' } };
+
+const desk = { height: 760, display: 'flex' } as const;
+const phone = { width: 390, height: 760, display: 'flex' } as const;
+
+/* A desk: the cover alone, the strip and Read next at the foot */
+export const Cover: Story = () => <div style={desk}><MangaReader {...issue} compact={false} spread /></div>;
+
+export const Spread: Story = () => <div style={desk}><MangaReader {...issue} compact={false} spread defaultPage={3} /></div>;
+
+export const RightToLeft: Story = () => <div style={desk}><MangaReader {...issue} compact={false} spread defaultPage={3} defaultDirection="rtl" /></div>;
+
+/* A phone held upright: one page, the controls floating over it */
+export const Phone: Story = () => <div style={phone}><MangaReader {...issue} compact spread={false} defaultPage={2} /></div>;
+
+export const PhoneBare: Story = () => <div style={phone}><MangaReader {...issue} compact spread={false} defaultPage={2} chrome={false} /></div>;
+
+export const Playground: Story<MangaReaderProps> = (args) => <div style={desk}><MangaReader {...issue} {...args} /></div>;
+Playground.args = { defaultDirection: 'ltr', compact: false, spread: true };

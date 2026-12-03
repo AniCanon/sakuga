@@ -22,3 +22,21 @@ export const Square: Story = () => <div style={{ ...page, maxWidth: 360 }}><Vide
 
 export const Playground: Story<VideoPlayerProps> = (args) => <div style={page}><VideoPlayer {...clip} {...args} /></div>;
 Playground.args = { time: 3, duration: 8, playing: false, loading: false, ended: false, muted: false };
+
+const episode = { title: 'The Legacy of Blood', alt: 'Kiko on the platform before the last train', poster: still, duration: 1320, step: 10,
+  chapters: [{ at: 0, title: 'Cold open' }, { at: 300, title: 'The toast' }, { at: 900, title: 'The last train' }],
+  caption: 'To the people who did what I couldn’t do alone.' };
+
+/* An episode paused partway: play in the bar, the chapter named, captions on */
+export const Episode: Story = () => <div style={page}><VideoPlayer {...episode} time={420} /></div>;
+
+export const EpisodeSkipIntro: Story = () => <div style={page}><VideoPlayer {...episode} time={20} skip={{ label: 'Skip intro', from: 5, to: 90 }} /></div>;
+
+export const EpisodeTracks: Story = () => (
+  <div style={{ ...page, maxWidth: 720 }}>
+    <VideoPlayer {...episode} time={420} tracksOpen tracks={{ audio: [{ label: 'Japanese', value: 'ja' }], subtitles: [{ label: 'English', value: 'en' }, { label: 'Português (Brasil)', value: 'pt-BR' }, { label: 'Off', value: 'off' }] }} audio="ja" subtitles="en" />
+  </div>
+);
+
+/* The phone form: back, play and forward in the middle, the time and track along the foot */
+export const EpisodePhone: Story = () => <div style={{ ...page, maxWidth: 390 }}><VideoPlayer {...episode} time={420} compact /></div>;

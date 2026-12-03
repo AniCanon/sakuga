@@ -1,0 +1,96 @@
+# MangaReader
+
+MangaReader is an issue read by a viewer: page by page or spread by spread, in the issue's reading direction, on a dark surface in both themes.
+
+## When to use
+
+Use it for a published issue on its reading page, on a desk and on a phone.
+
+- Not for the issue as the editor sees it, with its page turns: use `IssueStrip`.
+- Not for one page at its trim in the editor: use `MangaPage`, which the reader draws each page with.
+- Not for an episode: use `VideoPlayer`.
+
+## How it works
+
+- `pages` are the issue's pages, the cover first (`image`, `alt`; `thumb` for the strip). `total` is the number of pages after the cover. `page` and `onPage` drive it, or `defaultPage` starts it.
+- **Spreads.** Where two pages fit (a desk, a phone on its side) the cover stands alone, then the pages pair into spreads as they were drawn, a flat spine between them. Upright on a phone, one page fills the frame.
+- **Direction.** `defaultDirection` is the issue's own ("rtl" for a manga drawn right to left): it sets which page sits on the right, which way the arrows, the keys and a swipe turn, and the order of the strip. The viewer can change it (Left to right · Right to left) in the header, or in Reading options on a phone; `direction` with `onDirection` drives it instead.
+- **Video panels.** A page's `panels` (`{ x, y, w, h }` in percent of the page, with `src` and `poster`) play in place over the art, silent and looping. Under reduced motion they stand still on their poster with a play of their own.
+- **The header**: close (back), the series' `logo`, the `title` and `meta` ("Issue 1 · Raul Menezes"), where the reader is ("Pages 1–2 of 15", said as it changes), `actions` (the reader's own: Like, Save, Share), the direction and full screen.
+- **The foot**: the pages strip (every page; the open spread selected, a press opens it) and Read next: `next` is the next issue in the series, never another series.
+- **Phone.** The page fills the frame and the controls float over it: a press in the middle shows or hides them, a press at either side turns the page, and a swipe turns it too. The header is a capsule with the title and the page ("2 / 15") between close and Reading options; the strip shows the eight pages round the open one, the open one larger. On the last page, Read next sits above the strip. On its side, two pages show with a pager ("1–2 / 15", back, forward) at the foot.
+- Keys: Left and Right turn the way the pages lie, Home and End go to the cover and the last page, F is full screen, Escape closes it.
+
+### Differs from the design
+
+- Read next's row stands in a `List` named "Read next": a `ListRow` is a list item, and outside a list a screen reader meets a list item with no list. As a list's only row it draws without the hairline under it.
+
+## Props
+
+| Prop | Type | Default | What it does |
+|---|---|---|---|
+| `title` | `string` | required | The issue's title. |
+| `meta` | `string` |  | "Issue 1 · Raul Menezes". |
+| `series` | `string` |  | The series' name: the logo's words. |
+| `logo` | `string` |  | The series' logo. |
+| `pages` | `ReaderPage[]` | required | The pages; page 0 is the cover. |
+| `pages[].image` | `string` |  | The page's art. |
+| `pages[].thumb` | `string` |  | A smaller picture for the pages strip; the art otherwise. |
+| `pages[].alt` | `string` |  | Describes the page; "Page {n}" otherwise. |
+| `pages[].panels` | `object[]` |  | Video panels over the art, in percent of the page; each plays in place, silent and looping. |
+| `pages[].panels[].x` | `number` | required |  |
+| `pages[].panels[].y` | `number` | required |  |
+| `pages[].panels[].w` | `number` | required |  |
+| `pages[].panels[].h` | `number` | required |  |
+| `pages[].panels[].src` | `string` | required |  |
+| `pages[].panels[].poster` | `string` |  |  |
+| `pages[].panels[].alt` | `string` |  |  |
+| `total` | `number` |  | Pages in the issue, the number after the cover; the pages' count otherwise. |
+| `page` | `number` |  | Drives the open page; with onPage. |
+| `defaultPage` | `number` |  | The page it opens on. |
+| `onPage` | `void` |  | Called with the page turned to. |
+| `defaultDirection` | `'ltr' \| 'rtl'` |  | The issue's own direction, where the viewer starts. |
+| `direction` | `'ltr' \| 'rtl'` |  | Drives the direction; with onDirection. |
+| `onDirection` | `void` |  | Called with the direction chosen. |
+| `next` | `object` |  | The next issue in the series: Read next. |
+| `next.title` | `string` | required |  |
+| `next.meta` | `string` |  |  |
+| `next.image` | `string` |  |  |
+| `next.href` | `string` |  |  |
+| `next.onClick` | `void` |  |  |
+| `actions` | `ReactNode` |  | The reader's own actions, in the header before the direction (Like, Save, Share). |
+| `onClose` | `void` |  | Runs on close and on Escape. |
+| `closeHref` | `string` |  | Where close goes: the issue's or the series' page. |
+| `compact` | `boolean` |  | Forces the phone form (a board); otherwise from its own size. |
+| `spread` | `boolean` |  | Forces two pages (a board); otherwise where a spread fits. |
+| `chrome` | `boolean` |  | Forces the controls shown or hidden on a phone (a board). |
+| `className` | `string` |  | Extra class on the root element. |
+| `style` | `CSSProperties` |  | Inline style on the root element. |
+
+## Example
+
+```tsx
+import { MangaReader } from '@anicanon/sakuga/anicanonkit';
+
+export function IssueReader({ pages, onClose }: { pages: { image: string }[]; onClose: () => void }) {
+  return (
+    <MangaReader
+      title="The Winter"
+      meta="Issue 1 · Raul Menezes"
+      series="Bad Memories"
+      pages={pages}
+      total={pages.length - 1}
+      defaultDirection="rtl"
+      next={{ title: 'The Winter — Issue 2', meta: 'Bad Memories · 12 pages', href: '/bad-memories/issues/issue-2' }}
+      onClose={onClose}
+    />
+  );
+}
+```
+
+## Accessibility
+
+A region named "{title}, reader", taking the keys while focus is in it. The open page or pages are a group named for them, each picture named by its `alt`; the count is said through Sakuga's live region as it changes. Close, the turns ("Next page", "Previous page", named for the direction they go; at the first or last page they say they are unavailable and keep focus), the direction (a group of two pressed buttons), full screen and each strip thumbnail ("Go to page 3", the open one pressed) are buttons; the strip keeps the open page in view. On a phone, the middle of the page is a button that shows or hides the controls, and Reading options is a dialog. Video panels are silent; under reduced motion they do not play until asked.
+
+Used on: Web
+Version: 1.0

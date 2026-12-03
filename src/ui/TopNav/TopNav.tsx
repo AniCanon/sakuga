@@ -1,11 +1,12 @@
-import { useEffect, useRef, useState, type MouseEventHandler, type ReactNode } from 'react';
+import { useEffect, useLayoutEffect, useRef, useState, type MouseEventHandler, type ReactNode } from 'react';
 import { cx } from '../../internal/cx';
-import { Glide, useGlide } from '../../internal/glide';
 import { GoLink } from '../../internal/link';
 import { tokenPx } from '../../internal/size';
 import { slots } from '../../internal/slots';
 import { Button } from '../Button/Button';
+import { Icon } from '../Icon/Icon';
 import { IconButton } from '../IconButton/IconButton';
+import { Menu } from '../Menu/Menu';
 import { SearchField, type SearchFieldProps } from '../SearchField/SearchField';
 import { useWords } from '../../internal/words';
 import { words as ownWords } from './words';
@@ -14,6 +15,7 @@ import '../TextField/TextField.css';
 import '../IconButton/IconButton.css';
 import '../Popover/Popover.css';
 import '../Picker/Picker.css';
+import '../Menu/Menu.css';
 import '../SearchField/SearchField.css';
 import './TopNav.css';
 
@@ -72,9 +74,9 @@ export interface TopNavProps {
  * `href` is a button running its `onClick`, never a link to #); Tab moves through them, then the `actions`, then, when there
  * is an account or Create, "Search" (running `onSearch`, or `search.onOpen`; while searching, the search landmark and "Close
  * search" take the links' place and Search is gone), then Create and the account button ("Your account, Aiko Mori", running
- * `account.onClick`).
+ * `account.onClick`). Links that don't fit fold into "More", a button that opens them as a menu; the current page never folds.
  *
- * @version 1.4
+ * @version 1.5
  * @see README.md for when to use it, its states and its accessibility in full.
  */
 export function TopNav(props: TopNavProps) {
@@ -89,7 +91,64 @@ export function TopNav(props: TopNavProps) {
     if (was.current && !finding && gone && btn) btn.focus();
     was.current = finding;
   }, [finding]);
-  useGlide(links, '[aria-current="page"]', false, [props.links, finding, props.className]);
+  /* The links that fit stay out; the rest fold into More. First the wordmark goes (the mark alone names the product), and only
+     then a link folds. The current page never folds: it takes the place of the last link that stays out */
+  const all = props.links || [];
+  const head = useRef<HTMLElement>(null), measure = useRef<HTMLDivElement>(null), nameRef = useRef<HTMLSpanElement>(null), nameW = useRef(0);
+  const [fit, setFit] = useState({ n: all.length, compact: false });
+  const [more, setMore] = useState(false);
+  let cur = -1;
+  all.forEach((l, i) => { if (l.current) cur = i; });
+  const labels = all.map((l) => l.label).join('\u0001');
+  const chosen = (k: number) => {
+    const out: number[] = [];
+    for (let i = 0; i < Math.min(k, all.length); i++) out.push(i);
+    if (k > 0 && k < all.length && cur >= k) { out.pop(); out.push(cur); }
+    return out;
+  };
+  useLayoutEffect(() => {
+    const hd = head.current, ms = measure.current;
+    if (!hd || !ms || typeof ResizeObserver === 'undefined') return undefined;
+    const run = () => {
+      if (nameRef.current && !nameRef.current.classList.contains('sk-sr')) nameW.current = nameRef.current.offsetWidth;
+      const cs = getComputedStyle(hd), gap = parseFloat(cs.columnGap) || 0;
+      const room = hd.clientWidth - (parseFloat(cs.paddingLeft) || 0) - (parseFloat(cs.paddingRight) || 0);
+      const brandEl = hd.querySelector<HTMLElement>('.sk-nav__brand'), actsEl = hd.querySelector<HTMLElement>('.sk-nav__actions');
+      const bw = brandEl ? brandEl.offsetWidth : 0, aw = actsEl ? actsEl.offsetWidth : 0;
+      const bGap = brandEl ? parseFloat(getComputedStyle(brandEl).columnGap) || 0 : 0;
+      const full = nameRef.current && nameRef.current.classList.contains('sk-sr') ? bw + nameW.current + bGap : bw;
+      const mark = nameW.current ? full - nameW.current - bGap : full;
+      const kids = ms.children, w: number[] = [];
+      for (let i = 0; i < all.length; i++) w.push(kids[i] ? (kids[i] as HTMLElement).offsetWidth : 0);
+      const mw = kids[all.length] ? (kids[all.length] as HTMLElement).offsetWidth : 0, ml = parseFloat(getComputedStyle(ms).marginLeft) || 0;
+      const count = (b: number) => {
+        const avail = room - b - aw - 2 * gap - ml;
+        let sum = 0;
+        for (let i = 0; i < all.length; i++) sum += w[i];
+        if (sum <= avail) return all.length;
+        for (let k = all.length - 1; k >= 0; k--) {
+          let used = mw;
+          chosen(k).forEach((j) => { used += w[j]; });
+          if (used <= avail) return k;
+        }
+        return 0;
+      };
+      const withName = count(full);
+      let next = { n: withName, compact: false };
+      if (withName < all.length) { const bare = count(mark); if (bare > withName) next = { n: bare, compact: true }; }
+      setFit((was) => (was.n === next.n && was.compact === next.compact ? was : next));
+    };
+    run();
+    const ro = new ResizeObserver(run);
+    ro.observe(hd);
+    const actsNow = hd.querySelector('.sk-nav__actions');
+    if (actsNow) ro.observe(actsNow);
+    if (document.fonts && document.fonts.ready) void document.fonts.ready.then(run);
+    return () => ro.disconnect();
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- remeasured when the links' words, the current page or searching change
+  }, [labels, cur, finding]);
+  const shown = fit.n >= all.length ? all.map((_, i) => i) : chosen(fit.n);
+  const folded = all.filter((_, i) => shown.indexOf(i) < 0);
   /* Pinned, the bar stays at the top of the window. Over art it is clear, on the art's dark, until the page moves; then it takes
      the page's surface and theme. `scrolled` sets it from outside (a board, or an app that scrolls a box) */
   const pin = !!props.pinned, over = pin && !!props.overArt;
@@ -105,14 +164,23 @@ export function TopNav(props: TopNavProps) {
   const band = pin ? { paddingLeft: props.gutter, paddingRight: props.gutter } : undefined;
   return (
     <header
-      className={cx('sk-nav', finding && 'is-searching', pin && 'sk-nav--pinned', pin && (solid ? 'is-solid' : 'is-clear'), props.className)}
+      ref={head}
+      className={cx('sk-nav', finding && 'is-searching', fit.compact && 'is-compact', pin && 'sk-nav--pinned', pin && (solid ? 'is-solid' : 'is-clear'), props.className)}
       data-theme={over && !solid ? 'dark' : undefined}
       style={band}
     >
       {/* A brand with no address is only the mark, never a link to # */}
-      {brand.href
-        ? <a className="sk-nav__brand" href={brand.href}>{brand.logo && <img src={brand.logo} alt="" />}{brand.name || 'AniCanon'}</a>
-        : <span className="sk-nav__brand">{brand.logo && <img src={brand.logo} alt="" />}{brand.name || 'AniCanon'}</span>}
+      {(() => {
+        const name = <span ref={nameRef} className={cx('sk-nav__name', fit.compact && brand.logo && 'sk-sr')}>{brand.name || 'AniCanon'}</span>;
+        return brand.href
+          ? <a className="sk-nav__brand" href={brand.href}>{brand.logo && <img src={brand.logo} alt="" />}{name}</a>
+          : <span className="sk-nav__brand">{brand.logo && <img src={brand.logo} alt="" />}{name}</span>;
+      })()}
+      {/* Every link and More, laid out unseen, so the bar knows how many fit */}
+      <div ref={measure} className="sk-nav__links sk-nav__measure" aria-hidden="true">
+        {all.map((l) => <a key={l.label} aria-current={l.current ? 'page' : undefined}>{l.label}</a>)}
+        <button type="button" tabIndex={-1} className="sk-nav__more">{tx('navMore')}<Icon name="chevron-down" size="var(--topnav-more-icon-size)" /></button>
+      </div>
       {finding && (() => {
         const { open: _open, onOpen: _onOpen, ...field } = sf!;
         return (
@@ -123,8 +191,19 @@ export function TopNav(props: TopNavProps) {
         );
       })()}
       <nav ref={links} className="sk-nav__links" aria-label={props.label || tx('mainNav')} hidden={finding || undefined}>
-        <Glide />
-        {(props.links || []).map((l) => <GoLink key={l.label} href={l.href} onClick={l.onClick} aria-current={l.current ? 'page' : undefined}>{l.label}</GoLink>)}
+        {shown.map((i) => {
+          const l = all[i];
+          return <GoLink key={l.label} href={l.href} onClick={l.onClick} aria-current={l.current ? 'page' : undefined}>{l.label}</GoLink>;
+        })}
+        {folded.length > 0 && (
+          <button type="button" className="sk-nav__more" aria-haspopup="menu" aria-expanded={more ? 'true' : 'false'} onClick={() => setMore(!more)}>
+            {tx('navMore')}
+            <Icon name="chevron-down" size="var(--topnav-more-icon-size)" />
+          </button>
+        )}
+        {folded.length > 0 && more && (
+          <Menu label={tx('navMore')} align="end" onClose={() => setMore(false)} items={folded.map((l) => ({ label: l.label, href: l.href, onClick: l.onClick }))} />
+        )}
       </nav>
       <div ref={acts} className="sk-nav__actions">
         {actions}

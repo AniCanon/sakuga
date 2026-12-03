@@ -143,4 +143,29 @@ describe('TopNav', () => {
     rerender(<TopNav links={links} overArt />);
     expect(container.querySelector('header')!.className).toBe('sk-nav');
   });
+
+  it('folds the links that don\'t fit into More, keeping the current page out, and More opens the rest as a menu', () => {
+    /* jsdom lays nothing out: a bar 600 wide, a 150 brand, 200 of actions, each link and More 120 */
+    const width = (el: Element) => el.classList.contains('sk-nav') ? 600 : el.classList.contains('sk-nav__brand') ? 150 : el.classList.contains('sk-nav__actions') ? 200 : el.closest('.sk-nav__measure') ? 120 : 0;
+    vi.spyOn(HTMLElement.prototype, 'offsetWidth', 'get').mockImplementation(function (this: HTMLElement) { return width(this); });
+    vi.spyOn(HTMLElement.prototype, 'clientWidth', 'get').mockImplementation(function (this: HTMLElement) { return width(this); });
+    class Observer { constructor(private run: () => void) {} observe() { this.run(); } disconnect() {} }
+    vi.stubGlobal('ResizeObserver', Observer);
+    const links = ['Home', 'Series', 'Shorts', 'Manga', 'Creators'].map((label) => ({ label, href: '/' + label.toLowerCase(), current: label === 'Manga' }));
+    render(<TopNav links={links} />);
+    const nav = screen.getByRole('navigation', { name: 'Main' });
+    expect(Array.from(nav.querySelectorAll('a')).map((a) => a.textContent)).toEqual(['Manga']);
+    const more = screen.getByRole('button', { name: 'More' });
+    expect(more.getAttribute('aria-expanded')).toBe('false');
+    fireEvent.click(more);
+    expect(more.getAttribute('aria-expanded')).toBe('true');
+    expect(screen.getAllByRole('menuitem').map((m) => m.textContent)).toEqual(['Home', 'Series', 'Shorts', 'Creators']);
+    vi.unstubAllGlobals();
+  });
+
+  it('keeps every link out when they fit, with no More', () => {
+    render(<TopNav links={[{ label: 'Home', href: '/', current: true }, { label: 'Series', href: '/series' }]} />);
+    expect(screen.queryByRole('button', { name: 'More' })).toBeNull();
+    expect(screen.getByRole('link', { name: 'Series' })).toBeTruthy();
+  });
 });

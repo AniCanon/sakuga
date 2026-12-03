@@ -20,6 +20,7 @@ Use it for a raised surface anchored to what opened it: a menu, a hover card on 
 - `onClose`: with it the popover takes focus while open, Escape or a press outside runs it, and focus goes back to what opened it. Without it the popover never moves focus (a hover card).
 - `onKeyDown` gets the keys pressed inside it, before its own Escape.
 - `id` goes on the surface, so the control that opens it can name it in `aria-controls`.
+- On a phone a floating Popover (a menu, a Picker) holds the page behind it still while it is open, as a Dialog does; on a desk the page stays live. One inside the page (`anchored={false}`) never holds it.
 
 ## Props
 
@@ -54,4 +55,4 @@ export function PopoverExample() {
 A dialog named by `label` (`role` changes the role). With `onClose` it takes focus while open (its first control, else itself), and a press on its words keeps focus inside; Escape, a press outside or Tab out of it runs `onClose`, and after Escape focus goes back to what opened it; without `onClose` it never moves focus.
 
 Used on: Web
-Version: 1.0
+Version: 1.1

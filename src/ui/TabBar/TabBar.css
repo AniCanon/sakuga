@@ -20,3 +20,8 @@
 .sk-tabbar.is-web .sk-tab{flex:1 1 0;min-width:var(--tabbar-web-item-min-width)}
 button.sk-tab{border:0;background:none;font-family:inherit;cursor:pointer}
 :root,[data-theme]{--tabbar-shadow-glass:var(--shadow-glass);--tabbar-bg-surface:var(--bg-surface);--tabbar-border-divider:var(--border-divider)}
+/* The bar stays put while a page moves (transition): named, it is drawn over the page's stills, still and solid, and only its live
+   new state shows. Named only for those moves: a takeover rises over the whole window, bar included */
+html[data-sk-move=page] .sk-tabbar.is-web,html[data-sk-move=forward] .sk-tabbar.is-web,html[data-sk-move=back] .sk-tabbar.is-web{view-transition-name:sk-tabbar}
+html[data-sk-move]::view-transition-group(sk-tabbar),html[data-sk-move]::view-transition-old(sk-tabbar),html[data-sk-move]::view-transition-new(sk-tabbar){animation:none}
+html[data-sk-move]::view-transition-old(sk-tabbar){display:none}

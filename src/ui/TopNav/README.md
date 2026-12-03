@@ -14,14 +14,16 @@ Use it for the desktop header: the AniCanon mark, up to five main sections (Home
 ## How it works
 
 - Five links at most: Home, Series, Shorts, Manga, Creators. Mark the current one with `current`; it gets `aria-current="page"`.
-- Each link is SideNav's item laid flat: `bg-fill-subtle` under the pointer, a press that sinks, and the focus ring from the keyboard. The current link's state dot sits after its word, as in SideNav. Every link keeps the same slot for it, so the words are evenly spaced whichever is current and marking one moves nothing; when the current link changes, the dot travels to it (still under reduced motion).
+- Each link is SideNav's item laid flat: `bg-fill-subtle` under the pointer, a press that sinks, and the focus ring from the keyboard. The current link reads in ink and bold; the others are a step quieter (`topnav-link-fg`).
 - On the viewer's pages it is `pinned`: it stays at the top of the window as the page scrolls, a full-width band on `bg-canvas` with a hairline under it, the page's side gutter inside (`gutter`). Where the page opens on art (Home, a series page), `overArt` keeps it clear on the art's dark over the hero's top scrim until the page moves at all; then it takes the band and the page's theme, the band and the words changing on `topnav-pin-duration` (`duration-move`, 240 ms) with `ease-move`, and clearing again at the top. Under reduced motion the change takes `motion-instant`. Pages that open on content (Series, Search, Creators) are pinned and solid from the start. `scrolled` sets the clear or solid state from outside (a board, or a page that scrolls a box of its own). Unpinned, it sits on the page or over the hero's top scrim.
 - Phones never show TopNav; they use TabBar.
 - `actions` (a prop, or children with `slot="actions"`) sit before search and the account: the notifications bell, an `IconButton` with `attention` while something is unread.
 - `onSearch` runs when Search is pressed and `account.onClick` when the account is; `search={false}` drops Search.
 - A section link sets its own line height (`topnav-links-a-line-height`), so a real link draws the same inside a page with its own line height.
 - `search` as an object searches in the bar: SearchField's props plus `open`, `onOpen` and `onClose`. Search calls `onOpen`; while `open`, the field takes the links' place, with Close search after it. Escape on an empty field calls `onClose`, and focus goes back to Search.
-- The current link reads in ink with the state dot after it; nothing marks it with a line under it or a fill. In forced colours it is underlined, as the system draws a current link.
+- The current link reads in ink and bold, the others a step quieter; nothing marks it with a dot, a line under it or a fill. The dot is never the current item: it only ever means something new or waiting for you, and a current item carrying one read as "you have notifications". In forced colours it is underlined, as the system draws a current link.
+- It fits at every width. The links that don't fit fold, from the end, into More (`navMore`), a Menu under it; the current page always stays out, in the place of the last link that does. When links fold, the brand shows its mark alone if that keeps more of them out (its name is still read). The bar never scrolls the page sideways, whatever the words' length or the actions beside them.
+- `pinned`: while the page moves to another one, the bar stays solid where it is and the pages move under it.
 
 ## Props
 
@@ -81,4 +83,4 @@ export function SiteHeader({ mark, face }: { mark: string; face: string }) {
 A header whose brand link reads the name (the logo is hidden; without `brand.href` the brand is the name alone, not a link), then a navigation named by `label` (default "Main") whose links mark the current page (a link without `href` is a button running its `onClick`, never a link to #); Tab moves through them, then the `actions`, then, when there is an account or Create, "Search" (running `onSearch`, or `search.onOpen`; while searching, the search landmark and "Close search" take the links' place and Search is gone), then Create and the account button ("Your account, Aiko Mori", running `account.onClick`).
 
 Used on: Web
-Version: 1.4
+Version: 1.5

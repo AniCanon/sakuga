@@ -96,7 +96,7 @@ export function PreviewWrap({
     stopWaiting();
     if (now.current === 'open' || now.current === 'still') return;
     window.addEventListener('scroll', waitingScroll.current, true);
-    timer.current = window.setTimeout(open, tokenMs('--media-card-preview-delay', 560));
+    timer.current = window.setTimeout(open, tokenMs('--media-card-preview-delay', 360));
   }
   function shut(back: boolean) {
     stopWaiting();

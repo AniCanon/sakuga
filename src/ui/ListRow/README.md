@@ -14,12 +14,14 @@ Use it for one thing on one row of a `List`: a title and a quiet line, with what
 
 ## How it works
 
-- `selected` marks the current row the way every list and nav does: its title in ink weight with the small `state-dot` beside it, no fill and no edge; `href` makes it a link; `loose` gives it more room (settings lists).
+- `selected` marks the current row the way every list and nav does: its title in ink and bold while the other rows' titles go a step quieter, no dot, no fill and no edge; `href` makes it a link; `loose` gives it more room (settings lists).
 - A row you can press (`href`, or only `onClick`) shows the pointer and sinks on press. Under the pointer the whole row fills with `bg-fill-subtle`: the fill reaches `list-row-hover-bleed` (12) past the words on each side, so they stay on the page column, with `list-row-hover-radius` (8) corners. While it shows, the row drops its hairline, and so does the row above it where the rows stand in one column. In a `surface` list the fill meets the surface's edges. Its icon and chevron come to ink and its picture leans in. The fill is the only hover look; focus keeps the shared ring. `onClick` is for client-side navigation.
 - With sound on, a press on a linked row plays the press sound (README · Sound).
 - One row, one thing. A row never holds two actions of the same weight.
 - `List` wraps rows and names the list (`label`).
-- `attention` reads the quiet line in the text colour after the same `state-dot`: a take that waits for you, as `MediaCard` marks a production.
+- `attention` reads the quiet line in the text colour after the `state-dot`, the one mark for something new or waiting: a take that waits for you, as `MediaCard` marks a production.
+- Every row is at least as tall as a row with a quiet line: `list-row-min-height` (52), `list-row-loose-min-height` (64) with `loose`. A one-line row in a list of two-line rows stands the same height, its title, icon and end centred. A row with a taller picture or more lines grows past it.
+- `subLines` clamps the quiet line to that many lines with an ellipsis: an episode's synopsis in More info takes 2. Where the row opens, the whole text is there.
 - `lightMap` gives the `image` light on art, as on `Thumb`: its own highlights glow under the pointer, and at the centre when a pressable row has keyboard focus. Never on `muted`.
 - `slot="lead"` replaces the icon or image (a play button); `slot="main"` replaces the title and quiet line (a sound's waveform and its length).
 - `checked` and `onCheck` give the row a `Checkbox` for bulk selection, named "Select" and the row's title; a checked row's title takes the ink weight. On a linked row the box sits beside the link, so the box chooses and the row still opens. It is not `selected`: that marks the current row.
@@ -43,6 +45,7 @@ Use it for one thing on one row of a `List`: a title and a quiet line, with what
 | `dragData.label` | `string` |  |  |
 | `insertInner` | `boolean` |  | Internal: the row InsertRow draws inside itself. |
 | `sub` | `ReactNode` |  | The quiet line under it. |
+| `subLines` | `number` |  | Clamps the quiet line to this many lines, ending in an ellipsis: an episode's synopsis in More info takes 2. |
 | `icon` | `IconName` |  | An icon before the words. |
 | `image` | `string` |  | A picture before the words, as a Thumb. |
 | `imageStyle` | `string` |  | CSS for the picture in its frame. |
@@ -83,4 +86,4 @@ export function ListRowExample() {
 With `onInsert`, Enter or a double-click inserts (the item is described "Enter or a double-click inserts it at the playhead; drag it onto the timeline to place it") and Insert is its own button named "Insert" and the name, followed by the row's `action` when it has one. Inside List (a list named by its `label`) each row is a list item read as its title, quiet line, `meta` and what sits at the end, marked "current" when `selected` and "waiting for you" with `attention`; with `checked` or `onCheck` its box comes first, a checkbox named "Select" and the title (`label` names it when the title is markup); pictures, icons and the chevron are hidden. With `href` the row is a link, with only `onClick` a link-role row, and either way Tab reaches it and Enter follows it. An action beside the link is the next Tab stop, with its own ring; `linkLabel`, when set, is the link's name.
 
 Used on: Web, iOS, Android
-Version: 1.6
+Version: 1.7
