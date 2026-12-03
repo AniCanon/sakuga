@@ -17,11 +17,5 @@ export const words = Object.freeze({
   "showReaderControls": "Show reader controls",
   "hideReaderControls": "Hide reader controls",
   "playPanel": "Play this panel",
-  "pausePanel": "Pause this panel",
-  "pageNumber": "Page {n}",
-  "pageOf": "Page {n} of {total}",
-  "previousPage": "Previous page",
-  "nextPage": "Next page",
-  "pages": "Pages",
-  "fullScreen": "Full screen"
+  "pausePanel": "Pause this panel"
 } satisfies SakugaMessages);
