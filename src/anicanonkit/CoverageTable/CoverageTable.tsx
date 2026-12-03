@@ -3,6 +3,7 @@ import { useWords, type WordKey } from '../../internal/words';
 import { words as ownWords } from './words';
 import '../../base.css';
 import './CoverageTable.css';
+import { pictureNet } from '../../internal/picture';
 
 type CoverState = 'own' | 'gap' | 'idle';
 
@@ -58,7 +59,7 @@ export function CoverageTable({ occasions, rows, legend, summary, rowLabel, labe
         <tbody>
           {(rows || []).map((r) => (
             <tr key={r.name}>
-              <th scope="row" className="sk-cover__who"><span>{r.image && <img src={r.image} alt="" />}{r.name}</span></th>
+              <th scope="row" className="sk-cover__who"><span>{r.image && <img {...pictureNet} src={r.image} alt="" />}{r.name}</span></th>
               {(r.cells || []).map((c, i) => {
                 const st = c.state || 'idle';
                 return (

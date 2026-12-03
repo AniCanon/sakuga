@@ -8,6 +8,7 @@ import { useWords } from '../../internal/words';
 import { words as ownWords } from './words';
 import '../../base.css';
 import './ActivityPanel.css';
+import { pictureNet } from '../../internal/picture';
 
 export interface ActivityJob {
   /** The job's name: what is being made ("Tattoo", "Kiko's winter look"). */
@@ -49,7 +50,7 @@ export interface ActivityPanelProps {
 
 function row(j: ActivityJob, i: number, held: string) {
   const frame = j.shape === 'frame' && 'sk-job__av--frame';
-  const who = j.image ? <img className={cx('sk-job__av', frame)} src={j.image} alt="" />
+  const who = j.image ? <img {...pictureNet} className={cx('sk-job__av', frame)} src={j.image} alt="" />
     : j.figure ? <span className={cx('sk-job__av', 'sk-job__av--figure', frame)} aria-hidden="true"><Icon name={j.figure} size="var(--activity-job-figure-size)" /></span>
     : <span className={cx('sk-job__av', frame)} aria-hidden="true">{j.initial || '?'}</span>;
   const words = <span className="sk-job__text"><b>{j.title}</b><span>{j.text}</span>{j.progress !== undefined && <Progress className="sk-job__bar" value={j.progress} label={j.title} />}</span>;

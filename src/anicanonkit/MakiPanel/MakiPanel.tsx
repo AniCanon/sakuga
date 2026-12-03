@@ -6,6 +6,7 @@ import { MakiComposer, type MakiFile } from '../MakiComposer/MakiComposer';
 import { MakiSuggestions } from '../MakiSuggestions/MakiSuggestions';
 import type { PromptMentions } from '../PromptComposer/MentionField';
 import { useWords } from '../../internal/words';
+import { MakiFace } from '../../internal/picture';
 import { words as ownWords } from './words';
 import '../../base.css';
 import '../MakiComposer/MakiComposer.css';
@@ -98,7 +99,7 @@ export function MakiPanel(props: MakiPanelProps) {
   const sl = slots(props.children);
   const waiting = props.waiting !== undefined ? props.waiting : props.review;
   const head = [
-    <img key="i" className="sk-mk-head__face" src={props.avatar} alt="" />,
+    <MakiFace key="i" className="sk-mk-head__face" src={props.avatar} />,
     <b key="b" className="sk-mk-head__name">Maki</b>,
     <span key="s" className="sk-mk-head__space" />,
     waiting ? <Button key="w" variant="ghost" size="sm" icon="warning" className="sk-mk-head__waiting" onClick={props.onWaiting}>{tx('makiWaiting', { count: waiting })}</Button> : null,
@@ -106,7 +107,7 @@ export function MakiPanel(props: MakiPanelProps) {
   ];
   const hello = !sl.body && (
     <div className="sk-mk-hello">
-      <img src={props.avatar} alt="" />
+      <MakiFace className="sk-mk-hello__face" src={props.avatar} />
       <p>{props.greeting}</p>
       {props.suggestions && <MakiSuggestions items={props.suggestions} onPick={props.onSuggestion} label={tx('suggestions')} />}
     </div>

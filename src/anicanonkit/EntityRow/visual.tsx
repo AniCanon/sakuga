@@ -1,6 +1,7 @@
 import type { ReactNode } from 'react';
 import { Icon, type IconName } from '@anicanon/sakuga/ui';
 import { EventGlyph, type EventType } from '../EventGlyph/EventGlyph';
+import { Pic } from '../../internal/picture';
 import '../../base.css';
 import './EntityRow.css';
 
@@ -69,15 +70,15 @@ export function EntityVisual({ visual }: { visual?: Visual }) {
   if (!v) return null;
   if (v.kind === 'avatar') {
     const size = v.size || 32;
-    return v.image ? <img className="sk-ev sk-ev--avatar" src={v.image} alt="" style={{ width: size, height: size }} />
-      : <span className="sk-ev sk-ev--avatar sk-ev--initial" aria-hidden="true" style={{ width: size, height: size }}>{v.initial || '?'}</span>;
+    return <Pic src={v.image} className="sk-ev sk-ev--avatar" style={{ width: size, height: size }}
+      fallback={<span className="sk-ev sk-ev--avatar sk-ev--initial" aria-hidden="true" style={{ width: size, height: size }}>{v.initial || '?'}</span>} />;
   }
-  if (v.kind === 'pair') return <span className="sk-ev sk-ev--pair">{(v.images || []).map((src, i) => <img key={i} src={src} alt="" />)}</span>;
-  if (v.kind === 'place') return v.image ? <img className="sk-ev sk-ev--place" src={v.image} alt="" style={{ width: v.width || 44, height: v.height || 28 }} />
-    : <span className="sk-ev sk-ev--place sk-ev--empty" style={{ width: v.width || 44, height: v.height || 28 }}><Icon name="backdrops" size="var(--entity-visual-place-icon-size)" /></span>;
+  if (v.kind === 'pair') return <span className="sk-ev sk-ev--pair">{(v.images || []).map((src, i) => <Pic key={i} src={src} fallback={<span className="sk-ev__well" aria-hidden="true" />} />)}</span>;
+  if (v.kind === 'place') return <Pic src={v.image} className="sk-ev sk-ev--place" style={{ width: v.width || 44, height: v.height || 28 }}
+    fallback={<span className="sk-ev sk-ev--place sk-ev--empty" style={{ width: v.width || 44, height: v.height || 28 }}><Icon name="backdrops" size="var(--entity-visual-place-icon-size)" /></span>} />;
   if (v.kind === 'event') return <span className="sk-ev sk-ev--slot"><EventGlyph type={v.type} size={16} /></span>;
-  if (v.kind === 'object') return v.image ? <img className="sk-ev sk-ev--object" src={v.image} alt="" />
-    : <span className="sk-ev sk-ev--slot sk-ev--icon"><Icon name="thing" size="var(--entity-visual-slot-icon-size)" /></span>;
+  if (v.kind === 'object') return <Pic src={v.image} className="sk-ev sk-ev--object"
+    fallback={<span className="sk-ev sk-ev--slot sk-ev--icon"><Icon name="thing" size="var(--entity-visual-slot-icon-size)" /></span>} />;
   if (v.kind === 'question') {
     const pips: ReactNode[] = [];
     for (let k = 0; k < 3; k++) {
@@ -87,6 +88,6 @@ export function EntityVisual({ visual }: { visual?: Visual }) {
     return <span className="sk-ev sk-ev--slot sk-ev--question" aria-hidden="true">{pips}</span>;
   }
   if (v.kind === 'icon') return <span className="sk-ev sk-ev--slot sk-ev--icon"><Icon name={v.icon} size="var(--entity-visual-slot-icon-size)" /></span>;
-  if (v.kind === 'maki') return <img className="sk-ev sk-ev--slot sk-ev--maki" src={v.image} alt="" />;
+  if (v.kind === 'maki') return <Pic src={v.image} className="sk-ev sk-ev--slot sk-ev--maki" fallback={<span className="sk-ev sk-ev--slot sk-ev--initial" aria-hidden="true">M</span>} />;
   return null;
 }

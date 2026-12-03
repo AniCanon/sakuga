@@ -2,6 +2,7 @@ import type { MouseEventHandler } from 'react';
 import { Button } from '@anicanon/sakuga/ui';
 import { cx } from '../../internal/cx';
 import { useWords } from '../../internal/words';
+import { MakiFace } from '../../internal/picture';
 import { words as ownWords } from './words';
 import '../../base.css';
 import '../../ui/Button/Button.css';
@@ -50,7 +51,7 @@ export function AskMaki({ avatar, label: given, variant, size, shape, count, ope
     <Button variant={variant || 'secondary'} size={size || 'sm'} shape={shape} href={href} onClick={onClick}
       className={cx('sk-ask-maki', open && 'is-open')} aria-expanded={open === undefined ? undefined : !!open}
       aria-label={count ? tx('toLookAt', { label, count }) : undefined}>
-      <img src={avatar} alt="" />{label}{count ? <em>{count}</em> : null}
+      <MakiFace className="sk-ask-maki__face" src={avatar} />{label}{count ? <em>{count}</em> : null}
     </Button>
   );
 }

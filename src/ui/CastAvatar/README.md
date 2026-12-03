@@ -17,10 +17,10 @@ Use it for a person with their name and a one-line role: a character's round por
 - `size="lg"` (104px) on the desktop series page, `md` (72px) on phone and in the player.
 - The role is a few words a viewer understands ("Leads the E.R.A.", "Power of wind"), never internal production data.
 - The portrait is decorative; the name is the label.
-- Without an `image` it shows the `initial` in the same circle, until a portrait is approved.
+- Without an `image` it shows the `initial` in the same circle, until a portrait is approved; a picture that fails to load (a dead address, a deleted file) does the same, never a broken picture or an empty circle.
 - `selected` (true or false) makes it a choice: a ring and a check say it is chosen (who wears a look).
 - `muted` dims the face: the character is no longer in the story at that moment (dead, gone).
-- Under a small face (`sm`, `xs`) in a column, the name reads at 12 px and the name and role are cut to the cell, so a panel grid of four stays tidy, and resting on a cut one shows both whole in a tip; larger faces wrap their names.
+- Under a small face (`sm`, `xs`) in a column, the name reads at 12 px and the name and role are cut to the cell, so a panel grid of four stays tidy, and resting on a cut one shows both whole in a tip; larger faces (`md`, `lg`) wrap the name and the role to two lines each, words broken anywhere, and cut the rest, so a long name or a long line never pushes a row of faces out of line.
 - `layout="row"` puts a small portrait beside the name and role (the people in a character's life). `size` is `lg`, `md`, `sm` (44), `xs` (36) or a number of pixels.
 - `imageStyle` (from `Sakuga.cropStyle`) shows a face not cut yet through the square it will be cut to: the avatar previews beside a `Cropper`.
 
@@ -61,4 +61,4 @@ export function CastAvatarExample() {
 With `selected` set it is a toggle button, "pressed" when selected; with `href` a link; with only `onClick` a button; otherwise plain text, and Tab reaches each of the three controls, Enter or Space pressing the buttons. Its name and role are read, `muted` adds "not in the story at this point", and the portrait, initial and check are hidden; without `name` it is named by `label`.
 
 Used on: Web, iOS, Android
-Version: 1.2
+Version: 1.3

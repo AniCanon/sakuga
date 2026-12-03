@@ -18,7 +18,7 @@
 .sk-prodnav__scenes{gap:var(--prodnav-scenes-gap);flex:0 1 auto;min-height:0;overflow-y:auto;scrollbar-width:none}
 .sk-prodnav__scene{position:relative;display:flex;align-items:center;gap:var(--prodnav-scene-gap);padding:var(--prodnav-scene-padding-y) var(--prodnav-scene-padding-x);border-radius:var(--prodnav-scene-radius)}
 .sk-prodnav__scene img,.sk-prodnav__noimg{flex:none;width:var(--prodnav-scene-img-width);height:var(--prodnav-scene-img-height);border-radius:var(--prodnav-scene-img-radius);object-fit:cover;background:var(--prodnav-media)}
-.sk-prodnav__noimg{background:transparent;box-shadow:inset 0 0 0 var(--prodnav-noimg-inset-ring-width) var(--prodnav-placeholder)}
+.sk-prodnav__noimg{background:var(--pic-empty-bg)}
 .sk-prodnav__scene span{display:flex;flex-direction:column;min-width:0}
 .sk-prodnav__scene b{color:var(--prodnav-item);font:var(--prodnav-scene-b-font);display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;overflow-wrap:anywhere}
 .sk-prodnav__scene[aria-current="true"] b{color:var(--prodnav-fg);font-weight:var(--prodnav-scene-b-current-font-weight)}

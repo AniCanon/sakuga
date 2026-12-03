@@ -3,6 +3,7 @@ import { CutFace } from '../../ui/CutFace/CutFace';
 import { cx } from '../../internal/cx';
 import { CharacterStats, type CharacterStat } from '../CharacterStats/CharacterStats';
 import { useWords } from '../../internal/words';
+import { useImage } from '../../internal/picture';
 import { words as ownWords } from './words';
 import '../../base.css';
 import './CharacterCard.css';
@@ -55,8 +56,9 @@ export interface CharacterCardProps {
 export function CharacterCard({ name, role, stage, stats, traits, voice, note, className }: CharacterCardProps) {
   const tx = useWords(ownWords);
   const st = stage || ({} as Partial<NonNullable<CharacterCardProps['stage']>>);
-  const pic = st.kind === 'portrait' ? <img className="sk-ccard__portrait" src={st.image} alt={st.alt || name} />
-    : st.kind === 'avatar' ? <CutFace src={st.image || ''} imageStyle={st.imageStyle} className="sk-ccard__avatar" alt={st.alt} />
+  const face = useImage(st.image);
+  const pic = st.kind === 'portrait' && face.src ? <img className="sk-ccard__portrait" src={face.src} alt={st.alt || name} onError={face.fail} />
+    : st.kind === 'avatar' && face.src ? <CutFace src={face.src} imageStyle={st.imageStyle} className="sk-ccard__avatar" alt={st.alt} onError={face.fail} />
     : <span className="sk-ccard__silhouette" aria-hidden="true"><Icon name={st.icon || 'characters'} size="var(--character-card-silhouette-icon-size)" /></span>;
   return (
     <aside className={cx('sk-ccard', st.kind === 'portrait' && 'sk-ccard--portrait', st.creature && 'sk-ccard--creature', className)} aria-label={name || tx('character')}>

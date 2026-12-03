@@ -8,6 +8,7 @@ import { KIND_CYCLE, NEXT_KIND, caretOf, nextId, parseScreenplay, placeCaret, se
 import '../../base.css';
 import '../ScreenplayLine/ScreenplayLine.css';
 import './ScreenplayEditor.css';
+import { pictureNet } from '../../internal/picture';
 
 export type { BlockKind, ScreenplayMention } from './screenplay';
 
@@ -241,7 +242,7 @@ export function ScreenplayEditor(props: ScreenplayEditorProps) {
           {list.items.map((it, k) => (
             <div key={it.id || it.name} id={listId + '-' + k} role="option" aria-selected={k === list.active ? 'true' : 'false'} className={cx('sk-sped__opt', k === list.active && 'is-active')}
               onMouseDown={(e) => { e.preventDefault(); choose(it); }}>
-              {it.image ? <img src={it.image} alt="" /> : <Icon name={list.trigger === '@' ? 'characters' : 'backdrops'} size={16} />}
+              {it.image ? <img {...pictureNet} src={it.image} alt="" /> : <Icon name={list.trigger === '@' ? 'characters' : 'backdrops'} size={16} />}
               <span>{list.trigger + it.name}</span>
             </div>
           ))}

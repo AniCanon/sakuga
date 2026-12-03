@@ -1,0 +1,16 @@
+:root{--comment-face-size:36px;--comment-gap:var(--gap-md);--comment-body-gap:var(--gap-2xs);--comment-head-gap:var(--gap-sm);--comment-foot-gap:var(--gap-2xs);--comment-name-font:var(--text-label);--comment-meta-font:var(--text-caption);--comment-text-font:var(--text-body);--comment-field-gap:var(--gap-sm);--comment-pending-opacity:0.6;--comment-name:var(--text-primary);--comment-meta:var(--text-muted);--comment-text:var(--text-primary);--comment-more:var(--text-primary);--comment-off:var(--text-secondary)}
+/* Tokens that read a theme role, re-read in a section with its own theme */
+[data-theme]{--comment-name:var(--text-primary);--comment-meta:var(--text-muted);--comment-text:var(--text-primary);--comment-more:var(--text-primary);--comment-off:var(--text-secondary)}
+.sk-comment{display:grid;grid-template-columns:var(--comment-face-size) minmax(0,1fr);gap:var(--comment-gap);align-items:start;min-width:0}
+.sk-comment.is-pending{opacity:var(--comment-pending-opacity)}
+.sk-comment__body{display:flex;flex-direction:column;gap:var(--comment-body-gap);min-width:0}
+.sk-comment__pinned{font:var(--comment-meta-font);color:var(--comment-meta)}
+.sk-comment__head{display:flex;align-items:center;gap:var(--comment-head-gap);min-width:0;min-height:var(--size-control-sm)}
+.sk-comment__name{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font:var(--comment-name-font);color:var(--comment-name)}
+.sk-comment__time{flex:none;font:var(--comment-meta-font);color:var(--comment-meta)}
+.sk-comment__menu{position:relative;margin-left:auto;flex:none}
+.sk-comment__text{margin:0;font:var(--comment-text-font);color:var(--comment-text);overflow-wrap:anywhere;white-space:pre-line}
+.sk-comment__text.is-clamped{display:-webkit-box;-webkit-box-orient:vertical;overflow:hidden}
+.sk-comment__more{align-self:flex-start;padding:0;border:0;background:none;font:var(--comment-meta-font);font-weight:var(--weight-strong);color:var(--comment-more);cursor:pointer}
+.sk-comment__foot{display:flex;align-items:center;gap:var(--comment-foot-gap);margin-left:calc(var(--size-control-sm) / -4)}
+.sk-comment__count,.sk-comment__state{font:var(--comment-meta-font);color:var(--comment-meta)}

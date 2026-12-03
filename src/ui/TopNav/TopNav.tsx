@@ -9,6 +9,7 @@ import { IconButton } from '../IconButton/IconButton';
 import { Menu } from '../Menu/Menu';
 import { SearchField, type SearchFieldProps } from '../SearchField/SearchField';
 import { useWords } from '../../internal/words';
+import { useImage, pictureNet } from '../../internal/picture';
 import { words as ownWords } from './words';
 import '../../base.css';
 import '../TextField/TextField.css';
@@ -82,7 +83,7 @@ export interface TopNavProps {
 export function TopNav(props: TopNavProps) {
   const tx = useWords(ownWords);
   const brand = props.brand || {};
-  const acct = props.account, actions = props.actions || slots(props.children).get('actions');
+  const acct = props.account, actions = props.actions || slots(props.children).get('actions'), acctPic = useImage(acct && acct.image);
   const links = useRef<HTMLElement>(null);
   const sf = props.search && typeof props.search === 'object' ? props.search : null, finding = !!(sf && sf.open), was = useRef(finding), acts = useRef<HTMLDivElement>(null);
   /* Closing the search unmounts the button that held focus: focus goes back to Search, unless it already moved elsewhere */
@@ -173,8 +174,8 @@ export function TopNav(props: TopNavProps) {
       {(() => {
         const name = <span ref={nameRef} className={cx('sk-nav__name', fit.compact && brand.logo && 'sk-sr')}>{brand.name || 'AniCanon'}</span>;
         return brand.href
-          ? <a className="sk-nav__brand" href={brand.href}>{brand.logo && <img src={brand.logo} alt="" />}{name}</a>
-          : <span className="sk-nav__brand">{brand.logo && <img src={brand.logo} alt="" />}{name}</span>;
+          ? <a className="sk-nav__brand" href={brand.href}>{brand.logo && <img {...pictureNet} src={brand.logo} alt="" />}{name}</a>
+          : <span className="sk-nav__brand">{brand.logo && <img {...pictureNet} src={brand.logo} alt="" />}{name}</span>;
       })()}
       {/* Every link and More, laid out unseen, so the bar knows how many fit */}
       <div ref={measure} className="sk-nav__links sk-nav__measure" aria-hidden="true">
@@ -211,7 +212,7 @@ export function TopNav(props: TopNavProps) {
         {props.create && <Button variant="ghost" href={props.create.href} onClick={props.create.onClick}>{props.create.label || tx('create')}</Button>}
         {acct && (
           <button type="button" className="sk-nav__account" aria-label={acct.name ? tx('accountOf', { name: acct.name }) : tx('account')} onClick={acct.onClick}>
-            {acct.image ? <img src={acct.image} alt="" /> : <span>{(acct.name || '?').split(' ').map((w) => w[0]).join('').slice(0, 2)}</span>}
+            {acctPic.src ? <img src={acctPic.src} alt="" onError={acctPic.fail} /> : <span>{(acct.name || '?').split(' ').map((w) => w[0]).join('').slice(0, 2)}</span>}
           </button>
         )}
       </div>

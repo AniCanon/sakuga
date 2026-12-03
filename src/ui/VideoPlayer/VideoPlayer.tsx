@@ -19,6 +19,7 @@ import '../IconButton/IconButton.css';
 import '../Picker/Picker.css';
 import '../Scrubber/Scrubber.css';
 import './VideoPlayer.css';
+import { pictureNet } from '../../internal/picture';
 
 export interface VideoPlayerProps {
   /** The video; with it the player plays its own. */
@@ -27,7 +28,7 @@ export interface VideoPlayerProps {
    *  a MediaSource or `video.src` there. The player never sets `src` then, and its state still reads from the element. */
   onMedia?: (video: HTMLVideoElement | null) => void;
   /** Its own video: where each source begins, in seconds (resume). */
-  start?: number;
+  startAt?: number;
   /** Every time update of its own video, in seconds. */
   onTime?: (time: number) => void;
   /** Its own video has played to the end. */
@@ -99,7 +100,9 @@ export interface VideoPlayerProps {
   onTracksOpen?: (open: boolean) => void;
   /** Forces the phone form; otherwise below 600 px of its own width. */
   compact?: boolean;
-  /** slot="start" (the phone form's top-left control, Minimise) and slot="overlay" are read. */
+  /** The phone form's top-left control (Minimise). Or a child with slot="start". */
+  start?: ReactNode;
+  /** slot="start" and slot="overlay" are read. */
   children?: ReactNode;
   /** Extra class on the player. */
   className?: string;
@@ -142,7 +145,7 @@ function videoAt<T>(list: T[] | undefined, t: number, at: (item: T) => number): 
  * large play hands its focus to play or pause. The loader is named "Loading {name}". Gaps: the time is read through the slider
  * only, with no live update while it plays; captions are drawn text, not a text track a screen reader's own captions can read.
  *
- * @version 2.1
+ * @version 2.2
  * @see README.md for when to use it, its states and its accessibility in full.
  */
 export function VideoPlayer(props: VideoPlayerProps) {
@@ -162,7 +165,7 @@ export function VideoPlayer(props: VideoPlayerProps) {
     (vid as { current: HTMLVideoElement | null }).current = el;
     if (onMedia.current) onMedia.current(el);
   }, []);
-  /* `start` is where each source begins, once: a seek or a replay afterwards is the viewer's */
+  /* `startAt` is where each source begins, once: a seek or a replay afterwards is the viewer's */
   const begun = useRef(false);
   const playing = props.playing !== undefined ? !!props.playing : s.playing;
   const loading = props.loading !== undefined ? !!props.loading : s.loading;
@@ -265,7 +268,7 @@ export function VideoPlayer(props: VideoPlayerProps) {
     set({ dur: d });
     if (begun.current) return;
     begun.current = true;
-    const at = props.start && props.start > 0 ? (d ? Math.min(props.start, d) : props.start) : 0;
+    const at = props.startAt && props.startAt > 0 ? (d ? Math.min(props.startAt, d) : props.startAt) : 0;
     if (at) { v.currentTime = at; set({ time: at }); }
   }
   const picture = src
@@ -277,7 +280,7 @@ export function VideoPlayer(props: VideoPlayerProps) {
         onWaiting={() => set({ loading: true })} onPlaying={() => set({ loading: false })} onCanPlay={() => set({ loading: false })}
         onEnded={() => { set({ playing: false, ended: true }); if (props.onEnded) props.onEnded(); }}
         onProgress={(e) => { const b = el(e).buffered; if (b && b.length) set({ buf: b.end(b.length - 1) }); }} />
-    : props.poster ? <img className="sk-video__media" src={props.poster} alt={props.alt || ''} /> : null;
+    : props.poster ? <img {...pictureNet} className="sk-video__media" src={props.poster} alt={props.alt || ''} /> : null;
   const playLabel = ended ? tx('playAgain', { name }) : tx(playing ? 'pause' : 'play', { name });
   const line = videoAt(props.cues, time, (c) => c.start);
   const cue = props.caption || (line && time < line.end ? line.text : '');
@@ -312,7 +315,7 @@ export function VideoPlayer(props: VideoPlayerProps) {
   const controls = compact
     ? (
       <Fragment>
-        <div className="sk-video__top"><span className="sk-video__start">{slots(props.children).get('start')}</span><span className="sk-video__gap" />{skip}{ccBtn}{langB}</div>
+        <div className="sk-video__top"><span className="sk-video__start">{props.start || slots(props.children).get('start')}</span><span className="sk-video__gap" />{skip}{ccBtn}{langB}</div>
         {!loading && <div className="sk-video__transport">{back}{playBtn}{fwd}</div>}
         <div className="sk-video__controls">
           <div className="sk-video__row"><span className="sk-video__time">{fmt(time) + ' / ' + fmt(dur)}</span><span className="sk-video__track">{scrub}</span>{fullBtn}</div>

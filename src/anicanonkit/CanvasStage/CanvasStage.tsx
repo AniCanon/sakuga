@@ -12,6 +12,7 @@ import '../Stages/Stages.css';
 import '../Monitor/Monitor.css';
 import { usePick, type PickProps } from '../Monitor/pick';
 import './CanvasStage.css';
+import { pictureNet } from '../../internal/picture';
 
 type Box = { x: number; y: number; w: number; h: number };
 
@@ -125,7 +126,7 @@ export function CanvasStage(props: CanvasStageProps) {
     <div className={cx('sk-stage', fill && 'is-fill', fill && past && 'is-past', className)} style={style}
       {...pick.handlers} {...(pick.handlers ? { onPointerDownCapture: () => { dragged.current = false; } } : null)}>
       <div ref={frame} className="sk-stage__frame" style={{ aspectRatio: shape }}>
-        <div className="sk-stage__item" style={pos}>{image && <img src={image} alt={alt || ''} style={cssObj(imageStyle)} />}</div>
+        <div className="sk-stage__item" style={pos}>{image && <img {...pictureNet} src={image} alt={alt || ''} style={cssObj(imageStyle)} />}</div>
         <div className="sk-stage__mask" aria-hidden="true" />
         {pick.mark}
         <div

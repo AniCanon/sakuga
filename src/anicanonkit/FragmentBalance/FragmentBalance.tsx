@@ -6,6 +6,7 @@ import { useWords } from '../../internal/words';
 import { words as ownWords } from './words';
 import '../../base.css';
 import './FragmentBalance.css';
+import { pictureNet } from '../../internal/picture';
 
 export interface FragmentBalanceProps {
   /**
@@ -63,7 +64,7 @@ export function FragmentBalance({ variant, amount, caption, title, text, held, i
   if (v === 'card') {
     return (
       <div className="sk-frag sk-frag--card" role="group" aria-label={tx('fragmentsBalance', { amount })}>
-        {image && <img className="sk-frag__art" src={image} alt="" />}
+        {image && <img {...pictureNet} className="sk-frag__art" src={image} alt="" />}
         <span className="sk-frag__eyebrow">{tx('fragments')}</span>{title && <span className="sk-frag__plan">{title}</span>}
         <span className="sk-frag__big"><FragmentSoul size="var(--fragments-big-mark-size)" />{amount}<span className="sk-sr">{' ' + tx('fragmentsUnit')}</span></span>
         <span className="sk-frag__caption">{caption || tx('available')}</span>

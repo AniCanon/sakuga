@@ -205,8 +205,8 @@ describe('VideoPlayer, an episode', () => {
     expect(onMedia).toHaveBeenLastCalledWith(null);
   });
 
-  it('starts each source at start, once: a stream of unknown length still begins there', () => {
-    render(<VideoPlayer name="The Legacy of Blood" src="/legacy.mp4" start={120} />);
+  it('starts each source at startAt, once: a stream of unknown length still begins there', () => {
+    render(<VideoPlayer name="The Legacy of Blood" src="/legacy.mp4" startAt={120} />);
     const video = document.querySelector('video')!;
     Object.defineProperty(video, 'duration', { configurable: true, value: Infinity });
     Object.defineProperty(video, 'currentTime', { configurable: true, writable: true, value: 0 });
@@ -230,5 +230,9 @@ describe('VideoPlayer, an episode', () => {
     const css = readFileSync('src/ui/VideoPlayer/VideoPlayer.css', 'utf8');
     expect(css).toContain('.sk-video__overlay{position:absolute;inset:0;overflow:hidden;pointer-events:none;');
   });
-});
 
+  it('takes the phone form\'s Minimise as `start`, a node, beside `startAt`, a number', () => {
+    render(<VideoPlayer name="The Legacy of Blood" src="/legacy.mp4" step={10} compact startAt={30} start={<button type="button">Minimise player</button>} />);
+    expect(document.querySelector('.sk-video__start')!.textContent).toBe('Minimise player');
+  });
+});

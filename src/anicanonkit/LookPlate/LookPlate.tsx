@@ -10,6 +10,7 @@ import { MoreWrap, type CardMenu } from '../../ui/MoreWrap/MoreWrap';
 import '../../base.css';
 import '../../ui/MoreWrap/MoreWrap.css';
 import './LookPlate.css';
+import { pictureNet } from '../../internal/picture';
 
 export interface LookPlateProps {
   /** The look's name. */
@@ -73,7 +74,7 @@ function Plate({ label, occasion, image, creature, placeholder, placeholderIcon,
         {placeholder && <small>{placeholder}</small>}
       </span>
     )
-    : <img src={image} alt="" className={st === 'review' ? 'is-sheet' : undefined} />;
+    : <img {...pictureNet} src={image} alt="" className={st === 'review' ? 'is-sheet' : undefined} />;
   /* Named by its label; the tag, the occasion and drawing are its description */
   const id = useUid('sk-plate'), about = [tag && id + '-tag', occasion && id + '-occ', st === 'drawing' && id + '-draw'].filter(Boolean).join(' ');
   return (

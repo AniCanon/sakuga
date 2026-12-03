@@ -6,6 +6,7 @@ import { useWords } from '../../internal/words';
 import { words as ownWords } from './words';
 import '../../base.css';
 import './LayerStrip.css';
+import { pictureNet } from '../../internal/picture';
 
 export interface LayerStripTrack {
   /** The layer: panels, lettering or sound effects. */
@@ -63,7 +64,7 @@ function LayerTrack({ track: t, index: ti, onSelect: pick, emptyLabel }: { track
               key={j} data-n={j} role={pick ? 'option' : 'listitem'} aria-selected={pick ? (it.selected ? 'true' : 'false') : undefined} aria-current={!pick && it.selected ? 'true' : undefined}
               onClick={pick ? () => pick(ti, j) : undefined} className={cx('sk-layers__item', it.selected && 'is-selected', it.muted && 'is-muted')}
             >
-              {t.kind === 'panels' && (it.image ? <img src={it.image} alt="" /> : <span className="sk-layers__empty" aria-hidden="true" />)}
+              {t.kind === 'panels' && (it.image ? <img {...pictureNet} src={it.image} alt="" /> : <span className="sk-layers__empty" aria-hidden="true" />)}
               {it.number}{it.label && <i>{it.label}</i>}{it.muted && <span className="sk-sr">{', ' + tx('drawnIntoArt')}</span>}
             </span>
           ))}

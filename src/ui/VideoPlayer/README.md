@@ -21,7 +21,7 @@ Use it for a clip that plays where it is shown (a Library item, a landed take on
 - Without `src`, the poster shows and `playing`, `time`, `duration`, `loading` and `ended` say what state it is in (a board, or a page that drives its own video). With no poster either, the player is its dark frame, never a broken picture.
 - `onToggle`, `onSeek` and `onMute` hear the controls; with `src` the player plays its own video.
 - **A source the app attaches.** `onMedia(video)` hands the app the player's `<video>` once it is in the page, and `null` as it leaves; the app attaches the source there (a streaming library such as hls.js, a MediaSource, or `video.src`) and lets it go on `null`. With `onMedia` the player never sets `src` itself, and it is called once per element, not on every render. Everything the player shows still reads from the element: the time, what has loaded, the length (unknown while a stream has none), playing, paused, waiting and ended; a new source starts it over from the start. Sakuga knows no streaming format.
-- **Watching.** `start` is where its own video begins, in seconds, once per source (resume from where the viewer left). `onTime(t)` hears every time update (watch progress) and `onEnded()` the end (Up next).
+- **Watching.** `startAt` is where its own video begins, in seconds, once per source (resume from where the viewer left). `onTime(t)` hears every time update (watch progress) and `onEnded()` the end (Up next).
 - **The app's own captions.** `overlay` (or a child with `slot="overlay"`) is drawn over the whole picture, under the scrim's controls, and takes no press: an app that styles each caption track itself (place, size, colour, outline, as a creator authored it) draws its captions there from `onTime`, and leaves `cues` out. `cues` stay the plain `Caption` for a board or a clip. A native text track for a phone's own full screen goes on the element `onMedia` hands over. While the controls show, the whole layer rises by the controls' height, as `Caption` does; choosing a subtitle before its lines arrive draws nothing until they do.
 - Full screen is the whole player, controls and captions with it; on a phone that can only show the video itself full screen (iPhone) the button does that, and the app's text tracks on the element carry the captions there.
 - What the viewer does about an episode (Follow, Save, Share) sits under the player in the page, never over the picture.
@@ -36,11 +36,7 @@ The same player with what a viewer watching a series needs. Any of these makes i
 - `skip` (`{ label, from, to }`) shows "Skip intro" while the time is inside it; a press moves to `to` (`onSkip`).
 - `tracks` (`{ audio, subtitles }`, each `{ label, value }`) add Audio and subtitles: a `Picker` over the picture's corner, the chosen ones checked (`audio`, `subtitles`, `onTrack(kind, value)`). A press outside or Escape closes it, and focus goes back to its button.
 - An episode shows the large play only before it starts and once it has ended; paused partway, play is in the bar.
-- **Phone form.** Below 600 px of its own width (`compact` forces it) an episode puts back, play and forward in the middle, a child with `slot="start"` at the top left (Minimise), Skip intro, captions and the tracks at the top right, and the time, the track and full screen along the foot; a press on the picture shows or hides the controls instead of playing. Audio and subtitles open as a `Dialog` from the foot.
-
-### Differs from the design
-
-- The design's props name `start` twice: where its own video begins, in seconds, and the phone form's top-left control. A prop can be only one, and a number drawn as the control would put "120" in the corner, so here `start` is where it begins and Minimise is a child with `slot="start"`, as the design already allows.
+- **Phone form.** Below 600 px of its own width (`compact` forces it) an episode puts back, play and forward in the middle, `start` at the top left (Minimise), Skip intro, captions and the tracks at the top right, and the time, the track and full screen along the foot; a press on the picture shows or hides the controls instead of playing. Audio and subtitles open as a `Dialog` from the foot.
 
 ## Props
 
@@ -48,7 +44,7 @@ The same player with what a viewer watching a series needs. Any of these makes i
 |---|---|---|---|
 | `src` | `string` |  | The video; with it the player plays its own. |
 | `onMedia` | `(video: HTMLVideoElement \| null) => void` |  | The app owns the source: called with the player's `<video>` once it is in the page and with null as it leaves; attach hls.js, a MediaSource or `video.src` there. The player never sets `src` then, and its state still reads from the element. |
-| `start` | `number` |  | Its own video: where each source begins, in seconds (resume). |
+| `startAt` | `number` |  | Its own video: where each source begins, in seconds (resume). |
 | `onTime` | `(time: number) => void` |  | Every time update of its own video, in seconds. |
 | `onEnded` | `() => void` |  | Its own video has played to the end. |
 | `overlay` | `ReactNode` |  | Drawn over the picture, under the controls, taking no press: the app's own captions in each track's style. Or a child with slot="overlay". |
@@ -98,7 +94,8 @@ The same player with what a viewer watching a series needs. Any of these makes i
 | `tracksOpen` | `boolean` |  | Drives whether Audio and subtitles is open; with onTracksOpen. |
 | `onTracksOpen` | `(open: boolean) => void` |  | Called when Audio and subtitles opens or closes. |
 | `compact` | `boolean` |  | Forces the phone form; otherwise below 600 px of its own width. |
-| `children` | `ReactNode` |  | slot="start" (the phone form's top-left control, Minimise) and slot="overlay" are read. |
+| `start` | `ReactNode` |  | The phone form's top-left control (Minimise). Or a child with slot="start". |
+| `children` | `ReactNode` |  | slot="start" and slot="overlay" are read. |
 | `className` | `string` |  | Extra class on the player. |
 | `style` | `CSSProperties` |  | Inline style on the player. |
 
@@ -118,4 +115,4 @@ export function TakePreview({ src, still }: { src: string; still: string }) {
 A group named "{name}, video". Tab reaches play or pause ("Play {name}", "Pause {name}" or "Play {name} again"), an episode's back and forward ("Back 10 seconds"), the seek slider ("Seek in {name}"), mute, the captions toggle ("Captions", pressed while on), Audio and subtitles (expanded while open; the Picker is a listbox in two groups, the chosen ones selected) and full screen. With focus anywhere in the player, Space or K plays and pauses, M mutes, F goes full screen, C turns captions on and off, J and L step, Left and Right move; keyboard focus inside keeps the controls shown (a pointer's focus lets them fade); the large play hands its focus to play or pause. The loader is named "Loading {name}". Gaps: the time is read through the slider only, with no live update while it plays; captions are drawn text, not a text track a screen reader's own captions can read.
 
 Used on: Web
-Version: 2.1
+Version: 2.2

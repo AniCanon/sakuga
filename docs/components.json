@@ -1,6 +1,6 @@
 {
  "system": "Sakuga",
- "version": "286",
+ "version": "287",
  "site": "https://sakuga.design",
  "components": [
   {
@@ -1317,7 +1317,7 @@
     "iOS",
     "Android"
    ],
-   "version": "1.8",
+   "version": "1.9",
    "url": "https://sakuga.design/components#MediaCard",
    "accessibility": {
     "standard": "WCAG 2.2 A and AA",
@@ -1411,7 +1411,7 @@
     "iOS",
     "Android"
    ],
-   "version": "1.2",
+   "version": "1.3",
    "url": "https://sakuga.design/components#CastAvatar",
    "accessibility": {
     "standard": "WCAG 2.2 A and AA",
@@ -4265,7 +4265,7 @@
    "used_on": [
     "Web"
    ],
-   "version": "1.7",
+   "version": "1.8",
    "url": "https://sakuga.design/components#ProductionNav",
    "accessibility": {
     "standard": "WCAG 2.2 A and AA",
@@ -5143,7 +5143,7 @@
     "design": "A group named \"{name}, video\". Tab reaches play or pause (\"Play {name}\", \"Pause {name}\" or \"Play {name} again\"), an episode's back and forward (\"Back 10 seconds\"), the seek slider (\"Seek in {name}\"), mute, the captions toggle (\"Captions\", pressed while on), Audio and subtitles (expanded while open; the Picker is a listbox in two groups, the chosen ones selected) and full screen. With focus anywhere in the player, Space or K plays and pauses, M mutes, F goes full screen, C turns captions on and off, J and L step, Left and Right move; keyboard focus inside keeps the controls shown (a pointer's focus lets them fade); the large play hands its focus to play or pause. The loader is named \"Loading {name}\". Gaps: the time is read through the slider only, with no live update while it plays; captions are drawn text, not a text track a screen reader's own captions can read.",
     "gap": ""
    },
-   "version": "2.1",
+   "version": "2.2",
    "used_on": [
     "Web"
    ]
@@ -5522,6 +5522,60 @@
    "version": "1.0",
    "used_on": [
     "Web"
+   ]
+  },
+  {
+   "name": "Comment",
+   "title": "Comment",
+   "library": "Core",
+   "package": "@anicanon/sakuga/ui",
+   "summary": "One comment on an episode, a short or an issue: who wrote it, when, the words, and a like.",
+   "use": "in a list of comments under an episode, beside a short or at the end of an issue.",
+   "instead": [
+    {
+     "when": "a conversation with Maki",
+     "use": "ChatMessage"
+    },
+    {
+     "when": "a note on the creator's own work",
+     "use": "ProposalCard"
+    }
+   ],
+   "url": "https://sakuga.design/components#Comment",
+   "accessibility_declared": {
+    "design": "An article named \"Comment by {name}\". The like is a toggle button named \"Like {name}’s comment\", pressed when liked; the count beside it is hidden, since the button says it. The ⋯ is a button named \"More for {name}’s comment\" with a menu popup. Read more is a button; the hidden words are read in full by a screen reader.",
+    "gap": ""
+   },
+   "version": "1.0",
+   "used_on": [
+    "Web",
+    "iOS",
+    "Android"
+   ]
+  },
+  {
+   "name": "CommentField",
+   "title": "CommentField",
+   "library": "Core",
+   "package": "@anicanon/sakuga/ui",
+   "summary": "Where a viewer writes a comment: their face, a field that grows with the words, and Post.",
+   "use": "above or below a list of `Comment`.",
+   "instead": [
+    {
+     "when": "a message to Maki",
+     "use": "MakiPanel"
+    }
+   ],
+   "url": "https://sakuga.design/components#CommentField",
+   "accessibility_declared": {
+    "design": "The field is named by its placeholder (\"Add a comment\"); Post is a submit button. Signed out, Sign in is a button after the words that ask for it.",
+    "gap": ""
+   },
+   "version": "1.0",
+   "used_on": [
+    "Web",
+    "iOS",
+    "Android"
    ]
   }
  ]

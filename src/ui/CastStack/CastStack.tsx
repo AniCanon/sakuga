@@ -1,5 +1,7 @@
+import type { CSSProperties } from 'react';
 import { cx } from '../../internal/cx';
 import { useWords } from '../../internal/words';
+import { useImage } from '../../internal/picture';
 import '../../base.css';
 import './CastStack.css';
 
@@ -14,6 +16,12 @@ export interface CastStackProps {
   label?: string;
   /** Extra class on the root element. */
   className?: string;
+}
+
+/* One face of the stack: its picture, or its initial when there is none or it fails */
+function StackFace({ person: p, dim }: { person: CastStackProps['people'][number]; dim: CSSProperties }) {
+  const pic = useImage(p.image);
+  return <span className="sk-caststack__face" style={dim}>{pic.src ? <img src={pic.src} alt="" onError={pic.fail} /> : (p.initial || String(p.name || '').charAt(0))}</span>;
 }
 
 /**
@@ -39,7 +47,7 @@ export function CastStack(props: CastStackProps) {
   return (
     <span className={cx('sk-caststack', props.className)} role="img" aria-label={label}>
       {shown.map((p, i) => (
-        <span key={i} className="sk-caststack__face" style={dim}>{p.image ? <img src={p.image} alt="" /> : (p.initial || String(p.name || '').charAt(0))}</span>
+        <StackFace key={i} person={p} dim={dim} />
       ))}
       {rest > 0 && <span className="sk-caststack__face sk-caststack__more" style={dim}>{'+' + rest}</span>}
     </span>

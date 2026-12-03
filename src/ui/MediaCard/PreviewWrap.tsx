@@ -4,6 +4,7 @@ import { prefersReducedMotion, tokenMs } from '../../internal/motion';
 import { tokenPx } from '../../internal/size';
 import { useWords } from '../../internal/words';
 import { words as ownWords } from './words';
+import { pictureNet } from '../../internal/picture';
 
 /** What a card says before it is opened: its picture or a muted clip, the title, facts, a few lines and its own actions. */
 export interface CardPreview {
@@ -164,9 +165,9 @@ export function PreviewWrap({
             }}
           />
         ) : (
-          picture && <img src={picture} alt="" style={preview.imagePosition ? { objectPosition: preview.imagePosition } : undefined} />
+          picture && <img {...pictureNet} src={picture} alt="" style={preview.imagePosition ? { objectPosition: preview.imagePosition } : undefined} />
         )}
-        {preview.logo && <img className="sk-preview__logo" src={preview.logo} alt="" />}
+        {preview.logo && <img {...pictureNet} className="sk-preview__logo" src={preview.logo} alt="" />}
       </div>
       <div className="sk-preview__body">
         {preview.title && <span className="sk-preview__title">{preview.title}</span>}

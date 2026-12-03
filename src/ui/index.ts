@@ -65,6 +65,8 @@ export { CastAvatar, type CastAvatarProps } from './CastAvatar/CastAvatar';
 export { Cropper, type CropperProps, type CropRegion } from './Cropper/Cropper';
 export { cropStyle, type CropValue, type CropView, type RectCrop } from './Cropper/crop';
 export { CastStack, type CastStackProps } from './CastStack/CastStack';
+export { Comment, type CommentProps } from './Comment/Comment';
+export { CommentField, type CommentFieldProps } from './CommentField/CommentField';
 export { MediaCard, type MediaCardProps } from './MediaCard/MediaCard';
 export type { CardPreview } from './MediaCard/PreviewWrap';
 export { Shelf, type ShelfProps } from './Shelf/Shelf';

@@ -10,6 +10,7 @@ import { FieldHelp } from '../FieldHelp/FieldHelp';
 import { Icon, type IconName } from '../Icon/Icon';
 import '../../base.css';
 import './OptionTiles.css';
+import { pictureNet } from '../../internal/picture';
 
 export interface TileOption {
   /** What choosing it returns through `onChange`. */
@@ -127,7 +128,7 @@ export function OptionTiles(props: OptionTilesProps) {
           if (lg) {
             const card = (
               <>
-                {o.image && <span className="sk-tile__art" aria-hidden="true"><img src={o.image} alt="" style={o.imagePosition ? { objectPosition: o.imagePosition } : undefined} /></span>}
+                {o.image && <span className="sk-tile__art" aria-hidden="true"><img {...pictureNet} src={o.image} alt="" style={o.imagePosition ? { objectPosition: o.imagePosition } : undefined} /></span>}
                 {(o.icon || o.badge || !o.image) && <span className="sk-tile__top">{o.icon && <Icon name={o.icon} size="var(--option-tile-top-icon-size)" />}{o.badge && <Badge>{o.badge}</Badge>}</span>}
                 <span className="sk-tile__title">{o.label}</span>
                 {o.amount && price(o.amount, 'sk-tile__amount')}

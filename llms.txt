@@ -15,6 +15,8 @@ Import a component from its library, wrap the app in `<Sakuga>` (from `@anicanon
 - [Checkbox](src/ui/Checkbox/README.md): Checkbox is one thing chosen or not, among others that may be chosen too: the files to queue, the rows to delete, the terms you agree to. Use it for choosing any number of things at once, or for one agreement: rows for a bulk action, files to queue, "I agree to the terms".
 - [Chip](src/ui/Chip/README.md): Chip filters a feed by kind: All, Episodes, Shorts, Manga, Following. Use it for narrowing what a feed or a list shows, one kind at a time; with `variant="soft"`, picking several words from a set, such as traits.
 - [ColorPicker](src/ui/ColorPicker/README.md): ColorPicker chooses any colour: a field for saturation and brightness, a hue track and the hex.
+- [Comment](src/ui/Comment/README.md): One comment on an episode, a short or an issue: who wrote it, when, the words, and a like. Use it in a list of comments under an episode, beside a short or at the end of an issue.
+- [CommentField](src/ui/CommentField/README.md): Where a viewer writes a comment: their face, a field that grows with the words, and Post.
 - [Contents](src/ui/Contents/README.md): Contents lists a document's sections in order, one press each: the sections of an open canon document under its row.
 - [Cropper](src/ui/Cropper/README.md): A crop of a picture: a circle, a square or a box of the shot's own shape, moved over the whole picture. Use it to choose the part of a picture that is kept: an avatar from a face sheet or a variant, a logo's square.
 - [DateField](src/ui/DateField/README.md): DateField picks a date, or a range of dates read by period: this month, the quarter, the dates on an invoice.

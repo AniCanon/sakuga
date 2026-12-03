@@ -1,0 +1,7 @@
+.sk-cfield{display:grid;grid-template-columns:var(--comment-face-size) minmax(0,1fr);gap:var(--comment-gap);align-items:start}
+.sk-cfield__box{display:flex;flex-direction:column;gap:var(--comment-field-gap);min-width:0}
+.sk-cfield__area{resize:none;overflow:hidden;min-height:0}
+.sk-cfield__acts{display:flex;justify-content:flex-end;gap:var(--comment-field-gap)}
+.sk-cfield.is-out .sk-cfield__box{flex-direction:row;align-items:center;justify-content:space-between;min-height:var(--comment-face-size)}
+.sk-cfield__ask{font:var(--comment-text-font);color:var(--comment-meta)}
+.sk-cfield__off{margin:0;font:var(--comment-meta-font);color:var(--comment-off)}

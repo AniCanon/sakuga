@@ -5,6 +5,7 @@ import { pressProps } from '../../internal/press';
 import { useRoving } from '../../internal/roving';
 import { EventGlyph, EVENT_WORD, GLYPH_TYPES, type EventType } from '../EventGlyph/EventGlyph';
 import { useWords, type WordKey } from '../../internal/words';
+import { Pic } from '../../internal/picture';
 import { words as ownWords } from './words';
 import { mapSpread, storyMapView, type StoryMapShape, type StoryMapSize, type StoryMapViewAt, type StoryMapViewOptions } from './view';
 import '../../base.css';
@@ -311,9 +312,9 @@ export function StoryMapNode({ node, at, flow, ports, dragging, movable, onSelec
     const hb = node.hub, place = hb.kind === 'place';
     /* No picture yet: a place shows AniCanon's mark on the canvas colour, a character their age figure */
     const art = place
-      ? (hb.image ? <img className="sk-map__art" src={hb.image} alt="" draggable={false} /> : <span className="sk-map__art sk-map__art--empty"><MapMark className="sk-map__mark" /></span>)
-      : (hb.image ? <img className="sk-map__face" src={hb.image} alt="" draggable={false} />
-        : <span className="sk-map__face sk-map__face--empty" aria-hidden="true"><Icon name={hb.figure || 'age-adult'} size={22} /></span>);
+      ? <Pic src={hb.image} className="sk-map__art" draggable={false} fallback={<span className="sk-map__art sk-map__art--empty"><MapMark className="sk-map__mark" /></span>} />
+      : <Pic src={hb.image} className="sk-map__face" draggable={false}
+        fallback={<span className="sk-map__face sk-map__face--empty" aria-hidden="true"><Icon name={hb.figure || 'age-adult'} size={22} /></span>} />;
     const word = [MAP_STATE[hb.state as string] && tx(MAP_STATE[hb.state as string]), warned && tx('mapWarning')].filter(Boolean).join(', ');
     return (
       <div className={cx('sk-map__node', 'sk-map__hub', 'sk-map__hub--' + (hb.kind || 'character'), hb.state === 'focus' && 'is-focus', hb.state === 'dim' && 'is-dim', hb.muted && 'is-muted', dragging && 'is-dragging')}

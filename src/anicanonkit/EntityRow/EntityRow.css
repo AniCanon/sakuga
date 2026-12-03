@@ -27,3 +27,5 @@
 @media (forced-colors:active){.sk-ev--question .is-on{background:Highlight}}
 :root,[data-theme]{--entity-source:var(--text-secondary);--erow-text-muted:var(--text-muted)}
 .sk-ev--object{width:32px;height:32px;object-fit:contain;border-radius:var(--radius-mark);background:var(--bg-canvas)}
+.sk-ev--pair .sk-ev__well{display:inline-block;width:var(--entity-visual-pair-img-size);height:var(--entity-visual-pair-img-size);border-radius:50%;background:var(--entity-visual-bg);box-shadow:0 0 0 var(--entity-visual-pair-img-ring-width) var(--entity-pair-gap)}
+.sk-ev--pair>*+*{margin-left:var(--entity-visual-pair-img-margin-left)}

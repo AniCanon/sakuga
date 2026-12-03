@@ -2,6 +2,7 @@ import type { MouseEventHandler } from 'react';
 import { Button } from '@anicanon/sakuga/ui';
 import { cx } from '../../internal/cx';
 import { useWords } from '../../internal/words';
+import { useImage } from '../../internal/picture';
 import { words as ownWords } from './words';
 import '../../base.css';
 import '../../ui/MoreWrap/MoreWrap.css';
@@ -43,11 +44,11 @@ export interface PremiereSlotProps {
  * @see README.md for when to use it, its states and its accessibility in full.
  */
 export function PremiereSlot({ when, title, image, subtitle, compact, onRemind, reminded, remindLabel, className }: PremiereSlotProps) {
-  const tx = useWords(ownWords);
+  const tx = useWords(ownWords), pic = useImage(image);
   return (
     <div className={cx('sk-prem', className)}>
-      {image
-        ? <div className="sk-prem__frame sk-prem__frame--img" style={compact ? { width: 104 } : undefined}><img src={image} alt="" /></div>
+      {pic.src
+        ? <div className="sk-prem__frame sk-prem__frame--img" style={compact ? { width: 104 } : undefined}><img src={pic.src} alt="" onError={pic.fail} /></div>
         : compact ? null : <div className="sk-prem__frame"><span className="sk-prem__when">{when}</span></div>}
       <div className="sk-prem__body">
         {(compact || image) && <span className="sk-prem__when">{when}</span>}

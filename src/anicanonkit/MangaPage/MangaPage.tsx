@@ -5,6 +5,7 @@ import { useWords } from '../../internal/words';
 import { words as ownWords } from './words';
 import '../../base.css';
 import './MangaPage.css';
+import { pictureNet } from '../../internal/picture';
 
 type Area = { x: number; y: number; w: number; h: number };
 
@@ -88,7 +89,7 @@ export function MangaPage(props: MangaPageProps) {
     mask && (maskLabel || tx('redrawMarked')), s && (selectionLabel || tx('itemSelected')));
   const page = (
     <span className={cx('sk-mpage', selected && 'is-selected', blank && 'is-blank', !title && !meta && className)} style={{ width: w, height: Math.round(w * ratio) }} role="img" aria-label={said.filter(Boolean).join(', ')}>
-      {image && <img className="sk-mpage__img" src={image} alt="" />}
+      {image && <img {...pictureNet} className="sk-mpage__img" src={image} alt="" />}
       {frames.map((f, i) => (
         <span key={i} className={cx('sk-mpage__frame', f.state && 'is-' + f.state)} style={pct(f)}>
           {numbers && f.number && <b>{f.number}</b>}

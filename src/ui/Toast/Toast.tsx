@@ -10,6 +10,7 @@ import { useWords } from '../../internal/words';
 import { words as ownWords } from './words';
 import '../../base.css';
 import './Toast.css';
+import { pictureNet } from '../../internal/picture';
 
 export interface ToastProps {
   /** What happened, in a line. */
@@ -96,7 +97,7 @@ export function Toast({ title, text, icon, image, media, open, onDismiss, childr
   return (
     <div ref={el} className={cx('sk-toast', p.leaving && 'is-leaving', swiped.current && !showing && 'is-swiped', className)} style={style}
       onFocus={(e: FocusEvent<HTMLDivElement>) => { if (e.relatedTarget && !e.currentTarget.contains(e.relatedTarget)) from.current = e.relatedTarget as HTMLElement; }} {...swipe.handlers}>
-      {image ? <img className="sk-toast__img" src={image} alt="" /> : <span className="sk-toast__icon" aria-hidden="true">{media || <Icon name={icon || 'check'} size="var(--toast-icon-size)" />}</span>}
+      {image ? <img {...pictureNet} className="sk-toast__img" src={image} alt="" /> : <span className="sk-toast__icon" aria-hidden="true">{media || <Icon name={icon || 'check'} size="var(--toast-icon-size)" />}</span>}
       <span className="sk-toast__body"><b>{title}</b>{text && <span>{text}</span>}</span>
       {children}
       <IconButton variant="plain" icon="close" label={tx('dismiss')} onClick={dismiss} />

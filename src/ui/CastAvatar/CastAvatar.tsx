@@ -5,6 +5,7 @@ import { Icon } from '../Icon/Icon';
 import { useWords } from '../../internal/words';
 import { words as ownWords } from './words';
 import { CutFace } from '../CutFace/CutFace';
+import { useImage } from '../../internal/picture';
 import '../../base.css';
 import './CastAvatar.css';
 
@@ -57,15 +58,15 @@ export interface CastAvatarProps {
  * role are read, `muted` adds "not in the story at this point", and the portrait, initial and check are hidden; without `name`
  * it is named by `label`.
  *
- * @version 1.2
+ * @version 1.3
  * @see README.md for when to use it, its states and its accessibility in full.
  */
 export function CastAvatar(props: CastAvatarProps & { figure?: ReactNode }) {
-  const tx = useWords(ownWords);
+  const tx = useWords(ownWords), pic = useImage(props.image);
   const size = props.size || 'lg', px = typeof size === 'number' ? size : null, pick = props.selected !== undefined, row = props.layout === 'row';
   const face = (
     <span className="sk-cast__face" style={px ? { width: px, height: px, fontSize: Math.round(px * .3) } : undefined}>
-      {props.image ? <CutFace src={props.image} imageStyle={props.imageStyle} /> : <span className="sk-cast__initial" aria-hidden="true">{props.figure || props.initial || String(props.name || '').charAt(0)}</span>}
+      {pic.src ? <CutFace src={pic.src} imageStyle={props.imageStyle} onError={pic.fail} /> : <span className="sk-cast__initial" aria-hidden="true">{props.figure || props.initial || String(props.name || '').charAt(0)}</span>}
       {props.selected && <span className="sk-cast__check" aria-hidden="true"><Icon name="check" size="var(--cast-avatar-check-icon-size)" /></span>}
     </span>
   );

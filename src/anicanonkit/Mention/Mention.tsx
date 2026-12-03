@@ -5,6 +5,7 @@ import { words as ownWords } from './words';
 import { EventGlyph, type EventType } from '../EventGlyph/EventGlyph';
 import '../../base.css';
 import './Mention.css';
+import { pictureNet } from '../../internal/picture';
 
 /** Each kind's mark before the name; an event has none, its title is quoted. */
 export const MENTION_MARK: Record<string, string> = { character: '@', place: '#', reference: '$', object: '&' };
@@ -47,7 +48,7 @@ export interface MentionProps {
  */
 export function Mention({ kind = 'character', active, image, figure, type, told, missing, children }: MentionProps) {
   const tx = useWords(ownWords);
-  const pic = image && kind !== 'event' ? <img className="sk-mention__img" src={image} alt="" />
+  const pic = image && kind !== 'event' ? <img {...pictureNet} className="sk-mention__img" src={image} alt="" />
     : figure && kind === 'character' ? <span className="sk-mention__img sk-mention__figure" aria-hidden="true"><Icon name={figure} size="var(--mention-img-size)" /></span> : null;
   return (
     <span className={cx('sk-mention', 'sk-mention--' + kind, pic && 'has-img', active && 'is-active', missing && 'is-missing')}>

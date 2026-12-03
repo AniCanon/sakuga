@@ -2,6 +2,7 @@ import type { ReactNode } from 'react';
 import { cx } from '../../internal/cx';
 import '../../base.css';
 import './DialogueLine.css';
+import { pictureNet } from '../../internal/picture';
 
 export interface DialogueLineProps {
   /** The line's language ("ja", "en"); read from the line when left out: kana or kanji make it Japanese, set in 「」. */
@@ -43,7 +44,7 @@ const JAPANESE = /[\u3040-\u30ff\u3400-\u9fff]/;
 export function DialogueLine({ lang, speaker, line, image, delivery, at, translation, children, className }: DialogueLineProps) {
   return (
     <div className={cx('sk-dline', className)}>
-      {image && <img src={image} alt="" />}
+      {image && <img {...pictureNet} src={image} alt="" />}
       <div>
         <b>{speaker}{delivery && <small>{' · ' + delivery}</small>}{at && <small>{' · ' + at}</small>}</b>
         {/* The quotes follow the line's language: 「」 for Japanese (kana or kanji in it, or lang), “” otherwise */}

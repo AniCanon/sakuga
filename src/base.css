@@ -98,3 +98,8 @@ html[data-sk-move^=takeover][data-sk-reduced]::view-transition-new(root){animati
 @media (forced-colors:active){.sk-fulltip{border:1px solid CanvasText}}
 /* Tokens that read a theme role, re-read in a section with its own theme */
 [data-theme]{--thumb-silhouette-bg:var(--bg-canvas);--thumb-silhouette-fg:var(--text-muted)}
+/* A picture that failed: hidden, so the surface of the part shows; the face of Maki falls back to M in a flat circle */
+:root{--pic-empty-bg:var(--bg-fill);--pic-empty-fg:var(--text-muted);--pic-empty-font:var(--text-label)}
+[data-theme]{--pic-empty-bg:var(--bg-fill);--pic-empty-fg:var(--text-muted)}
+img[data-sk-broken]{visibility:hidden}
+.sk-pic-initial{display:inline-flex;align-items:center;justify-content:center;flex:none;border-radius:50%;background:var(--pic-empty-bg);color:var(--pic-empty-fg);font:var(--pic-empty-font)}

@@ -11,6 +11,7 @@ import '../../base.css';
 import '../SliderRow/SliderRow.css';
 import '../Text/Text.css';
 import './Cropper.css';
+import { pictureNet } from '../../internal/picture';
 
 /** A place to jump to: a press inside `area`, 1 to 9, or Home for the first lands on `crop`'s centre at the size the circle has now;
  *  a box takes the region's crop whole (a storyboard panel). */
@@ -192,7 +193,7 @@ export function Cropper<V extends CropValue | RectCrop = CropValue>({ image, alt
         role="application" aria-roledescription={tx('cropRole')} aria-label={label || tx('crop')} aria-describedby={hintId} tabIndex={onChange ? 0 : -1}
         onPointerDown={down} onPointerMove={move} onPointerUp={up} onPointerCancel={up} onKeyDown={key} onDragStart={(e) => e.preventDefault()}
       >
-        <img src={image} alt={alt || ''} draggable={false} className="sk-crop__picture" style={{ width: pct(1 / vw), height: pct(1 / vh), left: pct(-vx / vw), top: pct(-vy / vh) }} />
+        <img {...pictureNet} src={image} alt={alt || ''} draggable={false} className="sk-crop__picture" style={{ width: pct(1 / vw), height: pct(1 / vh), left: pct(-vx / vw), top: pct(-vy / vh) }} />
         <span
           className={cx('sk-crop__window', shape === 'square' && 'is-square', rect && 'is-rect')} aria-hidden="true"
           style={{ left: pct((v.x - vx) / vw), top: pct((v.y - vy) / vh), width: pct((v.size * k) / (vw * aspect)), ...(rect ? { height: pct(v.size / vh) } : null) }}

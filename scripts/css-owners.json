@@ -29,6 +29,8 @@
     "sk-editor": "EditorShell",
     "sk-istrip": "IssueStrip",
     "sk-cast": "CastAvatar",
+    "sk-comment": "Comment",
+    "sk-cfield": "CommentField",
     "sk-more-wrap": "MoreWrap",
     "sk-cut": "CutFace",
     "sk-composer": "PromptComposer",

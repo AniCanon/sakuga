@@ -7,6 +7,7 @@ import { insertProps, type InsertData } from '../../internal/insert';
 import { useLoader } from '../../internal/loader';
 import { useUid } from '../../internal/uid';
 import { useWords } from '../../internal/words';
+import { useImage, pictureNet } from '../../internal/picture';
 import { words as ownWords } from './words';
 import { Icon, type IconName } from '../Icon/Icon';
 import { IconButton } from '../IconButton/IconButton';
@@ -81,14 +82,16 @@ function ThumbFrame(props: ThumbProps) {
   const size: CSSProperties = props.width ? { width: props.width, height: props.height } : { width: '100%', aspectRatio: props.ratio || '16 / 9' };
   const button = props.onClick ? { type: 'button' as const, onClick: props.onClick, 'aria-pressed': props.selected ? 'true' as const : 'false' as const, 'aria-label': props.label && props.label + (props.muted ? ', ' + tx('rejected') : '') } : null;
   const words = [!button && props.selected && tx('selected'), props.muted && !(button && props.label) && tx('rejected')].filter(Boolean).join(', ');
-  const empty = !props.image && props.placeholder !== undefined, crop = cssObj(props.imageStyle);
+  const pic = useImage(props.image), broken = !!props.image && !pic.src;
+  const empty = !pic.src && (props.placeholder !== undefined || broken), crop = cssObj(props.imageStyle);
+  const says = props.placeholder !== undefined ? props.placeholder : tx('cardNoPicture');
   /* A new picture develops in over the one it replaces; the old one stays under it until the new one has loaded and arrived */
   const was = useRef<{ now?: string; prev: string | null }>({ now: props.image, prev: null });
   const [loaded, setLoaded] = useState<string | null>(null), redraw = useState(0)[1];
   if (props.image !== was.current.now) was.current = { now: props.image, prev: was.current.now || null };
   const prev = props.image ? was.current.prev : null, waiting = !!prev && loaded !== props.image;
   const arrived = prev ? () => { was.current = { now: props.image, prev: null }; redraw((n) => n + 1); } : undefined;
-  const lit = props.light !== false && !!props.lightMap && !!props.image && !props.muted;
+  const lit = props.light !== false && !!props.lightMap && !!pic.src && !props.muted;
   const light = lit ? { onPointerEnter: lightAt, onPointerMove: lightAt, onFocus: button ? (e: FocusEvent<HTMLElement>) => lightRest(e.currentTarget) : undefined } : null;
   const Tag = button ? 'button' : 'span';
   return (
@@ -102,14 +105,14 @@ function ThumbFrame(props: ThumbProps) {
       <span className="sk-clip">
         {empty && props.placeholderIcon && <span className="sk-thumb__silhouette" aria-hidden="true"><Icon name={props.placeholderIcon} size="100%" /></span>}
         {empty && props.drawing && <AppLoader key="drawing" size="var(--thumb-drawing-loader-size)" label={props.placeholder || tx('loading')} />}
-        {empty && props.placeholder && <span className="sk-thumb__placeholder" aria-hidden={props.drawing ? 'true' : undefined}>{props.placeholder}</span>}
-        {prev && <img key={'was:' + prev} src={prev} alt="" className="sk-thumb__was" style={crop} />}
-        {props.image && (
-          <img key={props.image} src={props.image} alt={props.alt || ''} className={cx(waiting && 'is-waiting')} style={crop}
+        {empty && says && <span className="sk-thumb__placeholder" aria-hidden={props.drawing ? 'true' : undefined}>{says}</span>}
+        {prev && <img {...pictureNet} key={'was:' + prev} src={prev} alt="" className="sk-thumb__was" style={crop} />}
+        {pic.src && (
+          <img key={pic.src} src={pic.src} alt={props.alt || ''} className={cx(waiting && 'is-waiting')} style={crop} onError={pic.fail}
             onLoad={prev ? () => setLoaded(props.image!) : undefined} onAnimationEnd={prev && !waiting ? arrived : undefined} />
         )}
         {lit && lightLayer(props.lightMap!, crop)}
-        {props.figure && <img className="sk-thumb__figure" src={props.figure} alt="" style={cssObj(props.figureStyle)} />}
+        {props.figure && <img {...pictureNet} className="sk-thumb__figure" src={props.figure} alt="" style={cssObj(props.figureStyle)} />}
         {props.children}
       </span>
       {words && <span className="sk-sr">{words}</span>}

@@ -5,6 +5,7 @@ import { useWords } from '../../internal/words';
 import { words as ownWords } from './words';
 import '../../base.css';
 import './AppView.css';
+import { pictureNet } from '../../internal/picture';
 
 export interface AppViewProps {
   /** What the view is about. */
@@ -62,7 +63,7 @@ export function AppView({ title, eyebrow, image, href, openLabel, border, fullsc
     >
       {(title || eyebrow || open) && (
         <header className="sk-appview__head">
-          {image && <img className="sk-appview__still" src={image} alt="" />}
+          {image && <img {...pictureNet} className="sk-appview__still" src={image} alt="" />}
           <span className="sk-appview__names">
             {eyebrow && <span className="sk-appview__eyebrow">{eyebrow}</span>}
             {title && <span className="sk-appview__title">{title}</span>}

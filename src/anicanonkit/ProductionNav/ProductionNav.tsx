@@ -6,6 +6,7 @@ import { MoreWrap, type CardMenu } from '../../ui/MoreWrap/MoreWrap';
 import { FragmentBalance } from '../FragmentBalance/FragmentBalance';
 import { FragmentSoul } from '../FragmentSoul/FragmentSoul';
 import { useWords } from '../../internal/words';
+import { Pic } from '../../internal/picture';
 import { words as ownWords } from './words';
 import '../../base.css';
 import '../../ui/MoreWrap/MoreWrap.css';
@@ -85,7 +86,7 @@ export interface ProductionNavProps {
  * still a link named "Fragments balance: 1,240"; pictures, icons and the attention dot are hidden. With `production.menu`, the ⋯
  * is a button after the production's heading, named "More for" and the title, with a menu popup.
  *
- * @version 1.7
+ * @version 1.8
  * @see README.md for when to use it, its states and its accessibility in full.
  */
 export function ProductionNav({ back, production, views: given, current: cur, sections: sec, facts, balance, balanceHref, onBalance, collapsed, tools, currentTool, label, className }: ProductionNavProps) {
@@ -110,7 +111,7 @@ export function ProductionNav({ back, production, views: given, current: cur, se
     return (
       <aside className={cx('sk-prodnav', 'is-collapsed', className)} aria-label={label || tx('production')}>
         <GoLink href={bk.href} onClick={bk.onClick} className="sk-prodnav__railhead" title={tx('backTo', { name: bk.label || tx('productions') })}>
-          {p.image ? <img src={p.image} alt="" /> : <Icon name="back" size="var(--prodnav-railhead-icon-size)" />}
+          <Pic src={p.image} fallback={<Icon name="back" size="var(--prodnav-railhead-icon-size)" />} />
         </GoLink>
         <nav className="sk-prodnav__rail" aria-label={tx('views')}>
           {views.map((v) => {
@@ -147,7 +148,7 @@ export function ProductionNav({ back, production, views: given, current: cur, se
       </aside>
     );
   }
-  const head = <div className="sk-prodnav__head">{p.image && <img src={p.image} alt="" />}<b title={p.title} role="heading" aria-level={2}>{p.title}</b>{p.meta && <span>{p.meta}</span>}</div>;
+  const head = <div className="sk-prodnav__head"><Pic src={p.image} /><b title={p.title} role="heading" aria-level={2}>{p.title}</b>{p.meta && <span>{p.meta}</span>}</div>;
   return (
     <aside className={cx('sk-prodnav', className)} aria-label={label || tx('production')}>
       <GoLink href={bk.href} onClick={bk.onClick} className="sk-prodnav__back"><Icon name="back" size="var(--prodnav-back-icon-size)" />{bk.label || tx('back')}</GoLink>
@@ -171,7 +172,7 @@ export function ProductionNav({ back, production, views: given, current: cur, se
           <p className="sk-prodnav__title" role="heading" aria-level={3}>{sec.title || tx('scenes')}</p>
           {(sec.items || []).map((s) => (
             <GoLink key={s.number} href={s.href} onClick={s.onClick} className="sk-prodnav__scene" aria-current={s.number === sec.selected ? 'true' : undefined}>
-              {s.image ? <img src={s.image} alt="" /> : <span className="sk-prodnav__noimg" />}
+              <Pic src={s.image} fallback={<span className="sk-prodnav__noimg" />} />
               <span><b>{'#' + s.number + ' ' + s.title}</b>{s.note && <small className={s.state === 'attention' ? 'is-attention' : undefined}>{s.note}</small>}</span>
             </GoLink>
           ))}

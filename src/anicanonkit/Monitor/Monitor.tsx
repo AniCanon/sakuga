@@ -6,6 +6,7 @@ import { slots } from '../../internal/slots';
 import '../../base.css';
 import './Monitor.css';
 import { usePick, type PickProps } from './pick';
+import { pictureNet } from '../../internal/picture';
 
 export interface MonitorProps extends PickProps {
   /** Title-safe or an effect's area, in percent; accent for the selected one. */
@@ -68,7 +69,7 @@ export function Monitor(props: MonitorProps) {
   const box = (
     <div ref={frame} className={cx('sk-monitor', centered && 'is-centered', fill && !shaped && 'is-fill', shaped && 'is-picture', ratio && 'is-sized', fit === 'contain' && 'is-contain', className)} style={style}
       {...(shaped ? null : pick.handlers)}>
-      {image && <img className="sk-monitor__pic" src={image} alt={alt || ''} style={cssObj(imageStyle)} onLoad={shaped ? measure : undefined} />}
+      {image && <img {...pictureNet} className="sk-monitor__pic" src={image} alt={alt || ''} style={cssObj(imageStyle)} onLoad={shaped ? measure : undefined} />}
       {sl.body}
       {pick.mark}
       {(guides || []).map((g, i) => <span key={'g' + i} className={cx('sk-monitor__guide', g.accent && 'is-accent')} style={{ left: g.x + '%', top: g.y + '%', width: g.w + '%', height: g.h + '%' }} aria-hidden="true" />)}

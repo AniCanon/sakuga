@@ -6,6 +6,7 @@ import { type Words } from '../../internal/words';
 import '../../base.css';
 import '../Popover/Popover.css';
 import './Picker.css';
+import { pictureNet } from '../../internal/picture';
 
 /** One row of a Picker: its label, an optional hint, and one picture. */
 export interface PickerOption {
@@ -44,7 +45,7 @@ export interface PickerRows<O> {
 }
 
 export function pickerOption<O extends PickerOption>(o: O, n: number, pick: PickerRows<O>, tx: Words) {
-  const vis = o.image ? <img className={o.shape === 'round' ? 'is-round' : ''} src={o.image} alt="" />
+  const vis = o.image ? <img {...pictureNet} className={o.shape === 'round' ? 'is-round' : ''} src={o.image} alt="" />
     : o.placeholder !== undefined ? <Thumb placeholder={o.placeholder} width="var(--picker-opt-img-width)" height="var(--picker-opt-img-height)" />
     : o.initial ? <span className="sk-picker__initial" aria-hidden="true">{o.initial}</span>
     : o.media ? <span className="sk-picker__slot">{o.media}</span>

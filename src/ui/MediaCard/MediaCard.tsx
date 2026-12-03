@@ -9,6 +9,7 @@ import { textOf } from '../../internal/text';
 import { useLoader } from '../../internal/loader';
 import { useMark } from '../../internal/mark';
 import { useWords } from '../../internal/words';
+import { useImage } from '../../internal/picture';
 import { words as ownWords } from './words';
 import { MoreWrap, type CardMenu } from '../MoreWrap/MoreWrap';
 import { PreviewWrap, type CardPreview } from './PreviewWrap';
@@ -93,14 +94,15 @@ export interface MediaCardProps {
  * title, after the card in the Tab order; it opens on focus as on hover, and Escape closes it. With `summary`, its text is read after
  * the meta, all of it. With `layout="row"`, `action` is its own Tab stop after the card. With `menu`, its ⋯ is a button after the link, named "More for" and the title, with a menu popup: Tab reaches it after the card.
  *
- * @version 1.8
+ * @version 1.9
  * @see README.md for when to use it, its states and its accessibility in full.
  */
 export function MediaCard(props: MediaCardProps) {
   const tx = useWords(ownWords);
   const Waiting = useLoader(), Brand = useMark();
   const kind = props.kind || 'episode', crop = props.imagePosition ? { objectPosition: props.imagePosition } : undefined;
-  const frameRef = useRef<HTMLDivElement>(null), lit = props.light !== false && !!props.lightMap && !!props.image;
+  const pic = useImage(props.image), logoPic = useImage(props.logo);
+  const frameRef = useRef<HTMLDivElement>(null), lit = props.light !== false && !!props.lightMap && !!pic.src;
   const Tag = props.href ? 'a' : 'div', row = props.layout === 'row';
   const small = typeof props.width === 'number' && kind !== 'manga'
     && (props.width <= tokenPx('--media-card-frame-xs-max', 64) ? 'sk-card__frame--xs' : props.width <= tokenPx('--media-card-frame-sm-max', 160) ? 'sk-card__frame--sm' : null);
@@ -117,15 +119,15 @@ export function MediaCard(props: MediaCardProps) {
       onFocus={lit ? () => lightRest(frameRef.current) : undefined}>
       <div ref={frameRef} className={cx('sk-card__frame', small, lit && 'has-light')} onPointerEnter={lit ? lightAt : undefined} onPointerMove={lit ? lightAt : undefined}>
         <span className="sk-clip">
-          {props.image ? <img className="sk-card__img" src={props.image} alt={props.alt || ''} style={crop} />
+          {pic.src ? <img className="sk-card__img" src={pic.src} alt={props.alt || ''} style={crop} onError={pic.fail} />
             // No picture: the well says so, with the app's mark; the series' logo when the card knows it; the loader while it comes
             : props.loading ? <span className="sk-card__none" aria-hidden="true"><Waiting size="var(--card-none-mark-size)" /></span>
-            : props.logo ? <span className="sk-card__none sk-card__none--logo"><img className="sk-card__none-logo" src={props.logo} alt={props.logoAlt || ''} /></span>
+            : logoPic.src ? <span className="sk-card__none sk-card__none--logo"><img className="sk-card__none-logo" src={logoPic.src} alt={props.logoAlt || ''} onError={logoPic.fail} /></span>
             : <span className="sk-card__none">{Brand && <Brand size="var(--card-none-mark-size)" />}<span>{props.placeholder || tx(kind === 'manga' ? 'noCoverYet' : kind === 'series' ? 'noPosterYet' : 'cardNoPicture')}</span></span>}
           {lit && lightLayer(props.lightMap!, crop)}
           {kind === 'manga' && props.image && <span className="sk-card__spine" aria-hidden="true" />}
           {props.logo && props.image && <span className="sk-card__scrim" aria-hidden="true" />}
-          {props.logo && props.image && <img className="sk-card__logo" src={props.logo} alt={props.logoAlt || ''} />}
+          {logoPic.src && pic.src && <img className="sk-card__logo" src={logoPic.src} alt={props.logoAlt || ''} onError={logoPic.fail} />}
           {/* A linked episode or short says it plays: a play disc at the frame's centre under the pointer and keyboard focus */}
           {props.href && props.image && props.play !== false && (kind === 'episode' || kind === 'short') && <span className="sk-card__play" aria-hidden="true"><Icon name="play" size="var(--media-card-play-icon-size)" /></span>}
           {props.badge && <span className="sk-card__tl">{props.badge}</span>}

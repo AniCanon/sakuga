@@ -6,6 +6,7 @@ import { Icon, type IconName } from '../Icon/Icon';
 import { IconButton } from '../IconButton/IconButton';
 import { Thumb } from '../Thumb/Thumb';
 import { useWords } from '../../internal/words';
+import { useImage, pictureNet } from '../../internal/picture';
 import { words as ownWords } from './words';
 import '../../base.css';
 import './SideNav.css';
@@ -64,10 +65,10 @@ export interface SideNavProps {
  * @see README.md for when to use it, its states and its accessibility in full.
  */
 export function SideNav({ brand, switcher: sw, groups, account: acct, label, children, compact, collapsed, onToggle, className }: SideNavProps) {
-  const tx = useWords(ownWords);
+  const tx = useWords(ownWords), acctPic = useImage(acct && acct.image);
   const b = brand || {}, gid = useUid('sk-sidenav');
   const brandMark = <>
-    {b.logo && <img src={b.logo} alt="" />}
+    {b.logo && <img {...pictureNet} src={b.logo} alt="" />}
     <span className="sk-sidenav__name">{b.name || 'AniCanon'}</span>
     {b.product && <span className="sk-sidenav__product">{b.product}</span>}
   </>;
@@ -86,7 +87,7 @@ export function SideNav({ brand, switcher: sw, groups, account: acct, label, chi
       ) : brandEl}
       {sw && (
         <button type="button" className="sk-sidenav__switch" aria-haspopup="listbox" aria-expanded={sw.open === undefined ? undefined : sw.open ? 'true' : 'false'} aria-controls={sw.controls} aria-label={tx('switchSeries', { prefix: sw.prefix || tx('series'), name: sw.label })} onClick={sw.onClick}>
-          {sw.image ? <img src={sw.image} alt="" /> : <Thumb placeholder={String(sw.label || '').charAt(0)} width="var(--sidebar-switch-img-size)" height="var(--sidebar-switch-img-size)" />}
+          {sw.image ? <img {...pictureNet} src={sw.image} alt="" /> : <Thumb placeholder={String(sw.label || '').charAt(0)} width="var(--sidebar-switch-img-size)" height="var(--sidebar-switch-img-size)" />}
           <span className="sk-sidenav__label">{sw.label}</span>
           <Icon name="chevron-down" size="var(--sidebar-switch-chevron-icon-size)" />
         </button>
@@ -107,7 +108,7 @@ export function SideNav({ brand, switcher: sw, groups, account: acct, label, chi
       {children}
       {acct && (
         <button type="button" className="sk-sidenav__account" aria-label={acct.name ? tx('accountOf', { name: acct.name }) : tx('account')} onClick={acct.onClick}>
-          {acct.image ? <img src={acct.image} alt="" /> : <span className="sk-sidenav__initials">{(acct.name || '?').split(' ').map((w) => w[0]).join('').slice(0, 2)}</span>}
+          {acctPic.src ? <img src={acctPic.src} alt="" onError={acctPic.fail} /> : <span className="sk-sidenav__initials">{(acct.name || '?').split(' ').map((w) => w[0]).join('').slice(0, 2)}</span>}
           <span className="sk-sidenav__who"><b>{acct.name}</b>{acct.handle && <span>{acct.handle}</span>}</span>
           <Icon name="chevron-up-down" size="var(--sidebar-who-chevron-icon-size)" />
         </button>

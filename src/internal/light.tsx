@@ -1,4 +1,5 @@
 import type { CSSProperties, PointerEvent } from 'react';
+import { pictureNet } from './picture';
 
 /* Light on art: a picture's own highlights, baked once into its light map, show through a soft circle where the pointer is over
    its frame (the sk-light layer). The position is written on the frame's style, so a move never re-renders; under keyboard focus
@@ -20,5 +21,5 @@ export function lightRest(f: HTMLElement | null): void {
 }
 
 export function lightLayer(map: string, style?: CSSProperties) {
-  return <img key="light" className="sk-light" src={map} alt="" aria-hidden="true" loading="lazy" decoding="async" style={style} />;
+  return <img {...pictureNet} key="light" className="sk-light" src={map} alt="" aria-hidden="true" loading="lazy" decoding="async" style={style} />;
 }

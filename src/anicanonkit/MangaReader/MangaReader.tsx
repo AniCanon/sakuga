@@ -8,6 +8,7 @@ import { words as ownWords } from './words';
 import '../../base.css';
 import '../../ui/IconButton/IconButton.css';
 import './MangaReader.css';
+import { pictureNet } from '../../internal/picture';
 
 /** One page of an issue in the reader: its art, and the panels that move, placed in percent of the page. */
 export interface ReaderPage {
@@ -241,7 +242,7 @@ export function MangaReader(props: MangaReaderProps) {
       </List>
     </div>
   );
-  const logo = props.logo && <img className="sk-reader__logo" src={props.logo} alt={props.series || ''} />;
+  const logo = props.logo && <img {...pictureNet} className="sk-reader__logo" src={props.logo} alt={props.series || ''} />;
   const close = <IconButton variant="media" icon="back" label={tx('closeReader')} onClick={props.onClose} href={props.closeHref} />;
   const live = (
     <span className="sk-reader__count" data-label={label}>
