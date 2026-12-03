@@ -80,3 +80,5 @@ button.sk-thumb.has-light:focus-visible>.sk-clip>.sk-light{opacity:var(--light-s
 .sk-thumb.is-placeholder:has(.sk-thumb__silhouette){background:var(--thumb-silhouette-bg)}
 .sk-thumb.is-placeholder>.sk-clip:has(.sk-thumb__silhouette){gap:var(--thumb-silhouette-gap)}
 @media (forced-colors:active){.sk-thumb.is-placeholder{outline:var(--line-hairline) solid CanvasText}}
+/* Tokens that read a theme role, re-read in a section with its own theme */
+[data-theme]{--thumb-drawing-bg:var(--bg-canvas)}

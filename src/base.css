@@ -96,3 +96,5 @@ html[data-sk-move^=takeover][data-sk-reduced]::view-transition-new(root){animati
 .sk-fulltip__line{font:var(--fulltip-line-font);color:var(--fulltip-line-fg)}
 @media (prefers-reduced-motion:reduce){.sk-fulltip{transition:none}}
 @media (forced-colors:active){.sk-fulltip{border:1px solid CanvasText}}
+/* Tokens that read a theme role, re-read in a section with its own theme */
+[data-theme]{--thumb-silhouette-bg:var(--bg-canvas);--thumb-silhouette-fg:var(--text-muted)}

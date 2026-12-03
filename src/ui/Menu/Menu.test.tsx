@@ -98,4 +98,9 @@ describe('Menu', () => {
   it('keeps a focused row ringed in forced colours, in Highlight', () => {
     expect(css).toContain('@media (forced-colors:active){.sk-menu__item:focus-visible{outline-color:Highlight}}');
   });
+
+  it('re-reads its theme roles in a section with its own data-theme, so a light panel on a dark page draws dark words', () => {
+    const css = readFileSync('src/ui/Menu/Menu.css', 'utf8');
+    expect(css).toContain('[data-theme]{--menu-item-fg:var(--text-primary);--menu-item-icon-fg:var(--text-secondary);--menu-item-hover-bg:var(--bg-fill-subtle);--menu-item-danger-fg:var(--text-danger);--menu-rule:var(--border-hairline)}');
+  });
 });

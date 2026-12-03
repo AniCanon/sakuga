@@ -1,6 +1,6 @@
 {
  "system": "Sakuga",
- "version": "285",
+ "version": "286",
  "site": "https://sakuga.design",
  "components": [
   {
@@ -5143,7 +5143,7 @@
     "design": "A group named \"{name}, video\". Tab reaches play or pause (\"Play {name}\", \"Pause {name}\" or \"Play {name} again\"), an episode's back and forward (\"Back 10 seconds\"), the seek slider (\"Seek in {name}\"), mute, the captions toggle (\"Captions\", pressed while on), Audio and subtitles (expanded while open; the Picker is a listbox in two groups, the chosen ones selected) and full screen. With focus anywhere in the player, Space or K plays and pauses, M mutes, F goes full screen, C turns captions on and off, J and L step, Left and Right move; keyboard focus inside keeps the controls shown (a pointer's focus lets them fade); the large play hands its focus to play or pause. The loader is named \"Loading {name}\". Gaps: the time is read through the slider only, with no live update while it plays; captions are drawn text, not a text track a screen reader's own captions can read.",
     "gap": ""
    },
-   "version": "2.0",
+   "version": "2.1",
    "used_on": [
     "Web"
    ]

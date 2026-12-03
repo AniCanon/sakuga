@@ -18,3 +18,5 @@
 .sk-menu__item>.sk-menu__check{flex:none;color:var(--menu-item-check-fg)}
 @media (forced-colors:active){.sk-menu__item>.sk-menu__check{color:Highlight}}
 .sk-menu__items{touch-action:pan-y;overscroll-behavior:contain}
+/* Tokens that read a theme role, re-read in a section with its own theme */
+[data-theme]{--menu-item-fg:var(--text-primary);--menu-item-icon-fg:var(--text-secondary);--menu-item-hover-bg:var(--bg-fill-subtle);--menu-item-danger-fg:var(--text-danger);--menu-rule:var(--border-hairline)}

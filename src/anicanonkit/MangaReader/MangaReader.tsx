@@ -24,7 +24,7 @@ export interface ReaderPage {
 export interface MangaReaderProps {
   /** The issue's title. */
   title: string;
-  /** "Issue 1 · Raul Menezes". */
+  /** "Issue 1 · Aya Mori". */
   meta?: string;
   /** The series' name: the logo's words. */
   series?: string;

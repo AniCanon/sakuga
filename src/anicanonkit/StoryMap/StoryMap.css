@@ -99,3 +99,5 @@
 .sk-map .sk-map__event{padding-top:var(--map-event-padding-y);padding-bottom:var(--map-event-padding-y)}
 .sk-map .sk-map__event .sk-map__glyph{width:var(--map-event-glyph-box);height:var(--map-event-glyph-box);background:none}
 .sk-map .sk-map__event .sk-map__text b{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;white-space:normal;font:var(--map-event-title-font);line-height:var(--map-event-title-line-height);overflow-wrap:anywhere}
+/* Tokens that read a theme role, re-read in a section with its own theme */
+[data-theme]{--map-drag-shadow:var(--shadow-raised)}

@@ -25,3 +25,5 @@
 .sk-mention__told{font:var(--mention-told-font);color:var(--mention-told)}
 @media (forced-colors:active){.sk-mention--object{border:var(--line-hairline) solid CanvasText}}
 .sk-mention__figure{display:inline-flex;align-items:flex-end;justify-content:center;overflow:hidden;border-radius:var(--radius-pill);background:var(--bg-canvas);color:var(--text-secondary)}
+/* Tokens that read a theme role, re-read in a section with its own theme */
+[data-theme]{--mention-missing-fg:var(--text-danger)}

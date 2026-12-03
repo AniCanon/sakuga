@@ -16,7 +16,7 @@ Use it for a published issue on its reading page, on a desk and on a phone.
 - **Spreads.** Where two pages fit (a desk, a phone on its side) the cover stands alone, then the pages pair into spreads as they were drawn, a flat spine between them. Upright on a phone, one page fills the frame.
 - **Direction.** `defaultDirection` is the issue's own ("rtl" for a manga drawn right to left): it sets which page sits on the right, which way the arrows, the keys and a swipe turn, and the order of the strip. The viewer can change it (Left to right · Right to left) in the header, or in Reading options on a phone; `direction` with `onDirection` drives it instead.
 - **Video panels.** A page's `panels` (`{ x, y, w, h }` in percent of the page, with `src` and `poster`) play in place over the art, silent and looping. Under reduced motion they stand still on their poster with a play of their own.
-- **The header**: close (back), the series' `logo`, the `title` and `meta` ("Issue 1 · Raul Menezes"), where the reader is ("Pages 1–2 of 15", said as it changes), `actions` (the reader's own: Like, Save, Share), the direction and full screen.
+- **The header**: close (back), the series' `logo`, the `title` and `meta` ("Issue 1 · Aya Mori"), where the reader is ("Pages 1–2 of 15", said as it changes), `actions` (the reader's own: Like, Save, Share), the direction and full screen.
 - **The foot**: the pages strip (every page; the open spread selected, a press opens it) and Read next: `next` is the next issue in the series, never another series.
 - **Phone.** The page fills the frame and the controls float over it: a press in the middle shows or hides them, a press at either side turns the page, and a swipe turns it too. The header is a capsule with the title and the page ("2 / 15") between close and Reading options; the strip shows the eight pages round the open one, the open one larger. On the last page, Read next sits above the strip. On its side, two pages show with a pager ("1–2 / 15", back, forward) at the foot.
 - Keys: Left and Right turn the way the pages lie, Home and End go to the cover and the last page, F is full screen, Escape closes it.
@@ -30,7 +30,7 @@ Use it for a published issue on its reading page, on a desk and on a phone.
 | Prop | Type | Default | What it does |
 |---|---|---|---|
 | `title` | `string` | required | The issue's title. |
-| `meta` | `string` |  | "Issue 1 · Raul Menezes". |
+| `meta` | `string` |  | "Issue 1 · Aya Mori". |
 | `series` | `string` |  | The series' name: the logo's words. |
 | `logo` | `string` |  | The series' logo. |
 | `pages` | `ReaderPage[]` | required | The pages; page 0 is the cover. |
@@ -76,7 +76,7 @@ export function IssueReader({ pages, onClose }: { pages: { image: string }[]; on
   return (
     <MangaReader
       title="The Winter"
-      meta="Issue 1 · Raul Menezes"
+      meta="Issue 1 · Aya Mori"
       series="Bad Memories"
       pages={pages}
       total={pages.length - 1}

@@ -143,3 +143,5 @@ button.sk-tl__flag:focus-visible,.sk-tl__clist.is-live .sk-tl__citem:focus-visib
 .sk-tl__zoom .sk-ib:focus-visible::after{opacity:1}
 @media (hover:hover){.sk-tl__zoom .sk-ib:hover::after{opacity:1}}
 @media (forced-colors:active){.sk-tl__zoom .sk-ib::after{outline:var(--line-hairline) solid CanvasText}}
+/* Tokens that read a theme role, re-read in a section with its own theme */
+[data-theme]{--timeline-refused-label-bg:var(--bg-surface-raised);--timeline-refused-label-fg:var(--text-primary)}

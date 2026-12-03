@@ -184,5 +184,51 @@ describe('VideoPlayer, an episode', () => {
     expect(Array.from(transport.querySelectorAll('button')).map((b) => b.getAttribute('aria-label'))).toEqual(['Back 10 seconds', 'Play The Legacy of Blood', 'Forward 10 seconds']);
     expect(document.querySelector('.sk-video.is-compact')).not.toBeNull();
   });
+
+  it('with onMedia hands the app its <video> once, sets no src of its own, and reads the time and the end from the element', () => {
+    const onMedia = vi.fn(), onTime = vi.fn(), onEnded = vi.fn();
+    const { rerender, unmount } = render(<VideoPlayer name="The Legacy of Blood" step={10} onMedia={onMedia} onTime={onTime} onEnded={onEnded} />);
+    const video = document.querySelector('video')!;
+    expect(onMedia).toHaveBeenCalledTimes(1);
+    expect(onMedia).toHaveBeenLastCalledWith(video);
+    expect(video.hasAttribute('src')).toBe(false);
+    // A new inline onMedia on a render never hands the element over again
+    rerender(<VideoPlayer name="The Legacy of Blood" step={10} onMedia={(v) => onMedia(v)} onTime={onTime} onEnded={onEnded} />);
+    expect(onMedia).toHaveBeenCalledTimes(1);
+    Object.defineProperty(video, 'currentTime', { configurable: true, writable: true, value: 42 });
+    fireEvent.timeUpdate(video);
+    expect(onTime).toHaveBeenLastCalledWith(42);
+    fireEvent.ended(video);
+    expect(onEnded).toHaveBeenCalledTimes(1);
+    expect(screen.getAllByRole('button', { name: 'Play The Legacy of Blood again' }).length).toBeGreaterThan(0);
+    unmount();
+    expect(onMedia).toHaveBeenLastCalledWith(null);
+  });
+
+  it('starts each source at start, once: a stream of unknown length still begins there', () => {
+    render(<VideoPlayer name="The Legacy of Blood" src="/legacy.mp4" start={120} />);
+    const video = document.querySelector('video')!;
+    Object.defineProperty(video, 'duration', { configurable: true, value: Infinity });
+    Object.defineProperty(video, 'currentTime', { configurable: true, writable: true, value: 0 });
+    fireEvent.loadedMetadata(video);
+    expect(video.currentTime).toBe(120);
+    video.currentTime = 5;
+    fireEvent.loadedMetadata(video);
+    expect(video.currentTime).toBe(5);
+  });
+
+  it('draws the app\'s overlay over the picture, under the controls, and Minimise from slot="start" on a phone', () => {
+    render(
+      <VideoPlayer name="The Legacy of Blood" step={10} compact overlay={<p>Styled line</p>}>
+        <button slot="start" type="button">Minimise player</button>
+      </VideoPlayer>,
+    );
+    const overlay = document.querySelector('.sk-video__overlay')!;
+    expect(overlay.textContent).toBe('Styled line');
+    expect(overlay.compareDocumentPosition(document.querySelector('.sk-video__controls')!) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+    expect(document.querySelector('.sk-video__start')!.textContent).toBe('Minimise player');
+    const css = readFileSync('src/ui/VideoPlayer/VideoPlayer.css', 'utf8');
+    expect(css).toContain('.sk-video__overlay{position:absolute;inset:0;overflow:hidden;pointer-events:none;');
+  });
 });
 

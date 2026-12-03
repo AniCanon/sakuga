@@ -27,3 +27,5 @@
 .sk-pick.is-low>b{bottom:0;margin:var(--monitor-region-b-margin-bottom)}
 @media (forced-colors:active){.sk-pick{outline-color:Highlight;box-shadow:none}}
 @media (forced-colors:active){.sk-pick>b{background:Canvas;color:CanvasText;outline:1px solid CanvasText}}
+/* Tokens that read a theme role, re-read in a section with its own theme */
+[data-theme]{--monitor-pick-edge:var(--text-on-media);--monitor-pick-halo:var(--shade-on-media);--monitor-pick-label-bg:var(--bg-scrim);--monitor-pick-label-fg:var(--text-on-media)}

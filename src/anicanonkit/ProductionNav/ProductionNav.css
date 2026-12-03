@@ -91,3 +91,5 @@
 @media (hover:hover){.sk-prodnav__fact-link:hover{color:var(--prodnav-hover-fg);text-decoration:underline;text-underline-offset:var(--prodnav-fact-link-underline-offset)}}
 .sk-prodnav__fact-link:focus-visible{outline:var(--focus-ring-width) solid var(--focus-ring);outline-offset:var(--focus-ring-offset)}
 .sk-prodnav__facts .sk-frag--inline{justify-content:flex-end}
+/* Tokens that read a theme role, re-read in a section with its own theme */
+[data-theme]{--prodnav-hover-bg:var(--bg-fill-subtle);--prodnav-hover-fg:var(--text-primary);--prodnav-tools-edge:var(--prodnav-border);--prodnav-waiting:var(--prodnav-muted)}

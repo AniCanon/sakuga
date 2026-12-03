@@ -6,3 +6,5 @@
 .sk-load__onion{fill:var(--load-accent);opacity:var(--loader-onion-opacity)}
 .sk-load__ground{stroke:currentColor;stroke-width:var(--loader-ground-stroke-width);stroke-linecap:round;opacity:var(--loader-ground-opacity)}
 :root,[data-theme]{--load-accent:var(--accent)}
+/* Tokens that read a theme role, re-read in a section with its own theme */
+[data-theme]{--loader-arc:var(--accent)}

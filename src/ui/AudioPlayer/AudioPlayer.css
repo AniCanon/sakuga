@@ -24,3 +24,5 @@
 @media (forced-colors:active){.sk-audio__play{outline:var(--audio-forced-edge-width) solid ButtonText;outline-offset:calc(-1 * var(--audio-forced-edge-width))}}
 .sk-audio--media .sk-audio__play{background:var(--audio-play-media-bg);color:var(--audio-play-media-fg)}
 :root,[data-theme]{--audio-text-on-media:var(--text-on-media);--audio-text-on-media-muted:var(--text-on-media-muted)}
+/* Tokens that read a theme role, re-read in a section with its own theme */
+[data-theme]{--audio-play-bg:var(--action-primary);--audio-play-fg:var(--text-inverse);--audio-sub:var(--text-muted);--audio-time:var(--text-muted);--audio-title:var(--text-primary);--audio-wave:var(--fill-unplayed);--audio-wave-played:var(--accent)}

@@ -1,4 +1,4 @@
-import { Fragment, useEffect, useLayoutEffect, useRef, useState, type CSSProperties, type KeyboardEvent, type MouseEvent, type ReactNode, type SyntheticEvent } from 'react';
+import { Fragment, useCallback, useEffect, useLayoutEffect, useRef, useState, type CSSProperties, type KeyboardEvent, type MouseEvent, type ReactNode, type SyntheticEvent } from 'react';
 import { cx } from '../../internal/cx';
 import { useWords } from '../../internal/words';
 import { words as ownWords } from './words';
@@ -23,6 +23,18 @@ import './VideoPlayer.css';
 export interface VideoPlayerProps {
   /** The video; with it the player plays its own. */
   src?: string;
+  /** The app owns the source: called with the player's `<video>` once it is in the page and with null as it leaves; attach hls.js,
+   *  a MediaSource or `video.src` there. The player never sets `src` then, and its state still reads from the element. */
+  onMedia?: (video: HTMLVideoElement | null) => void;
+  /** Its own video: where each source begins, in seconds (resume). */
+  start?: number;
+  /** Every time update of its own video, in seconds. */
+  onTime?: (time: number) => void;
+  /** Its own video has played to the end. */
+  onEnded?: () => void;
+  /** Drawn over the picture, under the controls, taking no press: the app's own captions in each track's style. Or a child with
+   *  slot="overlay". */
+  overlay?: ReactNode;
   /** The frame shown before it plays, and the picture without `src`. */
   poster?: string;
   /** Names it in every control: "Play {name}". */
@@ -85,11 +97,9 @@ export interface VideoPlayerProps {
   tracksOpen?: boolean;
   /** Called when Audio and subtitles opens or closes. */
   onTracksOpen?: (open: boolean) => void;
-  /** The phone form's top-left control (Minimise). Or a child with slot="start". */
-  start?: ReactNode;
   /** Forces the phone form; otherwise below 600 px of its own width. */
   compact?: boolean;
-  /** Only slot="start" is read. */
+  /** slot="start" (the phone form's top-left control, Minimise) and slot="overlay" are read. */
   children?: ReactNode;
   /** Extra class on the player. */
   className?: string;
@@ -102,6 +112,12 @@ const VIDEO_IDLE_MS = 2500, VIDEO_COMPACT = 600;
 interface VideoState { playing: boolean; time: number; dur: number; buf: number; loading: boolean; ended: boolean; muted: boolean; full: boolean; shown: boolean; cc: boolean; menu: boolean; w: number }
 
 type TrackOption = PickerOption & { value: string; kind: 'audio' | 'subtitles' };
+
+/* A length the track can use: a live or not-yet-known stream reports Infinity or NaN */
+function videoLength(v: HTMLVideoElement): number {
+  const d = v.duration;
+  return isFinite(d) && d > 0 ? d : 0;
+}
 
 /* The line a time falls in: the last of `list` whose `at` (or `start`) it has reached */
 function videoAt<T>(list: T[] | undefined, t: number, at: (item: T) => number): T | null {
@@ -126,7 +142,7 @@ function videoAt<T>(list: T[] | undefined, t: number, at: (item: T) => number): 
  * large play hands its focus to play or pause. The loader is named "Loading {name}". Gaps: the time is read through the slider
  * only, with no live update while it plays; captions are drawn text, not a text track a screen reader's own captions can read.
  *
- * @version 2.0
+ * @version 2.1
  * @see README.md for when to use it, its states and its accessibility in full.
  */
 export function VideoPlayer(props: VideoPlayerProps) {
@@ -136,7 +152,18 @@ export function VideoPlayer(props: VideoPlayerProps) {
   const langBtn = useRef<HTMLButtonElement & HTMLAnchorElement>(null);
   const [s, setS] = useState<VideoState>({ playing: false, time: props.time || 0, dur: props.duration || 0, buf: 0, loading: false, ended: false, muted: !!props.muted, full: false, shown: true, cc: true, menu: false, w: 0 });
   const set = (o: Partial<VideoState>) => setS((p) => ({ ...p, ...o }));
-  const src = !!props.src, name = props.name || props.title || props.alt || '';
+  /* Its own video: `src`, or a source the app attaches to the element onMedia hands it (hls.js, a MediaSource) */
+  const own = !!props.onMedia, src = !!props.src || own, name = props.name || props.title || props.alt || '';
+  const onMedia = useRef(props.onMedia);
+  onMedia.current = props.onMedia;
+  /* Called once as the element arrives and with null as it leaves, never again on a new onMedia, so an inline function does not
+     tear down and attach the source on every render */
+  const media = useCallback((el: HTMLVideoElement | null) => {
+    (vid as { current: HTMLVideoElement | null }).current = el;
+    if (onMedia.current) onMedia.current(el);
+  }, []);
+  /* `start` is where each source begins, once: a seek or a replay afterwards is the viewer's */
+  const begun = useRef(false);
   const playing = props.playing !== undefined ? !!props.playing : s.playing;
   const loading = props.loading !== undefined ? !!props.loading : s.loading;
   const ended = props.ended !== undefined ? !!props.ended : s.ended;
@@ -189,8 +216,13 @@ export function VideoPlayer(props: VideoPlayerProps) {
   function full() {
     const r = root.current;
     if (!r) return;
-    const p = document.fullscreenElement === r ? document.exitFullscreen() : r.requestFullscreen?.();
-    p?.catch(() => {});
+    /* A phone that can only show the video itself full screen (iPhone): the app's text tracks on the element carry the captions */
+    const v = vid.current as (HTMLVideoElement & { webkitEnterFullscreen?: () => void }) | null;
+    const el = r as HTMLDivElement & { webkitRequestFullscreen?: () => Promise<void> | void };
+    const go = el.requestFullscreen || el.webkitRequestFullscreen;
+    if (!go && document.fullscreenElement !== r) { if (v && v.webkitEnterFullscreen) v.webkitEnterFullscreen(); return; }
+    const p = document.fullscreenElement === r ? document.exitFullscreen() : go.call(el);
+    (p as Promise<void> | undefined)?.catch?.(() => {});
   }
   const cc = props.captions !== undefined ? !!props.captions : s.cc, hasCc = !!(props.cues || props.caption);
   function captions() { set({ cc: !cc }); if (props.onCaptions) props.onCaptions(!cc); wake(); }
@@ -227,14 +259,24 @@ export function VideoPlayer(props: VideoPlayerProps) {
     return () => document.removeEventListener('pointerdown', away);
     // eslint-disable-next-line react-hooks/exhaustive-deps -- tracks reads the latest props through its own closure
   }, [menu, compact]);
-  const media = (e: SyntheticEvent<HTMLVideoElement>) => e.currentTarget;
+  const el = (e: SyntheticEvent<HTMLVideoElement>) => e.currentTarget;
+  function loaded(e: SyntheticEvent<HTMLVideoElement>) {
+    const v = el(e), d = videoLength(v);
+    set({ dur: d });
+    if (begun.current) return;
+    begun.current = true;
+    const at = props.start && props.start > 0 ? (d ? Math.min(props.start, d) : props.start) : 0;
+    if (at) { v.currentTime = at; set({ time: at }); }
+  }
   const picture = src
-    ? <video ref={vid} className="sk-video__media" src={props.src} poster={props.poster} playsInline preload="metadata" muted={muted} loop={!!props.loop} aria-label={props.alt}
+    ? <video ref={media} className="sk-video__media" src={own ? undefined : props.src} poster={props.poster} playsInline preload="metadata" muted={muted} loop={!!props.loop} aria-label={props.alt}
         onPlay={() => { set({ playing: true, ended: false }); wake(); }} onPause={() => set({ playing: false })}
-        onTimeUpdate={(e) => set({ time: media(e).currentTime })} onLoadedMetadata={(e) => set({ dur: media(e).duration || 0 })}
+        onTimeUpdate={(e) => { const v = el(e), b = v.buffered; set({ time: v.currentTime, buf: b && b.length ? b.end(b.length - 1) : 0 }); if (props.onTime) props.onTime(v.currentTime); }}
+        onLoadedMetadata={loaded} onDurationChange={(e) => set({ dur: videoLength(el(e)) })}
+        onEmptied={() => { begun.current = false; set({ playing: false, time: 0, dur: 0, buf: 0, loading: false, ended: false }); }}
         onWaiting={() => set({ loading: true })} onPlaying={() => set({ loading: false })} onCanPlay={() => set({ loading: false })}
-        onEnded={() => set({ playing: false, ended: true })}
-        onProgress={(e) => { const b = media(e).buffered; if (b && b.length) set({ buf: b.end(b.length - 1) }); }} />
+        onEnded={() => { set({ playing: false, ended: true }); if (props.onEnded) props.onEnded(); }}
+        onProgress={(e) => { const b = el(e).buffered; if (b && b.length) set({ buf: b.end(b.length - 1) }); }} />
     : props.poster ? <img className="sk-video__media" src={props.poster} alt={props.alt || ''} /> : null;
   const playLabel = ended ? tx('playAgain', { name }) : tx(playing ? 'pause' : 'play', { name });
   const line = videoAt(props.cues, time, (c) => c.start);
@@ -270,7 +312,7 @@ export function VideoPlayer(props: VideoPlayerProps) {
   const controls = compact
     ? (
       <Fragment>
-        <div className="sk-video__top"><span className="sk-video__start">{props.start || slots(props.children).get('start')}</span><span className="sk-video__gap" />{skip}{ccBtn}{langB}</div>
+        <div className="sk-video__top"><span className="sk-video__start">{slots(props.children).get('start')}</span><span className="sk-video__gap" />{skip}{ccBtn}{langB}</div>
         {!loading && <div className="sk-video__transport">{back}{playBtn}{fwd}</div>}
         <div className="sk-video__controls">
           <div className="sk-video__row"><span className="sk-video__time">{fmt(time) + ' / ' + fmt(dur)}</span><span className="sk-video__track">{scrub}</span>{fullBtn}</div>
@@ -288,12 +330,15 @@ export function VideoPlayer(props: VideoPlayerProps) {
   const pick = menu && groups && (compact
     ? <Dialog open title={tx('audioAndSubtitles')} onClose={() => tracks(false)} className="sk-video__tracks sk-video__tracks--sheet"><Picker label={tx('audioAndSubtitles')} groups={groups} anchored={false} onSelect={chose} /></Dialog>
     : <div className="sk-video__tracks" data-theme="dark"><Picker label={tx('audioAndSubtitles')} groups={groups} anchored={false} onSelect={chose} onClose={() => tracks(false)} /></div>);
+  const overlay = props.overlay || slots(props.children).get('overlay');
   const style = { ...(props.ratio ? { '--video-ratio': props.ratio } : {}), ...props.style } as CSSProperties;
   const player = (
     <div ref={root} className={cx('sk-video', episode && 'sk-video--episode', compact && 'is-compact', playing && 'is-playing', shown && 'is-shown', s.full && 'is-full', props.className)} role="group" aria-label={tx('videoNamed', { name })}
       style={style} tabIndex={-1} onKeyDown={keys} onPointerMove={wake} onFocus={wake}>
       {picture}
       <span className="sk-video__dim" aria-hidden="true" />
+      {/* The app's own layer over the picture (its captions in each track's authored style): under the controls, taking no press */}
+      {overlay && <div className="sk-video__overlay">{overlay}</div>}
       <button type="button" className="sk-video__surface" tabIndex={-1} aria-hidden="true" onClick={compact ? () => { if (s.shown && playing) set({ shown: false }); else wake(); } : toggle} />
       {hasCc && cc && cue && <div className="sk-video__cap"><Caption size={compact ? 'md' : 'lg'}>{cue}</Caption></div>}
       {skip && !compact && <div className="sk-video__skipwrap">{skip}</div>}

@@ -16,3 +16,5 @@
 /* ScreenplayEditor: mentions drawn over the live words, in Mention's colours */
 ::highlight(sk-sp-cast){background-color:var(--mention-character-bg);color:var(--mention-character-fg)}
 ::highlight(sk-sp-place){color:var(--mention-place-fg);text-decoration:underline;text-decoration-color:var(--mention-place-rule)}
+/* Tokens that read a theme role, re-read in a section with its own theme */
+[data-theme]{--screenplay-caret:var(--accent)}

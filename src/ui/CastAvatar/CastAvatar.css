@@ -40,3 +40,5 @@ button.sk-cast{padding:0;border:0;background:transparent;color:inherit;font:inhe
 @media (forced-colors:active){.sk-cast.is-selected .sk-cast__face>img,.sk-cast.is-selected .sk-cast__initial{outline:var(--cast-avatar-forced-selected-width) solid Highlight;outline-offset:var(--ring-gap)}}
 :root,[data-theme]{--cast-bg-surface-raised:var(--bg-surface-raised);--cast-text-muted:var(--text-muted);--cast-accent:var(--accent);--cast-on-accent:var(--on-accent);--cast-bg-surface:var(--bg-surface);--cast-border-hairline:var(--border-hairline)}
 .sk-cast__face>.sk-cut{width:100%;height:100%;border-radius:inherit}
+/* Tokens that read a theme role, re-read in a section with its own theme */
+[data-theme]{--cast-avatar-portrait-ring:0 0 0 var(--line-strong) var(--border-divider)}
