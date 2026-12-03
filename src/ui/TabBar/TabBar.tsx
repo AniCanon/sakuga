@@ -75,7 +75,7 @@ function useTyping(): boolean {
  * web form Create is the fifth link, marked "current page" when `createCurrent`. An item with no address is a button. Icons are
  * hidden.
  *
- * @version 1.2
+ * @version 1.3
  * @see README.md for when to use it, its states and its accessibility in full.
  */
 export function TabBar({ items, variant, onCreate, createLabel, createHref, createCurrent, hidden, label, className }: TabBarProps) {

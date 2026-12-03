@@ -32,6 +32,8 @@ async function press(page: Page, side: 'ref' | 'port', name: string) {
 
 for (const name of ported) {
   test(`${name} sounds as Version 221 does`, async ({ page }) => {
+    /* Every control pressed twice over, the design's then the port's, 160 ms apart: a player with a dozen controls runs past 30 s */
+    test.setTimeout(60_000);
     const ref = await press(page, 'ref', name);
     test.skip('skip' in ref, String(ref.skip));
     const port = await press(page, 'port', name);

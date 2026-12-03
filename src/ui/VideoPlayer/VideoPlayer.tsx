@@ -18,6 +18,7 @@ import '../Dialog/Dialog.css';
 import '../IconButton/IconButton.css';
 import '../Picker/Picker.css';
 import '../Scrubber/Scrubber.css';
+import '../Text/Text.css';
 import './VideoPlayer.css';
 import { pictureNet } from '../../internal/picture';
 
@@ -33,9 +34,15 @@ export interface VideoPlayerProps {
   onTime?: (time: number) => void;
   /** Its own video has played to the end. */
   onEnded?: () => void;
-  /** Drawn over the picture, under the controls, taking no press: the app's own captions in each track's style. Or a child with
+  /** Drawn on the picture (the letterboxed rect), under the controls, taking no press. Never turns captions on. Or a child with
    *  slot="overlay". */
   overlay?: ReactNode;
+  /** Draws the line of `cues` (or `caption`) that is on now, the app's way, on the picture, in place of the plain Caption; the
+   *  player keeps the timing, the captions toggle and C. The whole cue comes back, with any fields of the app's own. */
+  renderCue?: (cue: { start?: number; end?: number; text: string; [key: string]: unknown }) => ReactNode;
+  /** It couldn't load: the message ("The video didn’t load." by default) and its action over a dimmed picture, with no play,
+   *  controls or captions. Its own video's error shows it too, with Try again; `null` keeps it out. */
+  failed?: { message?: string; action?: { label?: string; onClick?: () => void; busy?: boolean } } | null;
   /** The frame shown before it plays, and the picture without `src`. */
   poster?: string;
   /** Names it in every control: "Play {name}". */
@@ -75,7 +82,7 @@ export interface VideoPlayerProps {
   /** Where each chapter starts, in seconds, and its name: marks on the track, and the chapter named in the bar. */
   chapters?: { at: number; title: string }[];
   /** The subtitle lines; captions are on unless `captions` is false. */
-  cues?: { start: number; end: number; text: string }[];
+  cues?: { start: number; end: number; text: string; [key: string]: unknown }[];
   /** One fixed subtitle line, for a board. */
   caption?: string;
   /** Whether captions show; with onCaptions. */
@@ -112,7 +119,7 @@ export interface VideoPlayerProps {
 
 const VIDEO_IDLE_MS = 2500, VIDEO_COMPACT = 600;
 
-interface VideoState { playing: boolean; time: number; dur: number; buf: number; loading: boolean; ended: boolean; muted: boolean; full: boolean; shown: boolean; cc: boolean; menu: boolean; w: number }
+interface VideoState { playing: boolean; time: number; dur: number; buf: number; loading: boolean; ended: boolean; muted: boolean; full: boolean; shown: boolean; cc: boolean; menu: boolean; w: number; h: number; nat: number; err: boolean }
 
 type TrackOption = PickerOption & { value: string; kind: 'audio' | 'subtitles' };
 
@@ -142,10 +149,11 @@ function videoAt<T>(list: T[] | undefined, t: number, at: (item: T) => number): 
  * pressed while on), Audio and subtitles (expanded while open; the Picker is a listbox in two groups, the chosen ones selected) and
  * full screen. With focus anywhere in the player, Space or K plays and pauses, M mutes, F goes full screen, C turns captions on and
  * off, J and L step, Left and Right move; keyboard focus inside keeps the controls shown (a pointer's focus lets them fade); the
- * large play hands its focus to play or pause. The loader is named "Loading {name}". Gaps: the time is read through the slider
+ * large play hands its focus to play or pause. The loader is named "Loading {name}". Failed, the message is an alert and its action
+ * the one thing Tab reaches. Gaps: the time is read through the slider
  * only, with no live update while it plays; captions are drawn text, not a text track a screen reader's own captions can read.
  *
- * @version 2.2
+ * @version 2.3
  * @see README.md for when to use it, its states and its accessibility in full.
  */
 export function VideoPlayer(props: VideoPlayerProps) {
@@ -153,7 +161,7 @@ export function VideoPlayer(props: VideoPlayerProps) {
   const tx = useWords(ownWords);
   const root = useRef<HTMLDivElement>(null), vid = useRef<HTMLVideoElement>(null), idle = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
   const langBtn = useRef<HTMLButtonElement & HTMLAnchorElement>(null);
-  const [s, setS] = useState<VideoState>({ playing: false, time: props.time || 0, dur: props.duration || 0, buf: 0, loading: false, ended: false, muted: !!props.muted, full: false, shown: true, cc: true, menu: false, w: 0 });
+  const [s, setS] = useState<VideoState>({ playing: false, time: props.time || 0, dur: props.duration || 0, buf: 0, loading: false, ended: false, muted: !!props.muted, full: false, shown: true, cc: true, menu: false, w: 0, h: 0, nat: 0, err: false });
   const set = (o: Partial<VideoState>) => setS((p) => ({ ...p, ...o }));
   /* Its own video: `src`, or a source the app attaches to the element onMedia hands it (hls.js, a MediaSource) */
   const own = !!props.onMedia, src = !!props.src || own, name = props.name || props.title || props.alt || '';
@@ -173,13 +181,15 @@ export function VideoPlayer(props: VideoPlayerProps) {
   const time = props.time !== undefined && !src ? props.time : s.time, dur = s.dur || props.duration || 0;
   /* An episode (step, title, chapters, captions, tracks) takes its phone form below 600 px of its own width */
   const episode = !!(props.step || props.title || props.chapters || props.cues || props.caption || props.tracks);
+  /* The app's own layers over the picture: `overlay`, and the lines renderCue draws */
+  const overlay = props.overlay || slots(props.children).get('overlay'), drawn = !!props.renderCue, layer = !!overlay || drawn;
   useLayoutEffect(() => {
     const el = root.current;
-    if (!el || !episode || typeof ResizeObserver === 'undefined') return undefined;
-    const ro = new ResizeObserver(() => set({ w: el.clientWidth }));
+    if (!el || !(episode || layer) || typeof ResizeObserver === 'undefined') return undefined;
+    const ro = new ResizeObserver(() => set({ w: el.clientWidth, h: el.clientHeight }));
     ro.observe(el);
     return () => ro.disconnect();
-  }, [episode]);
+  }, [episode, layer]);
   const compact = episode && (props.compact !== undefined ? !!props.compact : s.w > 0 && s.w < VIDEO_COMPACT);
   /* The controls stay while the pointer moves, keyboard focus is inside or Audio and subtitles is open, and go after it rests */
   function wake() {
@@ -227,6 +237,10 @@ export function VideoPlayer(props: VideoPlayerProps) {
     const p = document.fullscreenElement === r ? document.exitFullscreen() : go.call(el);
     (p as Promise<void> | undefined)?.catch?.(() => {});
   }
+  /* Failed: the app's `failed`, or its own video's error (Try again loads it again); `failed={null}` keeps it out */
+  const failed = props.failed !== undefined
+    ? props.failed
+    : s.err ? { action: { label: tx('tryAgain'), onClick: () => { const v = vid.current; set({ err: false }); if (v) v.load(); } } } : null;
   const cc = props.captions !== undefined ? !!props.captions : s.cc, hasCc = !!(props.cues || props.caption);
   function captions() { set({ cc: !cc }); if (props.onCaptions) props.onCaptions(!cc); wake(); }
   const menu = props.tracksOpen !== undefined ? !!props.tracksOpen : s.menu;
@@ -239,7 +253,7 @@ export function VideoPlayer(props: VideoPlayerProps) {
   const step = props.step || 0;
   function keys(e: KeyboardEvent<HTMLDivElement>) {
     const target = e.target as HTMLElement;
-    if (target.closest('.sk-video__tracks')) return;
+    if (failed || target.closest('.sk-video__tracks')) return;
     if (target.closest('input,textarea,[role="slider"]') && e.key !== 'k' && e.key !== 'm' && e.key !== 'f') return;
     const k = e.key.toLowerCase();
     if ((k === ' ' && !target.closest('button')) || k === 'k') { e.preventDefault(); toggle(); }
@@ -265,7 +279,7 @@ export function VideoPlayer(props: VideoPlayerProps) {
   const el = (e: SyntheticEvent<HTMLVideoElement>) => e.currentTarget;
   function loaded(e: SyntheticEvent<HTMLVideoElement>) {
     const v = el(e), d = videoLength(v);
-    set({ dur: d });
+    set({ dur: d, nat: v.videoWidth && v.videoHeight ? v.videoWidth / v.videoHeight : 0 });
     if (begun.current) return;
     begun.current = true;
     const at = props.startAt && props.startAt > 0 ? (d ? Math.min(props.startAt, d) : props.startAt) : 0;
@@ -276,14 +290,26 @@ export function VideoPlayer(props: VideoPlayerProps) {
         onPlay={() => { set({ playing: true, ended: false }); wake(); }} onPause={() => set({ playing: false })}
         onTimeUpdate={(e) => { const v = el(e), b = v.buffered; set({ time: v.currentTime, buf: b && b.length ? b.end(b.length - 1) : 0 }); if (props.onTime) props.onTime(v.currentTime); }}
         onLoadedMetadata={loaded} onDurationChange={(e) => set({ dur: videoLength(el(e)) })}
-        onEmptied={() => { begun.current = false; set({ playing: false, time: 0, dur: 0, buf: 0, loading: false, ended: false }); }}
+        onResize={(e) => { const v = el(e); if (v.videoWidth && v.videoHeight) set({ nat: v.videoWidth / v.videoHeight }); }}
+        onEmptied={() => { begun.current = false; set({ playing: false, time: 0, dur: 0, buf: 0, loading: false, ended: false, nat: 0 }); }}
+        onLoadStart={() => set({ err: false })} onError={() => set({ err: true, loading: false, playing: false })}
         onWaiting={() => set({ loading: true })} onPlaying={() => set({ loading: false })} onCanPlay={() => set({ loading: false })}
         onEnded={() => { set({ playing: false, ended: true }); if (props.onEnded) props.onEnded(); }}
         onProgress={(e) => { const b = el(e).buffered; if (b && b.length) set({ buf: b.end(b.length - 1) }); }} />
-    : props.poster ? <img {...pictureNet} className="sk-video__media" src={props.poster} alt={props.alt || ''} /> : null;
+    : props.poster
+      ? <img {...pictureNet} className="sk-video__media" src={props.poster} alt={props.alt || ''}
+          onLoad={(e) => { pictureNet.onLoad(e); const i = e.currentTarget; if (i.naturalWidth && i.naturalHeight) set({ nat: i.naturalWidth / i.naturalHeight }); }} />
+      : null;
   const playLabel = ended ? tx('playAgain', { name }) : tx(playing ? 'pause' : 'play', { name });
-  const line = videoAt(props.cues, time, (c) => c.start);
-  const cue = props.caption || (line && time < line.end ? line.text : '');
+  const at = videoAt(props.cues, time, (c) => c.start);
+  const line = props.caption ? { text: props.caption } : at && time < at.end ? at : null, cue = line ? line.text : '';
+  /* The picture inside the player: object-fit contain's rect, from the video's (or the poster's) own shape, else `ratio` */
+  const shape = s.nat || props.ratio || 16 / 9;
+  let box: Record<string, string> | null = null;
+  if (layer && s.w > 0 && s.h > 0) {
+    const bw = s.w / s.h > shape ? s.h * shape : s.w, bh = bw / shape;
+    box = { '--video-picture-x': (s.w - bw) / 2 + 'px', '--video-picture-y': (s.h - bh) / 2 + 'px', '--video-picture-width': bw + 'px', '--video-picture-height': bh + 'px' };
+  }
   const chapter = videoAt(props.chapters, time, (c) => c.at);
   const skip = props.skip && time >= (props.skip.from || 0) && time < props.skip.to && (
     <Button className="sk-video__skip" variant="media-secondary" shape="pill" size={compact ? 'sm' : undefined} onClick={() => { seek(props.skip!.to); if (props.onSkip) props.onSkip(); }}>{props.skip.label}</Button>
@@ -329,27 +355,43 @@ export function VideoPlayer(props: VideoPlayerProps) {
       </div>
     );
   /* An episode shows the large play before it starts and when it has ended; a clip whenever it is paused */
-  const showBig = !compact && !playing && (!episode || ended || time === 0);
+  const showBig = !failed && !compact && !playing && (!episode || ended || time === 0);
   const pick = menu && groups && (compact
     ? <Dialog open title={tx('audioAndSubtitles')} onClose={() => tracks(false)} className="sk-video__tracks sk-video__tracks--sheet"><Picker label={tx('audioAndSubtitles')} groups={groups} anchored={false} onSelect={chose} /></Dialog>
     : <div className="sk-video__tracks" data-theme="dark"><Picker label={tx('audioAndSubtitles')} groups={groups} anchored={false} onSelect={chose} onClose={() => tracks(false)} /></div>);
-  const overlay = props.overlay || slots(props.children).get('overlay');
-  const style = { ...(props.ratio ? { '--video-ratio': props.ratio } : {}), ...props.style } as CSSProperties;
+  const style = { ...(props.ratio ? { '--video-ratio': props.ratio } : {}), ...box, ...props.style } as CSSProperties;
   const player = (
-    <div ref={root} className={cx('sk-video', episode && 'sk-video--episode', compact && 'is-compact', playing && 'is-playing', shown && 'is-shown', s.full && 'is-full', props.className)} role="group" aria-label={tx('videoNamed', { name })}
+    <div ref={root} className={cx('sk-video', episode && 'sk-video--episode', compact && 'is-compact', playing && 'is-playing', shown && !failed && 'is-shown', failed && 'is-failed', s.full && 'is-full', props.className)} role="group" aria-label={tx('videoNamed', { name })}
       style={style} tabIndex={-1} onKeyDown={keys} onPointerMove={wake} onFocus={wake}>
       {picture}
       <span className="sk-video__dim" aria-hidden="true" />
-      {/* The app's own layer over the picture (its captions in each track's authored style): under the controls, taking no press */}
-      {overlay && <div className="sk-video__overlay">{overlay}</div>}
-      <button type="button" className="sk-video__surface" tabIndex={-1} aria-hidden="true" onClick={compact ? () => { if (s.shown && playing) set({ shown: false }); else wake(); } : toggle} />
-      {hasCc && cc && cue && <div className="sk-video__cap"><Caption size={compact ? 'md' : 'lg'}>{cue}</Caption></div>}
+      {/* The app's own layers, on the picture itself: `overlay`, and the line renderCue draws while captions are on. Under the
+          controls, taking no press */}
+      {layer && (
+        <div className="sk-video__picture">
+          {overlay && <div className="sk-video__overlay">{overlay}</div>}
+          {!failed && drawn && hasCc && cc && line && <div className="sk-video__overlay sk-video__lines">{props.renderCue!(line)}</div>}
+        </div>
+      )}
+      {!failed && <button type="button" className="sk-video__surface" tabIndex={-1} aria-hidden="true" onClick={compact ? () => { if (s.shown && playing) set({ shown: false }); else wake(); } : toggle} />}
+      {!failed && !drawn && hasCc && cc && cue && <div className="sk-video__cap"><Caption size={compact ? 'md' : 'lg'}>{cue}</Caption></div>}
       {skip && !compact && <div className="sk-video__skipwrap">{skip}</div>}
-      {loading
-        ? <div className="sk-video__wait"><AppLoader size="var(--video-loader-size)" label={tx('loadingItem', { name })} /></div>
-        : showBig && <div className="sk-video__mid">{big}</div>}
-      {controls}
-      {pick}
+      {failed
+        ? (
+          <div className="sk-video__failed" role="alert">
+            <p className="sk-video__failmsg">{failed.message || tx('videoFailed')}</p>
+            {failed.action && (
+              <Button variant="media-secondary" shape="pill" size={compact ? 'sm' : undefined} busy={failed.action.busy} onClick={failed.action.onClick}>
+                {failed.action.label || tx('tryAgain')}
+              </Button>
+            )}
+          </div>
+        )
+        : loading
+          ? <div className="sk-video__wait"><AppLoader size="var(--video-loader-size)" label={tx('loadingItem', { name })} /></div>
+          : showBig && <div className="sk-video__mid">{big}</div>}
+      {!failed && controls}
+      {!failed && pick}
     </div>
   );
   return props.fill ? <div className="sk-video-room">{player}</div> : player;

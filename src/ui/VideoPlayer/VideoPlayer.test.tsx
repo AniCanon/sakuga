@@ -229,6 +229,50 @@ describe('VideoPlayer, an episode', () => {
     expect(document.querySelector('.sk-video__start')!.textContent).toBe('Minimise player');
     const css = readFileSync('src/ui/VideoPlayer/VideoPlayer.css', 'utf8');
     expect(css).toContain('.sk-video__overlay{position:absolute;inset:0;overflow:hidden;pointer-events:none;');
+    expect(css).toContain('.sk-video__picture{position:absolute;left:var(--video-picture-x,0px);top:var(--video-picture-y,0px);');
+  });
+
+  it('renderCue draws the line on now the app\'s way, once, on the picture; CC and C still turn it off; overlay alone never turns captions on', () => {
+    const cue = { start: 125, end: 135, text: 'To the people who did it.', align: 'top' };
+    const { rerender } = render(<VideoPlayer {...episode} time={130} cues={[cue]} renderCue={(c) => <p data-align={String(c.align)}>{c.text}</p>} />);
+    const line = screen.getByText('To the people who did it.');
+    expect(line.getAttribute('data-align')).toBe('top');
+    expect(line.closest('.sk-video__picture')).toBeTruthy();
+    expect(document.querySelector('.sk-video__cap')).toBeNull();
+    fireEvent.keyDown(screen.getByRole('group', { name: 'The Legacy of Blood, video' }), { key: 'c' });
+    expect(screen.queryByText('To the people who did it.')).toBeNull();
+    rerender(<VideoPlayer {...episode} time={130} overlay={<p>Watermark</p>} />);
+    expect(screen.getByText('Watermark')).toBeTruthy();
+    expect(screen.queryByRole('button', { name: 'Captions' })).toBeNull();
+  });
+
+  it('failed: the message and its action over a dimmed picture, with no play, controls, captions or keys', () => {
+    const retry = vi.fn(), toggle = vi.fn();
+    render(<VideoPlayer {...episode} time={130} cues={[{ start: 125, end: 135, text: 'A line' }]} onToggle={toggle}
+      failed={{ action: { label: 'Try again', onClick: retry } }} />);
+    const alert = screen.getByRole('alert');
+    expect(alert.textContent).toContain('The video didn’t load.');
+    expect(document.querySelector('.sk-video')!.classList.contains('is-failed')).toBe(true);
+    expect(document.querySelector('.sk-video__controls')).toBeNull();
+    expect(screen.queryByText('A line')).toBeNull();
+    expect(screen.queryByRole('button', { name: /^Play/ })).toBeNull();
+    fireEvent.keyDown(screen.getByRole('group', { name: 'The Legacy of Blood, video' }), { key: 'k' });
+    expect(toggle).not.toHaveBeenCalled();
+    fireEvent.click(screen.getByRole('button', { name: 'Try again' }));
+    expect(retry).toHaveBeenCalled();
+  });
+
+  it('its own video\'s error shows the failed state with Try again, which loads it again; failed={null} keeps it out', () => {
+    const load = vi.spyOn(HTMLMediaElement.prototype, 'load').mockImplementation(() => {});
+    const { rerender } = render(<VideoPlayer name="Red Line fight" src="/fight.mp4" />);
+    fireEvent.error(document.querySelector('video')!);
+    expect(screen.getByRole('alert').textContent).toContain('The video didn’t load.');
+    fireEvent.click(screen.getByRole('button', { name: 'Try again' }));
+    expect(load).toHaveBeenCalled();
+    expect(screen.queryByRole('alert')).toBeNull();
+    rerender(<VideoPlayer name="Red Line fight" src="/fight.mp4" failed={null} />);
+    fireEvent.error(document.querySelector('video')!);
+    expect(screen.queryByRole('alert')).toBeNull();
   });
 
   it('takes the phone form\'s Minimise as `start`, a node, beside `startAt`, a number', () => {

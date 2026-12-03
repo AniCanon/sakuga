@@ -44,7 +44,7 @@
 .sk-reader.is-spread .sk-reader__bar{right:auto}
 .sk-reader.is-spread .sk-reader__capsule{display:none}
 .sk-reader__dock{position:absolute;z-index:2;left:var(--reader-bar-inset);right:var(--reader-bar-inset);bottom:max(var(--reader-dock-inset), env(safe-area-inset-bottom, 0px));display:flex;flex-direction:column;align-items:stretch;gap:var(--gap-xs)}
-.sk-reader__dock>.sk-reader__strip{justify-content:center;align-items:flex-end;padding:var(--reader-dock-padding);border-radius:var(--reader-dock-radius);background:var(--reader-capsule-bg);box-shadow:inset 0 0 0 var(--line-hairline) var(--reader-capsule-border);-webkit-backdrop-filter:var(--blur-glass);backdrop-filter:var(--blur-glass);gap:var(--gap-2xs);overflow:hidden}
+.sk-reader__dock>.sk-reader__strip{flex:none;align-self:center;max-width:100%;box-sizing:border-box;justify-content:center;align-items:flex-end;padding:var(--reader-dock-padding);border-radius:var(--reader-dock-radius);background:var(--reader-capsule-bg);box-shadow:inset 0 0 0 var(--line-hairline) var(--reader-capsule-border);-webkit-backdrop-filter:var(--blur-glass);backdrop-filter:var(--blur-glass);gap:var(--gap-2xs);overflow:hidden}
 .sk-reader__dock .sk-reader__thumb{width:var(--reader-thumb-compact)}
 .sk-reader__dock .sk-reader__thumb.is-current{width:var(--reader-thumb-compact-current)}
 .sk-reader__dock>.sk-reader__next{width:auto;border-radius:var(--reader-dock-radius);background:var(--reader-capsule-bg);box-shadow:inset 0 0 0 var(--line-hairline) var(--reader-capsule-border);-webkit-backdrop-filter:var(--blur-glass);backdrop-filter:var(--blur-glass);padding:0 var(--inset-xs)}
@@ -58,3 +58,5 @@
 @keyframes sk-reader-in{from{opacity:0}}
 @media (prefers-reduced-motion:reduce){.sk-reader__bar,.sk-reader__dock{animation:none}}
 @media (forced-colors:active){.sk-reader__page{outline:var(--line-hairline) solid CanvasText}}
+/* The pages beside the open one on a phone are dimmed by the reader, never marked muted (a rejected take) */
+.sk-reader.is-compact:not(.is-spread) .sk-reader__thumb:not(.is-current) .sk-clip>img{filter:var(--thumb-img-muted-filter)}

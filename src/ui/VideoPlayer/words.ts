@@ -11,5 +11,7 @@ export const words = Object.freeze({
   "audioAndSubtitles": "Audio and subtitles",
   "audioTrack": "Audio",
   "subtitlesTrack": "Subtitles",
-  "chapterNamed": "Chapter: {name}"
+  "chapterNamed": "Chapter: {name}",
+  "videoFailed": "The video didn’t load.",
+  "tryAgain": "Try again"
 } satisfies SakugaMessages);

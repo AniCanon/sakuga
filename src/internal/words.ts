@@ -114,7 +114,8 @@ export interface SakugaMessages {
   /** "Read more" · Comment */ readMore?: SakugaMessage;
   /** "Posting…" · Comment pending */ posting?: SakugaMessage;
   /** "Couldn’t post it." · Comment failed */ postFailed?: SakugaMessage;
-  /** "Try again" · Comment failed */ tryAgain?: SakugaMessage;
+  /** "Try again" · Comment failed, VideoPlayer failed */ tryAgain?: SakugaMessage;
+  /** "The video didn’t load." · VideoPlayer failed */ videoFailed?: SakugaMessage;
   /** "Add a comment" · CommentField */ addComment?: SakugaMessage;
   /** "Post" · CommentField */ post?: SakugaMessage;
   /** "Sign in to comment" · CommentField signed out */ signInToComment?: SakugaMessage;

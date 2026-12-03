@@ -7,6 +7,7 @@ import { MangaPage } from '../MangaPage/MangaPage';
 import { words as ownWords } from './words';
 import '../../base.css';
 import '../../ui/IconButton/IconButton.css';
+import '../../ui/Thumb/Thumb.css';
 import './MangaReader.css';
 import { pictureNet } from '../../internal/picture';
 
@@ -109,7 +110,7 @@ interface ReaderState { page: number; dir: 'ltr' | 'rtl'; chrome: boolean; opts:
  * buttons; the strip keeps the open page in view. On a phone, the middle of the page is a button that shows or hides the controls,
  * and Reading options is a dialog. Video panels are silent; under reduced motion they do not play until asked.
  *
- * @version 1.0
+ * @version 1.1
  * @see README.md for when to use it, its states and its accessibility in full.
  */
 export function MangaReader(props: MangaReaderProps) {
@@ -217,7 +218,7 @@ export function MangaReader(props: MangaReaderProps) {
         const cur = shown.indexOf(k) >= 0;
         return (
           <span key={k} className={cx('sk-reader__thumb', cur && 'is-current')}>
-            <Thumb image={pages[k].thumb || pages[k].image} placeholder={k === 0 ? tx('coverPage') : String(k)} ratio="1 / 1.414" selected={cur} muted={compact && !spread && !cur}
+            <Thumb image={pages[k].thumb || pages[k].image} placeholder={k === 0 ? tx('coverPage') : String(k)} ratio="1 / 1.414" selected={cur}
               label={tx('goToPage', { name: name(k).toLowerCase() })} aria-current={cur ? 'page' : undefined} onClick={() => go(k)} />
           </span>
         );

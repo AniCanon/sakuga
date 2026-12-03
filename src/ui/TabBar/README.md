@@ -4,7 +4,7 @@ TabBar is the phone's main navigation: a floating glass capsule with four destin
 
 ## When to use
 
-Use it for the phone's main navigation: four destinations (Home, Shorts, Manga, You) and the separate Create button.
+Use it for the phone's main navigation: four destinations (Home, Shorts, Manga, Series) and the separate Create button.
 
 - Not for navigation on desktop: use `TopNav`.
 - Not for switching between views of the same thing: use `SegmentedControl`.
@@ -12,7 +12,7 @@ Use it for the phone's main navigation: four destinations (Home, Shorts, Manga, 
 
 ## How it works
 
-- Exactly four items: Home, Shorts, Manga, You. The current item fills with `tabbar-item-active-bg`; the fill slides to a new item on `motion-base`.
+- Exactly four items: Home, Shorts, Manga, Series (`film`). The current item fills with `tabbar-item-active-bg`; the fill slides to a new item on `motion-base`.
 - Create is separate from the destinations because it starts a task rather than going somewhere. Pass `onCreate={null}` to hide it.
 - Float it 12px from the sides and above the home indicator; content scrolls under it.
 - On iOS use the system tab bar with Liquid Glass and these four items, not a re-drawn copy.
@@ -21,11 +21,11 @@ Use it for the phone's main navigation: four destinations (Home, Shorts, Manga, 
 ### The web form
 
 - `variant="web"` is the phone browser's bar, below 768 px wide. The web has no glass and no system tab bar, so it's a solid bar at the page's foot.
-- Five labelled items share the width: Home, Shorts, Manga, You, then Create. On the web, Create is a page (`createHref`); `createCurrent` marks it in the Studio shell.
+- Five labelled items share the width: Home, Shorts, Manga, Series, then Create. On the web, Create is a page (`createHref`); `createCurrent` marks it in the Studio shell.
 - It's one solid colour (`bg-surface`) with a hairline above, and runs to the screen's foot. The home indicator's inset sits inside it. Safari 26 tints its own floating bar from the page near the edge, so the bar has no glass, no transparency and no transform.
-- Put it as the last child of the page; it sticks to the foot. The page's viewport meta needs `viewport-fit=cover`.
+- Put it as the last child of the page's column, and make that column at least the screen's height (`min-height: 100dvh`, a flex column): sticky only holds the bar to the foot once the page reaches it, and on a page shorter than the screen (Studio on a phone, an empty list) the bar's own `margin-top: auto` takes it to the foot. Never leave page showing under the bar. The page's viewport meta needs `viewport-fit=cover`.
 - `hidden` takes it out of the box tree. Use it in the player, the reader and a short playing. It also hides itself while a phone's keyboard is up, because a fixed bar can stay offset after the keyboard closes.
-- Search and the account sit in the phone header above, never in the bar.
+- Search and the account sit in the phone header above, never in the bar. You opens from the account button (`IconButton` icon `you`, "Your account"), which is pressed, as the current page, on You's own page; on You and its pages no tab is current.
 - While the page moves to another tab, or forward and back, the bar stays solid where it is: the pages never draw over it, and the current item's fill slides to the new one.
 
 ## Props
@@ -74,4 +74,4 @@ export function PhoneWebTabs({ onCreate }: { onCreate: () => void }) {
 A navigation named by `label` (default "Tabs"): Tab moves through each destination, a link read by its text with the current one marked "current page", then the round Create button, named by `createLabel` (default "Create"). In the web form Create is the fifth link, marked "current page" when `createCurrent`. An item with no address is a button. Icons are hidden.
 
 Used on: iOS, Android, web (phone)
-Version: 1.2
+Version: 1.3

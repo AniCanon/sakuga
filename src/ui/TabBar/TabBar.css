@@ -14,7 +14,7 @@
 .sk-tabbar__bar[data-glide] .sk-tab[aria-current="page"]{background:transparent}
 @media (prefers-reduced-motion:reduce){.sk-tab:active .sk-icon{transform:none}}
 :root{--tabbar-web-layer:20;--tabbar-web-edge-width:var(--line-hairline);--tabbar-web-item-min-width:0}
-.sk-tabbar.is-web{position:sticky;bottom:0;z-index:var(--tabbar-web-layer);gap:0;background:var(--tabbar-bg-surface);box-shadow:inset 0 var(--tabbar-web-edge-width) 0 var(--tabbar-border-divider);padding:0 max(var(--tabbar-bar-padding-x),env(safe-area-inset-right,0px)) env(safe-area-inset-bottom,0px) max(var(--tabbar-bar-padding-x),env(safe-area-inset-left,0px))}
+.sk-tabbar.is-web{position:sticky;bottom:0;margin-top:auto;z-index:var(--tabbar-web-layer);gap:0;background:var(--tabbar-bg-surface);box-shadow:inset 0 var(--tabbar-web-edge-width) 0 var(--tabbar-border-divider);padding:0 max(var(--tabbar-bar-padding-x),env(safe-area-inset-right,0px)) env(safe-area-inset-bottom,0px) max(var(--tabbar-bar-padding-x),env(safe-area-inset-left,0px))}
 .sk-tabbar[hidden]{display:none}
 .sk-tabbar.is-web .sk-tabbar__bar{border-radius:0;padding:0;background:transparent;-webkit-backdrop-filter:none;backdrop-filter:none;box-shadow:none}
 .sk-tabbar.is-web .sk-tab{flex:1 1 0;min-width:var(--tabbar-web-item-min-width)}

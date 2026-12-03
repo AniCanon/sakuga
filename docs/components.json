@@ -1,6 +1,6 @@
 {
  "system": "Sakuga",
- "version": "287",
+ "version": "290",
  "site": "https://sakuga.design",
  "components": [
   {
@@ -990,7 +990,7 @@
    "group": "Navigation",
    "package": "@anicanon/sakuga/ui",
    "summary": "TabBar is the phone's main navigation: a floating glass capsule with four destinations and a separate round Create button.",
-   "use": "the phone's main navigation: four destinations (Home, Shorts, Manga, You) and the separate Create button.",
+   "use": "the phone's main navigation: four destinations (Home, Shorts, Manga, Series) and the separate Create button.",
    "instead": [
     {
      "when": "navigation on desktop",
@@ -1010,7 +1010,7 @@
     "Android",
     "web (phone)"
    ],
-   "version": "1.2",
+   "version": "1.3",
    "url": "https://sakuga.design/components#TabBar",
    "accessibility": {
     "standard": "WCAG 2.2 A and AA",
@@ -5140,10 +5140,10 @@
    ],
    "url": "https://sakuga.design/components#VideoPlayer",
    "accessibility_declared": {
-    "design": "A group named \"{name}, video\". Tab reaches play or pause (\"Play {name}\", \"Pause {name}\" or \"Play {name} again\"), an episode's back and forward (\"Back 10 seconds\"), the seek slider (\"Seek in {name}\"), mute, the captions toggle (\"Captions\", pressed while on), Audio and subtitles (expanded while open; the Picker is a listbox in two groups, the chosen ones selected) and full screen. With focus anywhere in the player, Space or K plays and pauses, M mutes, F goes full screen, C turns captions on and off, J and L step, Left and Right move; keyboard focus inside keeps the controls shown (a pointer's focus lets them fade); the large play hands its focus to play or pause. The loader is named \"Loading {name}\". Gaps: the time is read through the slider only, with no live update while it plays; captions are drawn text, not a text track a screen reader's own captions can read.",
+    "design": "A group named \"{name}, video\". Tab reaches play or pause (\"Play {name}\", \"Pause {name}\" or \"Play {name} again\"), an episode's back and forward (\"Back 10 seconds\"), the seek slider (\"Seek in {name}\"), mute, the captions toggle (\"Captions\", pressed while on), Audio and subtitles (expanded while open; the Picker is a listbox in two groups, the chosen ones selected) and full screen. With focus anywhere in the player, Space or K plays and pauses, M mutes, F goes full screen, C turns captions on and off, J and L step, Left and Right move; keyboard focus inside keeps the controls shown (a pointer's focus lets them fade); the large play hands its focus to play or pause. The loader is named \"Loading {name}\". Failed, the message is an alert and its action the one thing Tab reaches. Gaps: the time is read through the slider only, with no live update while it plays; captions are drawn text, not a text track a screen reader's own captions can read.",
     "gap": ""
    },
-   "version": "2.2",
+   "version": "2.3",
    "used_on": [
     "Web"
    ]
@@ -5519,7 +5519,7 @@
     "design": "A region named \"{title}, reader\", taking the keys while focus is in it. The open page or pages are a group named for them, each picture named by its `alt`; the count is said through Sakuga's live region as it changes. Close, the turns (\"Next page\", \"Previous page\", named for the direction they go; at the first or last page they say they are unavailable and keep focus), the direction (a group of two pressed buttons), full screen and each strip thumbnail (\"Go to page 3\", the open one pressed) are buttons; the strip keeps the open page in view. On a phone, the middle of the page is a button that shows or hides the controls, and Reading options is a dialog. Video panels are silent; under reduced motion they do not play until asked.",
     "gap": ""
    },
-   "version": "1.0",
+   "version": "1.1",
    "used_on": [
     "Web"
    ]
