@@ -1317,7 +1317,7 @@
     "iOS",
     "Android"
    ],
-   "version": "1.9",
+   "version": "1.10",
    "url": "https://sakuga.design/components#MediaCard",
    "accessibility": {
     "standard": "WCAG 2.2 A and AA",
@@ -5404,7 +5404,7 @@
     "design": "A region named by `label` holding a list; each card is a list item, and Tab walks every card while the browser brings it into view. Back and More are buttons named \"Back\" and \"More\" for the pointer, kept out of the Tab order because Tab already reaches every card.",
     "gap": ""
    },
-   "version": "1.0",
+   "version": "1.1",
    "used_on": [
     "Web",
     "iOS",

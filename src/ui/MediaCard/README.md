@@ -30,6 +30,7 @@ Use it for one episode, short or manga issue: its art at its real shape (16:9, 9
 - `summary` is two lines of what happens (an episode's synopsis), under the meta, cut after the second line.
 - `layout="row"` lays the frame beside its words, for a series' episode list: the frame 200 px wide (`media-card-row-frame-width`), the title, the meta and the summary beside it. Below a 520 px row the frame is 136 px and the summary runs under both. `action` sits at the row's end, outside the link: a premiere's Remind me. A premiere is the same row without `href`. A linked row takes `bg-fill-subtle` under the pointer.
 - The art leans in with the hover itself, on `duration-state` with `ease-arrive`, as its light arrives: a lean that trails the pointer reads as lag.
+- The card is the containing block of everything it draws (its picture, progress and the words only a screen reader hears), so a card in a scrolling row never reaches past it.
 
 ## Props
 
@@ -99,4 +100,4 @@ export function EpisodeCard({ still }: { still: string }) {
 With `href` it is a link that Tab reaches and Enter follows, named by `label` if given, else by its content in order (any artwork and logo alt text, badge, duration, count, title, meta) ending with "waiting for you" when `attention` is set and "watched 40%" from `progress`; without `href` the same reads as text. The artwork's alt is `alt` and the logo's `logoAlt` (both empty by default), and the spine, scrim, light and progress bar are hidden. With no `image`, the well's words, or the logo's `logoAlt`, are read with the card; the mark is hidden. With `preview`, the surface is a group named "Preview of" and the title, after the card in the Tab order, its picture and clip hidden; it opens on focus as on hover, and Escape closes it. Gap: a screen reader user isn't told the preview opened. With `loading` the card is `aria-busy` and the loader in the well is hidden; the page says once that it is loading. With `summary`, its text is read after the meta, all of it. With `layout="row"`, `action` is its own Tab stop after the card. With `menu`, its ⋯ is a button after the link, named "More for" and the title, with a menu popup: Tab reaches it after the card.
 
 Used on: Web, iOS, Android
-Version: 1.9
+Version: 1.10

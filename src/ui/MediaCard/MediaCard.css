@@ -3,7 +3,7 @@
 :root,[data-theme]{--media-card-logo-shadow:drop-shadow(var(--shadow-raised))}
 :root{--media-card-progress-inset:var(--inset-sm);--media-card-frame-xs-max:calc(var(--space-base) * 16);--media-card-frame-sm-max:calc(var(--space-base) * 40)}
 .sk-card:focus-visible{outline:var(--focus-ring-width) solid var(--focus-ring);outline-offset:var(--focus-ring-offset)}
-.sk-card{display:flex;flex-direction:column;gap:var(--media-card-gap);text-decoration:none;color:inherit;font-family:var(--media-card-font-family);min-width:0}
+.sk-card{position:relative;display:flex;flex-direction:column;gap:var(--media-card-gap);text-decoration:none;color:inherit;font-family:var(--media-card-font-family);min-width:0}
 .sk-card__frame{position:relative;overflow:hidden;border-radius:var(--media-card-radius);background:var(--media-card-placeholder)}
 .sk-card--episode .sk-card__frame{aspect-ratio:var(--media-card-episode-frame-aspect-ratio)}
 .sk-card--short .sk-card__frame{aspect-ratio:var(--media-card-short-frame-aspect-ratio);border-radius:var(--media-card-short-frame-radius)}

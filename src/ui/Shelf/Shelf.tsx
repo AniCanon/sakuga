@@ -31,7 +31,7 @@ export interface ShelfProps {
  * browser brings it into view. Back and More are buttons named "Back" and "More" for the pointer, kept out of the Tab order
  * because Tab already reaches every card.
  *
- * @version 1.0
+ * @version 1.1
  * @see README.md for when to use it, its states and its accessibility in full.
  */
 export function Shelf({ label, columns = 4, bleed, children, className }: ShelfProps) {
