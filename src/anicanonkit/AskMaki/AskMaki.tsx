@@ -42,7 +42,7 @@ export interface AskMakiProps {
  * reader hears "Ask Maki" (or `label`), "Ask Maki, 3 to look at" with `count`, and expanded or collapsed when `open` is set;
  * Maki's face is hidden.
  *
- * @version 1.1
+ * @version 1.2
  * @see README.md for when to use it, its states and its accessibility in full.
  */
 export function AskMaki({ avatar, label: given, variant, size, shape, count, open, href, onClick }: AskMakiProps) {

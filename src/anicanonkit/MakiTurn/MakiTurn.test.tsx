@@ -1,5 +1,5 @@
-import { cleanup, render } from '@testing-library/react';
-import { afterEach, describe, expect, it } from 'vitest';
+import { cleanup, fireEvent, render, screen } from '@testing-library/react';
+import { afterEach, describe, expect, it, vi } from 'vitest';
 import { MakiStep } from '../MakiStep/MakiStep';
 import { MakiTurn } from './MakiTurn';
 
@@ -30,5 +30,19 @@ describe('MakiTurn writing', () => {
     expect(w.querySelector(':scope > span[aria-hidden="true"]')!.textContent).toBe('Maki is writing…');
     rerender(<MakiTurn writing="Reading the story…" />);
     expect(container.querySelector('.sk-mk-writing > span[aria-hidden="true"]')!.textContent).toBe('Reading the story…');
+  });
+  it('says what the reply used, and that a stopped one charges only what was written', () => {
+    render(<MakiTurn charged={7} stopped><p>Half</p></MakiTurn>);
+    expect(screen.getByText('7 used')).toBeTruthy();
+    expect(screen.getByText('Stopped partway. Only what she wrote is charged.')).toBeTruthy();
+  });
+
+  it('a reply that failed says nothing was charged, shows no charge, and offers Try again', () => {
+    const onRetry = vi.fn();
+    render(<MakiTurn charged={7} failed={{ onRetry }} />);
+    expect(screen.getByRole('alert').textContent).toContain('Maki couldn’t answer. Nothing was charged.');
+    expect(screen.queryByText('7 used')).toBeNull();
+    fireEvent.click(screen.getByRole('button', { name: 'Try again' }));
+    expect(onRetry).toHaveBeenCalledTimes(1);
   });
 });

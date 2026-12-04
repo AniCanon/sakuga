@@ -3,6 +3,8 @@ import type { SakugaMessages } from '../../internal/words';
 /** MangaReader's own words, in English. The app's `messages` and `t` still say them first. */
 export const words = Object.freeze({
   "readerNamed": "{name}, reader",
+  "readerEnd": "The end",
+  "pageFailed": "This page didn’t load.",
   "closeReader": "Close reader",
   "readingDirection": "Reading direction",
   "leftToRight": "Left to right",

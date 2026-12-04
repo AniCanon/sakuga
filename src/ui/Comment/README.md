@@ -16,7 +16,13 @@ Use it in a list of comments under an episode, beside a short or at the end of a
 - The like is a plain heart (`liked`, `onLike`) with its count beside it (`likes`, already worded: "1.2K"); pressed, it is the one accent on the comment.
 - `menu` is the comment's own ⋯ at the end of its line: Report for anyone's; Delete (tone danger) on your own, which asks before anything goes.
 - `pinned` ("Pinned by Aya Mori") sits above the one comment a creator pins. `pending` dims it while it posts ("Posting…"); `failed` says it couldn't be posted, with Try again.
+- `hidden` is a comment the series' owner or an editor hid, as its author sees it; nobody else is sent it. A line above it says "Only you can see this. The creator hid it." (or the words passed), with an eye; its like and ⋯ stay. The owner's or an editor's ⋯ carries Hide and Show.
 - Comments are flat: a reply is a comment of its own, so a thread never steps inward on a phone.
+
+
+### Differs from the design
+
+- While `pending`, the comment's picture and words dim and "Posting…" stays at full strength: the design dimmed the whole comment, which took "Posting…" below readable contrast.
 
 ## Props
 
@@ -34,6 +40,7 @@ Use it in a list of comments under an episode, beside a short or at the end of a
 | `onLike` | `() => void` |  | Called when the heart is pressed. |
 | `badge` | `string` |  | Beside the name: "Creator" on a creator's own comment. |
 | `pinned` | `string` |  | Above the comment a creator pins: "Pinned by Aya Mori". |
+| `hidden` | `boolean \| string` |  | Hidden by the owner or an editor, as its author sees it: "Only you can see this. The creator hid it.", or these words. Nobody else is sent it. |
 | `menu` | `object` |  | The comment's own ⋯: Report, or Delete on your own. |
 | `menu.label` | `string` |  |  |
 | `menu.items` | `MenuProps['items']` | required |  |
@@ -66,4 +73,4 @@ export function OneComment({ face, liked, onLike }: { face: string; liked: boole
 An article named "Comment by {name}". The like is a toggle button named "Like {name}’s comment", pressed when liked; the count beside it is hidden, since the button says it. The ⋯ is a button named "More for {name}’s comment" with a menu popup. Read more is a button; the hidden words are read in full by a screen reader.
 
 Used on: Web, iOS, Android
-Version: 1.0
+Version: 1.1

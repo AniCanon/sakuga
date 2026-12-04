@@ -80,4 +80,8 @@ describe('CastAvatar', () => {
     expect(img.style.width).toBe('493.827%');
     expect(img.getAttribute('draggable')).toBe('false');
   });
+  it('as a picture alone (no name, href or press) is an image named by label', () => {
+    render(<CastAvatar size={36} initial="K" label="Kiko" />);
+    expect(screen.getByRole('img', { name: 'Kiko' })).toBeTruthy();
+  });
 });

@@ -34,7 +34,7 @@ function StackFace({ person: p, dim }: { person: CastStackProps['people'][number
  * Accessibility: Not focusable; read as one image named by `label`, or by every person's name joined ("Aiko, Ren and Mio"),
  * including those past `max`. The faces and the "+N" are hidden behind that name.
  *
- * @version 1.0
+ * @version 1.1
  * @see README.md for when to use it, its states and its accessibility in full.
  */
 export function CastStack(props: CastStackProps) {

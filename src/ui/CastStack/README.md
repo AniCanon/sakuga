@@ -14,6 +14,7 @@ Use it for the people in a take, a clip or a scene at a glance, beside its name:
 
 - Each face is ringed in the ground it sits on, so the overlap reads; screen readers hear the names.
 - It sits beside a take's name in a library, a list or a picker, never on the picture.
+- A picture that fails to load shows the initial, as a person with no picture does.
 
 ## Props
 
@@ -43,4 +44,4 @@ export function TakeCast({ kikoFace }: { kikoFace: string }) {
 Not focusable; read as one image named by `label`, or by every person's name joined ("Aiko, Ren and Mio"), including those past `max`. The faces and the "+N" are hidden behind that name.
 
 Used on: Web, iOS, Android
-Version: 1.0
+Version: 1.1

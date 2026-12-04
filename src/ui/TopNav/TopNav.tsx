@@ -77,7 +77,7 @@ export interface TopNavProps {
  * search" take the links' place and Search is gone), then Create and the account button ("Your account, Aiko Mori", running
  * `account.onClick`). Links that don't fit fold into "More", a button that opens them as a menu; the current page never folds.
  *
- * @version 1.5
+ * @version 1.7
  * @see README.md for when to use it, its states and its accessibility in full.
  */
 export function TopNav(props: TopNavProps) {

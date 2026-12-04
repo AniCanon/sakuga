@@ -30,3 +30,10 @@ export const Posting: Story = () => (
 
 export const Playground: Story<CommentProps> = (args) => <div style={col}><Comment {...args} /></div>;
 Playground.args = { name: 'Kiko', time: '2 h', text: long, likes: '1.2K', lines: 4 };
+
+/* The author sees their own comment the creator hid; nobody else is sent it */
+export const Hidden: Story = () => (
+  <div style={col}>
+    <Comment name="Kiko" image={kiko} time="2 h" text="Spoilers for episode 3 inside." likes={2} hidden menu={{ items: [{ label: 'Delete', tone: 'danger' }] }} />
+  </div>
+);

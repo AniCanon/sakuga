@@ -3,6 +3,7 @@ import cover from '@design/blobs/a6c677d20d5362900fb4fc56f7761a27.jpg';
 import page3 from '@design/blobs/58712152b2bba652710113a4960adac9.jpg';
 import page4 from '@design/blobs/944d9f8fbc4c3282ba308bf4409eae96.jpg';
 import page5 from '@design/blobs/a924b4bf4b743d882e42a4c72699080d.jpg';
+import { Button } from '../../ui/Button/Button';
 import { MangaReader, type MangaReaderProps } from './MangaReader';
 
 export default { title: 'AniCanonKit / Manga / MangaReader' } satisfies StoryDefault;
@@ -29,3 +30,19 @@ export const PhoneBare: Story = () => <div style={phone}><MangaReader {...issue}
 
 export const Playground: Story<MangaReaderProps> = (args) => <div style={desk}><MangaReader {...issue} {...args} /></div>;
 Playground.args = { defaultDirection: 'ltr', compact: false, spread: true };
+
+/* A page that didn't load keeps its place in the spread */
+export const FailedPage: Story = () => <div style={desk}><MangaReader {...issue} pages={pages.map((p, k) => (k === 4 ? { ...p, failed: {} } : p))} compact={false} spread defaultPage={3} /></div>;
+
+const end = (
+  <>
+    <h2 style={{ margin: 0 }}>The Winter</h2>
+    <p style={{ margin: 0 }}>Issue 1 · Raul Menezes</p>
+    <div style={{ display: 'flex', gap: 8 }}><Button variant="media-secondary" icon="heart">Like</Button><Button variant="media-secondary" icon="share">Share</Button></div>
+  </>
+);
+
+/* One more turn after the last page: the issue's end */
+export const End: Story = () => <div style={desk}><MangaReader {...issue} end={end} compact={false} spread defaultPage={15} /></div>;
+
+export const PhoneEnd: Story = () => <div style={phone}><MangaReader {...issue} end={end} compact spread={false} defaultPage={15} /></div>;

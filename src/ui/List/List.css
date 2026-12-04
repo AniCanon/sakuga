@@ -20,3 +20,6 @@
 .sk-list.is-reorderable .sk-listrow{position:relative}
 .sk-list.is-reorderable .sk-listrow{isolation:isolate}
 .sk-list.is-dragging,.sk-list.is-dragging .sk-listrow__grip{cursor:grabbing}
+.sk-list--surface .sk-switchrow{padding-left:var(--list-surface-row-padding-left);padding-right:var(--list-surface-row-padding-right)}
+.sk-list--surface .sk-switchrow:not(.has-hint){padding-top:var(--list-row-padding-y);padding-bottom:var(--list-row-padding-y)}
+.sk-list--surface>:last-child.sk-switchrow,.sk-list--surface>:last-child .sk-switchrow{box-shadow:none}

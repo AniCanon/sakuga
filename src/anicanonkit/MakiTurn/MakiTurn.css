@@ -13,4 +13,7 @@
 .sk-mk-reply__say>.sk-mk-group{margin-top:var(--gap-sm)}
 .sk-mk-reply .sk-ev--slot{width:auto;height:var(--mk-find-line);background:none}
 .sk-mk-reply .sk-mchip.is-event .sk-mchip__slot{border-radius:50%;background:var(--bg-fill-subtle);color:var(--mk-conflict)}
+.sk-mk-reply__used{display:inline-flex;align-items:center;gap:var(--gap-2xs);font:var(--text-caption);color:var(--text-muted)}
+.sk-mk-reply__note{margin:0;font:var(--text-caption);color:var(--text-muted)}
+.sk-mk-reply__failed{display:flex;align-items:center;gap:var(--gap-sm);flex-wrap:wrap;font:var(--text-body);color:var(--text-secondary)}
 @media (prefers-reduced-motion:reduce){.sk-mk-reply{animation:none}}

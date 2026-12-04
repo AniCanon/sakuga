@@ -47,4 +47,15 @@ describe('Notice', () => {
     expect(container.querySelector('.sk-notice__icon')!.hasAttribute('aria-hidden')).toBe(false);
     expect(container.querySelector('svg.sk-icon')).toBeNull();
   });
+
+  it('floating, it is a region named by its title, pinned over the page', () => {
+    const { container } = render(<Notice floating title="Cookies" text="We use them to see what people watch."><button>Accept</button></Notice>);
+    expect(screen.getByRole('region', { name: 'Cookies' })).toBeTruthy();
+    expect(container.querySelector('.sk-notice')!.className).toContain('sk-notice--floating');
+  });
+
+  it('in place, it is no region of its own', () => {
+    render(<Notice title="Build changed." text="New looks use it." />);
+    expect(screen.queryByRole('region')).toBeNull();
+  });
 });

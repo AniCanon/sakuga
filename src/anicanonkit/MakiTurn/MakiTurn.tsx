@@ -1,9 +1,11 @@
 import type { ReactNode } from 'react';
+import { Button } from '@anicanon/sakuga/ui';
 import { cx } from '../../internal/cx';
 import { slots } from '../../internal/slots';
 import { useWords } from '../../internal/words';
 import { words as ownWords } from './words';
 import { AniCanonLoader } from '../AniCanonLoader/AniCanonLoader';
+import { FragmentSoul } from '../FragmentSoul/FragmentSoul';
 import '../../base.css';
 import './MakiTurn.css';
 
@@ -15,6 +17,12 @@ export interface MakiTurnProps {
   writing?: boolean | string;
   /** The newest reply's quiet row: icon buttons of one size, or slot="actions". */
   actions?: ReactNode;
+  /** What the reply actually cost, under it: "7 used". */
+  charged?: string | number;
+  /** It couldn't be written: nothing charged, Try again. */
+  failed?: { onRetry?: () => void };
+  /** Stopped partway: only what was written is charged. */
+  stopped?: boolean;
   /** What Maki says: paragraphs, lists and quotes with Mentions, MakiCards and Review's MakiFindingGroups. */
   children?: ReactNode;
   /** Extra class on the root element. */
@@ -47,6 +55,14 @@ export function MakiTurn(props: MakiTurnProps) {
       {steps && <div className="sk-mk-reply__steps">{steps}</div>}
       {sl.body ? <div className="sk-mk-reply__say">{sl.body}</div> : null}
       {writing && <span className="sk-mk-writing"><AniCanonLoader size="var(--mk-writing-size)" label={writing} /><span aria-hidden="true">{writing}</span></span>}
+      {props.stopped && <p className="sk-mk-reply__note">{tx('makiStopped')}</p>}
+      {props.failed && (
+        <div className="sk-mk-reply__failed" role="alert">
+          <span>{tx('makiFailed')}</span>
+          <Button variant="secondary" size="sm" onClick={props.failed.onRetry}>{tx('tryAgain')}</Button>
+        </div>
+      )}
+      {props.charged !== undefined && !props.failed && <span className="sk-mk-reply__used"><FragmentSoul size={12} />{tx('replyUsed', { amount: props.charged })}</span>}
       {actions && <div className="sk-mk-reply__actions">{actions}</div>}
     </div>
   );

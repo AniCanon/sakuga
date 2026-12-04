@@ -80,6 +80,7 @@ export function CastAvatar(props: CastAvatarProps & { figure?: ReactNode }) {
       type={pick ? 'button' : undefined}
       aria-pressed={pick ? (props.selected ? 'true' : 'false') : undefined}
       aria-label={props.name ? undefined : props.label}
+      role={Tag === 'div' && !press && !props.name && props.label ? 'img' : undefined}
       onClick={props.onClick}
       style={{ width: props.width }}
       {...press}

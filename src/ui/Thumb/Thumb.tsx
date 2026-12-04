@@ -141,7 +141,7 @@ function ThumbFrame(props: ThumbProps) {
  * `href` an action is a separate control after the frame, before its caption. In forced colours a selected frame keeps its
  * ring, in Highlight, and a placeholder keeps a hairline edge.
  *
- * @version 1.8
+ * @version 1.9
  * @see README.md for when to use it, its states and its accessibility in full.
  */
 export function Thumb(props: ThumbProps) {

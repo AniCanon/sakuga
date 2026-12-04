@@ -24,3 +24,13 @@ export const WithMedia: Story = () => <div style={column}><Notice media={<Loader
 export const Playground: Story<NoticeProps> = (args) => <div style={column}><Notice {...args} /></div>;
 Playground.args = { title: 'Build changed.', text: 'New looks use it.' };
 Playground.argTypes = { tone: { options: ['info', 'attention'], control: { type: 'radio' }, defaultValue: 'info' } };
+
+/* Floating: lifted off the page at its foot, over what the page pins. The frame holds it here as the window would */
+export const Floating: Story = () => (
+  <div style={{ position: 'relative', height: 240, transform: 'translateZ(0)' }}>
+    <Notice floating title="Cookies" text="We use cookies to understand how AniCanon is used. You choose whether we may.">
+      <Button variant="secondary" size="sm">No, thanks</Button>
+      <Button size="sm">Allow</Button>
+    </Notice>
+  </div>
+);

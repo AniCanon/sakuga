@@ -50,7 +50,7 @@ export interface CharacterCardProps {
  * read as text, the voice's play button is named for it ("Play Aiko's voice"), and with `voice.onSeek` its waveform is a
  * slider.
  *
- * @version 1.3
+ * @version 1.4
  * @see README.md for when to use it, its states and its accessibility in full.
  */
 export function CharacterCard({ name, role, stage, stats, traits, voice, note, className }: CharacterCardProps) {

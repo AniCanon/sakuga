@@ -16,6 +16,7 @@ Use it for the one button that asks Maki: handed a conflict, a selection or a qu
 - Handed something (a conflict, a selection, a question): `size="sm"`, the label says what Maki is asked ("Ask Maki how it could be answered").
 - In a view's header: `label="Maki"`, `size="md"`, `shape="pill"`, with `count` (how many things Maki wants looked at, left out when there is nothing). The count sits as far from the pill's end as Maki's face sits from its start, at any length ("1", "12", "99+"), and the button never shrinks in a narrow header. It opens Maki's panel; `open` says the panel is open, and the pill sits on the accent tint.
 - `href` makes it a link to Maki's page instead of a button.
+- If the `avatar` fails to load, an M in a flat circle stands in its place.
 
 ## Props
 
@@ -46,4 +47,4 @@ export function AskMakiButton({ makiFace, onOpen }: { makiFace: string; onOpen: 
 A button (a link with `href`) that Tab reaches; Enter runs `onClick`, and Space does too on a button. A screen reader hears "Ask Maki" (or `label`), "Ask Maki, 3 to look at" with `count`, and expanded or collapsed when `open` is set; Maki's face is hidden.
 
 Used on: Web, iOS, Android
-Version: 1.1
+Version: 1.2

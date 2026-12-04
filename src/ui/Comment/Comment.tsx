@@ -5,6 +5,7 @@ import { words as ownWords } from './words';
 import { Badge } from '../Badge/Badge';
 import { Button } from '../Button/Button';
 import { CastAvatar } from '../CastAvatar/CastAvatar';
+import { Icon } from '../Icon/Icon';
 import { IconButton } from '../IconButton/IconButton';
 import { Menu, type MenuProps } from '../Menu/Menu';
 import '../../base.css';
@@ -35,6 +36,8 @@ export interface CommentProps {
   badge?: string;
   /** Above the comment a creator pins: "Pinned by Aya Mori". */
   pinned?: string;
+  /** Hidden by the owner or an editor, as its author sees it: "Only you can see this. The creator hid it.", or these words. Nobody else is sent it. */
+  hidden?: boolean | string;
   /** The comment's own ⋯: Report, or Delete on your own. */
   menu?: { label?: string; items: MenuProps['items']; open?: boolean };
   /** Dimmed, "Posting…", while it posts. */
@@ -51,9 +54,9 @@ export interface CommentProps {
  *
  * Accessibility: an article named "Comment by {name}". The like is a toggle button named "Like {name}’s comment", pressed when
  * liked; the count beside it is hidden, since the button says it. The ⋯ is a button named "More for {name}’s comment" with a
- * menu popup. Read more is a button.
+ * menu popup. Read more is a button. A hidden comment says so in a line above it, with an eye; its like and ⋯ stay.
  *
- * @version 1.0
+ * @version 1.1
  * @see README.md for when to use it, its states and its accessibility in full.
  */
 export function Comment(props: CommentProps) {
@@ -88,6 +91,12 @@ export function Comment(props: CommentProps) {
     <article className={cx('sk-comment', props.pending && 'is-pending', props.className)} aria-label={tx('commentBy', { name })}>
       <CastAvatar size={36} image={props.image} initial={props.initial || name.charAt(0)} label={name} href={props.href} />
       <div className="sk-comment__body">
+        {props.hidden && (
+          <span className="sk-comment__pinned sk-comment__hidden">
+            <Icon name="eye" size="var(--comment-hidden-icon-size)" />
+            {props.hidden === true ? tx('commentHidden') : props.hidden}
+          </span>
+        )}
         {props.pinned && <span className="sk-comment__pinned">{props.pinned}</span>}
         <div className="sk-comment__head">
           <span className="sk-comment__name">{name}</span>

@@ -22,6 +22,7 @@ Use it for an action that one glyph says better than a word: back, share, like, 
 - With `href` it renders a link, for an icon that goes somewhere (Back, Open in Cut); without it, a button.
 - **primary**: the one action as an icon alone, filled (a phone's floating New). One per screen.
 - A `ref` reaches the button (or link), so a part can hand focus back to it, as VideoPlayer does when Audio and subtitles closes.
+- `outline` is the ringed circle that sits beside a Button `outline` (Follow, then Share on a series page): the same ring and colour, transparent inside.
 - `attention`: something waits behind it, such as unread notifications on the bell. The state dot, the same one a current row and a waiting line use, sits on the glyph's upper corner. The label says how many: "Notifications, 3 new".
 
 ## Props
@@ -30,7 +31,7 @@ Use it for an action that one glyph says better than a word: back, share, like, 
 |---|---|---|---|
 | `icon` | `IconName` |  | Leave out when passing custom children (the CC box). |
 | `label` | `string` | required | Required accessible name, e.g. "Share EBA". |
-| `variant` | `'solid' \| 'media' \| 'plain' \| 'primary'` |  | solid on desktop, media over video or pages, plain inside a bar, primary for the one action as an icon alone. |
+| `variant` | `'solid' \| 'media' \| 'plain' \| 'primary' \| 'outline'` |  | solid on desktop, media over video or pages, plain inside a bar, primary for the one action as an icon alone, outline for the ringed circle beside a Button outline. |
 | `size` | `'md' \| 'lg'` |  | `md` (44 px, default) or `lg` (52 px) for the desktop action rail. |
 | `iconSize` | `number \| string` |  | Pixels, or a size token: SearchField's clear passes var(--search-clear-icon-size), where index.d.ts still says number. |
 | `pressed` | `boolean` |  | Makes it a toggle (aria-pressed). A link is never a toggle: a pressed link is the current one (aria-current). |
@@ -58,4 +59,4 @@ export function IconButtonExample() {
 A button (a link with `href`): Tab reaches it, Enter activates it, and Space does too on a button; the icon is hidden. Name it with `label`; without one it has no name, and with `pressed` set it is a toggle announced "pressed" or "not pressed". A link is never a toggle: a pressed link is said to be the current one (`aria-current`) and keeps the pressed look. With `href` and `disabled` it is a disabled button. In forced colours it keeps an edge, and pressed takes Highlight.
 
 Used on: Web, iOS, Android
-Version: 1.3
+Version: 1.4

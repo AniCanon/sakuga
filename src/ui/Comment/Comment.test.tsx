@@ -80,4 +80,16 @@ describe('Comment', () => {
     expect(container.querySelector('img')).toBeNull();
     expect(container.querySelector('.sk-cast__initial')!.textContent).toBe('K');
   });
+
+  it('a hidden comment says so to its author above it, with its like and ⋯ kept', () => {
+    render(<Comment name="Ji-woo" text="Kiko did it." hidden menu={{ items: [{ label: 'Delete' }] }} />);
+    expect(screen.getByText('Only you can see this. The creator hid it.')).toBeTruthy();
+    expect(screen.getByRole('button', { name: 'Like Ji-woo’s comment' })).toBeTruthy();
+    expect(screen.getByRole('button', { name: 'More for Ji-woo’s comment' })).toBeTruthy();
+  });
+
+  it('a hidden comment can say it in words of its own', () => {
+    render(<Comment name="Ji-woo" text="Kiko did it." hidden="Só você vê isto." />);
+    expect(screen.getByText('Só você vê isto.')).toBeTruthy();
+  });
 });

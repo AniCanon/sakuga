@@ -17,6 +17,12 @@ Use it for where the person writes to Maki.
 - **One set of controls**: add (+) and @ at the left and send at the right, three rounds of one size; send is the action colour, waits for words, and becomes Stop while Maki writes (`writing`, `onStop`). `cost` sits beside send as "✦ 12 a reply" with the fragment mark.
 - The placeholder is short ("Ask Maki…") so it never cuts. `hint` is a quiet line under the container, only when something is at stake.
 - `mentions` makes the field `PromptComposer`'s own: `@` the cast (a question to Maki names people, not outfits: no outfit line and no outfit to choose; someone with no portrait shows their age figure), `#` the places, `&` the objects, `$` references, where the caret is. Enter sends once the list is closed; Shift+Enter starts a new line.
+- `cost` reads "Up to 12 a reply": what a reply can use, not what it will. With less left than that (`short`, with `balance`), Send waits and the line under the container says so, with Get Fragments (`href` or `onGetMore`); the `hint` gives way to it.
+
+
+### Differs from the design
+
+- While `short`, Enter waits as Send does: the design's Enter still sent a message the balance couldn't pay for.
 
 ## Props
 
@@ -69,6 +75,10 @@ Use it for where the person writes to Maki.
 | `onStop` | `MouseEventHandler` |  | Stop's press. |
 | `ready` | `boolean` |  | Send stays available with an empty field, for a page that sends something of its own. |
 | `hint` | `string` |  | A quiet line under the container, only when something is at stake. |
+| `short` | `object` |  | A reply could use more than is left: Send waits, and the line under the container says so, with Get Fragments. |
+| `short.balance` | `string` | required |  |
+| `short.href` | `string` |  |  |
+| `short.onGetMore` | `MouseEventHandler` |  |  |
 | `children` | `ReactNode` |  | The selection as slot="context". |
 | `className` | `string` |  | Extra class on the root element. |
 

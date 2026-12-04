@@ -52,4 +52,19 @@ describe('MakiPanel', () => {
     rerender(<MakiPanel avatar="m.png" attach={false} />);
     expect(screen.queryByRole('button', { name: 'Attach' })).toBeNull();
   });
+  it('as a sheet is a modal dialog named "Maki" that a press outside or Escape closes', () => {
+    const onClose = vi.fn();
+    const { container } = render(<MakiPanel avatar="m.png" sheet onClose={onClose}><MakiTurn><p>Hi</p></MakiTurn></MakiPanel>);
+    const dialog = screen.getByRole('dialog', { name: 'Maki' });
+    expect(dialog.getAttribute('aria-modal')).toBe('true');
+    expect(dialog.querySelector('.sk-mk-panel.is-sheet')).toBeTruthy();
+    fireEvent.click(container.querySelector('.sk-mk-sheet__scrim')!);
+    fireEvent.keyDown(dialog, { key: 'Escape' });
+    expect(onClose).toHaveBeenCalledTimes(2);
+  });
+
+  it('beside a view it is no dialog', () => {
+    render(<MakiPanel avatar="m.png"><MakiTurn><p>Hi</p></MakiTurn></MakiPanel>);
+    expect(screen.queryByRole('dialog')).toBeNull();
+  });
 });

@@ -114,8 +114,16 @@ export interface SakugaMessages {
   /** "Read more" · Comment */ readMore?: SakugaMessage;
   /** "Posting…" · Comment pending */ posting?: SakugaMessage;
   /** "Couldn’t post it." · Comment failed */ postFailed?: SakugaMessage;
-  /** "Try again" · core: Comment failed, VideoPlayer failed */ tryAgain?: SakugaMessage;
+  /** "Try again" · core: Comment failed, VideoPlayer failed, MangaReader page failed, MakiTurn failed */ tryAgain?: SakugaMessage;
   /** "The video didn’t load." · VideoPlayer failed */ videoFailed?: SakugaMessage;
+  /** "Only you can see this. The creator hid it." · Comment hidden */ commentHidden?: SakugaMessage;
+  /** "The end" · MangaReader end */ readerEnd?: SakugaMessage;
+  /** "This page didn’t load." · MangaReader page failed */ pageFailed?: SakugaMessage;
+  /** "{amount} used" · MakiTurn charged */ replyUsed?: SakugaMessage;
+  /** "Maki couldn’t answer. Nothing was charged." · MakiTurn failed */ makiFailed?: SakugaMessage;
+  /** "Stopped partway. Only what she wrote is charged." · MakiTurn stopped */ makiStopped?: SakugaMessage;
+  /** "A reply can use up to {amount}, and you have {balance}." · MakiComposer short */ makiShort?: SakugaMessage;
+  /** "Get Fragments" · MakiComposer short */ getFragments?: SakugaMessage;
   /** "Add a comment" · CommentField */ addComment?: SakugaMessage;
   /** "Post" · CommentField */ post?: SakugaMessage;
   /** "Sign in to comment" · CommentField signed out */ signInToComment?: SakugaMessage;
@@ -239,7 +247,7 @@ export interface SakugaMessages {
   /** "Jump to the latest" · SidePanel scrolled back */ jumpToLatest?: SakugaMessage;
   /** "Stop" · MakiComposer while Maki writes */ stop?: SakugaMessage;
   /** "Mention someone or something" · MakiComposer @ */ mentionSomeone?: SakugaMessage;
-  /** "{amount} a reply" · MakiComposer cost */ replyCost?: SakugaMessage;
+  /** "Up to {amount} a reply" · MakiComposer cost */ replyCost?: SakugaMessage;
   /** "{count} to look at" · MakiPanel head */ makiWaiting?: SakugaMessage;
   /** "What to ask" · MakiSuggestions */ suggestions?: SakugaMessage;
   /** "Reopen" · MakiFinding kept */ reopen?: SakugaMessage;

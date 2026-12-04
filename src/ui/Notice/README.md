@@ -14,12 +14,14 @@ Use it for one line of context inside a page: something to know, or something th
 
 - Not for errors that block, use the page state for those.
 - Motion: state changes fade with `motion-fast`; entrances use `motion-base` and `ease-enter`.
+- `floating` pins it to the foot of the window over the page, on the raised surface, a region named by its title: a choice the page waits on, such as cookie consent (Accept and Decline in the same weight, so saying no is as easy as yes, and Choose). It sits over the page's own bars and under Dialog and Sheet. One at a time; it leaves when answered. When narrow, its actions take a row of their own at equal widths.
 
 ## Props
 
 | Prop | Type | Default | What it does |
 |---|---|---|---|
 | `tone` | `'info' \| 'attention'` | `'info'` | `info` (default) or `attention`. |
+| `floating` | `boolean` |  | Pinned to the foot of the window over the page, a region named by its title: a choice the page waits on, such as cookie consent. Its actions take their own row when narrow. |
 | `icon` | `IconName` |  | Defaults by tone: info, or warning for attention. |
 | `media` | `ReactNode` |  | Drawn in place of the icon, e.g. a Loader. |
 | `title` | `string` |  | The bold lead-in. |
@@ -44,4 +46,4 @@ export function NoticeExample() {
 Not focusable itself; the title and text read in place, the icon is hidden, and any action in it takes focus. With `tone` "attention" it says its title and text once, through the page’s one live region, when it appears: a status role on words there from the start is rarely read. A loader passed as `media` keeps its name.
 
 Used on: Web, iOS, Android
-Version: 1.0
+Version: 1.1

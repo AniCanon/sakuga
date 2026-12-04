@@ -69,4 +69,52 @@ describe('MangaReader', () => {
     expect(screen.getByRole('button', { name: 'Show reader controls' })).toBeTruthy();
     expect(screen.queryByRole('button', { name: 'Close reader' })).toBeNull();
   });
+  it('turns from the last page onto the end, a group named "The end", and back returns to the last page', () => {
+    const onPage = vi.fn();
+    render(<MangaReader {...issue} compact={false} defaultPage={5} onPage={onPage} end={<button type="button">Like</button>} />);
+    const region = screen.getByRole('region', { name: 'The Winter, reader' });
+    fireEvent.keyDown(region, { key: 'ArrowRight' });
+    expect(onPage).toHaveBeenLastCalledWith(6);
+    const end = screen.getByRole('group', { name: 'The end' });
+    expect(end.querySelector('button')?.textContent).toBe('Like');
+    expect(region.classList.contains('is-end')).toBe(true);
+    expect(screen.getAllByText('The end').length).toBeGreaterThan(0);
+    fireEvent.keyDown(region, { key: 'ArrowRight' });
+    expect(onPage).toHaveBeenCalledTimes(1);
+    fireEvent.keyDown(region, { key: 'ArrowLeft' });
+    expect(onPage).toHaveBeenLastCalledWith(5);
+    expect(screen.queryByRole('group', { name: 'The end' })).toBeNull();
+  });
+
+  it('without an end, the last page stays the last', () => {
+    const onPage = vi.fn();
+    render(<MangaReader {...issue} compact={false} defaultPage={5} onPage={onPage} />);
+    fireEvent.keyDown(screen.getByRole('region', { name: 'The Winter, reader' }), { key: 'ArrowRight' });
+    expect(onPage).not.toHaveBeenCalled();
+  });
+
+  it('a page that did not load keeps its place and says so, with Try again', () => {
+    const onRetry = vi.fn();
+    const failing = pages.map((pg, k) => (k === 1 ? { ...pg, failed: { onRetry } } : pg));
+    render(<MangaReader {...issue} pages={failing} compact={false} spread defaultPage={1} />);
+    expect(screen.getByRole('alert').textContent).toContain('This page didn’t load.');
+    fireEvent.click(screen.getByRole('button', { name: 'Try again' }));
+    expect(onRetry).toHaveBeenCalledTimes(1);
+    expect(screen.getByRole('group', { name: 'Page 1, Page 2' })).toBeTruthy();
+  });
+  it('keys typed in a field on the end page stay the field\'s: no turn, no full screen, no close', () => {
+    const onPage = vi.fn(), onClose = vi.fn();
+    render(<MangaReader {...issue} compact={false} defaultPage={6} onPage={onPage} onClose={onClose}
+      end={<><textarea aria-label="Add a comment" /><div contentEditable aria-label="Note" /></>} />);
+    for (const field of [screen.getByRole('textbox', { name: 'Add a comment' }), screen.getByLabelText('Note')]) {
+      for (const key of ['f', 'ArrowLeft', 'Home', 'End', 'Escape']) {
+        const ev = new KeyboardEvent('keydown', { key, bubbles: true, cancelable: true });
+        field.dispatchEvent(ev);
+        expect(ev.defaultPrevented).toBe(false);
+      }
+    }
+    expect(onPage).not.toHaveBeenCalled();
+    expect(onClose).not.toHaveBeenCalled();
+    expect(screen.getByRole('group', { name: 'The end' })).toBeTruthy();
+  });
 });

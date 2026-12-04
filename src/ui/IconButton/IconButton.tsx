@@ -11,8 +11,8 @@ export interface IconButtonProps extends Native {
   icon?: IconName;
   /** Required accessible name, e.g. "Share EBA". */
   label: string;
-  /** solid on desktop, media over video or pages, plain inside a bar, primary for the one action as an icon alone. */
-  variant?: 'solid' | 'media' | 'plain' | 'primary';
+  /** solid on desktop, media over video or pages, plain inside a bar, primary for the one action as an icon alone, outline for the ringed circle beside a Button outline. */
+  variant?: 'solid' | 'media' | 'plain' | 'primary' | 'outline';
   /** `md` (44 px, default) or `lg` (52 px) for the desktop action rail. */
   size?: 'md' | 'lg';
   /** Pixels, or a size token: SearchField's clear passes var(--search-clear-icon-size), where index.d.ts still says number. */
@@ -40,7 +40,7 @@ export interface IconButtonProps extends Native {
  * With `href` and `disabled` it is a disabled button. In forced colours it keeps an edge, and pressed takes Highlight. A `ref` reaches
  * the button (or link), so a part can hand focus back to it.
  *
- * @version 1.3
+ * @version 1.4
  * @see README.md for when to use it, its states and its accessibility in full.
  */
 export const IconButton = forwardRef<HTMLButtonElement & HTMLAnchorElement, IconButtonProps>(function IconButton(

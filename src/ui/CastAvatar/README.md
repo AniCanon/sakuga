@@ -24,6 +24,11 @@ Use it for a person with their name and a one-line role: a character's round por
 - `layout="row"` puts a small portrait beside the name and role (the people in a character's life). `size` is `lg`, `md`, `sm` (44), `xs` (36) or a number of pixels.
 - `imageStyle` (from `Sakuga.cropStyle`) shows a face not cut yet through the square it will be cut to: the avatar previews beside a `Cropper`.
 
+
+### Differs from the design
+
+- Without `name`, `href`, `onClick` or `selected`, it is an image named by `label`: the design left a plain element with a name and no role, which screen readers may not read and axe refuses (a comment's avatar).
+
 ## Props
 
 | Prop | Type | Default | What it does |

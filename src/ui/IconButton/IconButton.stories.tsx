@@ -55,3 +55,10 @@ Playground.argTypes = {
   variant: { options: ['solid', 'media', 'plain', 'primary'], control: { type: 'radio' }, defaultValue: 'solid' },
   size: { options: ['md', 'lg'], control: { type: 'radio' }, defaultValue: 'md' },
 };
+
+export const Outline: Story = () => (
+  <div style={row}>
+    <IconButton icon="share" label="Share" variant="outline" />
+    <IconButton icon="more" label="More" variant="outline" />
+  </div>
+);

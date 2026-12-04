@@ -19,6 +19,7 @@ Use it for every row on Story: a character, a bond, a place, an event or a quest
 - `visual` picks the picture: a portrait (`avatar`), two overlapping portraits for a bond (`pair`), a place's art (`place`), an event's shape (`event`), a question's three-step track (`question`).
 - State is `before`/`after` (drawn as `StateChange`) or any badges in `slot="state"`.
 - `faded` for something that no longer counts at this moment.
+- A picture that fails to load is treated as none: an avatar shows its initial, a place its well, a thing its icon, a pair a flat circle for the missing face, Maki an M in a flat circle.
 
 ## Props
 
@@ -56,4 +57,4 @@ export function EntityRowExample() {
 Not focusable; the name, "not at this moment" when `faded`, its source, its state and the chip (under the state or at the end) read as text in order, then whatever sits at the end. Pictures and initials are hidden, and a faded row dims its picture while its words stay readable.
 
 Used on: Web
-Version: 1.3
+Version: 1.4

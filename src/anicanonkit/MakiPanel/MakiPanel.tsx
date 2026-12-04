@@ -1,4 +1,4 @@
-import type { MouseEventHandler, ReactNode } from 'react';
+import { useRef, type MouseEventHandler, type ReactNode, type SyntheticEvent } from 'react';
 import { Button, IconButton, SidePanel } from '@anicanon/sakuga/ui';
 import { cx } from '../../internal/cx';
 import { slots } from '../../internal/slots';
@@ -6,6 +6,8 @@ import { MakiComposer, type MakiFile } from '../MakiComposer/MakiComposer';
 import { MakiSuggestions } from '../MakiSuggestions/MakiSuggestions';
 import type { PromptMentions } from '../PromptComposer/MentionField';
 import { useWords } from '../../internal/words';
+import { useFocusScope } from '../../internal/focus';
+import { usePageLock } from '../../internal/pageLock';
 import { MakiFace } from '../../internal/picture';
 import { words as ownWords } from './words';
 import '../../base.css';
@@ -25,8 +27,12 @@ export interface MakiPanelProps {
   onWaiting?: MouseEventHandler;
   /** The conversation: MakiTurns and ChatMessages, oldest first; Review is one of Maki's replies. */
   children?: ReactNode;
-  /** Close Maki. */
-  onClose?: MouseEventHandler;
+  /** Close Maki: its close, and on a sheet a press outside or Escape. */
+  onClose?(event?: SyntheticEvent): void;
+  /** On a phone: the panel is its own sheet, rising from the foot at full height, its head the sheet's head; a press outside or Escape calls onClose. */
+  sheet?: boolean;
+  /** A reply could use more than is left (as on MakiComposer). */
+  short?: { balance: string; href?: string; onGetMore?: MouseEventHandler };
   /** A reply is still coming in: the conversation waits to be read. */
   busy?: boolean;
   /** Opens scrolled here rather than at the newest line. */
@@ -91,11 +97,14 @@ export interface MakiPanelProps {
  * composer; Maki's face is hidden. The conversation is a log named "Conversation with Maki", so each reply is read as it arrives,
  * held back while `busy` or `writing`.
  *
- * @version 2.1
+ * @version 2.3
  * @see README.md for when to use it, its states and its accessibility in full.
  */
 export function MakiPanel(props: MakiPanelProps) {
   const tx = useWords(ownWords);
+  const box = useRef<HTMLDivElement>(null);
+  usePageLock(!!props.sheet);
+  const keys = useFocusScope(box, { open: !!props.sheet, onClose: () => props.onClose?.(), trap: true });
   const sl = slots(props.children);
   const waiting = props.waiting !== undefined ? props.waiting : props.review;
   const head = [
@@ -113,13 +122,20 @@ export function MakiPanel(props: MakiPanelProps) {
     </div>
   );
   const composer = props.composer === false ? null : (
-    <MakiComposer value={props.value} onChange={props.onChange} onSend={props.onSend} onStop={props.onStop} writing={props.writing} attach={props.attach} onAttach={props.onAttach} onMention={props.onMention} files={props.files} onRemoveFile={props.onRemoveFile} removable={props.removable}
+    <MakiComposer short={props.short} value={props.value} onChange={props.onChange} onSend={props.onSend} onStop={props.onStop} writing={props.writing} attach={props.attach} onAttach={props.onAttach} onMention={props.onMention} files={props.files} onRemoveFile={props.onRemoveFile} removable={props.removable}
       mentions={props.mentions} context={props.context || sl.get('context')} cost={props.cost} placeholder={props.placeholder} hint={props.hint} ready={props.ready} />
   );
-  return (
-    <SidePanel className={cx('sk-mk-panel', props.className)} label="Maki" follow start={props.start} role="log" bodyLabel={tx('conversationWithMaki')}
+  const panel = (
+    <SidePanel className={cx('sk-mk-panel', props.sheet && 'is-sheet', props.className)} label="Maki" follow start={props.start} role="log" bodyLabel={tx('conversationWithMaki')}
       busy={props.busy || props.writing} head={head} foot={composer}>
       {hello || sl.body}
     </SidePanel>
+  );
+  if (!props.sheet) return panel;
+  return (
+    <div ref={box} className="sk-mk-sheet" role="dialog" aria-modal="true" aria-label="Maki" onKeyDown={keys}>
+      <div className="sk-mk-sheet__scrim" aria-hidden="true" onClick={props.onClose} />
+      <div className="sk-mk-sheet__body">{panel}</div>
+    </div>
   );
 }

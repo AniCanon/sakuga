@@ -37,6 +37,7 @@ Use it for the story drawn as hubs and events on a canvas: characters and places
 - **Held names never cover each other.** Each keeps clear of the cards, the frames' labels and the other held names, sliding along its edge; the edges take their turns in whichever order leaves the least covered, so one name never takes the only clear place another had, and a name with no clear place on its edge stands where it covers least.
 - **One held name per edge.** A node a drawn link runs to, out of view, is named at the edge the link leaves by; when several are out of view the same way, that edge holds one label, "4 more", and pressing it brings them into view, so held names never stack; a held name slides along its edge to the nearest place clear of every card and of every frame’s label; on the right edge it may stand level with the chip’s row, which is only on the left.
 - **The tools keep a safe area.** Fit and a framed opening keep every card clear of the zoom tools in the bottom-left corner; the overview shows only while part of the map is out of view, so it never covers a fitted card.
+- A hub picture that fails to load is treated as none: a place shows the mark on the canvas colour, a character their age figure.
 
 ### Differs from the design
 
@@ -177,4 +178,4 @@ export function ArcOne({ onSelect }: { onSelect: (id: string, kind: 'hub' | 'eve
 A group named by `label` (default "Story map: characters and places as hubs, events between them") whose hubs and events are one Tab stop the arrows move through, each read with what the drawing shows (an event's type, "proposed", "new", "not at this moment", "not placed", "current" on the focus) and, when `interactive`, as "movable". Dragging has a keyboard way: Shift and an arrow moves the hub or event in focus, and + and − zoom. With `onSelect` each is a button. Tab then reaches the held labels ("Show Mio"), the chip ("Remove" and its words), then the controls in the order drawn: "Zoom in", "Zoom out", "Fit the map", "Arrange the map" with `onArrange` (the group then read as "Map tools") and "Key", which says whether the key is expanded. The overview is a picture named "The whole map, with the part in view framed"; the arrows and Fit reach everything it does. A dimmed, ghost or muted node fades only its picture or shape; its name and quiet line keep their contrast.
 
 Used on: Web
-Version: 2.14
+Version: 2.15

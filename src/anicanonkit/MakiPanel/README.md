@@ -17,11 +17,15 @@ Use it for the chat with Maki beside a view, opened from the Maki button in the 
 - **The insets are SidePanel's**, the same 16 px edge as the event panel beside it. Turns are `gap-2xl` apart. The conversation keeps to its newest line unless the person has scrolled back, and then a jump to the latest takes its own row above the composer.
 - **Nothing said yet**: Maki's face, `greeting` in one line, and `suggestions` as rows that send on a press, phrased as the person would type them.
 - The composer's props pass through (`mentions`, `context`, `cost`, `writing` and `onStop`, `value`, `onChange`, `onSend`, `attach`, `files` and `onRemoveFile`, `onAttach`, `onMention`; `attach={false}` draws no + where there is nothing to attach). `composer={false}` drops it for someone who can only read.
+- If Maki's `avatar` fails to load, an M in a flat circle (`pic-empty-bg`) stands in its place, in the head and the greeting.
+- **What a reply costs.** The composer says "Up to {cost} a reply" before sending, and each reply says what it used ("7 used", MakiTurn `charged`). With less left than a reply can use (`short`), send waits and says so, with Get Fragments. A reply that fails charges nothing and offers Try again; one stopped partway charges what was written.
+- **On a phone**, the panel opens as its own sheet (`sheet`) at full height, a press outside or Escape closing it, the composer above the keyboard; the view stays under it.
 
 ### Differs from the design
 
 - The port draws what the design means where the design has a defect, until a version carries the fix.
 - The design's own preview still passes `review`, the 1.x name of `waiting`, and the bundle reads it as `waiting`. The port keeps `review` as that old name.
+- As a `sheet` it holds focus as a modal dialog does (Tab and Shift+Tab stay inside, focus goes back to what opened it) and holds the page still behind it: the design's sheet let Tab reach the view under it.
 
 ## Props
 
@@ -32,7 +36,12 @@ Use it for the chat with Maki beside a view, opened from the Maki button in the 
 | `review` | `number` |  | The old name of `waiting`. |
 | `onWaiting` | `MouseEventHandler` |  | "{count} to look at"'s press: jump to Maki's Review reply. |
 | `children` | `ReactNode` |  | The conversation: MakiTurns and ChatMessages, oldest first; Review is one of Maki's replies. |
-| `onClose` | `MouseEventHandler` |  | Close Maki. |
+| `onClose` | `void` |  | Close Maki: its close, and on a sheet a press outside or Escape. |
+| `sheet` | `boolean` |  | On a phone: the panel is its own sheet, rising from the foot at full height, its head the sheet's head; a press outside or Escape calls onClose. |
+| `short` | `object` |  | A reply could use more than is left (as on MakiComposer). |
+| `short.balance` | `string` | required |  |
+| `short.href` | `string` |  |  |
+| `short.onGetMore` | `MouseEventHandler` |  |  |
 | `busy` | `boolean` |  | A reply is still coming in: the conversation waits to be read. |
 | `start` | `number` |  | Opens scrolled here rather than at the newest line. |
 | `greeting` | `string` |  | Nothing said yet: Maki, this line, and what to ask first. |
@@ -107,4 +116,4 @@ export function MakiSide({ makiFace, onClose }: { makiFace: string; onClose: () 
 A section named "Maki". Tab moves through "{count} to look at", "Close Maki", the conversation's controls and the composer; Maki's face is hidden. The conversation is a log named "Conversation with Maki", so each reply is read as it arrives, held back while `busy` or `writing`.
 
 Used on: Web
-Version: 2.1
+Version: 2.3

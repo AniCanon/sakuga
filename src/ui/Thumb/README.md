@@ -34,6 +34,7 @@ Use it for a picture in a frame: a take (`selected`, or `muted` when rejected), 
 
 **Adds itself.** `onInsert` puts Insert on the card's frame, bottom right, shown on hover, on keyboard focus and while the card is selected (always on a touch screen); a double-click or Enter inserts at the playhead, a press or Space still selects. `dragData` (`kind`, `length` in seconds) makes it drag onto a `Timeline` with `onDrop`. Nothing to scroll to: the card is the way in, so a panel never ends in one Insert button for the whole grid.
 - The picture leans in with the hover itself, on `duration-state` with `ease-arrive`, as the row's fill and the light arrive: a lean that trails the pointer reads as lag.
+- A picture that fails to load (a dead address, a deleted file) shows the frame's `placeholder` words, or "No picture yet", never a broken picture.
 
 ## Props
 
@@ -89,4 +90,4 @@ export function ThumbExample() {
 With `onInsert`, Enter or a double-click inserts (the item is described "Enter or a double-click inserts it at the playhead; drag it onto the timeline to place it") and Insert is its own button named "Insert" and the name. A picture whose alt is `alt` (empty, so hidden, by default), with "selected" and "rejected" (`muted`) said after it, and with `title` or `meta` a figure captioned by them. With `onClick` it is a toggle button that Tab reaches and Enter or Space presses, "pressed" when `selected`: name it with `label` (or `alt`), since without one it has no name. With `href` its title is a link named by the title (or `label`), the meta read after it, and its action a separate control after the link. Without `href` an action is a separate control after the frame, before its caption. In forced colours a selected frame keeps its ring, in Highlight, and a placeholder keeps a hairline edge.
 
 Used on: Web, iOS, Android
-Version: 1.8
+Version: 1.9

@@ -32,3 +32,12 @@ export const Writing: Story = () => <div style={col}><MakiTurn writing /></div>;
 
 export const Playground: Story<MakiTurnProps> = (args) => <div style={col}><MakiTurn {...args} /></div>;
 Playground.args = { children: 'Sé station has been burning since Fire at Sé.', writing: false };
+
+/* What a reply used, a reply stopped partway, and one that couldn't be written */
+export const Charged: Story = () => (
+  <div style={col}>
+    <MakiTurn charged={7}><p>Sé station has been burning since Fire at Sé.</p></MakiTurn>
+    <MakiTurn charged={3} stopped><p>Three things don’t</p></MakiTurn>
+    <MakiTurn failed={{}} />
+  </div>
+);

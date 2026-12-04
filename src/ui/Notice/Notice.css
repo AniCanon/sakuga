@@ -1,5 +1,5 @@
 /* Notice: split from Sakuga Version 215's bundle.css by scripts/css-split.mjs. */
-:root{--notice-rise-in-animation:var(--motion-rise);--notice-gap:var(--gap-lg);--notice-padding-y:var(--inset-md);--notice-padding-x:var(--inset-lg);--notice-radius:var(--radius-control);--notice-font:var(--text-caption);--notice-body-b-font-weight:var(--weight-bold);--notice-action-gap:var(--gap-md);--notice-icon-size:var(--icon-size-md)}
+:root{--notice-floating-offset:var(--gap-2xl);--notice-floating-max-width:960px;--notice-floating-font:var(--text-body);--notice-floating-layer:25;--notice-rise-in-animation:var(--motion-rise);--notice-gap:var(--gap-lg);--notice-padding-y:var(--inset-md);--notice-padding-x:var(--inset-lg);--notice-radius:var(--radius-control);--notice-font:var(--text-caption);--notice-body-b-font-weight:var(--weight-bold);--notice-action-gap:var(--gap-md);--notice-icon-size:var(--icon-size-md)}
 .sk-notice{display:flex;align-items:center;gap:var(--notice-gap);padding:var(--notice-padding-y) var(--notice-padding-x);border-radius:var(--notice-radius);font:var(--notice-font);color:var(--notice-text);animation:var(--notice-rise-in-animation) backwards}
 .sk-notice--info{background:var(--notice-info-bg)}
 .sk-notice--attention{background:var(--notice-attention-bg)}
@@ -9,3 +9,6 @@
 .sk-notice__body b{font-weight:var(--notice-body-b-font-weight);color:var(--notice-title)}
 .sk-notice__action{flex:none;display:flex;gap:var(--notice-action-gap)}
 @media (prefers-reduced-motion:reduce){.sk-notice{animation:var(--motion-reduced-in) both}}
+
+:root,[data-theme]{--notice-floating-bg:var(--bg-surface-raised);--notice-floating-shadow:var(--shadow-overlay)}
+.sk-notice--floating{position:fixed;left:50%;bottom:calc(var(--notice-floating-offset) + env(safe-area-inset-bottom,0px));transform:translateX(-50%);width:min(calc(100% - 2 * var(--notice-floating-offset)),var(--notice-floating-max-width));box-sizing:border-box;z-index:var(--notice-floating-layer);flex-wrap:wrap;background:var(--notice-floating-bg);box-shadow:var(--notice-floating-shadow);font:var(--notice-floating-font)}.sk-notice--floating .sk-notice__body{flex:1 1 320px}.sk-notice--floating .sk-notice__action{flex:1 0 auto;justify-content:flex-end;flex-wrap:wrap}@media (max-width:600px){.sk-notice--floating .sk-notice__body{flex-basis:0}.sk-notice--floating .sk-notice__action{flex-basis:100%}.sk-notice--floating .sk-notice__action>*{flex:1 1 0}}

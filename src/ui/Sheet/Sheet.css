@@ -24,7 +24,7 @@
 @media (prefers-reduced-motion:reduce){.sk-sheet,.sk-sheet-scrim{animation:var(--motion-reduced-in) both}}
 @media (prefers-reduced-motion:reduce){.sk-sheet.is-leaving,.sk-sheet-scrim.is-leaving{animation:var(--motion-reduced-out) both}}
 @media (prefers-reduced-motion:reduce){.sk-sheet-row__check{animation:none}}
-:root{--sheet-scrim-fade-in-animation:var(--motion-scrim-in);--sheet-scrim-leaving-fade-out-animation:var(--motion-scrim-out)}
+:root{--sheet-easing:cubic-bezier(.32,.72,0,1);--sheet-open-duration:500ms;--sheet-close-duration:320ms;--sheet-in-animation:sk-slide-in var(--sheet-open-duration) var(--sheet-easing);--sheet-leaving-out-animation:sk-slide-out var(--sheet-close-duration) var(--sheet-easing);--sheet-scrim-fade-in-animation:sk-fade-in var(--sheet-open-duration) var(--sheet-easing);--sheet-scrim-leaving-fade-out-animation:sk-fade-out var(--sheet-close-duration) var(--sheet-easing)}
 :root,[data-theme]{--sheet-shadow-overlay:var(--shadow-overlay)}
 :root{--sheet-top-room:var(--size-control-md);--sheet-body-ring-room:calc(var(--focus-ring-width) + var(--focus-ring-offset))}
 .sk-sheet{display:flex;flex-direction:column;box-sizing:border-box;max-height:calc(100% - var(--sheet-inset) - env(safe-area-inset-top, 0px) - var(--sheet-top-room))}

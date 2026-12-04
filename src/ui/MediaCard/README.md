@@ -7,10 +7,11 @@ MediaCard shows one episode, short or manga issue: its artwork at its real shape
 Use it for one episode, short or manga issue: its art at its real shape (16:9, 9:16 or a manga page), its title and a metadata line.
 
 - Not for a picture in a frame, such as a take or a library item: use `Thumb`.
-- Not for an episode or an issue announced but not out yet: use `PremiereSlot`.
+- Not for an episode or an issue announced but not out yet on Home or a schedule: use `PremiereSlot`. In a series' own episode list a premiere is a `layout="row"` card like the episodes around it, with Remind me as its `action`.
 - Not for a row of cards that pages sideways: put the cards in a `Shelf`.
 - Not for a page of an issue in the editor: use `MangaPage`.
 - Not for a cast member on the cast page: use `CastCard`.
+- Not for a row of settings or a list of things without art at its real shape: use `ListRow`.
 
 ## How it works
 
@@ -26,11 +27,13 @@ Use it for one episode, short or manga issue: its art at its real shape (16:9, 9
 - `preview` is what a card says before it is opened. Where a pointer hovers, resting on the card for `media-card-preview-delay` (360 ms), or keyboard focus waiting as long, grows a raised surface out of it on `duration-move` (240 ms) with `ease-arrive`: the picture, or a muted `video` that loops (never under reduced motion, where the surface fades in on `motion-instant`), the series' `logo` over it, the `title`, `facts` ("E4", "22 min") joined by a middle dot, three lines of `text` and the card's own `actions` (Play, Follow, More info). It is half as wide again as the card and never narrower than 320 px, kept 16 px inside the window. It sits in the card's wrapper, so Tab goes from the card into its actions and leaving both closes it; Escape closes it and gives focus back to the card; a scroll or a resize closes it. Where nothing hovers (a phone, a tablet) it never opens: a tap follows the card, and the app opens its own sheet or page. `previewOpen` draws it open for a board. It is the one raised surface on a shelf: flat, one hairline, the overlay shadow, no gradient.
 - `menu` (`{ items }`, as a `Menu` takes them) gives the card its own ⋯ in a creator's list: Rename, and Delete in the danger tone set apart. It sits on the art's top corner on a media disc, beside the card's link and never inside it, and opens the menu under it; a short's `duration` moves to the art's foot so the ⋯ has the corner. Delete opens a `Dialog` that names what goes and what stays before anything is deleted.
 
-- A linked episode or short says it plays: under the pointer and keyboard focus a play disc (the media glass) settles in at the frame's centre on `duration-state` with `ease-arrive`, from 85%. A manga issue and a series show none; `play={false}` leaves it out of a card that opens a page instead of the player.
-- `summary` is two lines of what happens (an episode's synopsis), under the meta, cut after the second line.
-- `layout="row"` lays the frame beside its words, for a series' episode list: the frame 200 px wide (`media-card-row-frame-width`), the title, the meta and the summary beside it. Below a 520 px row the frame is 136 px and the summary runs under both. `action` sits at the row's end, outside the link: a premiere's Remind me. A premiere is the same row without `href`. A linked row takes `bg-fill-subtle` under the pointer.
+- A linked episode or short says it plays: under the pointer and keyboard focus a play disc (the media glass, as `IconButton variant="media"`) settles in at the frame's centre on `duration-state` with `ease-arrive`, from 85%. A manga issue reads and a series opens its page, so neither shows it; `play={false}` leaves it out of a card that opens a page instead of the player.
+- `summary` is two lines of what happens (an episode's synopsis), under the meta, cut after the second line; the whole text lives in the preview or on the episode's page.
+- `layout="row"` lays the frame beside its words, for a series' episode list: the frame 200 px wide (`media-card-row-frame-width`), the title, the meta ("Episode 1 · 12 min · 4 Oct 2026") and the summary beside it, the row filling its column. Below a 520 px row the frame is 136 px and the summary runs under both. `action` sits at the row's end, outside the link: a premiere's Remind me. A premiere is the same row without `href`: the series' `logo` in the well and its time in the meta. A linked row takes `bg-fill-subtle` under the pointer. Never a number in a column of its own: the episode's number is in the meta.
 - The art leans in with the hover itself, on `duration-state` with `ease-arrive`, as its light arrives: a lean that trails the pointer reads as lag.
 - The card is the containing block of everything it draws (its picture, progress and the words only a screen reader hears), so a card in a scrolling row never reaches past it.
+- Stacked, `meta` always takes two lines and never more: a short one keeps the second line empty, a long one ends in an ellipsis after the second (`media-card-meta-lines`). Cards side by side end at one height, so whatever sits under them (a Follow button on Home) lines up. The whole meta is still read out. A row card's meta is unchanged.
+- The card is its own containing block: everything it draws, the screen-reader progress included, stays inside it wherever it is placed.
 
 ## Props
 
@@ -100,4 +103,4 @@ export function EpisodeCard({ still }: { still: string }) {
 With `href` it is a link that Tab reaches and Enter follows, named by `label` if given, else by its content in order (any artwork and logo alt text, badge, duration, count, title, meta) ending with "waiting for you" when `attention` is set and "watched 40%" from `progress`; without `href` the same reads as text. The artwork's alt is `alt` and the logo's `logoAlt` (both empty by default), and the spine, scrim, light and progress bar are hidden. With no `image`, the well's words, or the logo's `logoAlt`, are read with the card; the mark is hidden. With `preview`, the surface is a group named "Preview of" and the title, after the card in the Tab order, its picture and clip hidden; it opens on focus as on hover, and Escape closes it. Gap: a screen reader user isn't told the preview opened. With `loading` the card is `aria-busy` and the loader in the well is hidden; the page says once that it is loading. With `summary`, its text is read after the meta, all of it. With `layout="row"`, `action` is its own Tab stop after the card. With `menu`, its ⋯ is a button after the link, named "More for" and the title, with a menu popup: Tab reaches it after the card.
 
 Used on: Web, iOS, Android
-Version: 1.10
+Version: 1.11

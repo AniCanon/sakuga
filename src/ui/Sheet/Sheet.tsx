@@ -58,7 +58,7 @@ const CHOSEN = '.sk-sheet-row[aria-pressed="true"]';
  * goes back to what opened it. Sheet.Group is a group named by its `title`, and each Sheet.Option is a toggle button, "pressed"
  * when selected, with its check hidden.
  *
- * @version 1.6
+ * @version 1.7
  * @see README.md for when to use it, its states and its accessibility in full.
  */
 export function Sheet({ open, title, onClose, media, doneLabel, children, className }: SheetProps) {

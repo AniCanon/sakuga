@@ -19,12 +19,15 @@ Use it for a published issue on its reading page, on a desk and on a phone.
 - **The header**: close (back: see **Closing**), the series' `logo`, the `title` and `meta` ("Issue 1 · Aya Mori"), where the reader is ("Pages 1–2 of 15", said as it changes), `actions` (the reader's own: Like, Save, Share), the direction and full screen.
 - **The foot**: the pages strip (every page; the open spread selected, a press opens it) and Read next: `next` is the next issue in the series, never another series.
 - **Phone.** The page fills the frame and the controls float over it: a press in the middle shows or hides them, a press at either side turns the page, and a swipe turns it too. The header is a capsule with the title and the page ("2 / 15") between close and Reading options; the strip shows the eight pages round the open one, the open one larger, in a capsule that wraps them, centred (an issue of two pages is a small capsule, not an empty bar). On the last page, Read next sits above the strip. On its side, two pages show with a pager ("1–2 / 15", back, forward) at the foot.
+- **The end.** `end` is the issue's end page, one more turn after the last page: what readers do when the story stops (like it, save it, share it, read the comments). Turning forward from the last page opens it, by key, turn button or swipe, and back returns to the last page. It is the reader's own dark page, at most `reader-end-width` across, and it scrolls on its own. On a phone a press there never turns the page or hides the controls, and a sideways swipe still goes back. The count says "The end", and no page in the strip is selected. With `next`, Read next shows there on a phone as it does on the last page without `end`.
+- A page that fails to load (`failed`, with `onRetry`) keeps its place and frame and says "This page didn’t load." with Try again; the pages around it read as normal.
 - Keys: Left and Right turn the way the pages lie, Home and End go to the cover and the last page, F is full screen, Escape closes it.
 
 ### Differs from the design
 
 - Read next's row stands in a `List` named "Read next": a `ListRow` is a list item, and outside a list a screen reader meets a list item with no list. As a list's only row it draws without the hairline under it.
 - **Closing.** Close goes back to the page the reader was opened from, as the browser's Back does. Opened with nothing of AniCanon's behind it (a shared link, a new tab), it puts the issue's page in the reader's place in history rather than adding it after, so Back from there never opens the reader again. The same holds for Read next: the next issue replaces this one, it isn't stacked on it.
+- A failed page's words and Try again sit over the page, beside its picture rather than inside it: a page is one picture to a screen reader, and a button inside a picture can't be reached.
 
 ## Props
 
@@ -46,6 +49,8 @@ Use it for a published issue on its reading page, on a desk and on a phone.
 | `pages[].panels[].src` | `string` | required |  |
 | `pages[].panels[].poster` | `string` |  |  |
 | `pages[].panels[].alt` | `string` |  |  |
+| `pages[].failed` | `object` |  | It didn't load: its frame keeps its place and says so, with Try again. |
+| `pages[].failed.onRetry` | `() => void` |  |  |
 | `total` | `number` |  | Pages in the issue, the number after the cover; the pages' count otherwise. |
 | `page` | `number` |  | Drives the open page; with onPage. |
 | `defaultPage` | `number` |  | The page it opens on. |
@@ -53,6 +58,7 @@ Use it for a published issue on its reading page, on a desk and on a phone.
 | `defaultDirection` | `'ltr' \| 'rtl'` |  | The issue's own direction, where the viewer starts. |
 | `direction` | `'ltr' \| 'rtl'` |  | Drives the direction; with onDirection. |
 | `onDirection` | `void` |  | Called with the direction chosen. |
+| `end` | `ReactNode` |  | The issue's end, a page after the last that the reader turns onto: likes, My list, Share, Comments. It scrolls on its own; back returns to the last page. |
 | `next` | `object` |  | The next issue in the series: Read next. |
 | `next.title` | `string` | required |  |
 | `next.meta` | `string` |  |  |
@@ -91,7 +97,7 @@ export function IssueReader({ pages, onClose }: { pages: { image: string }[]; on
 
 ## Accessibility
 
-A region named "{title}, reader", taking the keys while focus is in it. The open page or pages are a group named for them, each picture named by its `alt`; the count is said through Sakuga's live region as it changes. Close, the turns ("Next page", "Previous page", named for the direction they go; at the first or last page they say they are unavailable and keep focus), the direction (a group of two pressed buttons), full screen and each strip thumbnail ("Go to page 3", the open one pressed) are buttons; the strip keeps the open page in view. On a phone, the middle of the page is a button that shows or hides the controls, and Reading options is a dialog. Video panels are silent; under reduced motion they do not play until asked.
+The end page is a group named "The end", reached and left like a page, its arrival said through the live region. A region named "{title}, reader", taking the keys while focus is in it. The open page or pages are a group named for them, each picture named by its `alt`; the count is said through Sakuga's live region as it changes. Close, the turns ("Next page", "Previous page", named for the direction they go; at the first or last page they say they are unavailable and keep focus), the direction (a group of two pressed buttons), full screen and each strip thumbnail ("Go to page 3", the open one pressed) are buttons; the strip keeps the open page in view. On a phone, the middle of the page is a button that shows or hides the controls, and Reading options is a dialog. Video panels are silent; under reduced motion they do not play until asked.
 
 Used on: Web
-Version: 1.1
+Version: 1.3

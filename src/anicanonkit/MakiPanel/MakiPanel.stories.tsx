@@ -97,3 +97,10 @@ export const Working: Story = () => {
 
 export const Playground: Story<MakiPanelProps> = (args) => <div style={box}><MakiPanel {...args}>{talk}</MakiPanel></div>;
 Playground.args = { avatar: maki, waiting: 2, cost: 12, placeholder: 'Ask Maki…', busy: false, writing: false };
+
+/* On a phone: its own sheet at full height. The frame holds it here as the screen would */
+export const Sheet: Story = () => (
+  <div style={{ width: 390, height: 760, position: 'relative', transform: 'translateZ(0)' }}>
+    <MakiPanel avatar={maki} sheet cost={12}>{talk}</MakiPanel>
+  </div>
+);

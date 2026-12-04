@@ -4,7 +4,9 @@ import type { SakugaMessages } from '../../internal/words';
 export const words = Object.freeze({
   "stop": "Stop",
   "mentionSomeone": "Mention someone or something",
-  "replyCost": "{amount} a reply",
+  "replyCost": "Up to {amount} a reply",
+  "makiShort": "A reply can use up to {amount}, and you have {balance}.",
+  "getFragments": "Get Fragments",
   "askMakiPlaceholder": "Ask Maki…",
   "messageToMaki": "Message to Maki",
   "attach": "Attach",

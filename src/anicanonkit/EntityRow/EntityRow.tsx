@@ -57,7 +57,7 @@ const ENTITY_CHIP_MAX = 14;
  * Accessibility: Not focusable; the name, "not at this moment" when `faded`, its source, its state and the chip (under the state or at the end) read as text in order, then
  * whatever sits at the end. Pictures and initials are hidden, and a faded row dims its picture while its words stay readable.
  *
- * @version 1.3
+ * @version 1.4
  * @see README.md for when to use it, its states and its accessibility in full.
  */
 export function EntityRow({ visual, name, before, after, afterVariant, afterIcon, beforeIcon, chip: given, source: told, faded, state, end, children, className }: EntityRowProps) {

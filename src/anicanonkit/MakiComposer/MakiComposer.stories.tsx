@@ -31,3 +31,6 @@ export const Typing: Story = () => {
 
 export const Playground: Story<MakiComposerProps> = (args) => <div style={col}><MakiComposer {...args} /></div>;
 Playground.args = { placeholder: 'Ask Maki…', hint: '', attach: true, label: 'Message to Maki', cost: 12, writing: false };
+
+/* Less left than a reply can use: Send waits, with Get Fragments */
+export const Short: Story = () => <div style={col}><MakiComposer cost={12} short={{ balance: '5', href: '#fragments' }} /></div>;

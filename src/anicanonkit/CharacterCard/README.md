@@ -18,6 +18,7 @@ Use it for a character as one card in every character flow (creation, editing, l
 - The stage is the picture's ground, as media is, so it never follows the theme: a silhouette or an avatar stands on black (`bg-media`) in light and dark alike, and a portrait on the white paper its sheet is drawn on (`look-plate-bg`). A ground that changed with the theme would change how the picture reads.
 - `voice` takes `playing`, `onToggle` and `onSeek`, as `AudioPlayer` does; its play button is named for the character's voice.
 - `stage.imageStyle` (from `Sakuga.cropStyle`) shows an avatar stage through the crop being chosen, so the card follows a `Cropper` as it moves.
+- A stage picture that fails to load shows the silhouette, as a character with no picture does.
 
 ## Props
 
@@ -74,4 +75,4 @@ export function NewCharacter() {
 A complementary region named by `name` (or "Character"); a portrait's alt is `stage.alt` or the name, an avatar's is `stage.alt` (empty, so hidden, by default), and the silhouette is hidden. The role, name, stats, traits and note read as text, the voice's play button is named for it ("Play Aiko's voice"), and with `voice.onSeek` its waveform is a slider.
 
 Used on: Web, iOS, Android
-Version: 1.3
+Version: 1.4

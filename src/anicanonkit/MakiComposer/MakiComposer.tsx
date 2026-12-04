@@ -1,5 +1,5 @@
 import { useRef, useState, type MouseEvent as ReactMouseEvent, type MouseEventHandler, type ReactNode } from 'react';
-import { IconButton, Thumb } from '@anicanon/sakuga/ui';
+import { IconButton, TextLink, Thumb } from '@anicanon/sakuga/ui';
 import { cx } from '../../internal/cx';
 import { slots } from '../../internal/slots';
 import { useWords } from '../../internal/words';
@@ -63,6 +63,8 @@ export interface MakiComposerProps {
   ready?: boolean;
   /** A quiet line under the container, only when something is at stake. */
   hint?: string;
+  /** A reply could use more than is left: Send waits, and the line under the container says so, with Get Fragments. */
+  short?: { balance: string; href?: string; onGetMore?: MouseEventHandler };
   /** The selection as slot="context". */
   children?: ReactNode;
   /** Extra class on the root element. */
@@ -92,7 +94,7 @@ export function MakiComposer(props: MakiComposerProps) {
   const field = useRef<HTMLTextAreaElement>(null), box = useRef<HTMLDivElement>(null), typed = useRef(props.value || ''), typeIn = useRef<((text: string) => void) | null>(null);
   const [has, setHas] = useState(!!props.value);
   function text() { return props.value !== undefined ? props.value : props.mentions ? typed.current : (field.current ? field.current.value : ''); }
-  function send() { if (!text().trim()) return; if (props.onSend) props.onSend(text()); }
+  function send() { if (!text().trim() || props.short) return; if (props.onSend) props.onSend(text()); }
   const empty = props.value !== undefined ? !String(props.value).trim() : !has;
   /* With mentions the field is the prompt's: @ cast, # places, & objects, $ references open their list where the caret is, and a
      chosen one is one solid piece. Enter still sends once the list is closed. */
@@ -122,7 +124,7 @@ export function MakiComposer(props: MakiComposerProps) {
   ));
   const go = props.writing
     ? <IconButton variant="primary" label={tx('stop')} className="sk-mk-tool sk-mk-composer__send" onClick={props.onStop}><svg width={12} height={12} viewBox="0 0 12 12" aria-hidden="true"><rect x={1} y={1} width={10} height={10} rx={2} fill="currentColor" /></svg></IconButton>
-    : <IconButton variant="primary" icon="forward" label={tx('send')} className="sk-mk-tool sk-mk-composer__send" disabled={empty && !props.ready ? true : undefined} onClick={send} />;
+    : <IconButton variant="primary" icon="forward" label={tx('send')} className="sk-mk-tool sk-mk-composer__send" disabled={(empty && !props.ready) || props.short ? true : undefined} onClick={send} />;
   return (
     <div className={cx('sk-mk-composer', props.className)}>
       <div ref={box} className="sk-mk-composer__box" onMouseDown={(e) => { if (e.target === box.current) { e.preventDefault(); const f = box.current.querySelector<HTMLElement>('textarea,[contenteditable]'); if (f) f.focus(); } }}>
@@ -138,7 +140,9 @@ export function MakiComposer(props: MakiComposerProps) {
           {go}
         </div>
       </div>
-      {props.hint && <p className="sk-mk-composer__hint">{props.hint}</p>}
+      {props.short
+        ? <p className="sk-mk-composer__hint sk-mk-composer__short">{tx('makiShort', { amount: props.cost, balance: props.short.balance })} <TextLink variant="strong" href={props.short.href} onClick={props.short.onGetMore}>{tx('getFragments')}</TextLink></p>
+        : props.hint && <p className="sk-mk-composer__hint">{props.hint}</p>}
     </div>
   );
 }

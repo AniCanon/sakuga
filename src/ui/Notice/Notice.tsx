@@ -8,6 +8,8 @@ import './Notice.css';
 export interface NoticeProps {
   /** `info` (default) or `attention`. */
   tone?: 'info' | 'attention';
+  /** Pinned to the foot of the window over the page, a region named by its title: a choice the page waits on, such as cookie consent. Its actions take their own row when narrow. */
+  floating?: boolean;
   /** Defaults by tone: info, or warning for attention. */
   icon?: IconName;
   /** Drawn in place of the icon, e.g. a Loader. */
@@ -31,16 +33,21 @@ export interface NoticeProps {
  *
  * Accessibility: Not focusable itself; the title and text read in place, the icon is hidden, and any action in it takes focus.
  * With `tone` "attention" it says its title and text once, through the page’s one live region, when it appears: a status role
- * on words there from the start is rarely read. A loader passed as `media` keeps its name.
+ * on words there from the start is rarely read. A loader passed as `media` keeps its name. A `floating` notice is a region
+ * named by its title.
  *
- * @version 1.0
+ * @version 1.1
  * @see README.md for when to use it, its states and its accessibility in full.
  */
-export function Notice({ tone = 'info', icon, media, title, text, children, className }: NoticeProps) {
+export function Notice({ tone = 'info', floating, icon, media, title, text, children, className }: NoticeProps) {
   /* An attention notice says itself once, through the page's one live region: a status role on words there from the start is rarely read */
   useEffect(() => { if (tone === 'attention') announce(statusWords(title, text)); }, [tone, title, text]);
   return (
-    <div className={cx('sk-notice', 'sk-notice--' + tone, className)}>
+    <div
+      className={cx('sk-notice', 'sk-notice--' + tone, floating && 'sk-notice--floating', className)}
+      role={floating ? 'region' : undefined}
+      aria-label={floating ? title : undefined}
+    >
       {media
         ? <span className="sk-notice__icon">{media}</span>
         : <span className="sk-notice__icon" aria-hidden="true"><Icon name={icon || (tone === 'attention' ? 'warning' : 'info')} size="var(--notice-icon-size)" /></span>}

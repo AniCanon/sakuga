@@ -23,7 +23,7 @@ describe('MakiComposer', () => {
     const { container } = render(<MakiComposer writing onStop={onStop} cost={12} hint="Reviewing is free." />);
     fireEvent.click(screen.getByRole('button', { name: 'Stop' }));
     expect(onStop).toHaveBeenCalled();
-    expect(container.querySelector('.sk-mk-composer__cost')!.textContent).toBe('12 a reply');
+    expect(container.querySelector('.sk-mk-composer__cost')!.textContent).toBe('Up to 12 a reply');
     expect(container.querySelector('.sk-mk-composer__hint')!.textContent).toBe('Reviewing is free.');
   });
 
@@ -77,5 +77,23 @@ describe('MakiComposer', () => {
     await act(async () => { fireEvent.keyDown(field(), { key: 'Enter' }); });
     expect(screen.queryByRole('listbox', { name: 'Outfit for Mio Arata' })).toBeNull();
     expect(onChange).toHaveBeenLastCalledWith('@[Mio Arata:character:mio] ');
+  });
+  it('says a reply can use up to its cost', () => {
+    render(<MakiComposer cost={12} />);
+    expect(screen.getByText('Up to 12 a reply')).toBeTruthy();
+  });
+
+  it('short of fragments, Send and Enter wait, and the line says so with Get Fragments instead of the hint', () => {
+    const onSend = vi.fn(), onGetMore = vi.fn();
+    render(<MakiComposer cost={12} hint="A quiet hint" onSend={onSend} short={{ balance: '5', onGetMore }} />);
+    const field = screen.getByRole('textbox', { name: 'Message to Maki' });
+    fireEvent.change(field, { target: { value: 'Why?' } });
+    expect(screen.getByRole('button', { name: 'Send' }).hasAttribute('disabled')).toBe(true);
+    fireEvent.keyDown(field, { key: 'Enter' });
+    expect(onSend).not.toHaveBeenCalled();
+    expect(screen.getByText(/A reply can use up to 12, and you have 5\./)).toBeTruthy();
+    expect(screen.queryByText('A quiet hint')).toBeNull();
+    fireEvent.click(screen.getByText('Get Fragments'));
+    expect(onGetMore).toHaveBeenCalledTimes(1);
   });
 });

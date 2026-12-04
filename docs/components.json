@@ -1,6 +1,6 @@
 {
  "system": "Sakuga",
- "version": "290",
+ "version": "298",
  "site": "https://sakuga.design",
  "components": [
   {
@@ -120,7 +120,7 @@
     "iOS",
     "Android"
    ],
-   "version": "1.3",
+   "version": "1.4",
    "url": "https://sakuga.design/components#IconButton",
    "accessibility": {
     "standard": "WCAG 2.2 A and AA",
@@ -926,7 +926,7 @@
    "used_on": [
     "Web"
    ],
-   "version": "1.5",
+   "version": "1.7",
    "url": "https://sakuga.design/components#TopNav",
    "accessibility": {
     "standard": "WCAG 2.2 A and AA",
@@ -969,7 +969,7 @@
    "used_on": [
     "Web"
    ],
-   "version": "1.9",
+   "version": "1.10",
    "url": "https://sakuga.design/components#SideNav",
    "accessibility": {
     "standard": "WCAG 2.2 A and AA",
@@ -1300,7 +1300,7 @@
      "use": "Thumb"
     },
     {
-     "when": "an episode or an issue announced but not out yet",
+     "when": "an episode or an issue announced but not out yet on Home or a schedule",
      "use": "PremiereSlot"
     },
     {
@@ -1310,6 +1310,10 @@
     {
      "when": "a cast member on the cast page",
      "use": "CastCard"
+    },
+    {
+     "when": "a row of settings or a list of things without art at its real shape",
+     "use": "ListRow"
     }
    ],
    "used_on": [
@@ -1317,7 +1321,7 @@
     "iOS",
     "Android"
    ],
-   "version": "1.10",
+   "version": "1.11",
    "url": "https://sakuga.design/components#MediaCard",
    "accessibility": {
     "standard": "WCAG 2.2 A and AA",
@@ -1452,7 +1456,7 @@
     "iOS",
     "Android"
    ],
-   "version": "1.0",
+   "version": "1.1",
    "url": "https://sakuga.design/components#CastStack",
    "accessibility": {
     "standard": "WCAG 2.2 A and AA",
@@ -1509,7 +1513,7 @@
     "iOS",
     "Android"
    ],
-   "version": "1.8",
+   "version": "1.9",
    "url": "https://sakuga.design/components#Thumb",
    "accessibility": {
     "standard": "WCAG 2.2 A and AA",
@@ -1765,7 +1769,7 @@
     "iOS",
     "Android"
    ],
-   "version": "1.0",
+   "version": "1.1",
    "url": "https://sakuga.design/components#Notice",
    "accessibility": {
     "standard": "WCAG 2.2 A and AA",
@@ -2219,7 +2223,7 @@
     "iOS",
     "Android"
    ],
-   "version": "1.6",
+   "version": "1.7",
    "url": "https://sakuga.design/components#Sheet",
    "accessibility": {
     "standard": "WCAG 2.2 A and AA",
@@ -2783,7 +2787,7 @@
     "iOS",
     "Android"
    ],
-   "version": "1.1",
+   "version": "1.2",
    "url": "https://sakuga.design/components#PremiereSlot",
    "accessibility": {
     "standard": "WCAG 2.2 A and AA",
@@ -2877,7 +2881,7 @@
     "iOS",
     "Android"
    ],
-   "version": "1.3",
+   "version": "1.4",
    "url": "https://sakuga.design/components#CharacterCard",
    "accessibility": {
     "standard": "WCAG 2.2 A and AA",
@@ -3360,7 +3364,7 @@
    "used_on": [
     "Web"
    ],
-   "version": "1.3",
+   "version": "1.4",
    "url": "https://sakuga.design/components#EntityRow",
    "accessibility": {
     "standard": "WCAG 2.2 A and AA",
@@ -3473,7 +3477,7 @@
    "used_on": [
     "Web"
    ],
-   "version": "2.14",
+   "version": "2.15",
    "url": "https://sakuga.design/components#StoryMap",
    "accessibility": {
     "standard": "WCAG 2.2 A and AA",
@@ -3594,7 +3598,7 @@
    "used_on": [
     "Web"
    ],
-   "version": "2.1",
+   "version": "2.3",
    "url": "https://sakuga.design/components#MakiPanel",
    "accessibility": {
     "standard": "WCAG 2.2 A and AA",
@@ -3804,7 +3808,7 @@
     "iOS",
     "Android"
    ],
-   "version": "1.1",
+   "version": "1.2",
    "url": "https://sakuga.design/components#AskMaki",
    "accessibility": {
     "standard": "WCAG 2.2 A and AA",
@@ -5516,10 +5520,10 @@
    ],
    "url": "https://sakuga.design/components#MangaReader",
    "accessibility_declared": {
-    "design": "A region named \"{title}, reader\", taking the keys while focus is in it. The open page or pages are a group named for them, each picture named by its `alt`; the count is said through Sakuga's live region as it changes. Close, the turns (\"Next page\", \"Previous page\", named for the direction they go; at the first or last page they say they are unavailable and keep focus), the direction (a group of two pressed buttons), full screen and each strip thumbnail (\"Go to page 3\", the open one pressed) are buttons; the strip keeps the open page in view. On a phone, the middle of the page is a button that shows or hides the controls, and Reading options is a dialog. Video panels are silent; under reduced motion they do not play until asked.",
+    "design": "The end page is a group named \"The end\", reached and left like a page, its arrival said through the live region. A region named \"{title}, reader\", taking the keys while focus is in it. The open page or pages are a group named for them, each picture named by its `alt`; the count is said through Sakuga's live region as it changes. Close, the turns (\"Next page\", \"Previous page\", named for the direction they go; at the first or last page they say they are unavailable and keep focus), the direction (a group of two pressed buttons), full screen and each strip thumbnail (\"Go to page 3\", the open one pressed) are buttons; the strip keeps the open page in view. On a phone, the middle of the page is a button that shows or hides the controls, and Reading options is a dialog. Video panels are silent; under reduced motion they do not play until asked.",
     "gap": ""
    },
-   "version": "1.1",
+   "version": "1.3",
    "used_on": [
     "Web"
    ]
@@ -5546,7 +5550,7 @@
     "design": "An article named \"Comment by {name}\". The like is a toggle button named \"Like {name}’s comment\", pressed when liked; the count beside it is hidden, since the button says it. The ⋯ is a button named \"More for {name}’s comment\" with a menu popup. Read more is a button; the hidden words are read in full by a screen reader.",
     "gap": ""
    },
-   "version": "1.0",
+   "version": "1.1",
    "used_on": [
     "Web",
     "iOS",

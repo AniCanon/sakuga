@@ -40,7 +40,7 @@ export interface PremiereSlotProps {
  * by `remindLabel` or one built from `title` ("Remind me when Episode 4 premieres"), and Enter or Space runs `onRemind`. It
  * reads as pressed while the reminder is on, under the same name.
  *
- * @version 1.1
+ * @version 1.2
  * @see README.md for when to use it, its states and its accessibility in full.
  */
 export function PremiereSlot({ when, title, image, subtitle, compact, onRemind, reminded, remindLabel, className }: PremiereSlotProps) {
