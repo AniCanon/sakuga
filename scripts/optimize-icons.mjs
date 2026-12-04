@@ -6,6 +6,7 @@ const preserveCommands = new Set([
   'trait-stoic', 'trait-fierce', 'trait-brooding', 'trait-charismatic', 'trait-introverted',
   'trait-calm', 'faction-neutral', 'faction-villain',
   'anthro-body-muscular', 'anthro-body-petite', 'anthro-height-very-tall', 'body-average', 'figure-small', 'captions', 'trait-bold',
+  'trait-playful', 'body-curvy',
 ]);
 
 export function optimizeIconSprite(symbols) {

@@ -109,6 +109,7 @@ export type IconName =
   | 'figure-medium'
   | 'figure-small'
   | 'film'
+  | 'flag'
   | 'folder'
   | 'forward'
   | 'frame-cinematic'
@@ -274,6 +275,7 @@ export const iconNames: readonly IconName[] = [
   'heart',
   'comment',
   'bookmark',
+  'flag',
   'home',
   'shorts',
   'manga',

@@ -46,10 +46,11 @@ expect(css.includes('@font-face'), 'fonts.css is missing');
    installs for every page, since any part may cut its text. The CSS carries base.css: the roles
    block (radius, timing, size and opacity roles, the space steps from space-base), the greys and alphas derived from neutral-base,
    Sakuga's own scrollbars inside .sk-root, the warning role, and Button's busy state, which brings the Loader's drawing to every page
-   with a button, and the full-words tip. The icons carry the sprite, the traced trait icons among them. */
+   with a button, and the full-words tip. The icons carry the sprite, the traced trait icons and the flag (Report) among them, and two more traced icons (Playful, Curvy)
+   kept in their own path commands so they draw as the design does. */
 const sprite = files.filter((f) => f.endsWith('.svg')).map(read).join('');
 const gz = (s) => gzipSync(s, { level: 9 }).length;
-const limits = { script: [gz(js), 63_300], css: [gz(css), 22_800], icons: [gz(sprite), 96_000] };
+const limits = { script: [gz(js), 63_300], css: [gz(css), 22_800], icons: [gz(sprite), 96_600] };
 for (const [what, [size, limit]] of Object.entries(limits)) expect(size <= limit, `the page's ${what} is ${size} bytes compressed, over its ${limit}`);
 
 /* The same for a page that uses one AniCanonKit component: SpendButton reaches the core through its public entry, so the page
