@@ -44,8 +44,10 @@ it.skipIf(!existsSync(join(process.cwd(), '.design/bundle.js')))('rebuilds deter
     console.log(JSON.stringify({ source: '<svg xmlns="http://www.w3.org/2000/svg">'+symbols.join('')+'</svg>', optimized: optimizeIconSprite(symbols) }));
   `], { encoding: 'utf8', maxBuffer: 2 * 1024 * 1024 }));
   expect(result.optimized).toBe(sprite);
-  // Pixels come first: the detailed outlines that keep their own commands (scripts/optimize-icons.mjs) cost some of the saving
-  expect(gzipSync(sprite, {level:9}).length).toBeLessThan(gzipSync(result.source, {level:9}).length * 0.925);
+  // Pixels come first: the detailed outlines that keep their own commands (scripts/optimize-icons.mjs) cost some of the saving.
+  // Keeping Playful's and Curvy's traced outlines as drawn (Sakuga 275) leaves the sprite at 92.8% of the source, gzipped;
+  // writing those outlines in absolute form instead only grows it (93.2%), so the bound is 93%.
+  expect(gzipSync(sprite, {level:9}).length).toBeLessThan(gzipSync(result.source, {level:9}).length * 0.93);
   const parser = new DOMParser();
   const before = parser.parseFromString(result.source, 'image/svg+xml');
   const after = parser.parseFromString(sprite, 'image/svg+xml');
