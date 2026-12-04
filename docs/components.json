@@ -1,6 +1,6 @@
 {
  "system": "Sakuga",
- "version": "299",
+ "version": "300",
  "site": "https://sakuga.design",
  "components": [
   {
@@ -2223,7 +2223,7 @@
     "iOS",
     "Android"
    ],
-   "version": "1.7",
+   "version": "1.8",
    "url": "https://sakuga.design/components#Sheet",
    "accessibility": {
     "standard": "WCAG 2.2 A and AA",
@@ -2233,7 +2233,7 @@
     "reviewed": []
    },
    "accessibility_declared": {
-    "design": "A modal dialog named by `title`: focus moves to the chosen option, a selected Sheet.Option or else a selected Chip (else the first control), Tab and Shift+Tab stay inside it, Escape, Done or a tap on the scrim run `onClose`, and focus goes back to what opened it. Sheet.Group is a group named by its `title`, and each Sheet.Option is a toggle button, \"pressed\" when selected, with its check hidden.",
+    "design": "Dragging is never the only way to close: Done, Escape and a tap on the scrim stay, and the handle stays hidden from assistive tech (Done is the button). A modal dialog named by `title`: focus moves to the chosen option, a selected Sheet.Option or else a selected Chip (else the first control), Tab and Shift+Tab stay inside it, Escape, Done or a tap on the scrim run `onClose`, and focus goes back to what opened it. Sheet.Group is a group named by its `title`, and each Sheet.Option is a toggle button, \"pressed\" when selected, with its check hidden.",
     "gap": ""
    }
   },

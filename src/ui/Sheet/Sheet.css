@@ -34,3 +34,5 @@
 .sk-sheet{overscroll-behavior:contain}
 .sk-sheet-scrim{touch-action:none;overscroll-behavior:contain}
 .sk-sheet__body{touch-action:pan-y;overscroll-behavior:contain}
+:root{--sheet-drag-resistance:8}
+.sk-sheet{touch-action:none}.sk-sheet__body{touch-action:pan-y}.sk-sheet__handle{cursor:grab}.sk-sheet[data-dragging]{animation:none;user-select:none;-webkit-user-select:none}.sk-sheet[data-dragging] .sk-sheet__handle{cursor:grabbing}.sk-sheet[data-flung],.sk-sheet[data-flung].is-leaving,.sk-sheet-scrim[data-flung],.sk-sheet-scrim[data-flung].is-leaving{animation:none}
