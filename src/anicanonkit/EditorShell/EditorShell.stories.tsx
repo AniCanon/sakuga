@@ -4,7 +4,9 @@ import { Button } from '../../ui/Button/Button';
 import { FloatingToolbar } from '../../ui/FloatingToolbar/FloatingToolbar';
 import { IconButton } from '../../ui/IconButton/IconButton';
 import type { IconName } from '../../ui/Icon/Icon';
+import { EditorHeader } from '../EditorHeader/EditorHeader';
 import { Monitor } from '../Monitor/Monitor';
+import { ProductionNav } from '../ProductionNav/ProductionNav';
 import { EditorShell, type EditorShellProps } from './EditorShell';
 
 export default { title: 'AniCanonKit / Productions / EditorShell' } satisfies StoryDefault;
@@ -63,3 +65,31 @@ export const Playground: Story<EditorShellProps> = (args) => (
   </EditorShell>
 );
 Playground.args = { height: 360, focus: false, inspectorLabel: 'Inspector' };
+
+/* The shell measures itself: at 390 it is one column */
+export const Compact: Story = () => (
+  <div style={{ width: 390, height: 844, border: '1px solid var(--border-hairline)' }}>
+    <EditorShell>
+      <span slot="nav"><ProductionNav collapsed production={{ title: 'The Winter' }} views={[]} /></span>
+      <span slot="header"><EditorHeader title="The Winter" timecode="Page 5 of 13 · Editing panel 5.2" /></span>
+      <span slot="tool"><div style={label}>Paint</div></span>
+      <Monitor image={art} fill />
+      <span slot="inspector"><div style={label}>Edit panel 5.2</div></span>
+    </EditorShell>
+  </div>
+);
+
+/* The same shell at 767 and 768: one column, then the desk's three panes */
+export const Breakpoint: Story = () => (
+  <div style={{ display: 'grid', gap: 24 }}>
+    {[767, 768].map((w) => (
+      <div key={w} style={{ width: w }}>
+        <EditorShell height={360}>
+          <span slot="tool"><div style={label}>Tool · {w}</div></span>
+          <Monitor image={art} height={200} />
+          <span slot="inspector"><div style={label}>Inspector</div></span>
+        </EditorShell>
+      </div>
+    ))}
+  </div>
+);

@@ -38,7 +38,7 @@ The same player with what a viewer watching a series needs. Any of these makes i
 - `skip` (`{ label, from, to }`) shows "Skip intro" while the time is inside it; a press moves to `to` (`onSkip`).
 - `tracks` (`{ audio, subtitles }`, each `{ label, value }`) add Audio and subtitles: a `Picker` over the picture's corner, the chosen ones checked (`audio`, `subtitles`, `onTrack(kind, value)`). A press outside or Escape closes it, and focus goes back to its button.
 - An episode shows the large play only before it starts and once it has ended; paused partway, play is in the bar.
-- **Phone form.** Below 600 px of its own width (`compact` forces it) an episode puts back, play and forward in the middle, `start` at the top left (Minimise), Skip intro, captions and the tracks at the top right, and the time, the track and full screen along the foot; a press on the picture shows or hides the controls instead of playing. Audio and subtitles open as a `Dialog` from the foot.
+- **Phone form.** Below 600 px of its own width (`compact` forces it) an episode puts back, play and forward in the middle, `start` at the top left (Minimise), Skip intro, captions and the tracks at the top right, and the time, the track and full screen along the foot; a press on the picture shows or hides the controls instead of playing. Audio and subtitles open as a `Dialog` from the foot. Its controls keep a side gutter of `video-compact-gutter`, or the safe area where it's wider, so none touches the frame's edge.
 
 ## Props
 
@@ -124,4 +124,4 @@ export function TakePreview({ src, still }: { src: string; still: string }) {
 A group named "{name}, video". Tab reaches play or pause ("Play {name}", "Pause {name}" or "Play {name} again"), an episode's back and forward ("Back 10 seconds"), the seek slider ("Seek in {name}"), mute, the captions toggle ("Captions", pressed while on), Audio and subtitles (expanded while open; the Picker is a listbox in two groups, the chosen ones selected) and full screen. With focus anywhere in the player, Space or K plays and pauses, M mutes, F goes full screen, C turns captions on and off, J and L step, Left and Right move; keyboard focus inside keeps the controls shown (a pointer's focus lets them fade); the large play hands its focus to play or pause. The loader is named "Loading {name}". Failed, the message is an alert and its action the one thing Tab reaches. Gaps: the time is read through the slider only, with no live update while it plays; captions are drawn text, not a text track a screen reader's own captions can read.
 
 Used on: Web
-Version: 2.3
+Version: 2.4

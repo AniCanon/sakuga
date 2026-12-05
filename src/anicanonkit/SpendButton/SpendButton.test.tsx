@@ -7,15 +7,15 @@ import { SpendButton } from './SpendButton';
 afterEach(cleanup);
 
 describe('SpendButton', () => {
-  it('reads its cost after the label as fragments, with the mark hidden', () => {
+  it('reads its cost after the label as Fragments, with the mark hidden', () => {
     render(<SpendButton cost="~100">Generate</SpendButton>);
-    const b = screen.getByRole('button', { name: /^Generate ?~100 fragments$/ });
+    const b = screen.getByRole('button', { name: /^Generate ?~100 Fragments$/ });
     expect(b.querySelector('.sk-btn__cost svg')?.getAttribute('aria-hidden')).toBe('true');
   });
 
-  it('reads "fragments" right after the number, before a unit', () => {
+  it('reads "Fragments" right after the number, before a unit', () => {
     render(<SpendButton cost="~10 a second">Animate</SpendButton>);
-    expect(screen.getByRole('button', { name: /^Animate ?~10 fragments a second$/ })).toBeTruthy();
+    expect(screen.getByRole('button', { name: /^Animate ?~10 Fragments a second$/ })).toBeTruthy();
   });
 
   it('takes the mark at the button icon size of its own size', () => {

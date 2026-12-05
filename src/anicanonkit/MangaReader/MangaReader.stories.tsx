@@ -4,6 +4,7 @@ import page3 from '@design/blobs/58712152b2bba652710113a4960adac9.jpg';
 import page4 from '@design/blobs/944d9f8fbc4c3282ba308bf4409eae96.jpg';
 import page5 from '@design/blobs/a924b4bf4b743d882e42a4c72699080d.jpg';
 import { Button } from '../../ui/Button/Button';
+import { ListRow } from '../../ui/ListRow/ListRow';
 import { MangaReader, type MangaReaderProps } from './MangaReader';
 
 export default { title: 'AniCanonKit / Manga / MangaReader' } satisfies StoryDefault;
@@ -46,3 +47,17 @@ const end = (
 export const End: Story = () => <div style={desk}><MangaReader {...issue} end={end} compact={false} spread defaultPage={15} /></div>;
 
 export const PhoneEnd: Story = () => <div style={phone}><MangaReader {...issue} end={end} compact spread={false} defaultPage={15} /></div>;
+
+/* The frames are the Duo in Safari: closed, open upright, open on its side */
+const frames: [number, number][] = [[382, 678], [669, 951], [951, 537]];
+
+export const CompactInSafari: Story = () => (
+  <div style={{ display: 'flex', gap: 24, alignItems: 'flex-start', flexWrap: 'wrap' }}>
+    {frames.map(([w, h]) => (
+      <div key={w} style={{ width: w, height: h }}>
+        <MangaReader title="The Winter" series="Bad Memories" pages={pages} total={15} defaultPage={2}
+          compactActions={<><ListRow icon="heart" title="Like" sub="128 likes" /><ListRow icon="bookmark" title="My list" sub="Keep it to read later" /></>} />
+      </div>
+    ))}
+  </div>
+);

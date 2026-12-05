@@ -108,6 +108,17 @@ describe('ScreenplayEditor', () => {
     expect(lines().map((l) => l.textContent)).toEqual(['INT. FLAT', 'EXT. ROOF', ' — DAWN']);
   });
 
+  it('with no onSplit, Enter mid-way through an INT. action line below the top leaves the words before the caret on it and the rest on a new action block, each written once', () => {
+    const onChange = vi.fn();
+    render(<ScreenplayEditor value={'## INT. FLAT\n\nKiko waits.\n\nINT. HALL — LATER'} onChange={onChange} />);
+    act(() => { lines()[2].focus(); caretAt(lines()[2], 9); });
+    fireEvent.keyDown(lines()[2], { key: 'Enter' });
+    expect(lines().map((l) => [l.getAttribute('aria-label'), l.textContent])).toEqual([
+      ['Scene heading', 'INT. FLAT'], ['Action', 'Kiko waits.'], ['Action', 'INT. HALL'], ['Action', ' — LATER'],
+    ]);
+    expect(onChange).toHaveBeenLastCalledWith('## INT. FLAT\n\nKiko waits.\n\nINT. HALL\n\n — LATER');
+  });
+
   it('with onSplit, Enter after INT. below the top opens a new scene: one call with this scene above and the new one below', () => {
     const onChange = vi.fn(), onSplit = vi.fn();
     render(<ScreenplayEditor value={'## INT. FLAT\n\nKiko waits.\n\nEXT. ROOF — DAWN'} onChange={onChange} onSplit={onSplit} />);

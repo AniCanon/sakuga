@@ -10,7 +10,7 @@ Use it for the full-screen editor (Cut, and Art and Lettering in manga): the rai
 - Not for a full-screen flow that makes one thing step by step: use `FlowHeader`.
 - Not for a task over the page: use `Dialog`.
 
-For wide screens only: at a phone's width it is not offered, and phones make through Studio's own flows.
+Below 768 px wide, measured on the shell itself (a container query, so a narrow shell inside a wide page collapses too), it is one column: a collapsed ProductionNav lies flat over the header's ends (its back and the balance stay; its views and tools are the desk's), the header keeps its title on one line (the timecode and status are the desk's), the resize handles go, and the panes stack in reading order, tool, centre, inspector, scrolling as one. A `fill` Monitor in the centre keeps at least `editor-compact-monitor-min-height`. An empty tool slot takes no room.
 
 ## How it works
 
@@ -61,7 +61,7 @@ export function CutEditor({ still }: { still: string }) {
 
 ## Accessibility
 
-A layout with no keyboard handling of its own: Tab moves through its slots in order (nav, header, tool, the tool's resize handle, centre, the inspector's resize handle, inspector); each handle is a vertical separator named "Resize the tool panel" or "Resize the inspector", its value always the pane's width as laid out, its least and most the pane's min and max, the inspector is a complementary region named by `inspectorLabel` (default "Inspector"), and EditorHeader's title is a level-1 heading. CanvasStage's selection is a group named by `label` and described by its position and size; with `onBox` it is an application (a "movable item") and one Tab stop where arrows move it and Shift with an arrow resizes it, each change said aloud, and its handles are hidden.
+A layout with no keyboard handling of its own: Tab moves through its slots in order (nav, header, tool, the tool's resize handle, centre, the inspector's resize handle, inspector); each handle is a vertical separator named "Resize the tool panel" or "Resize the inspector", its value always the pane's width as laid out, its least and most the pane's min and max, (below 768 px the handles are gone, and Tab goes nav, header, tool, centre, inspector), the inspector is a complementary region named by `inspectorLabel` (default "Inspector"), and EditorHeader's title is a level-1 heading. CanvasStage's selection is a group named by `label` and described by its position and size; with `onBox` it is an application (a "movable item") and one Tab stop where arrows move it and Shift with an arrow resizes it, each change said aloud, and its handles are hidden.
 
 Used on: Web
-Version: 1.6
+Version: 1.7

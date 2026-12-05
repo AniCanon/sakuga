@@ -18,7 +18,7 @@ export interface NoticeProps {
   title?: string;
   /** The line of context. */
   text?: string;
-  /** The action, usually a small Button. */
+  /** The action, usually a small Button: beside the words while they keep about 56 spaces (`notice-body-min-width`), under them when the Notice is narrower. */
   children?: ReactNode;
   /** Extra class on the root element. */
   className?: string;
@@ -26,7 +26,7 @@ export interface NoticeProps {
 
 /**
  * A single line of context inside a page: something to know (info) or something that needs action (attention), with an optional
- * action on the right. Not for errors that block, use the page state for those.
+ * action on the right, or under the words when it is narrow. Not for errors that block, use the page state for those.
  *
  * Not for confirming that something finished (`Toast`); a failure where the content should be (`EmptyState`); a correction
  * pinned to work on a sheet (`Slip`).
@@ -36,7 +36,7 @@ export interface NoticeProps {
  * on words there from the start is rarely read. A loader passed as `media` keeps its name. A `floating` notice is a region
  * named by its title.
  *
- * @version 1.1
+ * @version 1.2
  * @see README.md for when to use it, its states and its accessibility in full.
  */
 export function Notice({ tone = 'info', floating, icon, media, title, text, children, className }: NoticeProps) {
@@ -51,12 +51,16 @@ export function Notice({ tone = 'info', floating, icon, media, title, text, chil
       {media
         ? <span className="sk-notice__icon">{media}</span>
         : <span className="sk-notice__icon" aria-hidden="true"><Icon name={icon || (tone === 'attention' ? 'warning' : 'info')} size="var(--notice-icon-size)" /></span>}
-      <span className="sk-notice__body">
-        {title && <b>{title}</b>}
-        {title && text ? ' ' : null}
-        {text && <span className="sk-notice__text">{text}</span>}
+      {/* The words and the action share a wrapping row: the action sits beside the words while they keep --notice-body-min-width,
+          and drops under them, in line with the words, when the Notice is narrower */}
+      <span className="sk-notice__main">
+        <span className="sk-notice__body">
+          {title && <b>{title}</b>}
+          {title && text ? ' ' : null}
+          {text && <span className="sk-notice__text">{text}</span>}
+        </span>
+        {children && <span className="sk-notice__action">{children}</span>}
       </span>
-      {children && <span className="sk-notice__action">{children}</span>}
     </div>
   );
 }

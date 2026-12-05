@@ -8,6 +8,7 @@ import {
 import { registerPlainText } from '@lexical/plain-text';
 import { createEmptyHistoryState, registerHistory } from '@lexical/history';
 import { mergeRegister } from '@lexical/utils';
+import { cssLength } from '../../internal/cssLength';
 import { cx } from '../../internal/cx';
 import { useUid } from '../../internal/uid';
 import { pickerOption, type PickerOption } from '../../ui/Picker/option';
@@ -390,22 +391,50 @@ export function MentionField({ value, onChange, mentions, label, placeholder, de
     }, { tag: ['history-merge', LOAD], discrete: true });
   }, [editor, aliases]);
 
-  /* The list opens at the trigger: its left edge on the @, just above the line holding it, or below that line when the page has no
-     room above. Placed before paint, so it never shows where it was */
+  /* The list opens at the trigger, in the top layer so no scrolling column cuts it off: its left edge on the @, above the line
+     holding it when it fits there, otherwise on the side with more room, capped to that room with the list scrolling. Placed
+     before paint, and again on scroll and resize. A browser without popover keeps it in the frame. */
   useLayoutEffect(() => {
     const box = frame.current, menu = box && box.querySelector<HTMLElement>('.sk-composer__menu'), q = query;
-    const text = q && editor.getElementByKey(q.key)?.firstChild;
-    if (!open || !box || !menu || !q || !text) return;
-    const range = document.createRange();
-    range.setStart(text, Math.min(q.start, text.textContent!.length));
-    range.setEnd(text, Math.min(q.start + 1, text.textContent!.length));
-    const r = range.getBoundingClientRect(), f = box.getBoundingClientRect(), gap = parseFloat(getComputedStyle(menu).marginBottom) || 0;
-    const above = r.top - menu.offsetHeight - gap >= 0;
-    menu.classList.toggle('is-below', !above);
-    menu.style.left = 'min(' + Math.max(0, r.left - f.left) + 'px, 100% - var(--composer-menu-width))';
-    menu.style.bottom = above ? f.bottom - r.top + 'px' : '';
-    menu.style.top = above ? '' : r.bottom - f.top + 'px';
+    if (!open || !box || !menu || !q) return undefined;
+    if (menu.showPopover && !menu.matches(':popover-open')) { menu.setAttribute('popover', 'manual'); menu.showPopover(); }
+    function place() {
+      const text = q && editor.getElementByKey(q.key)?.firstChild;
+      if (!box || !menu || !q || !text || !text.isConnected) return;
+      const range = document.createRange(), len = text.textContent!.length;
+      range.setStart(text, Math.min(q.start, len));
+      range.setEnd(text, Math.min(q.start + 1, len));
+      const r = range.getBoundingClientRect(), f = box.getBoundingClientRect(), top = menu.matches(':popover-open');
+      const gap = cssLength(menu, '--composer-menu-gap'), edge = cssLength(menu, '--composer-menu-inset'), list = menu.querySelector<HTMLElement>('.sk-picker__list');
+      /* Its whole height, read without lifting the cap: lifting it would scroll the list back to its top */
+      const want = menu.offsetHeight + (list ? list.scrollHeight - list.clientHeight : 0);
+      const above = r.top - gap - edge, below = window.innerHeight - r.bottom - gap - edge;
+      const up = want <= above || (want > below && above > below), room = up ? above : below;
+      menu.classList.toggle('is-below', !up);
+      if (top) {
+        menu.style.left = Math.max(edge, Math.min(r.left, window.innerWidth - menu.offsetWidth - edge)) + 'px';
+        menu.style.top = up ? '' : r.bottom + gap + 'px';
+        menu.style.bottom = up ? window.innerHeight - r.top + gap + 'px' : '';
+      } else {
+        menu.style.left = 'min(' + Math.max(0, r.left - f.left) + 'px, 100% - var(--composer-menu-width))';
+        menu.style.top = up ? '' : r.bottom - f.top + 'px';
+        menu.style.bottom = up ? f.bottom - r.top + 'px' : '';
+      }
+      menu.style.maxHeight = want > room ? Math.max(0, room) + 'px' : '';
+    }
+    place();
+    window.addEventListener('scroll', place, true);
+    window.addEventListener('resize', place);
+    return () => {
+      window.removeEventListener('scroll', place, true);
+      window.removeEventListener('resize', place);
+    };
   });
+  /* The row the arrows are on stays in view in a list that scrolls */
+  useLayoutEffect(() => {
+    const el = open ? document.getElementById(lid + '-o' + at) : null;
+    el?.scrollIntoView?.({ block: 'nearest' });
+  }, [open, at, lid]);
 
   const name = member ? member.name : '';
   const group = query && tx(query.trigger === '@' ? 'mentionCast' : query.trigger === '#' ? 'mentionPlaces' : query.trigger === '&' ? 'mentionObjects' : 'mentionReferences'), typed = query ? query.text.trim() : '';

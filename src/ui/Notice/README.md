@@ -1,6 +1,6 @@
 # Notice
 
-A single line of context inside a page: something to know (info) or something that needs action (attention), with an optional action on the right.
+A single line of context inside a page: something to know (info) or something that needs action (attention), with an optional action on the right, or under the words when it is narrow.
 
 ## When to use
 
@@ -26,7 +26,7 @@ Use it for one line of context inside a page: something to know, or something th
 | `media` | `ReactNode` |  | Drawn in place of the icon, e.g. a Loader. |
 | `title` | `string` |  | The bold lead-in. |
 | `text` | `string` |  | The line of context. |
-| `children` | `ReactNode` |  | The action, usually a small Button. |
+| `children` | `ReactNode` |  | The action, usually a small Button: beside the words while they keep about 56 spaces (`notice-body-min-width`), under them when the Notice is narrower. |
 | `className` | `string` |  | Extra class on the root element. |
 
 ## Example
@@ -46,4 +46,4 @@ export function NoticeExample() {
 Not focusable itself; the title and text read in place, the icon is hidden, and any action in it takes focus. With `tone` "attention" it says its title and text once, through the page’s one live region, when it appears: a status role on words there from the start is rarely read. A loader passed as `media` keeps its name.
 
 Used on: Web, iOS, Android
-Version: 1.1
+Version: 1.2

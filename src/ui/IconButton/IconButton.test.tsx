@@ -77,6 +77,10 @@ describe('IconButton', () => {
 
   it('keeps an edge in forced colours, pressed in Highlight', () => {
     expect(css).toContain('@media (forced-colors:active){.sk-ib{border:var(--icon-button-forced-edge-width) solid ButtonText}}');
-    expect(css).toContain('@media (forced-colors:active){.sk-ib[aria-pressed="true"],.sk-ib.is-pressed{forced-color-adjust:none;background:Highlight;color:HighlightText;border-color:Highlight}}');
+    expect(css).toContain('@media (forced-colors:active){.sk-ib[aria-pressed="true"],.sk-ib.is-pressed,.sk-ib.sk-ib--media[aria-pressed="true"],.sk-ib.sk-ib--media.is-pressed{forced-color-adjust:none;background:Highlight;color:HighlightText;border-color:Highlight}}');
+  });
+
+  it('a pressed media button is filled, white on brand-600, so it holds 3:1 over any art', () => {
+    expect(css).toContain('.sk-ib.sk-ib--media[aria-pressed="true"],.sk-ib.sk-ib--media.is-pressed{color:var(--icon-button-media-pressed-fg);background:var(--icon-button-media-pressed-bg)}');
   });
 });

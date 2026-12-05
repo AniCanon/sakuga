@@ -84,7 +84,7 @@ describe('ProductionNav', () => {
     expect(container.querySelector('.sk-frag--block')).toBeNull();
     const mark = screen.getByRole('button', { name: 'Fragments balance: 9,427' });
     expect(mark.className).toBe('sk-prodnav__mark');
-    expect(mark.getAttribute('title')).toBe('9,427 fragments');
+    expect(mark.getAttribute('title')).toBe('9,427 Fragments');
     expect(mark.querySelector('svg')!.getAttribute('aria-hidden')).toBe('true');
     fireEvent.click(mark);
     expect(bal).toHaveBeenCalledTimes(1);

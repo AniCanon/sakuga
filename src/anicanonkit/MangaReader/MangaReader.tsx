@@ -54,8 +54,10 @@ export interface MangaReaderProps {
   end?: ReactNode;
   /** The next issue in the series: Read next. */
   next?: { title: string; meta?: string; image?: string; href?: string; onClick?(): void };
-  /** The reader's own actions, in the header before the direction (Like, Save, Share). */
+  /** The reader's own actions (Like, Save, Share): in the header before the direction on a desk; in Reading options on a phone, unless compactActions. */
   actions?: ReactNode;
+  /** On a phone, what Reading options shows under the direction in place of `actions`: rows such as Like and My list. */
+  compactActions?: ReactNode;
   /** Runs on close and on Escape. */
   onClose?(): void;
   /** Where close goes: the issue's or the series' page. */
@@ -114,7 +116,7 @@ interface ReaderState { page: number; dir: 'ltr' | 'rtl'; chrome: boolean; opts:
  * buttons; the strip keeps the open page in view. On a phone, the middle of the page is a button that shows or hides the controls,
  * and Reading options is a dialog. Video panels are silent; under reduced motion they do not play until asked.
  *
- * @version 1.3
+ * @version 1.4
  * @see README.md for when to use it, its states and its accessibility in full.
  */
 export function MangaReader(props: MangaReaderProps) {
@@ -304,14 +306,17 @@ export function MangaReader(props: MangaReaderProps) {
         {!spread && <p className="sk-reader__opthint">{tx('turnSideways')}</p>}
         {seg}
       </div>
+      {(props.compactActions || props.actions) && (
+        <div className="sk-reader__optgroup sk-reader__optactions">{props.compactActions || <span className="sk-reader__actions">{props.actions}</span>}</div>
+      )}
     </Dialog>
   );
   const head = compact
     ? chrome && (
       <header className="sk-reader__bar">
         {close}
-        <span className="sk-reader__capsule">{logo}<h1 className="sk-reader__title">{props.title}</h1><span className="sk-reader__gap" />{live}</span>
-        {props.actions}
+        {/* The capsule holds the whole title and where the reader is; on its side the count is the pager's. The actions are in Reading options */}
+        <span className="sk-reader__capsule"><h1 className="sk-reader__title">{props.title}</h1><span className="sk-reader__gap" />{!spread && live}</span>
         <IconButton ref={optBtn} variant="media" icon="settings" label={tx('readingOptions')} aria-haspopup="dialog" aria-expanded={s.opts ? 'true' : 'false'} onClick={() => set({ opts: !s.opts })} />
       </header>
     )

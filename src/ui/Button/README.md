@@ -47,7 +47,7 @@ Use it for an action with a word on it: the one main action of a view, the actio
 | `trailing` | `ButtonTrailing` |  | A value after the label, behind the hairline: what the action costs, in whatever unit the product counts. AniCanon's fragment price is AniCanonKit.SpendButton. |
 | `trailing.value` | `ReactNode` | required | What sits after the label, behind the hairline ("~100"). |
 | `trailing.mark` | `ReactNode` |  | Drawn before the value, at buttonIconSize(size). It must hide itself from a screen reader (aria-hidden); the label speaks for it. |
-| `trailing.label` | `string` |  | Read after the value, e.g. "fragments", so "~100" is heard as "~100 fragments". |
+| `trailing.label` | `string` |  | Read after the value, e.g. "Fragments", so "~100" is heard as "~100 Fragments". |
 | `busy` | `boolean` |  | Waiting on the server: the fill and the tab stop stay, a second press does nothing, and after --button-busy-delay the loader takes the icon's place. |
 | `busyLabel` | `string` |  | What is happening while busy, the label's verb in -ing with its object: "Plan the shoot" → "Planning the shoot…". Shown and announced once. |
 | `doneLabel` | `string` |  | Announced when busy ends, when the screen itself says nothing new: "Shoot planned". |

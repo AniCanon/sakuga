@@ -153,7 +153,7 @@ function videoAt<T>(list: T[] | undefined, t: number, at: (item: T) => number): 
  * the one thing Tab reaches. Gaps: the time is read through the slider
  * only, with no live update while it plays; captions are drawn text, not a text track a screen reader's own captions can read.
  *
- * @version 2.3
+ * @version 2.4
  * @see README.md for when to use it, its states and its accessibility in full.
  */
 export function VideoPlayer(props: VideoPlayerProps) {
