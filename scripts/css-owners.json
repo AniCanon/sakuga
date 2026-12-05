@@ -92,6 +92,8 @@
     "--panel-row-chevron-icon-size": "PanelRow",
     "--panel-row-icon-size": "PanelRow",
     "--picker-aligned-max-width": "Popover",
+    "--prodnav-collapsed-width": "base",
+    "--prodnav-short-railhead-size": "base",
     "--screenplay-caret": "ScreenplayEditor",
     "--side-rule": "base",
     "--stage-forced-handle-ring-width": "base",

@@ -8,13 +8,13 @@
 .sk-editor{position:relative;display:flex;width:100%;overflow:hidden;background:var(--editor-bg-canvas);color:var(--editor-text-primary);font-family:var(--editor-font-family)}
 .sk-editor__col{flex:1;min-width:0;display:flex;flex-direction:column}
 .sk-editor{container:sk-editor / inline-size}
-/* The rail rules match only where a collapsed ProductionNav is, so its sheet is on the page; the fallbacks are its own sizes */
+/* The rail rules read ProductionNav's collapsed width and railhead size, which base.css declares so this sheet has them too */
 @container sk-editor (max-width:767px){
 :is(.sk-editor>.sk-prodnav.is-collapsed,.sk-editor>:not(.sk-editor__col) .sk-prodnav.is-collapsed){position:absolute;inset:0 0 auto 0;z-index:2;width:auto;height:var(--editor-head-height);flex-direction:row;align-items:center;padding:0 var(--editor-compact-rail-inset);pointer-events:none;box-shadow:none;background:none}
 :is(.sk-editor>.sk-prodnav.is-collapsed,.sk-editor>:not(.sk-editor__col) .sk-prodnav.is-collapsed)>*{pointer-events:auto}
 :is(.sk-editor>.sk-prodnav.is-collapsed,.sk-editor>:not(.sk-editor__col) .sk-prodnav.is-collapsed)>:is(.sk-prodnav__rail,.sk-prodnav__sep){display:none}
-:is(.sk-editor>.sk-prodnav.is-collapsed,.sk-editor>:not(.sk-editor__col) .sk-prodnav.is-collapsed)>.sk-prodnav__railhead{width:var(--prodnav-short-railhead-size, calc(var(--space-base) * 10));height:var(--prodnav-short-railhead-size, calc(var(--space-base) * 10))}
-.sk-editor:has(>.sk-prodnav.is-collapsed,>:not(.sk-editor__col) .sk-prodnav.is-collapsed) .sk-editor__head{padding-left:calc(var(--prodnav-short-railhead-size, calc(var(--space-base) * 10)) + 2 * var(--editor-compact-rail-inset));padding-right:calc(var(--prodnav-collapsed-width, calc(var(--space-base) * 18)) - var(--editor-compact-rail-inset))}
+:is(.sk-editor>.sk-prodnav.is-collapsed,.sk-editor>:not(.sk-editor__col) .sk-prodnav.is-collapsed)>.sk-prodnav__railhead{width:var(--prodnav-short-railhead-size);height:var(--prodnav-short-railhead-size)}
+.sk-editor:has(>.sk-prodnav.is-collapsed,>:not(.sk-editor__col) .sk-prodnav.is-collapsed) .sk-editor__head{padding-left:calc(var(--prodnav-short-railhead-size) + 2 * var(--editor-compact-rail-inset));padding-right:calc(var(--prodnav-collapsed-width) - var(--editor-compact-rail-inset))}
 .sk-editor__head{min-width:0}
 .sk-editor__head>b{min-width:0;overflow:hidden;text-overflow:ellipsis}
 .sk-editor__tc{display:none}
