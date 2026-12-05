@@ -1,6 +1,6 @@
 {
  "system": "Sakuga",
- "version": "302",
+ "version": "305",
  "site": "https://sakuga.design",
  "components": [
   {
@@ -5322,10 +5322,10 @@
    ],
    "url": "https://sakuga.design/components#ScreenplayEditor",
    "accessibility_declared": {
-    "design": "A group named by `label` (default \"Script\") and described by its keys (\"Enter starts the next block, … Escape, then Tab, leaves the script\"). Each block is a textbox named by its kind (\"Scene heading\", \"Action\", \"Character\", \"Parenthetical\", \"Dialogue\", \"Transition\"), multi-line for action and dialogue, one Tab stop for the whole script (the block last written in). A change of kind is said in a polite live region. The mention list is a listbox the line controls, its active option the line's active descendant. In plain, the group is described by the plain text's rules; each scene is a region named \"Scene n\" and its words a multi-line textbox of the same name; a told row is text, not a textbox; the unknown-name underline also shows in forced colours, and its note is words, not colour alone.",
+    "design": "A group named by `label` (default \"Script\") and described by its keys (\"Enter starts the next block, … Escape, then Tab, leaves the script\"). Each block is a textbox named by its kind (\"Scene heading\", \"Action\", \"Character\", \"Parenthetical\", \"Dialogue\", \"Transition\"), multi-line for action and dialogue, one Tab stop for the whole script (the block last written in). A change of kind is said in a polite live region. The mention list is a listbox the line controls, its active option the line's active descendant. On the page, `onKind`'s offered kinds let a Block bar hide what Tab won't reach, and a heading that opens a new scene says \"New scene\". Plain is one multi-line textbox named by `label` (default \"Script\"), described by the plain text's rules; moving into another scene says \"Scene n\", and a line that becomes a heading says \"New scene\", politely. A told row is text (\"Told at the same time…\"), not a textbox and not colour alone. The @/# list is a listbox the text box controls, its active option the text box's active descendant. The current scene's rule and the unknown-name underline also show in forced colours, and an unknown name's note is words, not colour alone.",
     "gap": ""
    },
-   "version": "1.1",
+   "version": "1.2",
    "used_on": [
     "Web"
    ]

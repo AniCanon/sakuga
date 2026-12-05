@@ -21,5 +21,5 @@
 .sk-stepbar.is-media .sk-stepbar__track{align-self:stretch}
 .sk-stepbar.is-media .sk-stepbar__track i{background:color-mix(in srgb,var(--stepbar-text-on-media) 40%,transparent)}
 .sk-stepbar.is-media .sk-stepbar__track i.is-done{background:var(--stepbar-accent)}
-.sk-stepbar.is-media .sk-stepbar__label{color:var(--stepbar-text-on-media-muted)}
+.sk-stepbar.is-media .sk-stepbar__label{color:var(--stepbar-text-on-media)}
 :root,[data-theme]{--stepbar-bg-fill:var(--bg-fill);--stepbar-accent:var(--accent);--stepbar-text-muted:var(--text-muted);--stepbar-text-on-media:var(--text-on-media);--stepbar-text-on-media-muted:var(--text-on-media-muted)}

@@ -15,5 +15,6 @@ export const words = Object.freeze({
   "screenplayKeysPlain": "An empty line between blocks · ## starts a scene · a name with a colon, or in capitals, has what they say under it · @ someone · # a place",
   "plainUnknownName": "{name} isn’t one of the characters, so it stays plain words. Pick from the @ list to name someone.",
   "plainTold": "Told at the same time as another scene · change it from the scene’s menu",
-  "plainScene": "Scene {n}"
+  "plainScene": "Scene {n}",
+  "plainSceneOpened": "New scene"
 } satisfies SakugaMessages);

@@ -14,21 +14,24 @@
 /* Plain: the whole script as words, a scene to a row, the current block's kind in the margin */
 .sk-sped{--sped-plain-number-width:calc(var(--space-base) * 12);--sped-plain-gap:var(--gap-lg);--sped-plain-note-width:calc(var(--space-base) * 60);--sped-plain-unknown-offset:4px}
 .sk-sped__keys{margin:var(--gap-sm) 0 0;font:var(--text-caption);color:var(--text-muted)}
-.sk-sped__scene{display:grid;grid-template-columns:var(--sped-plain-number-width) minmax(0,1fr) var(--sped-plain-note-width);column-gap:var(--sped-plain-gap);padding:var(--inset-md) 0 var(--inset-lg);box-shadow:inset 0 calc(-1 * var(--line-hairline)) 0 var(--border-hairline)}
-.sk-sped__scene:last-of-type{box-shadow:none}
-.sk-sped__num{font:var(--text-title-4);color:var(--text-muted)}
-.sk-sped__scene.is-current .sk-sped__num{color:var(--text-accent)}
-.sk-sped__body{position:relative;min-width:0;display:flex;flex-direction:column;padding-left:var(--inset-sm);box-shadow:inset var(--line-hairline) 0 0 var(--border-hairline)}
-.sk-sped__scene.is-current .sk-sped__body{box-shadow:inset var(--line-strong) 0 0 var(--text-accent)}
-.sk-sped__seg{font:var(--screenplay-font);color:var(--text-primary);white-space:pre-wrap;overflow-wrap:anywhere;outline:none;caret-color:var(--screenplay-caret);min-height:1lh}
-.sk-sped__told{display:flex;align-items:center;gap:var(--gap-xs);min-height:1lh;font:var(--text-caption);color:var(--text-muted)}
-.sk-sped__kind{position:absolute;right:calc(100% + var(--inset-md));font:var(--text-caption);color:var(--text-muted);white-space:nowrap;pointer-events:none;line-height:var(--screenplay-line-height, 1.6em)}
+.sk-sped--plain{position:relative;display:grid;grid-template-columns:var(--sped-plain-number-width) minmax(0,1fr) var(--sped-plain-note-width);column-gap:var(--sped-plain-gap);align-items:start}
+.sk-sped__gutter{position:relative;align-self:stretch}
+.sk-sped--plain>.sk-sped__keys{grid-column:1/-1}
+.sk-sped__page{min-width:0;outline:none;font:var(--screenplay-font);color:var(--text-primary);white-space:pre-wrap;overflow-wrap:anywhere;caret-color:var(--screenplay-caret)}
+.sk-sped__page .sk-sped__scene{min-height:1lh;padding:var(--inset-md) 0 var(--inset-lg) var(--inset-sm);box-shadow:inset var(--line-hairline) 0 0 var(--border-hairline),inset 0 calc(-1 * var(--line-hairline)) 0 var(--border-hairline)}
+.sk-sped__page .sk-sped__scene:last-child{box-shadow:inset var(--line-hairline) 0 0 var(--border-hairline)}
+.sk-sped__page .sk-sped__scene.is-current{box-shadow:inset var(--line-strong) 0 0 var(--text-accent),inset 0 calc(-1 * var(--line-hairline)) 0 var(--border-hairline)}
+.sk-sped__page .sk-sped__scene.is-current:last-child{box-shadow:inset var(--line-strong) 0 0 var(--text-accent)}
+.sk-sped__num{position:absolute;left:0;padding-top:var(--inset-md);font:var(--text-title-4);color:var(--text-muted)}
+.sk-sped__num.is-current{color:var(--text-accent)}
+.sk-sped__told{display:flex;align-items:center;gap:var(--gap-xs);min-height:1lh;font:var(--text-caption);color:var(--text-muted);user-select:none;-webkit-user-select:none;cursor:default}
+.sk-sped__kind{position:absolute;right:0;font:var(--text-caption);color:var(--text-muted);white-space:nowrap;pointer-events:none;line-height:var(--screenplay-line-height, 1.6em)}
 .sk-sped__notes{position:relative;min-width:0;row-gap:var(--gap-sm)}
 .sk-sped__note{position:absolute;left:0;right:0;margin:0;display:flex;gap:var(--gap-xs);align-items:flex-start;font:var(--text-caption);color:var(--text-secondary)}
 .sk-sped__note .sk-icon{flex:none;color:var(--text-accent)}
 @media (forced-colors:active){.sk-sped__line:focus-visible{box-shadow:none;outline:2px solid Highlight}}
 @media (forced-colors:active){.sk-sped__opt.is-active{outline:2px solid Highlight}}
-@media (forced-colors:active){.sk-sped__scene.is-current .sk-sped__body{box-shadow:inset 2px 0 0 Highlight}}
+@media (forced-colors:active){.sk-sped__page .sk-sped__scene.is-current{box-shadow:inset 2px 0 0 Highlight}}
 /* ScreenplayEditor: mentions drawn over the live words, in Mention's colours */
 ::highlight(sk-sp-cast){background-color:var(--mention-character-bg);color:var(--mention-character-fg)}
 ::highlight(sk-sp-place){color:var(--mention-place-fg);text-decoration:underline;text-decoration-color:var(--mention-place-rule)}

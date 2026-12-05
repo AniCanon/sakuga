@@ -23,7 +23,7 @@ Use it for switching between two to four views of the same thing (series section
 
 | Prop | Type | Default | What it does |
 |---|---|---|---|
-| `options` | `object[]` | required | The two to four views; each value is its label without one. |
+| `options` | `object[]` | required | Up to 5 short labels; each value is its label without one. Where the space is narrower than they need, use a Select instead. |
 | `options[].label` | `string` | required |  |
 | `options[].value` | `string` |  |  |
 | `value` | `string` | required | The one chosen. |
