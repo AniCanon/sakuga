@@ -50,7 +50,7 @@ export function Stages({ items, size, label, className }: StagesProps) {
           <li key={i} className={'sk-stages__item is-' + st} aria-current={st === 'running' ? 'step' : undefined}>
             <span key={st} className={cx('sk-stages__mark', fresh(String(i), st) && 'is-fresh')}>{mark}</span>
             <span className="sk-stages__text"><b>{s.title}{STAGE_SAID[st] && <span className="sk-sr">{', ' + tx(STAGE_SAID[st])}</span>}</b>{s.text && <span>{s.text}</span>}</span>
-            <span className="sk-stages__time">{s.time || (st === 'todo' ? '—' : '')}</span>
+            <span className="sk-stages__time">{s.time || ''}</span>
           </li>
         );
       })}

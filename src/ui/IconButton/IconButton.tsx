@@ -40,7 +40,7 @@ export interface IconButtonProps extends Native {
  * With `href` and `disabled` it is a disabled button. In forced colours it keeps an edge, and pressed takes Highlight. A `ref` reaches
  * the button (or link), so a part can hand focus back to it.
  *
- * @version 1.5
+ * @version 1.6
  * @see README.md for when to use it, its states and its accessibility in full.
  */
 export const IconButton = forwardRef<HTMLButtonElement & HTMLAnchorElement, IconButtonProps>(function IconButton(

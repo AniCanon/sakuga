@@ -15,6 +15,7 @@ Use it for signing in or creating an account with Apple or Google.
 - It takes none of Button's variants, icons or trailing value: the provider decides how it looks, so nothing can be combined with it.
 - Apple and Google sit as equals, the same size, Apple first. The labels are "Continue with Apple" and "Continue with Google", which it shows when given no label.
 - `size="lg"` (the default) on sign-in pages; `md` where it sits in a row of settings. `shape="pill"` on phones, `fullWidth` in a sign-in column.
+- The mark is `provider-button-lg-mark-size` (20) on lg and `provider-button-md-mark-size` (18) on md, read from the tokens on every platform.
 - Apple's white button is Apple's, not the view's primary action: a view can have both.
 - Pressing sinks it to 97% on `motion-instant`, like Button.
 
@@ -48,4 +49,4 @@ export function ProviderButtonExample() {
 A native button (a link with `href`): Tab reaches it, Enter activates it, and Space does too on a button; `disabled` takes a button out of the tab order. A screen reader hears its label ("Continue with Apple"); the provider's mark is hidden. With `href` and `disabled` it is a disabled button. Under reduced motion its press does not scale, and in forced colours it keeps an edge.
 
 Used on: Web, iOS, Android
-Version: 1.0
+Version: 1.1

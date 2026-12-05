@@ -26,7 +26,18 @@
 .sk-reader__page.sk-mpage.is-left{box-shadow:var(--reader-page-shadow),inset calc(-1 * var(--line-hairline)) 0 0 var(--reader-spine)}
 .sk-reader__panel{position:absolute;overflow:hidden}
 .sk-reader__panel>video{width:100%;height:100%;object-fit:cover;display:block}
-.sk-reader__panelplay{position:absolute;right:var(--inset-xs);bottom:var(--inset-xs)}
+.sk-reader__panel>img{width:100%;height:100%;object-fit:cover;display:block}
+.sk-reader__panelctl{position:absolute;right:var(--space-200);bottom:var(--space-200);display:flex;gap:var(--space-100)}
+.sk-reader__panelmid{position:absolute;inset:0;display:flex;align-items:center;justify-content:center}
+.sk-reader__panelctl .sk-ib,.sk-reader__panelmid .sk-ib{position:relative}
+.sk-reader__panel .sk-ib--media:not([aria-pressed="true"]){background:var(--bg-glass-media-strong)}
+.sk-reader__panelctl .sk-ib::before{content:"";position:absolute;inset:min(0px, calc((var(--size-control-md) - var(--size-target)) / 2));border-radius:inherit}
+.sk-reader__panelmid .sk-ib::before{content:"";position:absolute;inset:min(0px, calc((var(--size-control-lg) - var(--size-target)) / 2));border-radius:inherit}
+.sk-reader__full{position:absolute;inset:0;z-index:5;display:flex;flex-direction:column;gap:var(--space-400);padding:var(--space-400) var(--space-600) var(--space-600);box-sizing:border-box;background:var(--bg-media);color:var(--text-on-media)}
+.sk-reader.is-compact .sk-reader__full{padding:var(--space-300)}
+.sk-reader__fullbar{display:flex;align-items:center;gap:var(--space-300)}
+.sk-reader__fullroom{flex:1;min-height:0;display:flex;align-items:center;justify-content:center}
+.sk-reader__fullroom>*{width:100%;height:100%}
 .sk-reader__turn{flex:none}
 .sk-reader .sk-ib[aria-disabled="true"]{opacity:var(--opacity-disabled);cursor:default}
 .sk-reader__foot{flex:none;height:var(--reader-foot-height);padding:var(--reader-foot-padding);display:flex;align-items:center;gap:var(--reader-foot-gap);box-shadow:inset 0 var(--line-hairline) 0 var(--reader-rule);box-sizing:border-box}

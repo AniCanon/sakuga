@@ -1,10 +1,10 @@
 # Revision
 
-Revision shows a proposed change in place: the old words struck, the new ones underlined.
+Revision shows a proposed change in place: the old words struck, the new ones on a quiet tint.
 
 ## When to use
 
-Use it for a proposed change shown in place, the old words struck and the new ones underlined, with Accept, Decline and Why beside it, or a new line where there was none.
+Use it for a proposed change shown in place, the old words struck and the new ones on a quiet tint, with Accept, Decline and Why beside it, or a new line where there was none.
 
 - Not for a change of state, such as alive to dead: use `StateChange`.
 - Not for the Director's note on a cut: use `Slip`.
@@ -14,6 +14,7 @@ Use it for a proposed change shown in place, the old words struck and the new on
 ## How it works
 
 - Accept, Decline and Why sit beside it, per cut. Without `before` it is only an insertion: a new line proposed where there was none.
+- The new words sit on `revision-ins-bg`, the accent tint mentions use: never a coloured underline, which reads as a link and is not a state mark. PromptComposer marks a plan's phrases the same way. In forced colours they take Mark.
 
 ## Props
 
@@ -40,4 +41,4 @@ export function RevisionExample() {
 Not focusable; read as "Removed:" and the old words, then "Added:" and the new ones, the two labels said but not shown.
 
 Used on: Web
-Version: 1.0
+Version: 1.1

@@ -1,10 +1,11 @@
-import { useEffect, useLayoutEffect, useRef, useState, type KeyboardEvent } from 'react';
+import { forwardRef, useEffect, useLayoutEffect, useRef, useState, type KeyboardEvent } from 'react';
 import { cx } from '../../internal/cx';
 import { useUid } from '../../internal/uid';
 import { useWords, type SakugaMessages } from '../../internal/words';
 import { words as ownWords } from './words';
 import { mentionMarks } from './marks';
 import { PlainScript } from './PlainScript';
+import { ProseScript } from './ProseScript';
 import { Icon } from '@anicanon/sakuga/ui';
 import { KIND_CYCLE, NEXT_KIND, caretOf, nextId, parseScreenplay, placeCaret, serializeScreenplay, type BlockKind, type ScreenplayBlock, type ScreenplayMention } from './screenplay';
 import '../../base.css';
@@ -17,8 +18,8 @@ export type { BlockKind, ScreenplayMention } from './screenplay';
 export interface ScreenplayEditorProps {
   /** The scene's Markdown: `## SLUG`, then blocks parted by a blank line; cast mentions as @[Name:id]. */
   value: string;
-  /** Called with the scene's Markdown at every change. */
-  onChange?: (value: string) => void;
+  /** Called with the scene's Markdown at every change (prose: the stored string, then its plain text and counts). */
+  onChange?: (value: string, info?: { stored: string; plain: string; words: number; chars: number }) => void;
   /** Who @ and # can name; a typed @Name of the cast is saved as its token. */
   mentions?: { cast?: ScreenplayMention[]; places?: ScreenplayMention[] };
   /** Words shown in an empty line, by kind ("INT. or EXT. · the place · the time"). */
@@ -40,8 +41,59 @@ export interface ScreenplayEditorProps {
   toldLabel?: (raw: string) => string;
   /** Shows the keys under the script, not only to screen readers. */
   showKeys?: boolean;
+  /** Prose with tokens (manga Script sections): value is a plain string where a mention is `@[Label:category:id]`; `@[Label:id:category]`
+   *  and `@[Label:id]` (a character) are read and written back in the new form; other categories pass through. @ lists `mentions.cast`
+   *  (a character with `looks` asks which, stored as "Name (Look)" with the character's id), # lists `mentions.places` grouped by
+   *  category. A ref gives insert, setSelection and focus. */
+  prose?: boolean;
+  /** Prose: every change of the selection or caret, in stored and plain offsets; a selection that cuts a token takes the whole token. */
+  onSelect?: (selection: ScreenplayProseSelection) => void;
+  /** Prose: the most stored characters it holds; typing and pastes past it are cut, never inside a token. */
+  maxLength?: number;
+  /** Prose: shows the text and its mentions, no editing. */
+  readOnly?: boolean;
+  /** Prose: words shown while it's empty. */
+  placeholder?: string;
   /** Extra class on the root element. */
   className?: string;
+}
+
+/** Prose: the selection or caret, in offsets of the stored string and of the plain text. */
+export interface ScreenplayProseSelection {
+  /** Where it starts in the stored string. */
+  storedStart: number;
+  /** Where it ends in the stored string. */
+  storedEnd: number;
+  /** The stored string it holds, tokens in their stored form. */
+  selectedStoredText: string;
+  /** Where it starts in the plain text. */
+  plainStart: number;
+  /** Where it ends in the plain text. */
+  plainEnd: number;
+  /** The plain text it holds, mentions as their labels. */
+  selectedPlainText: string;
+  /** It is a caret, holding nothing. */
+  collapsed: boolean;
+}
+
+/** Prose: a mention as a token. */
+export interface ScreenplayProseToken {
+  /** The name it shows ("Kiko (Winter)"). */
+  label: string;
+  /** What it names: character, location, district or backdrop. */
+  category: 'character' | 'location' | 'district' | 'backdrop' | (string & {});
+  /** The id it carries. */
+  id: string;
+}
+
+/** Prose: what a ref to ScreenplayEditor reaches. */
+export interface ScreenplayEditorHandle {
+  /** Puts the token at the caret, or over the selection, as one undo step. */
+  insert(token: ScreenplayProseToken): void;
+  /** Selects stored [storedStart, storedEnd), widened to whole tokens. */
+  setSelection(range: { storedStart: number; storedEnd: number }): void;
+  /** Puts focus in the editor. */
+  focus(): void;
 }
 
 const KIND_WORD: Record<BlockKind, keyof SakugaMessages> = {
@@ -62,7 +114,8 @@ interface Lookup {
  * ScreenplayEditor is a scene written on the page: each block is a `ScreenplayLine` of its kind, typed in place, with no box around
  * the words. It reads and writes the scene's Markdown; with `onSplit`, a heading below the top line opens a new scene. With `plain` it
  * is the whole script as one text box, a row per scene, its current block's kind in the margin; told lines are locked rows, and a
- * @Name the cast doesn't have stays plain words, marked, with a note beside it. `showKeys` puts the keys under the script.
+ * @Name the cast doesn't have stays plain words, marked, with a note beside it. With `prose` it is prose with cast and places as
+ * tokens in it, each one piece. `showKeys` puts the keys under the script.
  *
  * Not for a scene that only reads (`ScreenplayLine`s); the prompt that makes a take (`PromptComposer`); a plain multi-line field
  * (`TextField`).
@@ -74,14 +127,16 @@ interface Lookup {
  * list is a listbox the line controls, its active option the line's active descendant. Plain is one multi-line textbox named by
  * `label`, described by the plain text's rules; moving into another scene says "Scene n" and a new heading "New scene", politely; a
  * told row is text, not a textbox; the current scene's rule and the unknown-name underline also show in forced colours, and an
- * unknown name's note is words, not colour alone.
+ * unknown name's note is words, not colour alone. Prose is one multi-line textbox named by `label`, described by its keys; its @/#
+ * list is a listbox named Cast, Places or "Outfit for {name}".
  *
- * @version 1.2
+ * @version 1.3
  * @see README.md for when to use it, its states and its accessibility in full.
  */
-export function ScreenplayEditor(props: ScreenplayEditorProps) {
+export const ScreenplayEditor = forwardRef<ScreenplayEditorHandle, ScreenplayEditorProps>(function ScreenplayEditor(props, ref) {
+  if (props.prose) return <ProseScript {...props} handle={ref} />;
   return props.plain ? <PlainScript {...props} kindWord={KIND_WORD} /> : <PageScript {...props} />;
-}
+});
 
 function PageScript(props: ScreenplayEditorProps) {
   const tx = useWords(ownWords), help = useUid('sk-sped') + '-help';

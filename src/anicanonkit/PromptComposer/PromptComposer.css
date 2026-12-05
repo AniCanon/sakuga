@@ -47,4 +47,5 @@
 .sk-composer.is-fill{cursor:text}
 .sk-composer.is-fill :is(.sk-composer__refs,.sk-composer__tools,.sk-composer__foot){cursor:default}
 /* PromptComposer revisions: drawn as Revision's insertions, over the live words */
-::highlight(sk-revision){text-decoration:underline;text-decoration-color:var(--revision-mark);text-decoration-thickness:var(--revision-ins-underline-thickness);text-underline-offset:var(--revision-ins-underline-offset)}
+::highlight(sk-revision){background-color:var(--revision-ins-bg)}
+@media (forced-colors:active){::highlight(sk-revision){background-color:Mark;color:MarkText}}

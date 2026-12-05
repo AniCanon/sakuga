@@ -29,6 +29,7 @@ a.sk-ib{text-decoration:none}
 @media (forced-colors:active){.sk-ib:disabled{color:GrayText;border-color:GrayText}}
 @media (forced-colors:active){.sk-ib[aria-pressed="true"],.sk-ib.is-pressed,.sk-ib.sk-ib--media[aria-pressed="true"],.sk-ib.sk-ib--media.is-pressed{forced-color-adjust:none;background:Highlight;color:HighlightText;border-color:Highlight}}
 .sk-ib.is-pressed{color:var(--icon-button-pressed-fg)}
+.sk-ib.sk-ib--primary[aria-pressed="true"],.sk-ib.sk-ib--primary.is-pressed{color:var(--ib-text-inverse);box-shadow:0 0 0 var(--line-strong) var(--icon-button-primary-pressed-ring)}
 :root,[data-theme]{--ib-shadow-glass-media:var(--shadow-glass-media);--ib-text-inverse:var(--text-inverse)}
 @media (forced-colors:active){.sk-ib.is-attention::after{forced-color-adjust:none;background:CanvasText}}
 

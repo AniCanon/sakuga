@@ -15,7 +15,7 @@ Use it for a published issue on its reading page, on a desk and on a phone.
 - `pages` are the issue's pages, the cover first (`image`, `alt`; `thumb` for the strip). `total` is the number of pages after the cover. `page` and `onPage` drive it, or `defaultPage` starts it.
 - **Spreads.** Where two pages fit (a desk, a phone on its side) the cover stands alone, then the pages pair into spreads as they were drawn, a flat spine between them. Upright on a phone, one page fills the frame.
 - **Direction.** `defaultDirection` is the issue's own ("rtl" for a manga drawn right to left): it sets which page sits on the right, which way the arrows, the keys and a swipe turn, and the order of the strip. The viewer can change it (Left to right · Right to left) in the header, or in Reading options on a phone; `direction` with `onDirection` drives it instead.
-- **Video panels.** A page's `panels` (`{ x, y, w, h }` in percent of the page, with `src` and `poster`) play in place over the art, silent and looping. Under reduced motion they stand still on their poster with a play of their own.
+- **Video panels.** A page's `panels` (`{ x, y, w, h }` in percent of the page, with `src`, `poster` and `alt`) play the way the creator published them. By default (`mode` "inline") a panel plays in place over the art, silent and looping. `autoplay` false waits for a press on the panel's play. `clip` is the panel's shape, points in percent of the panel, so a slanted or cut panel plays inside its own lines; its buttons stay in the panel's box, so a slant never cuts them off. `sound` gives the panel a sound button (it starts silent; the viewer turns it on). `mode` "both" adds a button that plays it full screen; "fullscreen" shows the still with "Play full screen", and it plays only there. Full screen, the panel plays over the reader in `VideoPlayer`, with sound, `fullSrc` when it has one, named "{alt}, full screen"; Close returns to the page, and the page's panels wait while it plays. A panel's buttons sit on strong media glass, so they read on busy or white art, with a press area of `size-target`. Under reduced motion every panel waits for a press.
 - **The header**: close (back: see **Closing**), the series' `logo`, the `title` and `meta` ("Issue 1 · Aya Mori"), where the reader is ("Pages 1–2 of 15", said as it changes), `actions` (the reader's own: Like, Save, Share; on a phone they're in Reading options), the direction and full screen.
 - **The foot**: the pages strip (every page; the open spread selected, a press opens it) and Read next: `next` is the next issue in the series, never another series.
 - **Phone.** Nothing sits over the art: the header and the foot take rows of their own and the page fits between them. A press in the middle hides them and the page takes the whole frame (press again to bring them back); a press at either side turns the page, and a swipe turns it too. The header is close, a capsule with the whole title and the page ("2 / 15"), and Reading options; the reader's own actions move into Reading options under the direction (`compactActions` for rows such as Like and My list, otherwise `actions` as they are). The strip shows the eight pages round the open one, the open one larger, in a capsule that wraps them, centred (an issue of two pages is a small capsule, not an empty bar). On the last page, Read next sits above the strip. On its side (or in a window too short for the desk's header), two pages show between the same header and a pager ("1–2 / 15", back, forward) at the foot's end. Both rows keep a gutter of `reader-compact-gutter`, or the safe area where it's wider.
@@ -41,14 +41,19 @@ Use it for a published issue on its reading page, on a desk and on a phone.
 | `pages[].image` | `string` |  | The page's art. |
 | `pages[].thumb` | `string` |  | A smaller picture for the pages strip; the art otherwise. |
 | `pages[].alt` | `string` |  | Describes the page; "Page {n}" otherwise. |
-| `pages[].panels` | `object[]` |  | Video panels over the art, in percent of the page; each plays in place, silent and looping. |
-| `pages[].panels[].x` | `number` | required |  |
-| `pages[].panels[].y` | `number` | required |  |
-| `pages[].panels[].w` | `number` | required |  |
-| `pages[].panels[].h` | `number` | required |  |
-| `pages[].panels[].src` | `string` | required |  |
-| `pages[].panels[].poster` | `string` |  |  |
-| `pages[].panels[].alt` | `string` |  |  |
+| `pages[].panels` | `ReaderPanel[]` |  | Moving panels over the art, in percent of the page, each played the way it was published. |
+| `pages[].panels[].x` | `number` | required | Its left edge, in percent of the page. |
+| `pages[].panels[].y` | `number` | required | Its top edge, in percent of the page. |
+| `pages[].panels[].w` | `number` | required | Its width, in percent of the page. |
+| `pages[].panels[].h` | `number` | required | Its height, in percent of the page. |
+| `pages[].panels[].src` | `string` | required | The video it plays in place. |
+| `pages[].panels[].poster` | `string` |  | Its still: shown before it plays, and alone when it plays full screen only. |
+| `pages[].panels[].alt` | `string` |  | Names the panel, here and full screen ("Page 2, panel 1"). |
+| `pages[].panels[].clip` | `[number, number][]` |  | The panel's shape: points [x, y] in percent of the panel, for a slanted or cut panel. Left out, it plays as its box. |
+| `pages[].panels[].sound` | `boolean` |  | It has sound: it plays silent, and the viewer can turn the sound on. Full screen it plays with sound. |
+| `pages[].panels[].mode` | `'inline' \| 'both' \| 'fullscreen'` |  | inline: plays in place (the default). both: in place, and full screen on a press. fullscreen: the still, and plays full screen only. |
+| `pages[].panels[].autoplay` | `boolean` |  | false: waits for a press to play. Reduced motion waits too. |
+| `pages[].panels[].fullSrc` | `string` |  | The full-screen video, when it differs from the inline one. |
 | `pages[].failed` | `object` |  | It didn't load: its frame keeps its place and says so, with Try again. |
 | `pages[].failed.onRetry` | `() => void` |  |  |
 | `total` | `number` |  | Pages in the issue, the number after the cover; the pages' count otherwise. |
@@ -98,7 +103,7 @@ export function IssueReader({ pages, onClose }: { pages: { image: string }[]; on
 
 ## Accessibility
 
-The end page is a group named "The end", reached and left like a page, its arrival said through the live region. A region named "{title}, reader", taking the keys while focus is in it. The open page or pages are a group named for them, each picture named by its `alt`; the count is said through Sakuga's live region as it changes. Close, the turns ("Next page", "Previous page", named for the direction they go; at the first or last page they say they are unavailable and keep focus), the direction (a group of two pressed buttons), full screen and each strip thumbnail ("Go to page 3", the open one pressed) are buttons; the strip keeps the open page in view. On a phone, the middle of the page is a button that shows or hides the controls, and Reading options is a dialog. Video panels are silent; under reduced motion they do not play until asked.
+The end page is a group named "The end", reached and left like a page, its arrival said through the live region. A region named "{title}, reader", taking the keys while focus is in it. The open page or pages are a group named for them, each picture named by its `alt`; the count is said through Sakuga's live region as it changes. Close, the turns ("Next page", "Previous page", named for the direction they go; at the first or last page they say they are unavailable and keep focus), the direction (a group of two pressed buttons), full screen and each strip thumbnail ("Go to page 3", the open one pressed) are buttons; the strip keeps the open page in view. On a phone, the middle of the page is a button that shows or hides the controls, and Reading options is a dialog. Video panels start silent; their buttons are named "Turn the sound on" / "Turn the sound off" (pressed), "Play this panel", "Play this panel full screen" and "Play full screen", each with a 44px press area. Full screen is a dialog that takes focus and gives it back on close. Under reduced motion no panel plays until asked.
 
 Used on: Web
-Version: 1.4
+Version: 1.5

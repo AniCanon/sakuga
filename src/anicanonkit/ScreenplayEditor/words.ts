@@ -16,5 +16,8 @@ export const words = Object.freeze({
   "plainUnknownName": "{name} isn’t one of the characters, so it stays plain words. Pick from the @ list to name someone.",
   "plainTold": "Told at the same time as another scene · change it from the scene’s menu",
   "plainScene": "Scene {n}",
-  "plainSceneOpened": "New scene"
+  "plainSceneOpened": "New scene",
+  "proseDistricts": "Districts",
+  "proseBackdrops": "Backdrops",
+  "proseKeys": "Type @ for cast or # for places. Up and down choose, Enter puts it in, Escape closes the list."
 } satisfies SakugaMessages);

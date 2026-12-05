@@ -17,6 +17,12 @@ export interface ScreenplayMention {
   name: string;
   /** Its picture in the list. */
   image?: string;
+  /** Prose hover: one line under the name. */
+  line?: string;
+  /** Prose, cast: looks to choose from after the name. */
+  looks?: { name: string }[];
+  /** Prose, places: location (default), district or backdrop. */
+  category?: 'location' | 'district' | 'backdrop';
 }
 
 /** The kind Enter starts after a block of each kind. */

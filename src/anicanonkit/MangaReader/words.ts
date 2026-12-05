@@ -19,5 +19,10 @@ export const words = Object.freeze({
   "showReaderControls": "Show reader controls",
   "hideReaderControls": "Hide reader controls",
   "playPanel": "Play this panel",
-  "pausePanel": "Pause this panel"
+  "pausePanel": "Pause this panel",
+  "soundOn": "Turn the sound on",
+  "soundOff": "Turn the sound off",
+  "playPanelFull": "Play this panel full screen",
+  "playFullScreen": "Play full screen",
+  "panelFull": "{name}, full screen"
 } satisfies SakugaMessages);

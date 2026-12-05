@@ -4,7 +4,7 @@ ScreenplayEditor is a scene written on the page: each block is a `ScreenplayLine
 
 ## When to use
 
-Use it to write a scene of a script on the page, inside a `ManuscriptSection`, the blocks typed as screenplay lines.
+Use it to write a scene of a script on the page, inside a `ManuscriptSection`, the blocks typed as screenplay lines; with `prose`, prose with cast and places as tokens in it (manga Script sections).
 
 - Not for a scene that only reads: use `ScreenplayLine`s.
 - Not for the prompt that makes a take: use `PromptComposer`.
@@ -34,22 +34,42 @@ Use it to write a scene of a script on the page, inside a `ManuscriptSection`, t
   - Undo and redo (Cmd/Ctrl+Z, Shift+Cmd/Ctrl+Z, Ctrl+Y, the Edit menu) are the editor's own: one step per edit, a typing run per step.
   - The page renders `.sk-sped__page` (the text box) and a `.sk-sped__scene[data-s]` row per scene.
   - Only what the page drops goes: space at a scene's ends, and empty scenes.
+- **Prose.** `prose` writes prose with cast and places as tokens in it (manga Script sections). A `ref` reaches its handle; the page and plain views take no ref.
+  - `value` is a plain string. A mention is `@[Label:category:id]`, category one of character, location, district, backdrop. The older `@[Label:id:category]` and `@[Label:id]` (a character) are read and written back in the new form; only the new form is ever written. The id may hold `:`. A `@[…]` with three or more parts and no known category passes through exactly as it came, so a category added later (props) breaks nothing. Brackets that don't close on their line, or hold another `[`, stay words.
+  - `onChange(stored, { stored, plain, words, chars })`. Plain is the text with each mention as its label alone, no @ or #; words and chars count the plain text.
+  - Each mention is one piece on the page: characters in Mention's character colours as @Label, places with the place rule as #Label, any other category with the reference rule. It can't be typed into or split; Backspace or Delete beside it removes it whole; a selection that cuts it takes the whole of it, on screen and in the offsets.
+  - @ lists `mentions.cast`; a character with `looks` asks which next (its own name first, as default), stored as `"Name (Look)"` with the character's id. # lists `mentions.places`, grouped Places, Districts, Backdrops by `category` (location when unset). Picking puts the token in and a space after it unless punctuation follows.
+  - Hover on a mention shows its `image` and `line` from `mentions`, found by id; nothing shows when it has neither.
+  - `onSelect({ storedStart, storedEnd, selectedStoredText, plainStart, plainEnd, selectedPlainText, collapsed })` on every change of the selection or caret. Stored offsets index the value as written (new form).
+  - The ref's handle: `insert({ label, category, id })` at the caret or over the selection, focus in the editor, one undo step (side-panel rows); `setSelection({ storedStart, storedEnd })`, widened to whole tokens; `focus()`.
+  - Paste: tokens in the text stay tokens, a typed `@Name` stays words. Copy and cut put the plain text on the clipboard as text/plain and the stored form as application/x-sakuga-mentions, which this editor pastes first.
+  - `maxLength` counts stored characters. Typing past it stops; a paste past it is cut before the token that would cross it.
+  - Composition (pt-BR dead keys, Japanese): no list and no `onChange` while composing; a composition never lands inside a token, and the caret is right after the commit.
+  - Undo and redo are the editor's own (Cmd/Ctrl+Z, Shift+Cmd/Ctrl+Z, Ctrl+Y, the Edit menu): a token, a line break, a paste or a cut is one step; a typing run is one step.
+  - `readOnly` shows the text and its mentions (with hover), and takes no edits. `placeholder` shows while it's empty.
+  - It renders `.sk-sped.sk-prose`, the text box `.sk-prose__page`, and mentions as `.sk-prose__tok[data-tok][data-id][data-cat]`. Its sizes are component variables, not tokens: `--prose-min-lines` (3), `--prose-card-width` (space-base × 64), `--prose-card-img` (40px).
 
 ## Props
 
 | Prop | Type | Default | What it does |
 |---|---|---|---|
 | `value` | `string` | required | The scene's Markdown: `## SLUG`, then blocks parted by a blank line; cast mentions as |
-| `onChange` | `(value: string) => void` |  | Called with the scene's Markdown at every change. |
+| `onChange` | `(value: string, info?: { stored: string; plain: string; words: number; chars: number }) => void` |  | Called with the scene's Markdown at every change (prose: the stored string, then its plain text and counts). |
 | `mentions` | `object` |  | Who @ and # can name; a typed |
 | `mentions.cast` | `ScreenplayMention[]` |  |  |
 | `mentions.cast[].id` | `string` | required | What its token carries (@[Name:id]). |
 | `mentions.cast[].name` | `string` | required | Its name, as typed after @ or #. |
 | `mentions.cast[].image` | `string` |  | Its picture in the list. |
+| `mentions.cast[].line` | `string` |  | Prose hover: one line under the name. |
+| `mentions.cast[].looks` | `{ name: string }[]` |  | Prose, cast: looks to choose from after the name. |
+| `mentions.cast[].category` | `'location' \| 'district' \| 'backdrop'` |  | Prose, places: location (default), district or backdrop. |
 | `mentions.places` | `ScreenplayMention[]` |  |  |
 | `mentions.places[].id` | `string` | required | What its token carries (@[Name:id]). |
 | `mentions.places[].name` | `string` | required | Its name, as typed after @ or #. |
 | `mentions.places[].image` | `string` |  | Its picture in the list. |
+| `mentions.places[].line` | `string` |  | Prose hover: one line under the name. |
+| `mentions.places[].looks` | `{ name: string }[]` |  | Prose, cast: looks to choose from after the name. |
+| `mentions.places[].category` | `'location' \| 'district' \| 'backdrop'` |  | Prose, places: location (default), district or backdrop. |
 | `placeholders` | `Partial<Record<BlockKind, string>>` |  | Words shown in an empty line, by kind ("INT. or EXT. · the place · the time"). |
 | `onKind` | `(kind: BlockKind, offered?: BlockKind[]) => void` |  | The kind at the caret, and the kinds offered there (a heading below the top line only with `onSplit`), as they change (focus, Enter, Tab): a toolbar can show them. |
 | `onSplit` | `(above: string, below: string) => void` |  | Page view: a heading chosen below the top line (the Block bar through `kind`, or Enter after INT./EXT. or a transition; never Tab) opens a new scene there. One call, in place of onChange: this scene's Markdown above the line, and the new scene's from its `## ` line, to put right after it. Without it, a heading isn't offered below the top line. |
@@ -58,6 +78,11 @@ Use it to write a scene of a script on the page, inside a `ManuscriptSection`, t
 | `plain` | `boolean` |  | The whole script as text (Markdown, a `## ` line starts each scene): value and onChange are then the whole script. Cast shows as |
 | `toldLabel` | `(raw: string) => string` |  | Words for a told row in plain (default: a generic line). |
 | `showKeys` | `boolean` |  | Shows the keys under the script, not only to screen readers. |
+| `prose` | `boolean` |  | Prose with tokens (manga Script sections): value is a plain string where a mention is `@[Label:category:id]`; `@[Label:id:category]` and `@[Label:id]` (a character) are read and written back in the new form; other categories pass through. @ lists `mentions.cast` (a character with `looks` asks which, stored as "Name (Look)" with the character's id), # lists `mentions.places` grouped by category. A ref gives insert, setSelection and focus. |
+| `onSelect` | `(selection: ScreenplayProseSelection) => void` |  | Prose: every change of the selection or caret, in stored and plain offsets; a selection that cuts a token takes the whole token. |
+| `maxLength` | `number` |  | Prose: the most stored characters it holds; typing and pastes past it are cut, never inside a token. |
+| `readOnly` | `boolean` |  | Prose: shows the text and its mentions, no editing. |
+| `placeholder` | `string` |  | Prose: words shown while it's empty. |
 | `className` | `string` |  | Extra class on the root element. |
 
 ## Example
@@ -82,7 +107,7 @@ export function SceneEditor() {
 
 ## Accessibility
 
-A group named by `label` (default "Script") and described by its keys ("Enter starts the next block, … Escape, then Tab, leaves the script"). Each block is a textbox named by its kind ("Scene heading", "Action", "Character", "Parenthetical", "Dialogue", "Transition"), multi-line for action and dialogue, one Tab stop for the whole script (the block last written in). A change of kind is said in a polite live region. The mention list is a listbox the line controls, its active option the line's active descendant. On the page, `onKind`'s offered kinds let a Block bar hide what Tab won't reach, and a heading that opens a new scene says "New scene". Plain is one multi-line textbox named by `label` (default "Script"), described by the plain text's rules; moving into another scene says "Scene n", and a line that becomes a heading says "New scene", politely. A told row is text ("Told at the same time…"), not a textbox and not colour alone. The @/# list is a listbox the text box controls, its active option the text box's active descendant. The current scene's rule and the unknown-name underline also show in forced colours, and an unknown name's note is words, not colour alone.
+A group named by `label` (default "Script") and described by its keys ("Enter starts the next block, … Escape, then Tab, leaves the script"). Each block is a textbox named by its kind ("Scene heading", "Action", "Character", "Parenthetical", "Dialogue", "Transition"), multi-line for action and dialogue, one Tab stop for the whole script (the block last written in). A change of kind is said in a polite live region. The mention list is a listbox the line controls, its active option the line's active descendant. On the page, `onKind`'s offered kinds let a Block bar hide what Tab won't reach, and a heading that opens a new scene says "New scene". Plain is one multi-line textbox named by `label` (default "Script"), described by the plain text's rules; moving into another scene says "Scene n", and a line that becomes a heading says "New scene", politely. A told row is text ("Told at the same time…"), not a textbox and not colour alone. The @/# list is a listbox the text box controls, its active option the text box's active descendant. The current scene's rule and the unknown-name underline also show in forced colours, and an unknown name's note is words, not colour alone. Prose is one multi-line textbox named by `label` (default "Script", aria-readonly when read-only), described by its keys ("Type @ for cast or # for places. …"). A mention reads as its sign and label. The @/# list is a listbox named Cast, Places or "Outfit for {name}", tied with aria-controls and aria-activedescendant; its group names are drawn, not read. The hover card is a tooltip and repeats the label; nothing in it is needed to write.
 
 Used on: Web
-Version: 1.2
+Version: 1.3
