@@ -3,7 +3,7 @@ import type { SakugaMessages } from '../../internal/words';
 /** Timeline's own words, in English. The app's `messages` and `t` still say them first. */
 export const words = Object.freeze({
   "landsAt": "Lands at {time}",
-  "fitCut": "Fit the whole cut",
+  "fitCut": "Fit the whole timeline",
   "landsAtOn": "Lands at {time} on {track}",
   "noFreeTrack": "No free track at {time}",
   "insertedAt": "{name} inserted at {time}",

@@ -15,11 +15,18 @@ describe('ViewHeader', () => {
     expect(root.querySelector('.sk-viewhead__meta')!.textContent).toBe('4 of 6 cuts approved');
   });
 
-  it('the actions sit on the right in order, and take focus', () => {
+  it('the actions are one group after the title, in reading order', () => {
     const { container } = render(<ViewHeader title="Make"><button type="button">Ask Maki</button><button type="button">Approve 2 cuts</button></ViewHeader>);
     expect(screen.getAllByRole('button').map((b) => b.textContent)).toEqual(['Ask Maki', 'Approve 2 cuts']);
-    expect(container.querySelector('.sk-editor__fill')!.nextElementSibling!.textContent).toBe('Ask Maki');
+    const group = container.querySelector('.sk-viewhead__actions')!;
+    expect(group.previousElementSibling!.className).toBe('sk-viewhead__text');
+    expect([...group.children].map((b) => b.textContent)).toEqual(['Ask Maki', 'Approve 2 cuts']);
     expect(container.querySelector('.sk-viewhead__eyebrow')).toBeNull();
     expect(container.querySelector('.sk-viewhead__meta')).toBeNull();
+  });
+
+  it('draws no action group when there are no actions', () => {
+    const { container } = render(<ViewHeader title="Make">{null}{false}</ViewHeader>);
+    expect(container.querySelector('.sk-viewhead__actions')).toBeNull();
   });
 });

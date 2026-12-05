@@ -30,7 +30,7 @@ export interface ProgramBarProps {
   sections?: { label: string; start: number; length: number; state?: 'cut' | 'partial' | 'missing' }[];
   /** Numbered notes from screening, at their time; `done` once handled. */
   marks?: { at: number; label: string; done?: boolean }[];
-  /** Names the group; "The whole cut" without it. */
+  /** Names the group; "The whole timeline" without it. */
   label?: string;
   /** Extra class on the root element. */
   className?: string;
@@ -47,7 +47,7 @@ const PBAR_STATE: Record<string, WordKey> = { partial: 'partlyCut', missing: 'mi
  * Not for the cut's tracks to edit (`Timeline`); the playhead of an episode or a short being watched (`Scrubber`); how far
  * something being made has come (`Progress`); moving through the story in story order (`StoryScrubber`).
  *
- * Accessibility: Not focusable without `onSeek`; a group named by `label` (default "The whole cut") whose section labels (with
+ * Accessibility: Not focusable without `onSeek`; a group named by `label` (default "The whole timeline") whose section labels (with
  * "partly cut" or "missing"), mark labels (with "done"), the window ("Timeline shows 0:30 to 1:00"), the playhead ("Playhead
  * at 0:42") and the total read as text. With `onSeek` the playhead is a slider named "Seek" (`seekLabel`) whose value reads
  * "Playhead at 0:42".

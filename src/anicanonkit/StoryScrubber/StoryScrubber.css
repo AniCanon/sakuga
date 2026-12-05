@@ -57,8 +57,7 @@
 .sk-scrub2__scroll.is-live .sk-scrub2__handle.is-start::before{left:0}
 .sk-scrub2__scroll.is-live .sk-scrub2__pill:not(.is-pinned){cursor:grab;touch-action:none}
 .sk-scrub2__scroll.is-live .sk-scrub2__col:active .sk-scrub2__node{transform:scale(var(--scale-press-sm));transition:transform var(--duration-press) var(--ease-move)}
-.sk-scrub2__scroll.is-over{scroll-snap-type:x mandatory}
-.sk-scrub2__scroll.is-over .sk-scrub2__col{scroll-snap-align:start}
+.sk-scrub2__scroll.is-panning{cursor:grabbing;user-select:none}
 .sk-scrub2__node.is-together{width:auto;min-width:var(--scrub-node-size);gap:var(--scrub-together-gap);padding:0 var(--scrub-together-padding-x);border-radius:var(--radius-pill)}
 .sk-scrub2__more{font:var(--scrub-more-font);color:var(--scrub-label)}
 

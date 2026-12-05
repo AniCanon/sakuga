@@ -181,3 +181,57 @@ describe('StoryScrubber told marks with labels', () => {
     expect(screen.getByRole('list', { name: 'Events in story order' }).firstElementChild!.textContent).toContain("at the same time as Kiko's offer and The watch");
   });
 });
+
+describe('StoryScrubber 1.9, what scrolls it', () => {
+  /** A long track laid out 200 px wide over 20 columns of 36 px, scrolled to [left]. */
+  function longTrack(onChange = vi.fn()) {
+    const events = Array.from({ length: 20 }, (_, i) => ({ type: 'event' as const, title: `Event ${i + 1}`, inside: true }));
+    const { container } = render(<StoryScrubber events={events} arcs={[]} handles={[{ at: 20, label: 'Now' }]} fill={[0, 20]} filter={false} onChange={onChange} />);
+    const scroll = container.querySelector<HTMLElement>('.sk-scrub2__scroll')!;
+    Object.defineProperty(scroll, 'clientWidth', { configurable: true, get: () => 200 });
+    Object.defineProperty(scroll, 'scrollWidth', { configurable: true, get: () => 720 });
+    scroll.scrollLeft = 360;
+    const lane = container.querySelector('.sk-scrub2__lane')!;
+    lane.getBoundingClientRect = () => ({ left: -360, width: 720, top: 0, right: 360, bottom: 20, height: 20, x: -360, y: 0, toJSON: () => ({}) });
+    return { scroll, onChange };
+  }
+  /* jsdom has no PointerEvent: a MouseEvent carries the pointer's place, and its kind is set on it */
+  const pointer = (type: string, clientX: number, pointerType = 'mouse') => {
+    const e = new MouseEvent(type, { bubbles: true, cancelable: true, clientX, clientY: 10, button: 0 });
+    Object.defineProperty(e, 'pointerType', { value: pointerType });
+    Object.defineProperty(e, 'pointerId', { value: 1 });
+    return e;
+  };
+
+  it('a vertical wheel over the track moves it sideways, and gives the wheel back to the page at its end', () => {
+    const { scroll } = longTrack();
+    const down = new WheelEvent('wheel', { deltaY: 60, cancelable: true, bubbles: true });
+    scroll.dispatchEvent(down);
+    expect(scroll.scrollLeft).toBe(420);
+    expect(down.defaultPrevented).toBe(true);
+    scroll.scrollLeft = 520;
+    const past = new WheelEvent('wheel', { deltaY: 60, cancelable: true, bubbles: true });
+    scroll.dispatchEvent(past);
+    expect(scroll.scrollLeft).toBe(520);
+    expect(past.defaultPrevented).toBe(false);
+  });
+
+  it('a mouse drag off the handle pans the track and never moves the moment', () => {
+    const { scroll, onChange } = longTrack();
+    fireEvent(scroll, pointer('pointerdown', 150));
+    fireEvent(scroll, pointer('pointermove', 100));
+    expect(scroll.scrollLeft).toBe(410);
+    expect(scroll.className).toContain('is-panning');
+    fireEvent(scroll, pointer('pointerup', 100));
+    expect(scroll.className).not.toContain('is-panning');
+    expect(onChange).not.toHaveBeenCalled();
+  });
+
+  it('a mouse press that doesn’t travel still moves the moment through the event under it', () => {
+    const { scroll, onChange } = longTrack();
+    fireEvent(scroll, pointer('pointerdown', 20));
+    fireEvent(scroll, pointer('pointerup', 21));
+    expect(onChange).toHaveBeenCalledWith(11);
+    expect(scroll.scrollLeft).toBe(360);
+  });
+});

@@ -22,8 +22,9 @@ Use it for moving through the story in story order, when things happen in the wo
 - The track is a slider from 0 to the number of events, at the first handle. A screen reader says `valueText`, or the first handle's label when it is left out.
 - `onChange(at)` makes the track move by keyboard (arrows a step, Page Up and Page Down a tenth of the story, Home and End to either end); `onFilter(filter)` makes the filter buttons work. The events and arcs drawn in the track are listed beside it for screen readers, in story order.
 - A long track narrows to whole columns and then places itself again, so it never opens with Now cut at its end. At either end the handle's hit area points inward, never past the track.
-- **Whole columns.** While the track scrolls it shows a whole number of columns, the rest of the width left beside the chevron; columns snap at their start and every scroll lands on one, so a node is never cut at either edge.
-- **Press and drag.** A press on a node moves the moment through that event. The Now handle drags once the pointer has travelled 4 px, the moment following it column by column with no easing; a drag elsewhere scrolls the track. The keys do all of it as before.
+- **Whole columns.** While the track scrolls it shows a whole number of columns, the rest of the width left beside the chevron. Nothing snaps while the hand moves, so a gentle swipe goes where it is sent. Once the scroll rests for a moment the track settles on a whole column, so a node is never cut at either edge: the next one the way it was going once it has moved a quarter of a column, or back where it was after a smaller brush. A pause mid-swipe never adds a column.
+- **Press and drag.** A press on a node moves the moment through that event. The Now handle drags once the pointer has travelled 4 px, the moment following it column by column with no easing.
+- **What scrolls it.** A trackpad swipe; a mouse wheel, whose up and down move the track sideways while the pointer is over it and give the page back at either end; a mouse drag anywhere off the handle, which pans it and never selects an event; a finger or pen, natively; the chevrons; and the keys. Every way lands on whole columns.
 
 - **One episode.** With the Episodes filter on and `episodes` given, a picker stands beside it: "All episodes", then each episode. The page shows that episode's events on the map and passes every other event with `inside: false`, so it keeps its column, muted. `onEpisode` runs on a pick.
 
@@ -95,4 +96,4 @@ export function AfterTheFire() {
 A slider that Tab reaches, named "Show the world at a moment in the story" and read as `valueText` (else the first handle's label, else "After event 3 of 12"); with `onChange` arrows move it an event, Page Up and Page Down a tenth of the story and Home and End to either end, and without it it reads as read-only. Beside it, screen readers get the events in story order (type, title, the events at the same time, by each mark's `label` when it has one, "in the moment shown") and the arcs as lists, and, on a long story, buttons around it in the order drawn: "Earlier events" before it, then a held label ("Show Now") and "Later events" after it, each only while there is something that way; below it a group named "Show events told by" holds filter buttons that read "pressed" on the current one and run `onFilter`.
 
 Used on: Web
-Version: 1.8
+Version: 1.9

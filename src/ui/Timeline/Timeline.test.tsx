@@ -625,11 +625,11 @@ describe('Timeline zoom', () => {
     expect(container.querySelector('.sk-tl')!.classList.contains('is-zoomable')).toBe(false);
     rerender(<Timeline duration={10} offset={20} total={60} onView={() => {}} tracks={cut} />);
     const head = container.querySelector('.sk-tl__head--ruler')!;
-    expect(within(head as HTMLElement).getAllByRole('button').map((b) => b.getAttribute('aria-label'))).toEqual(['Zoom out', 'Fit the whole cut', 'Zoom in']);
+    expect(within(head as HTMLElement).getAllByRole('button').map((b) => b.getAttribute('aria-label'))).toEqual(['Zoom out', 'Fit the whole timeline', 'Zoom in']);
     expect(container.querySelector('.sk-tl')!.classList.contains('is-zoomable')).toBe(true);
   });
 
-  it('zooms around the playhead, fits the whole cut, and never past the cut or closer than a frame about 24 px wide', () => {
+  it('zooms around the playhead, fits the whole timeline, and never past the cut or closer than a frame about 24 px wide', () => {
     const onView = vi.fn();
     const { rerender } = render(<Timeline duration={10} offset={20} total={60} playhead={5} onView={onView} tracks={cut} />);
     fireEvent.click(screen.getByRole('button', { name: 'Zoom out' }));
@@ -638,7 +638,7 @@ describe('Timeline zoom', () => {
     const [s, l] = onView.mock.calls.at(-1)!;
     expect(l).toBeCloseTo(10 / 1.5);
     expect(s + 5 / 10 * l).toBeCloseTo(25);
-    fireEvent.click(screen.getByRole('button', { name: 'Fit the whole cut' }));
+    fireEvent.click(screen.getByRole('button', { name: 'Fit the whole timeline' }));
     expect(onView).toHaveBeenLastCalledWith(0, 60);
     rerender(<Timeline duration={50} offset={30} total={60} onView={onView} tracks={cut} />);
     fireEvent.click(screen.getByRole('button', { name: 'Zoom out' }));
@@ -646,7 +646,7 @@ describe('Timeline zoom', () => {
     onView.mockClear();
     rerender(<Timeline duration={60} total={60} onView={onView} tracks={cut} />);
     expect(screen.getByRole('button', { name: 'Zoom out' }).hasAttribute('disabled')).toBe(true);
-    expect(screen.getByRole('button', { name: 'Fit the whole cut' }).hasAttribute('disabled')).toBe(true);
+    expect(screen.getByRole('button', { name: 'Fit the whole timeline' }).hasAttribute('disabled')).toBe(true);
   });
 
   it('zooms with Ctrl and the wheel around the pointer and pans with Shift and the wheel', () => {

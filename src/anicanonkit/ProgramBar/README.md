@@ -40,7 +40,7 @@ Use it for the whole cut at a glance: its sections in planned proportion, the wi
 | `marks[].at` | `number` | required |  |
 | `marks[].label` | `string` | required |  |
 | `marks[].done` | `boolean` |  |  |
-| `label` | `string` |  | Names the group; "The whole cut" without it. |
+| `label` | `string` |  | Names the group; "The whole timeline" without it. |
 | `className` | `string` |  | Extra class on the root element. |
 
 ## Example
@@ -70,7 +70,7 @@ export function WholeCut({ onSeek }: { onSeek: (seconds: number) => void }) {
 
 ## Accessibility
 
-Not focusable without `onSeek`; a group named by `label` (default "The whole cut") whose section labels (with "partly cut" or "missing"), mark labels (with "done"), the window ("Timeline shows 0:30 to 1:00"), the playhead ("Playhead at 0:42") and the total read as text. With `onSeek` the playhead is a slider named "Seek" (`seekLabel`) whose value reads "Playhead at 0:42".
+Not focusable without `onSeek`; a group named by `label` (default "The whole timeline") whose section labels (with "partly cut" or "missing"), mark labels (with "done"), the window ("Timeline shows 0:30 to 1:00"), the playhead ("Playhead at 0:42") and the total read as text. With `onSeek` the playhead is a slider named "Seek" (`seekLabel`) whose value reads "Playhead at 0:42".
 
 Used on: Web
 Version: 1.2

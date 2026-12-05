@@ -26,7 +26,7 @@ export interface SakugaMessages {
   /** "Add {name}" · Thumb onInsert */ insertName?: SakugaMessage;
   /** "Enter or a double-click adds it at the playhead; drag it onto the timeline to place it" · Thumb onInsert */ insertHelp?: SakugaMessage;
   /** "Lands at {time}" · Timeline onDrop */ landsAt?: SakugaMessage;
-  /** "Fit the whole cut" · Timeline onView */ fitCut?: SakugaMessage;
+  /** "Fit the whole timeline" · Timeline onView */ fitCut?: SakugaMessage;
   /** "Resize the tool panel" · EditorShell */ resizeTool?: SakugaMessage;
   /** "Resize the inspector" · EditorShell */ resizeInspector?: SakugaMessage;
   /** "Lands at {time} on {track}" · Timeline onDrop, moved to a free lane */ landsAtOn?: SakugaMessage;
@@ -305,7 +305,7 @@ export interface SakugaMessages {
   /** "frames {start} to {end}" · Timesheet span */ framesFromTo?: SakugaMessage;
   /** "partly cut" · ProgramBar */ partlyCut?: SakugaMessage;
   /** "missing" · ProgramBar, Mention */ missing?: SakugaMessage;
-  /** "The whole cut" · ProgramBar */ wholeCut?: SakugaMessage;
+  /** "The whole timeline" · ProgramBar */ wholeCut?: SakugaMessage;
   /** "Timeline shows {start} to {end}" · ProgramBar */ timelineShows?: SakugaMessage;
   /** "Production" · ProductionNav */ production?: SakugaMessage;
   /** "Back to {name}" · ProductionNav collapsed */ backTo?: SakugaMessage;
@@ -418,6 +418,11 @@ export interface SakugaMessages {
   /** The editor's keys · ScreenplayEditor */ screenplayHelp?: SakugaMessage;
   /** "{kind}", said as a block changes kind · ScreenplayEditor */ blockNow?: SakugaMessage;
   /** "Script" · ScreenplayEditor */ screenplayScript?: SakugaMessage;
+  /** "Enter: {next} · Tab: change what this block is · …", the keys shown under the page · ScreenplayEditor showKeys */ screenplayKeys?: SakugaMessage;
+  /** "An empty line between blocks · ## starts a scene · …", the rules of the plain text · ScreenplayEditor plain */ screenplayKeysPlain?: SakugaMessage;
+  /** "{name} isn’t one of the characters, so it stays plain words. …" · ScreenplayEditor plain, beside a name the cast doesn't have */ plainUnknownName?: SakugaMessage;
+  /** "Told at the same time as another scene · …", a told row · ScreenplayEditor plain */ plainTold?: SakugaMessage;
+  /** "Scene {n}" · ScreenplayEditor plain, a scene's row */ plainScene?: SakugaMessage;
   /** "at the same time as {list}" · StoryScrubber, in its events list */ atSameTimeAs?: SakugaMessage;
   /** "{title}, at the same time as {list}" · StoryScrubber, a node's tooltip */ sameTimeTitle?: SakugaMessage;
   /** "At the same time as #{number} · {title}" · ManuscriptSection */ sameTimeAs?: SakugaMessage;

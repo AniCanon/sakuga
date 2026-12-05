@@ -11,9 +11,9 @@ const sections: ProgramBarProps['sections'] = [
 ];
 
 describe('ProgramBar', () => {
-  it('is a group named The whole cut by default, its total read as text, and nothing is focusable', () => {
+  it('is a group named The whole timeline by default, its total read as text, and nothing is focusable', () => {
     const { container } = render(<ProgramBar duration={400} planned={660} total="6:40 of 11:00" className="x" />);
-    const g = screen.getByRole('group', { name: 'The whole cut' });
+    const g = screen.getByRole('group', { name: 'The whole timeline' });
     expect(g.className).toBe('sk-pbar x');
     expect(g.querySelector('.sk-pbar__total')!.textContent).toBe('6:40 of 11:00');
     expect(container.querySelectorAll('button, a, [tabindex]')).toHaveLength(0);

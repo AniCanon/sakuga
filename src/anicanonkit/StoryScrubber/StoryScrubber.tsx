@@ -79,7 +79,7 @@ const TOLD_KEY: [IconName, WordKey][] = [['play', 'toldEpisode'], ['manga', 'tol
  * holds filter buttons that read "pressed" on the current one and run `onFilter`; with Episodes on and `episodes` given, a
  * select named "Which episode" follows them and runs `onEpisode`.
  *
- * @version 1.8
+ * @version 1.9
  * @see README.md for when to use it, its states and its accessibility in full.
  */
 export function StoryScrubber(props: StoryScrubberProps) {
@@ -131,8 +131,60 @@ export function StoryScrubber(props: StoryScrubberProps) {
   }, []);
   const over = sc.over, hasL = over && sc.l > 1, hasR = over && sc.l + sc.w < sc.sw - 1;
   /* A press on a node moves the moment through that event; the Now handle drags once the pointer has travelled the nudge, and the
-     moment follows it column by column, with no easing under the pointer. A drag anywhere else still scrolls the track. */
-  const drag = useRef<{ x: number; y: number; held: boolean; moved: boolean } | null>(null), live = !!props.onChange;
+     moment follows it column by column, with no easing under the pointer. A mouse drag anywhere else pans the track; touch and pen
+     scroll it natively. */
+  const drag = useRef<{ x: number; y: number; held: boolean; pan: boolean; left: number; id: number; moved: boolean } | null>(null), live = !!props.onChange;
+  /* No snap while the hand moves: a gentle swipe goes where it is sent. When a scroll has rested for a moment, the track settles
+     on a whole column, so a node is never cut at either edge: past a quarter of a column from where it last rested, the next
+     one the way it was going; a smaller brush, back where it was. A pause mid-swipe never adds a column. */
+  const settleT = useRef<ReturnType<typeof setTimeout> | undefined>(undefined), lastL = useRef(0), dir = useRef(0), anchor = useRef<number | null>(null);
+  function settle() {
+    const el = scroller.current;
+    if (!el || el.scrollWidth <= el.clientWidth + 1 || (drag.current && drag.current.pan)) return;
+    const cw = el.scrollWidth / N, r = el.scrollLeft / cw, k = Math.round(r);
+    const from = anchor.current == null ? k : anchor.current;
+    const target = Math.abs(r - k) < 0.02 ? k : Math.abs(r - from) < 0.25 ? from : dir.current < 0 ? Math.floor(r) : Math.ceil(r);
+    const left = Math.max(0, Math.min(el.scrollWidth - el.clientWidth, target * cw));
+    anchor.current = Math.round(left / cw);
+    if (Math.abs(left - el.scrollLeft) < 0.5) return;
+    const calm = typeof matchMedia === 'function' && matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (el.scrollTo) el.scrollTo({ left, behavior: calm ? 'auto' : 'smooth' }); else el.scrollLeft = left;
+  }
+  function onScroll() {
+    const el = scroller.current;
+    if (el) {
+      if (anchor.current == null) anchor.current = Math.round(lastL.current / (el.scrollWidth / N));
+      const dl = el.scrollLeft - lastL.current;
+      if (Math.abs(dl) > 0.5) dir.current = dl > 0 ? 1 : -1;
+      lastL.current = el.scrollLeft;
+    }
+    measure();
+    clearTimeout(settleT.current);
+    settleT.current = setTimeout(settle, 250);
+  }
+  useEffect(() => () => clearTimeout(settleT.current), []);
+  /* A vertical wheel over a track that scrolls moves it sideways; at either end it gives the wheel back to the page */
+  useEffect(() => {
+    const el = scroller.current;
+    if (!el) return undefined;
+    function wheel(e: WheelEvent) {
+      if (!el || e.ctrlKey || e.shiftKey || Math.abs(e.deltaY) <= Math.abs(e.deltaX)) return;
+      const max = el.scrollWidth - el.clientWidth;
+      if (max <= 1) return;
+      const dy = e.deltaMode === 1 ? e.deltaY * 16 : e.deltaMode === 2 ? e.deltaY * el.clientWidth : e.deltaY;
+      if ((dy < 0 && el.scrollLeft <= 0) || (dy > 0 && el.scrollLeft >= max - 1)) return;
+      e.preventDefault();
+      el.scrollLeft = Math.max(0, Math.min(max, el.scrollLeft + dy));
+    }
+    el.addEventListener('wheel', wheel, { passive: false });
+    return () => el.removeEventListener('wheel', wheel);
+  }, []);
+  function endPan() {
+    const el = scroller.current;
+    if (el) el.classList.remove('is-panning');
+    clearTimeout(settleT.current);
+    settleT.current = setTimeout(settle, 0);
+  }
   function laneX(clientX: number) {
     const lane = scroller.current && scroller.current.querySelector('.sk-scrub2__lane');
     if (!lane) return null;
@@ -140,14 +192,29 @@ export function StoryScrubber(props: StoryScrubberProps) {
     return { x: clientX - r.left, col: r.width / N };
   }
   function pdown(e: ReactPointerEvent<HTMLDivElement>) {
-    if (!live || e.button > 0) return;
-    const held = !!(e.target as HTMLElement).closest('.sk-scrub2__handle,.sk-scrub2__pill:not(.is-pinned)');
-    drag.current = { x: e.clientX, y: e.clientY, held, moved: false };
+    if (e.button > 0) return;
+    const el = scroller.current;
+    const held = live && !!(e.target as HTMLElement).closest('.sk-scrub2__handle,.sk-scrub2__pill:not(.is-pinned)');
+    const pan = !held && e.pointerType === 'mouse' && !!el && el.scrollWidth > el.clientWidth + 1;
+    if (!held && !pan && !live) return;
+    drag.current = { x: e.clientX, y: e.clientY, held, pan, left: el ? el.scrollLeft : 0, id: e.pointerId, moved: false };
     if (held) { e.preventDefault(); if (e.currentTarget.setPointerCapture) e.currentTarget.setPointerCapture(e.pointerId); }
   }
   function pmove(e: ReactPointerEvent<HTMLDivElement>) {
     const d = drag.current;
-    if (!d || !d.held) return;
+    if (!d) return;
+    if (d.pan) {
+      const el = scroller.current;
+      if (!el) return;
+      if (!d.moved && Math.abs(e.clientX - d.x) < 4) return;
+      if (!d.moved) { d.moved = true; el.classList.add('is-panning'); if (el.setPointerCapture) el.setPointerCapture(d.id); }
+      e.preventDefault();
+      const before = el.scrollLeft;
+      el.scrollLeft = d.left - (e.clientX - d.x);
+      if (el.scrollLeft !== before) dir.current = el.scrollLeft > before ? 1 : -1;
+      return;
+    }
+    if (!d.held) return;
     if (!d.moved && Math.abs(e.clientX - d.x) < 4) return;
     d.moved = true;
     const q = laneX(e.clientX);
@@ -158,6 +225,8 @@ export function StoryScrubber(props: StoryScrubberProps) {
   function pup(e: ReactPointerEvent<HTMLDivElement>) {
     const d = drag.current;
     drag.current = null;
+    if (d && d.pan && d.moved) { endPan(); return; }
+    if (!live) return;
     if (!d || d.held || d.moved || Math.abs(e.clientX - d.x) >= 4 || Math.abs(e.clientY - d.y) >= 4) return;
     const q = laneX(e.clientX);
     if (!q) return;
@@ -263,8 +332,8 @@ export function StoryScrubber(props: StoryScrubberProps) {
       <div className="sk-scrub2__row">
         {over && edge('l')}
         <div className="sk-scrub2__view">
-          <div ref={scroller} className={cx('sk-scrub2__scroll', over && 'is-over', live && 'is-live')} onScroll={measure} style={sc.fit ? { width: sc.fit } : undefined}
-            onPointerDown={pdown} onPointerMove={pmove} onPointerUp={pup} onPointerCancel={() => { drag.current = null; }} {...track}>
+          <div ref={scroller} className={cx('sk-scrub2__scroll', over && 'is-over', live && 'is-live')} onScroll={onScroll} style={sc.fit ? { width: sc.fit } : undefined}
+            onPointerDown={pdown} onPointerMove={pmove} onPointerUp={pup} onPointerCancel={() => { const d = drag.current; drag.current = null; if (d && d.pan && d.moved) endPan(); }} {...track}>
             <div className="sk-scrub2__track" style={{ minWidth: 'calc(' + evs.length + ' * var(--scrub-col-width))' }}>
               <div className="sk-scrub2__lane"><span className="sk-scrub2__line" /><span className="sk-scrub2__fill" style={{ left: lo / N * 100 + '%', width: (hi - lo) / N * 100 + '%' }} />
                 <div className="sk-scrub2__cols">{cols}</div>{handles}</div>

@@ -3,6 +3,8 @@ import { cx } from '../../internal/cx';
 import { useUid } from '../../internal/uid';
 import { useWords, type SakugaMessages } from '../../internal/words';
 import { words as ownWords } from './words';
+import { mentionMarks } from './marks';
+import { PlainScript } from './PlainScript';
 import { Icon } from '@anicanon/sakuga/ui';
 import { KIND_CYCLE, NEXT_KIND, caretOf, nextId, parseScreenplay, placeCaret, serializeScreenplay, type BlockKind, type ScreenplayBlock, type ScreenplayMention } from './screenplay';
 import '../../base.css';
@@ -27,6 +29,12 @@ export interface ScreenplayEditorProps {
   kind?: BlockKind;
   /** Names the group (default "Script"). */
   label?: string;
+  /** The whole script as text (Markdown, a `## ` line starts each scene): value and onChange are then the whole script. Cast shows as @Name and is given back as @[Name:id]; told lines are locked rows. */
+  plain?: boolean;
+  /** Words for a told row in plain (default: a generic line). */
+  toldLabel?: (raw: string) => string;
+  /** Shows the keys under the script, not only to screen readers. */
+  showKeys?: boolean;
   /** Extra class on the root element. */
   className?: string;
 }
@@ -45,12 +53,11 @@ interface Lookup {
   active: number;
 }
 
-/* The page's mentions, in Mention's colours: one highlight each for the cast and the places, shared by every editor on the page */
-let castMarks: Highlight | null = null, placeMarks: Highlight | null = null;
-
 /**
  * ScreenplayEditor is a scene written on the page: each block is a `ScreenplayLine` of its kind, typed in place, with no box around
- * the words. It reads and writes the scene's Markdown.
+ * the words. It reads and writes the scene's Markdown. With `plain` it is the whole script as the words a person types, a scene to
+ * a row, its current block's kind in the margin; told lines are locked rows, and a @Name the cast doesn't have stays plain words,
+ * marked, with a note beside it. `showKeys` puts the keys under the script.
  *
  * Not for a scene that only reads (`ScreenplayLine`s); the prompt that makes a take (`PromptComposer`); a plain multi-line field
  * (`TextField`).
@@ -59,12 +66,18 @@ let castMarks: Highlight | null = null, placeMarks: Highlight | null = null;
  * then Tab, leaves the script"). Each block is a textbox named by its kind ("Scene heading", "Action", "Character",
  * "Parenthetical", "Dialogue", "Transition"), multi-line for action and dialogue, one Tab stop for the whole script (the block last
  * written in). A change of kind is said in a polite live region. The mention list is a listbox the line controls, its active
- * option the line's active descendant.
+ * option the line's active descendant. In plain, the group is described by the plain text's rules; each scene is a region named
+ * "Scene n" and its words a multi-line textbox of the same name; a told row is text, not a textbox; the unknown-name underline
+ * also shows in forced colours, and its note is words, not colour alone.
  *
- * @version 1.0
+ * @version 1.1
  * @see README.md for when to use it, its states and its accessibility in full.
  */
 export function ScreenplayEditor(props: ScreenplayEditorProps) {
+  return props.plain ? <PlainScript {...props} kindWord={KIND_WORD} /> : <PageScript {...props} />;
+}
+
+function PageScript(props: ScreenplayEditorProps) {
   const tx = useWords(ownWords), help = useUid('sk-sped') + '-help';
   const [lines, setLines] = useState<ScreenplayBlock[]>(() => parseScreenplay(props.value));
   const last = useRef(props.value), box = useRef<HTMLDivElement>(null);
@@ -73,7 +86,8 @@ export function ScreenplayEditor(props: ScreenplayEditorProps) {
   const [list, setList] = useState<Lookup | null>(null);
   const lastCaret = useRef(0), told = useRef<BlockKind | null>(null);
   const cast = props.mentions?.cast || [];
-  const tell = (kind: BlockKind | undefined) => { if (kind && props.onKind && kind !== told.current) { told.current = kind; props.onKind(kind); } };
+  const [kindNow, setKindNow] = useState<BlockKind | null>(null);
+  const tell = (kind: BlockKind | undefined) => { if (kind && kind !== told.current) { told.current = kind; setKindNow(kind); props.onKind?.(kind); } };
   const say = (kind: BlockKind) => setSaid(tx('blockNow', { kind: tx(KIND_WORD[kind]) }));
 
   /* The lines as written: each block's text read from the page, where typing put it */
@@ -108,12 +122,8 @@ export function ScreenplayEditor(props: ScreenplayEditorProps) {
   /* Mentions drawn over the live words, in Mention's colours */
   useEffect(() => {
     const root = box.current;
-    const css = (globalThis as { CSS?: { highlights?: Map<string, Highlight> } }).CSS;
-    if (!root || typeof Highlight === 'undefined' || !css?.highlights) return;
-    castMarks = castMarks || new Highlight();
-    placeMarks = placeMarks || new Highlight();
-    css.highlights.set('sk-sp-cast', castMarks);
-    css.highlights.set('sk-sp-place', placeMarks);
+    const marks = root && mentionMarks();
+    if (!root || !marks) return;
     const names = (k: 'cast' | 'places', mark: string) => (props.mentions?.[k] || []).map((m) => mark + m.name).sort((a, b) => b.length - a.length);
     let mine: [Highlight, Range][] = [];
     const paint = () => {
@@ -122,7 +132,7 @@ export function ScreenplayEditor(props: ScreenplayEditorProps) {
       root.querySelectorAll('.sk-sped__line').forEach((el) => {
         const t = el.firstChild;
         if (!t || t.nodeType !== 3) return;
-        ([[names('cast', '@'), castMarks!], [names('places', '#'), placeMarks!]] as [string[], Highlight][]).forEach(([all, hl]) => {
+        ([[names('cast', '@'), marks.cast], [names('places', '#'), marks.place]] as [string[], Highlight][]).forEach(([all, hl]) => {
           all.forEach((nm) => {
             let at = 0, k: number;
             while ((k = (t.nodeValue || '').indexOf(nm, at)) >= 0) {
@@ -248,6 +258,7 @@ export function ScreenplayEditor(props: ScreenplayEditorProps) {
           ))}
         </div>
       )}
+      {props.showKeys && <p className="sk-sped__keys">{tx('screenplayKeys', { next: tx(KIND_WORD[NEXT_KIND[kindNow || 'action']]) })}</p>}
       <span id={help} className="sk-sr">{tx('screenplayHelp')}</span>
       <span className="sk-sr" aria-live="polite">{said}</span>
     </div>

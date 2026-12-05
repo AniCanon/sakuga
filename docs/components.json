@@ -1,6 +1,6 @@
 {
  "system": "Sakuga",
- "version": "300",
+ "version": "302",
  "site": "https://sakuga.design",
  "components": [
   {
@@ -3520,7 +3520,7 @@
    "used_on": [
     "Web"
    ],
-   "version": "1.8",
+   "version": "1.9",
    "url": "https://sakuga.design/components#StoryScrubber",
    "accessibility": {
     "standard": "WCAG 2.2 A and AA",
@@ -4236,7 +4236,7 @@
     "reviewed": []
    },
    "accessibility_declared": {
-    "design": "Not focusable without `onSeek`; a group named by `label` (default \"The whole cut\") whose section labels (with \"partly cut\" or \"missing\"), mark labels (with \"done\"), the window (\"Timeline shows 0:30 to 1:00\"), the playhead (\"Playhead at 0:42\") and the total read as text. With `onSeek` the playhead is a slider named \"Seek\" (`seekLabel`) whose value reads \"Playhead at 0:42\".",
+    "design": "Not focusable without `onSeek`; a group named by `label` (default \"The whole timeline\") whose section labels (with \"partly cut\" or \"missing\"), mark labels (with \"done\"), the window (\"Timeline shows 0:30 to 1:00\"), the playhead (\"Playhead at 0:42\") and the total read as text. With `onSeek` the playhead is a slider named \"Seek\" (`seekLabel`) whose value reads \"Playhead at 0:42\".",
     "gap": ""
    }
   },
@@ -4289,8 +4289,8 @@
    "library": "Kit",
    "group": "Productions",
    "package": "@anicanon/sakuga/anicanonkit",
-   "summary": "ViewHeader opens a production view: which view it is, its title and its meta, with the view's actions on the right.",
-   "use": "the top of a production view: the view as an eyebrow, the title on one line, the meta under it, and the view's actions on the right (Maki, then at most one primary).",
+   "summary": "ViewHeader opens a production view: which view it is, its title and its meta, with the view's actions beside the title.",
+   "use": "the top of a production view: the view as an eyebrow, the title on one line, the meta under it, and the view's actions beside the title (Maki, then at most one primary; three is plenty, more go in a menu).",
    "instead": [
     {
      "when": "the top of an app page beside the SideNav",
@@ -4326,7 +4326,7 @@
     "reviewed": []
    },
    "accessibility_declared": {
-    "design": "The title is a level-1 heading, with the eyebrow before it and the meta after it read as text; the actions on the right take focus in order.",
+    "design": "The title is a level-1 heading, with the eyebrow before it and the meta after it read as text; the actions stay in reading order after it, whichever line they sit on.",
     "gap": ""
    }
   },
@@ -5322,10 +5322,10 @@
    ],
    "url": "https://sakuga.design/components#ScreenplayEditor",
    "accessibility_declared": {
-    "design": "A group named by `label` (default \"Script\") and described by its keys (\"Enter starts the next block, … Escape, then Tab, leaves the script\"). Each block is a textbox named by its kind (\"Scene heading\", \"Action\", \"Character\", \"Parenthetical\", \"Dialogue\", \"Transition\"), multi-line for action and dialogue, one Tab stop for the whole script (the block last written in). A change of kind is said in a polite live region. The mention list is a listbox the line controls, its active option the line's active descendant.",
+    "design": "A group named by `label` (default \"Script\") and described by its keys (\"Enter starts the next block, … Escape, then Tab, leaves the script\"). Each block is a textbox named by its kind (\"Scene heading\", \"Action\", \"Character\", \"Parenthetical\", \"Dialogue\", \"Transition\"), multi-line for action and dialogue, one Tab stop for the whole script (the block last written in). A change of kind is said in a polite live region. The mention list is a listbox the line controls, its active option the line's active descendant. In plain, the group is described by the plain text's rules; each scene is a region named \"Scene n\" and its words a multi-line textbox of the same name; a told row is text, not a textbox; the unknown-name underline also shows in forced colours, and its note is words, not colour alone.",
     "gap": ""
    },
-   "version": "1.0",
+   "version": "1.1",
    "used_on": [
     "Web"
    ]

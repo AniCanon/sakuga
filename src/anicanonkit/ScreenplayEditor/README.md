@@ -22,6 +22,12 @@ Use it to write a scene of a script on the page, inside a `ManuscriptSection`, t
 - `placeholders` are the words an empty line shows, by kind ("INT. or EXT. · the place · the time").
 - `onKind` tells a toolbar the kind of the line being written; `kind` asked from the toolbar turns the line last written in into that kind, the caret where it was.
 - The focused line shows a stroke at its left in the focus ring's colour, set off from the page so the screenplay's own indents stay true.
+- `showKeys` shows the one-line guide under the script: on the page, what Enter starts after the block being written, then Tab, Shift and Enter, @ and #; in plain, the plain text's rules.
+- **Plain.** `plain` shows the whole script as the words a person types, a scene to a row, instead of the page of blocks: the Raw view of the script, while the page stays the default. `value` and `onChange` are then the whole script, in the same Markdown as the page: `## ` starts a scene, an empty line parts blocks, `@[Name:id]` names a character, `#Place` a place.
+  - Each row is the scene's number, its words, then a notes column. The scene being written has the accent rule at its left, and the margin at the caret says what its line is (Scene heading, Action, Character, Parenthetical, Dialogue, Transition), as `onKind` also says.
+  - A name picked from the @ list writes that character's id, and two characters with the same name keep their own ids, in the order they appear. A name typed after @ that isn't one of the characters stays plain words, with a wavy underline and a note on its line; notes stack and never overlap, and a name still being typed is not flagged.
+  - A told line (`<!-- at-the-same-time: … -->`) is a locked row under its heading, worded by `toldLabel(raw)` (a generic line without it), and written back where it was.
+  - Only what the page drops goes: space at a scene's ends, and empty scenes.
 
 ## Props
 
@@ -42,6 +48,9 @@ Use it to write a scene of a script on the page, inside a `ManuscriptSection`, t
 | `onKind` | `(kind: BlockKind) => void` |  | Called with the kind of the line being written as it changes (focus, Enter, Tab): a toolbar can show it. |
 | `kind` | `BlockKind` |  | A kind asked for from outside (a toolbar): the line last written in takes it, the caret where it was. |
 | `label` | `string` |  | Names the group (default "Script"). |
+| `plain` | `boolean` |  | The whole script as text (Markdown, a `## ` line starts each scene): value and onChange are then the whole script. Cast shows as |
+| `toldLabel` | `(raw: string) => string` |  | Words for a told row in plain (default: a generic line). |
+| `showKeys` | `boolean` |  | Shows the keys under the script, not only to screen readers. |
 | `className` | `string` |  | Extra class on the root element. |
 
 ## Example
@@ -66,7 +75,7 @@ export function SceneEditor() {
 
 ## Accessibility
 
-A group named by `label` (default "Script") and described by its keys ("Enter starts the next block, … Escape, then Tab, leaves the script"). Each block is a textbox named by its kind ("Scene heading", "Action", "Character", "Parenthetical", "Dialogue", "Transition"), multi-line for action and dialogue, one Tab stop for the whole script (the block last written in). A change of kind is said in a polite live region. The mention list is a listbox the line controls, its active option the line's active descendant.
+A group named by `label` (default "Script") and described by its keys ("Enter starts the next block, … Escape, then Tab, leaves the script"). Each block is a textbox named by its kind ("Scene heading", "Action", "Character", "Parenthetical", "Dialogue", "Transition"), multi-line for action and dialogue, one Tab stop for the whole script (the block last written in). A change of kind is said in a polite live region. The mention list is a listbox the line controls, its active option the line's active descendant. In plain, the group is described by the plain text's rules; each scene is a region named "Scene n" and its words a multi-line textbox of the same name; a told row is text, not a textbox; the unknown-name underline also shows in forced colours, and its note is words, not colour alone.
 
 Used on: Web
-Version: 1.0
+Version: 1.1

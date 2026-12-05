@@ -19,5 +19,17 @@ export const NewScene: Story = () => {
   return <div style={page}><ScreenplayEditor value={value} onChange={setValue} mentions={{ cast, places }} placeholders={{ slug: 'INT. or EXT. · the place · the time', action: 'What we see' }} /></div>;
 };
 
+export const WithKeys: Story = () => {
+  const [value, setValue] = useState(scene);
+  return <div style={page}><ScreenplayEditor value={value} onChange={setValue} mentions={{ cast, places }} showKeys /></div>;
+};
+
+const script = `${scene}\n\n## EXT. PLATFORM — NIGHT\n<!-- at-the-same-time: cut-between -->\nThe last train pulls in. @Kenji watches from the stairs.`;
+
+export const Plain: Story = () => {
+  const [value, setValue] = useState(script);
+  return <div style={{ width: 960 }}><ScreenplayEditor plain value={value} onChange={setValue} mentions={{ cast, places }} toldLabel={() => 'Cut between scene 1 and scene 2'} showKeys /></div>;
+};
+
 export const Playground: Story<ScreenplayEditorProps> = (args) => <div style={page}><ScreenplayEditor {...args} /></div>;
-Playground.args = { value: scene, mentions: { cast, places } };
+Playground.args = { value: scene, mentions: { cast, places }, plain: false, showKeys: false };
