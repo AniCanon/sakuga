@@ -6,7 +6,7 @@ import '../../base.css';
 import './SegmentedControl.css';
 
 export interface SegmentedControlProps {
-  /** The two to four views; each value is its label without one. */
+  /** Up to 5 short labels; each value is its label without one. Where the space is narrower than they need, use a Select instead. */
   options: { label: string; value?: string }[];
   /** The one chosen. */
   value: string;

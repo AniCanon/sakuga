@@ -423,6 +423,7 @@ export interface SakugaMessages {
   /** "{name} isn’t one of the characters, so it stays plain words. …" · ScreenplayEditor plain, beside a name the cast doesn't have */ plainUnknownName?: SakugaMessage;
   /** "Told at the same time as another scene · …", a told row · ScreenplayEditor plain */ plainTold?: SakugaMessage;
   /** "Scene {n}" · ScreenplayEditor plain, a scene's row */ plainScene?: SakugaMessage;
+  /** "New scene" · ScreenplayEditor, said when a heading opens a new scene */ plainSceneOpened?: SakugaMessage;
   /** "at the same time as {list}" · StoryScrubber, in its events list */ atSameTimeAs?: SakugaMessage;
   /** "{title}, at the same time as {list}" · StoryScrubber, a node's tooltip */ sameTimeTitle?: SakugaMessage;
   /** "At the same time as #{number} · {title}" · ManuscriptSection */ sameTimeAs?: SakugaMessage;

@@ -28,7 +28,8 @@ let lastId = 0;
 /** A new block id, unique for the page's life. */
 export const nextId = () => ++lastId;
 
-/** The scene's Markdown as blocks; an empty scene is one empty heading. */
+/** The scene's Markdown as blocks; an empty scene is one empty heading. A lone INT./EXT. block is a heading only at the top of a
+ *  scene with no `## ` line; anywhere else it is action. */
 export function parseScreenplay(md: string | null | undefined): ScreenplayBlock[] {
   let text = String(md || '').replace(/\r/g, '').replace(/@\[([^\]:\n]+):[^\]\n]*\]/g, '@$1');
   const out: Omit<ScreenplayBlock, 'id'>[] = [];
@@ -38,7 +39,7 @@ export function parseScreenplay(md: string | null | undefined): ScreenplayBlock[
     const block = raw.replace(/^\n+|\n+$/g, '');
     if (!block.trim()) return;
     const ls = block.split('\n'), first = ls[0].trim();
-    if (ls.length === 1 && /^(INT\.|EXT\.|INT\.?\s*\/\s*EXT\.?|EXT\.?\s*\/\s*INT\.?|I\/E\.)\s+/i.test(first)) { out.push({ type: 'slug', text: first }); return; }
+    if (ls.length === 1 && !out.length && /^(INT\.|EXT\.|INT\.?\s*\/\s*EXT\.?|EXT\.?\s*\/\s*INT\.?|I\/E\.)\s+/i.test(first)) { out.push({ type: 'slug', text: first }); return; }
     if (/^(CUT TO:|DISSOLVE TO:|SMASH CUT TO:|FADE IN:|FADE OUT\.?|FADE TO BLACK\.?)$/i.test(first)) { out.push({ type: 'transition', text: first }); return; }
     const explicit = first.charAt(0) === '@' && first.slice(-1) === ':', traditional = /^[\p{Lu}\d][\p{Lu}\d .’'()-]+$/u.test(first);
     if (ls.length > 1 && (explicit || traditional)) {

@@ -23,8 +23,13 @@ export interface ScreenplayEditorProps {
   mentions?: { cast?: ScreenplayMention[]; places?: ScreenplayMention[] };
   /** Words shown in an empty line, by kind ("INT. or EXT. · the place · the time"). */
   placeholders?: Partial<Record<BlockKind, string>>;
-  /** Called with the kind of the line being written as it changes (focus, Enter, Tab): a toolbar can show it. */
-  onKind?: (kind: BlockKind) => void;
+  /** The kind at the caret, and the kinds offered there (a heading below the top line only with `onSplit`), as they change
+   *  (focus, Enter, Tab): a toolbar can show them. */
+  onKind?: (kind: BlockKind, offered?: BlockKind[]) => void;
+  /** Page view: a heading chosen below the top line (the Block bar through `kind`, or Enter after INT./EXT. or a transition; never
+   *  Tab) opens a new scene there. One call, in place of onChange: this scene's Markdown above the line, and the new scene's from its
+   *  `## ` line, to put right after it. Without it, a heading isn't offered below the top line. */
+  onSplit?: (above: string, below: string) => void;
   /** A kind asked for from outside (a toolbar): the line last written in takes it, the caret where it was. */
   kind?: BlockKind;
   /** Names the group (default "Script"). */
@@ -55,9 +60,9 @@ interface Lookup {
 
 /**
  * ScreenplayEditor is a scene written on the page: each block is a `ScreenplayLine` of its kind, typed in place, with no box around
- * the words. It reads and writes the scene's Markdown. With `plain` it is the whole script as the words a person types, a scene to
- * a row, its current block's kind in the margin; told lines are locked rows, and a @Name the cast doesn't have stays plain words,
- * marked, with a note beside it. `showKeys` puts the keys under the script.
+ * the words. It reads and writes the scene's Markdown; with `onSplit`, a heading below the top line opens a new scene. With `plain` it
+ * is the whole script as one text box, a row per scene, its current block's kind in the margin; told lines are locked rows, and a
+ * @Name the cast doesn't have stays plain words, marked, with a note beside it. `showKeys` puts the keys under the script.
  *
  * Not for a scene that only reads (`ScreenplayLine`s); the prompt that makes a take (`PromptComposer`); a plain multi-line field
  * (`TextField`).
@@ -65,12 +70,13 @@ interface Lookup {
  * Accessibility: A group named by `label` (default "Script") and described by its keys ("Enter starts the next block, … Escape,
  * then Tab, leaves the script"). Each block is a textbox named by its kind ("Scene heading", "Action", "Character",
  * "Parenthetical", "Dialogue", "Transition"), multi-line for action and dialogue, one Tab stop for the whole script (the block last
- * written in). A change of kind is said in a polite live region. The mention list is a listbox the line controls, its active
- * option the line's active descendant. In plain, the group is described by the plain text's rules; each scene is a region named
- * "Scene n" and its words a multi-line textbox of the same name; a told row is text, not a textbox; the unknown-name underline
- * also shows in forced colours, and its note is words, not colour alone.
+ * written in). A change of kind is said in a polite live region, and a heading that opens a new scene says "New scene". The mention
+ * list is a listbox the line controls, its active option the line's active descendant. Plain is one multi-line textbox named by
+ * `label`, described by the plain text's rules; moving into another scene says "Scene n" and a new heading "New scene", politely; a
+ * told row is text, not a textbox; the current scene's rule and the unknown-name underline also show in forced colours, and an
+ * unknown name's note is words, not colour alone.
  *
- * @version 1.1
+ * @version 1.2
  * @see README.md for when to use it, its states and its accessibility in full.
  */
 export function ScreenplayEditor(props: ScreenplayEditorProps) {
@@ -87,8 +93,29 @@ function PageScript(props: ScreenplayEditorProps) {
   const lastCaret = useRef(0), told = useRef<BlockKind | null>(null);
   const cast = props.mentions?.cast || [];
   const [kindNow, setKindNow] = useState<BlockKind | null>(null);
-  const tell = (kind: BlockKind | undefined) => { if (kind && kind !== told.current) { told.current = kind; setKindNow(kind); props.onKind?.(kind); } };
+  /* The kinds a line can take: a heading only on the top line, or anywhere when a heading can open a new scene */
+  const offered = (i: number) => (i === 0 || props.onSplit ? KIND_CYCLE : KIND_CYCLE.filter((k) => k !== 'slug'));
+  const toldKey = useRef('');
+  const tell = (kind: BlockKind | undefined) => {
+    if (!kind) return;
+    const o = offered(current.current), key = kind + '|' + o.length;
+    if (kind === told.current && key === toldKey.current) return;
+    told.current = kind;
+    toldKey.current = key;
+    setKindNow(kind);
+    props.onKind?.(kind, o);
+  };
   const say = (kind: BlockKind) => setSaid(tx('blockNow', { kind: tx(KIND_WORD[kind]) }));
+  /* A heading below the top line opens a new scene: the lines above stay here, the rest go to onSplit as the new scene */
+  const split = (ls: ScreenplayBlock[], i: number) => {
+    const below = ls.slice(i);
+    below[0] = { ...below[0], type: 'slug' };
+    const above = ls.slice(0, i), md = serializeScreenplay(above, cast);
+    last.current = md;
+    setLines(above);
+    setSaid(tx('plainSceneOpened'));
+    props.onSplit?.(md, serializeScreenplay(below, cast));
+  };
 
   /* The lines as written: each block's text read from the page, where typing put it */
   const read = () => lines.map((l, i) => {
@@ -103,6 +130,7 @@ function PageScript(props: ScreenplayEditorProps) {
     if (!props.kind) return;
     const i = current.current, l = lines[i];
     if (!l || l.type === props.kind || props.kind === told.current) return;
+    if (props.kind === 'slug' && i > 0) { if (props.onSplit) split(read(), i); return; }
     const ls = read();
     ls[i] = { ...ls[i], type: props.kind, id: nextId() };
     told.current = props.kind;
@@ -184,7 +212,9 @@ function PageScript(props: ScreenplayEditorProps) {
     if (e.key === 'Tab' && !leaving.current) {
       e.preventDefault();
       const ls = read(), l = ls[i];
-      const k = KIND_CYCLE.indexOf(l.type), next = KIND_CYCLE[(k + (e.shiftKey ? KIND_CYCLE.length - 1 : 1)) % KIND_CYCLE.length];
+      /* Tab never reaches a heading below the top line, so a key can't split a scene by surprise */
+      const cyc = i > 0 ? KIND_CYCLE.filter((x) => x !== 'slug') : KIND_CYCLE, k = cyc.indexOf(l.type);
+      const next = cyc[(Math.max(0, k) + (e.shiftKey ? cyc.length - 1 : 1)) % cyc.length];
       ls[i] = { ...l, type: next, id: nextId() };
       say(next);
       tell(next);
@@ -197,10 +227,20 @@ function PageScript(props: ScreenplayEditorProps) {
       const ls = read(), l = ls[i], at = caretOf(el);
       const head = l.text.slice(0, at), tail = l.text.slice(at);
       let type = NEXT_KIND[l.type];
-      /* An action that begins INT. or EXT. becomes a heading on Enter */
-      if (l.type === 'action' && /^(INT\.|EXT\.|I\/E\.)\s+/i.test(head.trim()) && !head.includes('\n')) { ls[i] = { ...l, type: 'slug', text: head, id: nextId() }; type = 'action'; }
-      else ls[i] = { ...l, text: head, id: nextId() };
+      if (type === 'slug' && !props.onSplit) type = 'action';
+      ls[i] = { ...l, text: head, id: nextId() };
+      /* An action that begins INT. or EXT. becomes a heading on Enter: on the top line this scene's, below it a new scene's (with
+         nowhere to open one, it stays action) */
+      if (l.type === 'action' && /^(INT\.|EXT\.|I\/E\.)\s+/i.test(head.trim()) && !head.includes('\n')) {
+        if (i > 0 && props.onSplit) {
+          if (tail) ls.splice(i + 1, 0, { id: nextId(), type: 'action', text: tail });
+          split(ls, i);
+          return;
+        }
+        if (i === 0) { ls[i] = { ...ls[i], type: 'slug' }; type = 'action'; }
+      }
       ls.splice(i + 1, 0, { id: nextId(), type, text: tail });
+      if (type === 'slug') { split(ls, i + 1); return; }
       tell(type);
       say(type);
       commit(ls, { i: i + 1, at: 0 });
