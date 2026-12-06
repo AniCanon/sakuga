@@ -123,4 +123,31 @@ describe('Button', () => {
       expect(css).toContain('.sk-btn.is-busy:active{transform:none}');
     });
   });
+
+  describe('onFiles', () => {
+    it('opens a hidden file input from the one button and hands back the files picked', () => {
+      const onFiles = vi.fn(), onClick = vi.fn();
+      const { container } = render(<Button onFiles={onFiles} onClick={onClick} accept="image/*" multiple>Upload</Button>);
+      const input = container.querySelector('input[type="file"]') as HTMLInputElement;
+      expect(input.hidden).toBe(true);
+      expect(input.tabIndex).toBe(-1);
+      expect(input.getAttribute('aria-hidden')).toBe('true');
+      expect(input.accept).toBe('image/*');
+      expect(input.multiple).toBe(true);
+      const opened = vi.spyOn(input, 'click');
+      fireEvent.click(screen.getByRole('button', { name: 'Upload' }));
+      expect(onClick).toHaveBeenCalledTimes(1);
+      expect(opened).toHaveBeenCalledTimes(1);
+      const file = new File(['x'], 'a.png', { type: 'image/png' });
+      fireEvent.change(input, { target: { files: [file] } });
+      expect(onFiles).toHaveBeenCalledWith([file]);
+      fireEvent.change(input, { target: { files: [] } });
+      expect(onFiles).toHaveBeenCalledTimes(1);
+    });
+
+    it('without onFiles has no file input', () => {
+      const { container } = render(<Button>Save</Button>);
+      expect(container.querySelector('input')).toBeNull();
+    });
+  });
 });

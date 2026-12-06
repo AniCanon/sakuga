@@ -36,6 +36,7 @@ Use it for a choice whose cards carry fragments: the Fragments packs and plans, 
 | `help.text` | `ReactNode` | required |  |
 | `helpOpen` | `boolean` |  | Shows the help's tip open (a board). |
 | `ariaLabel` | `string` |  | Names the group when there is no label. |
+| `describedBy` | `string` |  | The id of words that describe the group, such as a status line under the tiles, heard with it. |
 
 ## Example
 

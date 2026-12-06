@@ -1,6 +1,7 @@
 import { Fragment, useEffect, useLayoutEffect, useRef, useState, type CSSProperties, type KeyboardEvent, type MouseEvent, type PointerEvent, type ReactNode } from 'react';
 import { Button, Dialog, IconButton, List, ListRow, MediaCard, SegmentedControl, Thumb, VideoPlayer } from '@anicanon/sakuga/ui';
 import { cx } from '../../internal/cx';
+import { slots } from '../../internal/slots';
 import { announce } from '../../internal/live';
 import { useWords } from '../../internal/words';
 import { MangaPage } from '../MangaPage/MangaPage';
@@ -80,6 +81,8 @@ export interface MangaReaderProps {
   onDirection?(dir: 'ltr' | 'rtl'): void;
   /** The issue's end, a page after the last that the reader turns onto: likes, My list, Share, Comments. It scrolls on its own; back returns to the last page. */
   end?: ReactNode;
+  /** Slot: `slot="end"`, the end page given as a child, as on a canvas. `end` wins when both are given. */
+  children?: ReactNode;
   /** The next issue in the series: Read next. */
   next?: { title: string; meta?: string; image?: string; href?: string; onClick?(): void };
   /** The reader's own actions (Like, Save, Share): in the header before the direction on a desk; in Reading options on a phone, unless compactActions. */
@@ -216,7 +219,7 @@ export function MangaReader(props: MangaReaderProps) {
   const root = useRef<HTMLDivElement>(null), stage = useRef<HTMLDivElement>(null), stripRef = useRef<HTMLElement>(null);
   const swipe = useRef<{ x: number; y: number } | null>(null), optBtn = useRef<HTMLButtonElement & HTMLAnchorElement>(null);
   const [room, setRoom] = useState({ w: 0, h: 0 });
-  const pages = props.pages || [], last = pages.length - 1, total = props.total || last, hasEnd = !!props.end, endK = last + 1;
+  const pages = props.pages || [], last = pages.length - 1, total = props.total || last, endNode = props.end || slots(props.children).get('end'), hasEnd = !!endNode, endK = last + 1;
   const [s, setS] = useState<ReaderState>({ page: props.defaultPage || 0, dir: props.defaultDirection || 'ltr', chrome: true, opts: false, full: false, w: 0, h: 0 });
   const set = (o: Partial<ReaderState>) => setS((p) => ({ ...p, ...o }));
   /* The panel playing full screen over the reader, if any; the panels on the page wait while it plays */
@@ -348,7 +351,7 @@ export function MangaReader(props: MangaReaderProps) {
     </nav>
   );
   const nx = props.next;
-  const next = nx && (!compact || !canFwd) && (
+  const next = nx && (!compact || (!canFwd && !onEnd)) && (
     <div className="sk-reader__next">
       {/* A row is a list item, so it stands in a list of one, named for what it offers */}
       <List label={tx('readNext')}>
@@ -450,7 +453,7 @@ export function MangaReader(props: MangaReaderProps) {
       <div ref={stage} className="sk-reader__stage" {...swipes}>
         {!compact && turn('left')}
         {onEnd
-          ? <div className="sk-reader__end" role="group" aria-label={tx('readerEnd')}>{props.end}</div>
+          ? <div className="sk-reader__end" role="group" aria-label={tx('readerEnd')}>{endNode}</div>
           : <div className="sk-reader__spread" role="group" aria-label={shown.map(name).join(', ')} style={{ '--reader-pages': ordered.length } as CSSProperties}>{leaves}</div>}
         {!compact && turn('right')}
         {compact && !onEnd && <button type="button" className="sk-reader__chrome" aria-label={tx(chrome ? 'hideReaderControls' : 'showReaderControls')} onClick={() => set({ chrome: !s.chrome })} />}

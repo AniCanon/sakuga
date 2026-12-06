@@ -33,6 +33,9 @@ Use it for an action that spends Fragments: Generate, Draw it again, Make the cl
 | `fullWidth` | `boolean` |  | Takes its column's width. |
 | `busyLabel` | `string` |  | What is happening while busy, the label's verb in -ing with its object: "Plan the shoot" → "Planning the shoot…". Shown and announced once. |
 | `doneLabel` | `string` |  | Announced when busy ends, when the screen itself says nothing new: "Shoot planned". |
+| `onFiles` | `(files: File[]) => void` |  | File picking: pressing the button opens the system's file picker, and the files chosen come back here (never empty). The button stays the one control; there is no visible file input. |
+| `accept` | `string` |  | With onFiles: the kinds of file offered, as the input's accept ("image/*", ".png,.jpg"). |
+| `multiple` | `boolean` |  | With onFiles: more than one file at a time. |
 | `as` | `ElementType` |  | Renders as another element, such as a router's link. |
 
 Any other attribute of its root element (`aria-*`, `data-*`, `id`, event handlers) is passed on to it.

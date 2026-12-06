@@ -28,13 +28,16 @@ Below 768 px wide, measured on the shell itself (a container query, so a narrow 
 - The `float` slot holds what comes back on demand. The shell covers itself with it and shows it as focus starts and whenever the pointer moves, then fades it out after 2 s still, never while the pointer rests on it or focus is in it. The page lays it out, as the Productions focus board does: one row across the top, 20 px from the top and 24 px (`inset-xl`) from the sides, 10 px apart. In it, a `FloatingToolbar` named "Production" with the production's name and the timecode; a `FloatingToolbar` named "Tools" with the tools as `media` IconButtons; and at the far end Leave focus, a `media-secondary` Button (`sm`, the `fullscreen` icon). While the bars show, the Monitor's corner labels step aside (the Production bar carries the timecode), and they come back when the bars fade.
 - Motion follows the editor motion sheet: panels on `motion-base`, selection on `motion-instant` with `ease-enter`, focus on `motion-slow`; dragging never eases. Under reduced motion every move becomes a short fade or nothing.
 - `CanvasStage` takes `onBox(box)`: the box becomes one Tab stop, arrows move it a percent and Shift with an arrow resizes it.
+- **Widths.** `toolWidth` and `inspectorWidth` take px or a CSS length ("460px"). A new value moves the pane, as when a mode widens the inspector to draw beside the page, until the person drags that pane's handle; from then their width stays, and `onResize` reports it. The min and max tokens still bound it.
+- **No tool, no column.** With nothing in the `tool` slot the shell draws no tool column, no handle and no hairline: the centre starts at the rail. Don't zero `--editor-tool-width` to hide it.
+- **Dragging keeps to the min and max.** The min and max width tokens are read as lengths, so a drag moves the pane by the pointer within them, and the separator announces them.
 
 ## Props
 
 | Prop | Type | Default | What it does |
 |---|---|---|---|
-| `toolWidth` | `number` |  | Starting width of the tool pane (px); its handle resizes it between its min and max. |
-| `inspectorWidth` | `number` |  | Starting width of the inspector (px); its handle resizes it between its min and max. |
+| `toolWidth` | `number \| string` |  | Width of the tool pane: px, or a CSS length ("460px", "32rem"). A new value moves the pane until the person drags its handle; the handle resizes it between its min and max. A shell with no tool slot has no tool column. |
+| `inspectorWidth` | `number \| string` |  | Width of the inspector: px, or a CSS length. A new value moves the pane until the person drags its handle; the handle resizes it between its min and max. |
 | `onResize` | `(pane: EditorPane, width: number) => void` |  | Called as a pane is resized, to keep its width. |
 | `height` | `number` |  | Slots: nav, header, tool, inspector, timeline (the whole width under the panels), overlay, float (focus mode only). Children are the centre column. |
 | `focus` | `boolean` |  | Focus mode: the panels fold away, the centre fills, `float` holds the bars that come back on demand. |
@@ -61,7 +64,7 @@ export function CutEditor({ still }: { still: string }) {
 
 ## Accessibility
 
-A layout with no keyboard handling of its own: Tab moves through its slots in order (nav, header, tool, the tool's resize handle, centre, the inspector's resize handle, inspector); each handle is a vertical separator named "Resize the tool panel" or "Resize the inspector", its value always the pane's width as laid out, its least and most the pane's min and max, (below 768 px the handles are gone, and Tab goes nav, header, tool, centre, inspector), the inspector is a complementary region named by `inspectorLabel` (default "Inspector"), and EditorHeader's title is a level-1 heading. CanvasStage's selection is a group named by `label` and described by its position and size; with `onBox` it is an application (a "movable item") and one Tab stop where arrows move it and Shift with an arrow resizes it, each change said aloud, and its handles are hidden.
+A layout with no keyboard handling of its own: Tab moves through its slots in order (nav, header, tool, the tool's resize handle, centre, the inspector's resize handle, inspector); each handle is a vertical separator named "Resize the tool panel" or "Resize the inspector", its value always the pane's width as laid out, its least and most the pane's min and max, (below 768 px, and in focus mode with the panes put away, the handles are gone, and Tab goes nav, header, tool, centre, inspector), the inspector is a complementary region named by `inspectorLabel` (default "Inspector"), and EditorHeader's title is a level-1 heading. CanvasStage's selection is a group named by `label` and described by its position and size; with `onBox` it is an application (a "movable item") and one Tab stop where arrows move it and Shift with an arrow resizes it, each change said aloud, and its handles are hidden.
 
 Used on: Web
 Version: 1.7

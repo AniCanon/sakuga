@@ -28,6 +28,8 @@ export const words = Object.freeze({
   "filterShorts": "Shorts",
   "whichEpisode": "Which episode",
   "allEpisodes": "All episodes",
+  "whichIssue": "Which issue",
+  "allIssues": "All issues",
   "atSameTimeAs": "at the same time as {list}",
   "sameTimeTitle": "{title}, at the same time as {list}",
   "andMore": "+{count}"

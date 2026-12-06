@@ -27,6 +27,8 @@ Use it for moving through the story in story order, when things happen in the wo
 - **What scrolls it.** A trackpad swipe; a mouse wheel, whose up and down move the track sideways while the pointer is over it and give the page back at either end; a mouse drag anywhere off the handle, which pans it and never selects an event; a finger or pen, natively; the chevrons; and the keys. Every way lands on whole columns.
 
 - **One episode.** With the Episodes filter on and `episodes` given, a picker stands beside it: "All episodes", then each episode. The page shows that episode's events on the map and passes every other event with `inside: false`, so it keeps its column, muted. `onEpisode` runs on a pick.
+- `issues`: under the Manga filter, the story's issues in a picker beside it, as `episodes` under Episodes ("All issues" first). `episode` and `onEpisode` hold the pick for both.
+- An arc whose start is scrolled off keeps its name at the track's left edge, shortened with an ellipsis to the part of the arc in view and hidden when that is under 40 px, so it is never cut to "ssue 1". The filters and the picker wrap under each other when the track is narrow.
 
 ## Props
 
@@ -61,6 +63,9 @@ Use it for moving through the story in story order, when things happen in the wo
 | `episodes` | `object[]` |  | With filter "ep": the story's episodes, for the picker beside the filter ("All episodes" comes first by itself). |
 | `episodes[].label` | `string` | required |  |
 | `episodes[].value` | `string` | required |  |
+| `issues` | `object[]` |  | With filter "manga": the story's issues, for the same picker ("All issues" first). `episode` and `onEpisode` hold the pick. |
+| `issues[].label` | `string` | required |  |
+| `issues[].value` | `string` | required |  |
 | `episode` | `string` |  | The episode picked; "all" or left out for all of them. The page shows its events on the map and passes the rest with inside false. |
 | `onEpisode` | `(episode: string) => void` |  | An episode picked, or "all". |
 | `valueText` | `string` |  | What a screen reader says for the moment shown; the first handle's label when left out. |

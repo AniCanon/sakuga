@@ -1,4 +1,4 @@
-import { useRef, type AnchorHTMLAttributes, type ButtonHTMLAttributes, type ElementType, type MouseEvent, type ReactNode } from 'react';
+import { useRef, type AnchorHTMLAttributes, type ButtonHTMLAttributes, type ChangeEvent, type ElementType, type MouseEvent, type ReactNode } from 'react';
 import { cx } from '../../internal/cx';
 import { useBusy } from '../../internal/busy';
 import { useWords } from '../../internal/words';
@@ -43,6 +43,13 @@ export interface ButtonProps extends Native {
   busyLabel?: string;
   /** Announced when busy ends, when the screen itself says nothing new: "Shoot planned". */
   doneLabel?: string;
+  /** File picking: pressing the button opens the system's file picker, and the files chosen come back here (never empty). The button stays the one
+   *  control; there is no visible file input. */
+  onFiles?: (files: File[]) => void;
+  /** With onFiles: the kinds of file offered, as the input's accept ("image/*", ".png,.jpg"). */
+  accept?: string;
+  /** With onFiles: more than one file at a time. */
+  multiple?: boolean;
   /** Renders as another element, such as a router's link. */
   as?: ElementType;
   /** The label: what happens, in sentence case. */
@@ -69,7 +76,7 @@ const drop = (e: MouseEvent) => {
  * choice whose options each need a picture or a line of explanation (`OptionTiles`); signing in with Apple or Google
  * (`ProviderButton`); an action that spends fragments (AniCanonKit's `SpendButton`).
  *
- * Accessibility: A native button (a link with `href`): Tab reaches it, Enter activates it, and Space does too on a button;
+ * Accessibility: A native button (a link with `href`): with `onFiles` it is still read as a button by its label, and the file input behind it is out of the tab order and hidden from screen readers; Tab reaches it, Enter activates it, and Space does too on a button;
  * `disabled` takes a button out of the tab order. A screen reader hears its text (or `aria-label`), with `trailing`'s value and
  * its `label` read after it ("~100 fragments"); icons and the mark are hidden. With `href` and `disabled` it is drawn as a
  * disabled button, out of the tab order, since a link cannot be disabled. With `busy` it keeps focus and its place in the tab
@@ -80,10 +87,11 @@ const drop = (e: MouseEvent) => {
  * @version 1.2
  * @see README.md for when to use it, its states and its accessibility in full.
  */
-export function Button({ variant = 'primary', size = 'md', shape, icon, iconEnd, fullWidth, trailing, busy: busyProp, busyLabel, doneLabel, as, className, children, ...rest }: ButtonProps) {
+export function Button({ variant = 'primary', size = 'md', shape, icon, iconEnd, fullWidth, trailing, busy: busyProp, busyLabel, doneLabel, onFiles, accept, multiple, as, className, children, ...rest }: ButtonProps) {
   const AppLoader = useLoader();
   const tx = useWords(ownWords);
   const ref = useRef<HTMLElement>(null);
+  const picker = useRef<HTMLInputElement>(null);
   /* A disabled link is drawn as a disabled button: an anchor cannot be disabled, and would stay focusable and clickable */
   const link = !!rest.href && !rest.disabled;
   if (!link) delete rest.href;
@@ -93,6 +101,13 @@ export function Button({ variant = 'primary', size = 'md', shape, icon, iconEnd,
   const busy = !!busyProp && !rest.disabled;
   const named = rest['aria-label'] || (typeof children === 'string' ? children : '');
   const b = useBusy(busy, ref, busyLabel || (named ? tx('busyItem', { label: named }) : ''), doneLabel);
+  if (onFiles && !busy && !rest.disabled) {
+    const own = rest.onClick;
+    rest.onClick = (e: MouseEvent<HTMLButtonElement & HTMLAnchorElement>) => {
+      own?.(e);
+      if (!e.defaultPrevented) picker.current?.click();
+    };
+  }
   const held = busy ? { 'aria-disabled': true as const, onClick: drop, style: b.shown && b.width ? { minWidth: b.width, ...rest.style } : rest.style } : {};
   const lead = b.shown ? (
     <span className="sk-btn__loader" aria-hidden="true">
@@ -101,7 +116,7 @@ export function Button({ variant = 'primary', size = 'md', shape, icon, iconEnd,
   ) : (
     icon && <Icon name={icon} size={iconSize} />
   );
-  return (
+  const button = (
     <Tag
       ref={ref}
       className={cx('sk-btn', 'sk-btn--' + variant, 'sk-btn--' + size, shape === 'pill' && 'sk-btn--pill', fullWidth && 'sk-btn--full', busy && 'is-busy', className)}
@@ -119,5 +134,18 @@ export function Button({ variant = 'primary', size = 'md', shape, icon, iconEnd,
         </span>
       )}
     </Tag>
+  );
+  if (!onFiles) return button;
+  const picked = (e: ChangeEvent<HTMLInputElement>) => {
+    const list = Array.from(e.target.files || []);
+    e.target.value = '';
+    if (list.length) onFiles(list);
+  };
+  return (
+    <>
+      {button}
+      {/* The input is never shown or reached by Tab: the button is the control, and the picker is the system's */}
+      <input ref={picker} type="file" accept={accept} multiple={multiple} hidden tabIndex={-1} aria-hidden="true" onChange={picked} />
+    </>
   );
 }

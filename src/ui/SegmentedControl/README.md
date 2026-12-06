@@ -19,6 +19,7 @@ Use it for switching between two to five views of the same thing (series section
 - The selected segment uses `segmented-item-active-bg`, drawn as one indicator that slides to the new segment on `motion-base`; each segment is a button with `aria-pressed`, inside a group named by `label`.
 - With `onChange`, slide from the selected pill: it moves to the segment under the pointer, and letting go chooses that segment. It steps from segment to segment, rather than following the pointer exactly, so the label inside it always reads. A press still picks a segment.
 - `disabled` when no option can be chosen now (Publish while the issue is going out): every segment is disabled, the pill can't slide, and the control sits at `field-disabled-opacity`, the chosen segment still showing. Say why nearby.
+- `media`'s unselected words are `segmented-glass-item-fg` in both themes, never the page's.
 
 ## Props
 

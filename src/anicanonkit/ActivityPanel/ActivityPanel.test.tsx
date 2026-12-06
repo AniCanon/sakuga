@@ -136,7 +136,7 @@ describe('ActivityPanel', () => {
     expect(screen.getByText('Ken · voice').closest('.sk-job')!.className).toBe('sk-job');
   });
 
-  it('a take’s or a place’s picture is a 16:9 frame, its kind’s figure before it lands; held reads after the time as fragments held', () => {
+  it('a take’s or a place’s picture is a 16:9 frame, its kind’s figure before it lands; held reads after the time as fragments reserved', () => {
     const { container } = render(<ActivityPanel groups={[{ title: 'Running · 2', jobs: [
       { title: 'Last train · still', text: 'Rendering · Kiko at Red Line', shape: 'frame', figure: 'image', progress: 40, time: '0:42', held: '63', href: '/s/eba/studio' },
       { title: 'Sé station · new view', text: 'Drawing Ticket Gate Concourse · 2 of 3', shape: 'frame', image: '/se.jpg', href: '/s/eba/places/se' },
@@ -145,7 +145,7 @@ describe('ActivityPanel', () => {
     expect(take.className).toBe('sk-job__av sk-job__av--figure sk-job__av--frame');
     expect(place.className).toBe('sk-job__av sk-job__av--frame');
     const time = container.querySelector('.sk-job__time')!;
-    expect(time.textContent).toBe('0:42' + '63 Fragments held');
-    expect(time.querySelector('.sk-frag__caption')!.textContent).toBe(' held');
+    expect(time.textContent).toBe('0:42' + '63 Fragments reserved');
+    expect(time.querySelector('.sk-frag__caption')!.textContent).toBe(' reserved');
   });
 });

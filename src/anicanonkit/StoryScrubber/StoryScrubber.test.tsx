@@ -234,4 +234,15 @@ describe('StoryScrubber 1.9, what scrolls it', () => {
     expect(onChange).toHaveBeenCalledWith(11);
     expect(scroll.scrollLeft).toBe(360);
   });
+
+  it('with Manga on and issues given, picks an issue beside the filter, All issues first', () => {
+    const issues = [{ label: 'Issue 1', value: 'i1' }];
+    const { container, rerender } = render(<StoryScrubber {...base} filter="manga" issues={issues} />);
+    const picker = container.querySelector('.sk-scrub2__episode')!;
+    expect(picker.textContent).toContain('All issues');
+    rerender(<StoryScrubber {...base} filter="manga" issues={issues} episode="i1" />);
+    expect(container.querySelector('.sk-scrub2__episode')!.textContent).toContain('Issue 1');
+    rerender(<StoryScrubber {...base} filter="ep" issues={issues} />);
+    expect(container.querySelector('.sk-scrub2__episode')).toBeNull();
+  });
 });

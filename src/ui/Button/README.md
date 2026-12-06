@@ -33,6 +33,7 @@ Use it for an action with a word on it: the one main action of a view, the actio
 - `busy` is for an action you already took that waits on the server (Plan the shoot while the story is read, Save, Delete in its dialog). It is never `disabled`: disabled says you can't press this, busy says it is working. The fill, the words' weight and the tab stop stay; a second press does nothing, hover and the press sink stop, and the pointer shows progress. For the first `--button-busy-delay` (`motion-slower`, 0.56 s) nothing else changes, so a quick answer never flickers; after it the app's loader (`Loader` unless the app sets one; AniCanon's mark in AniCanon) takes the icon's place (in front of the words when there is no icon), drawn in the button's own text colour a size up from the icon, and the button never narrows.
 - `busyLabel` says what is happening: the label's own verb in -ing, with its object, and one ellipsis character. Plan the shoot → Planning the shoot…, Save → Saving…, Delete Sé station → Deleting…. Without it the words stay and only the loader comes. `doneLabel` ("Shoot planned") is said when it ends, for a screen that stays as it was; a screen that changes speaks for itself.
 - With reduced motion the loader stands still, and the words say it is working.
+- **Picking files.** `onFiles` makes the button open the system's file picker; the files chosen come back as a list, never empty. `accept` ("image/*") and `multiple` pass to the picker. The button stays the one control: no visible file input and no hidden one to style. Its label says what is added ("Add pictures", "Upload a cover").
 
 ## Props
 
@@ -51,6 +52,9 @@ Use it for an action with a word on it: the one main action of a view, the actio
 | `busy` | `boolean` |  | Waiting on the server: the fill and the tab stop stay, a second press does nothing, and after --button-busy-delay the loader takes the icon's place. |
 | `busyLabel` | `string` |  | What is happening while busy, the label's verb in -ing with its object: "Plan the shoot" → "Planning the shoot…". Shown and announced once. |
 | `doneLabel` | `string` |  | Announced when busy ends, when the screen itself says nothing new: "Shoot planned". |
+| `onFiles` | `(files: File[]) => void` |  | File picking: pressing the button opens the system's file picker, and the files chosen come back here (never empty). The button stays the one control; there is no visible file input. |
+| `accept` | `string` |  | With onFiles: the kinds of file offered, as the input's accept ("image/*", ".png,.jpg"). |
+| `multiple` | `boolean` |  | With onFiles: more than one file at a time. |
 | `as` | `ElementType` |  | Renders as another element, such as a router's link. |
 | `children` | `ReactNode` |  | The label: what happens, in sentence case. |
 | `className` | `string` |  | Extra class on the root element. |
@@ -71,7 +75,7 @@ export function ButtonExample() {
 
 ## Accessibility
 
-A native button (a link with `href`): Tab reaches it, Enter activates it, and Space does too on a button; `disabled` takes a button out of the tab order. A screen reader hears its text (or `aria-label`), with `trailing`'s value and its `label` read after it ("~100 fragments"); icons and the mark are hidden. With `href` and `disabled` it is drawn as a disabled button, out of the tab order, since a link cannot be disabled. With `busy` it keeps focus and its place in the tab order but is `aria-disabled`, so Enter, Space and a click do nothing; after the delay a screen reader hears `busyLabel` once (or "Save, working" without it), and `doneLabel` when it ends; a wait shorter than the delay says nothing. In forced colours it keeps an edge in ButtonText, and a disabled one turns GrayText.
+A native button (a link with `href`): with `onFiles` it is still read as a button by its label, and the file input behind it is out of the tab order and hidden from screen readers; Tab reaches it, Enter activates it, and Space does too on a button; `disabled` takes a button out of the tab order. A screen reader hears its text (or `aria-label`), with `trailing`'s value and its `label` read after it ("~100 fragments"); icons and the mark are hidden. With `href` and `disabled` it is drawn as a disabled button, out of the tab order, since a link cannot be disabled. With `busy` it keeps focus and its place in the tab order but is `aria-disabled`, so Enter, Space and a click do nothing; after the delay a screen reader hears `busyLabel` once (or "Save, working" without it), and `doneLabel` when it ends; a wait shorter than the delay says nothing. In forced colours it keeps an edge in ButtonText, and a disabled one turns GrayText.
 
 Used on: Web, iOS, Android
 Version: 1.2

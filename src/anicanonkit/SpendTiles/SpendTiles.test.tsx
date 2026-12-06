@@ -20,7 +20,7 @@ describe('SpendTiles', () => {
   it('is OptionTiles’ radio group, each card heard with its amount as fragments, the mark hidden', () => {
     const { container } = render(<Live />);
     expect(screen.getByRole('radiogroup', { name: 'Fragments packs' })).toBeTruthy();
-    expect(screen.getByRole('radio', { name: /^Best value\s*Bloom\s*24,990 Fragments\s*\$24\.99 · never expires$/, checked: true })).toBeTruthy();
+    expect(screen.getByRole('radio', { name: /^Bloom\s*, Best value\s*24,990 Fragments\s*\$24\.99 · never expires$/, checked: true })).toBeTruthy();
     const amount = container.querySelector('.sk-tile__amount')!;
     expect(amount.querySelector('svg')!.getAttribute('aria-hidden')).toBe('true');
     expect(amount.querySelector<SVGElement>('svg')!.style.width).toBe('var(--option-tile-amount-icon-size)');

@@ -117,4 +117,10 @@ describe('MangaReader', () => {
     expect(onClose).not.toHaveBeenCalled();
     expect(screen.getByRole('group', { name: 'The end' })).toBeTruthy();
   });
+
+  it('takes the end page from an end slot too', () => {
+    render(<MangaReader {...issue} compact={false} defaultPage={5}><div slot="end"><button type="button">Next issue</button></div></MangaReader>);
+    fireEvent.keyDown(screen.getByRole('region', { name: 'The Winter, reader' }), { key: 'ArrowRight' });
+    expect(screen.getByRole('group', { name: 'The end' }).textContent).toBe('Next issue');
+  });
 });

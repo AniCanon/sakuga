@@ -61,7 +61,7 @@ describe('OptionTiles', () => {
         { value: 'bloom', label: 'Bloom', badge: 'Best value', amount: { value: '24,990', mark: <i aria-hidden="true" />, label: 'fragments' }, cost: '~10 a second', description: 'For a season', footnote: 'Taxes may apply' },
       ]} />,
     );
-    expect(screen.getByRole('radio', { name: /^Best value\s*Bloom\s*24,990 fragments\s*For a season\s*~10 a second\s*Taxes may apply$/ })).toBeTruthy();
+    expect(screen.getByRole('radio', { name: /^Bloom\s*, Best value\s*24,990 fragments\s*For a season\s*~10 a second\s*Taxes may apply$/ })).toBeTruthy();
     const spark = screen.getByRole('radio', { name: /^Spark/ });
     expect(spark.className).toBe('sk-tile sk-tile--lg has-image');
     expect(spark.querySelector('.sk-tile__art')!.getAttribute('aria-hidden')).toBe('true');
@@ -118,5 +118,12 @@ describe('OptionTiles', () => {
     fireEvent.click(ch);
     expect(go).toHaveBeenCalledTimes(1);
     expect(g.querySelectorAll('[role="radio"]')).toHaveLength(0);
+  });
+
+  it('is described by describedBy, and a badge is read once after the title', () => {
+    render(<OptionTiles size="lg" label="Plan" describedBy="plan-note" value="creator" options={[{ value: 'creator', label: 'Creator', badge: 'Popular' }]} />);
+    expect(screen.getByRole('radiogroup').getAttribute('aria-describedby')).toBe('plan-note');
+    const tile = screen.getByRole('radio', { name: /^Creator\s*, Popular$/ });
+    expect(tile.querySelector('.sk-tile__top [aria-hidden="true"]')!.textContent).toBe('Popular');
   });
 });

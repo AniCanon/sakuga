@@ -6,9 +6,9 @@
 .sk-seg button[aria-pressed="true"]{cursor:grab}
 .sk-seg.is-dragging,.sk-seg.is-dragging button{cursor:grabbing}
 .sk-seg--full{display:flex;width:100%}
-.sk-seg--glass button{color:var(--segmented-glass-item-fg)}
+.sk-seg.sk-seg--glass button{color:var(--segmented-glass-item-fg)}
 .sk-seg.sk-seg--glass button[aria-pressed="true"]{background:var(--segmented-glass-active-bg);color:var(--segmented-glass-active-fg)}
-.sk-seg--glass button:focus-visible{outline-color:var(--icon-button-media-focus)}
+.sk-seg.sk-seg--glass button:focus-visible{outline-color:var(--icon-button-media-focus)}
 .sk-seg--glass{background:var(--segmented-glass-bg);-webkit-backdrop-filter:var(--segmented-glass-blur);backdrop-filter:var(--segmented-glass-blur);box-shadow:inset 0 0 0 var(--segmented-glass-inset-ring-width) var(--segmented-glass-border)}
 .sk-seg button{flex:1;height:var(--segmented-height);padding:0 var(--segmented-button-padding-x);border:0;border-radius:var(--segmented-button-radius);background:transparent;color:var(--segmented-item-fg);font:var(--segmented-button-font);cursor:pointer;white-space:nowrap;transition:background-color var(--segmented-button-background-color-duration) var(--segmented-button-easing),color var(--segmented-button-duration) var(--segmented-button-easing),transform var(--segmented-button-duration) var(--segmented-button-easing)}
 .sk-seg button[aria-pressed="true"]{background:var(--segmented-item-active-bg);color:var(--segmented-item-active-fg)}

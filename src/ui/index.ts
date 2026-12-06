@@ -72,6 +72,7 @@ export { MediaCard, type MediaCardProps } from './MediaCard/MediaCard';
 export type { CardPreview } from './MediaCard/PreviewWrap';
 export { Shelf, type ShelfProps } from './Shelf/Shelf';
 export { SlideBars, type SlideBarsProps } from './SlideBars/SlideBars';
+export { SlideStage, type SlideStageProps, type SlideStageSlide } from './SlideStage/SlideStage';
 export { Skeleton, type SkeletonProps } from './Skeleton/Skeleton';
 export { Scrubber, type ScrubberProps } from './Scrubber/Scrubber';
 export { VideoPlayer, type VideoPlayerProps } from './VideoPlayer/VideoPlayer';

@@ -32,6 +32,8 @@ Use it for a choice that is clearer seen than read: Studio's direction pickers (
 **Fragments packs and plans** use `SpendTiles` and pass `image` (the pack's or plan's own art: Spark, Bloom and Cascade grow from one flame to an orbit; Creator and Studio have their own) and `amount` (the fragments it gives, "24,990"), which is the card's headline with the mark. `cost` stays what an option charges, never what it gives. The art stands on its own stage above the name, and the chosen card's art comes forward a little. With `columns={1}` (a phone's sheet) the art sits beside the words. Put the price in `description` ("$24.99 · never expires") and on the action ("Buy Bloom · $24.99").
 
 **A scene picture** fills the top of the tile instead: pass `art="fill"` with each option's `image`, and the picture runs edge to edge above the name, cropped to 3:2, its top corners following the tile's. The chosen ring is drawn over the picture, so the choice still reads. Use it when the picture shows what the choice means, such as who lives in a series (people, animal people, creatures), and only with pictures the creator has approved, never stand-ins. With `columns={1}` the picture stays on top, cropped to 2:1. When a picture's subject sits off centre, give that option `imagePosition` (CSS object-position, as on `Thumb`, such as `"30% 0%"`) so both crops keep it.
+- `describedBy` is the id of words under the tiles that describe the choice ("Colour, this panel only"), so they are heard with the group.
+- A `badge` is drawn above the title and read after it ("Colour, The issue's"), so voice control and screen readers start with the title.
 
 ## Props
 
@@ -65,6 +67,7 @@ Use it for a choice that is clearer seen than read: Studio's direction pickers (
 | `help.text` | `ReactNode` | required |  |
 | `helpOpen` | `boolean` |  | Shows the help's tip open (a board). |
 | `ariaLabel` | `string` |  | Names the group when there is no label. |
+| `describedBy` | `string` |  | The id of words that describe the group, such as a status line under the tiles, heard with it. |
 | `onChange` | `(value: string) => void` |  | Called with the value chosen (or unchosen, with `multiple`). |
 | `className` | `string` |  | Extra class on the root element. |
 

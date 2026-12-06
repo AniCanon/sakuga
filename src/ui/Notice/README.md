@@ -15,6 +15,7 @@ Use it for one line of context inside a page: something to know, or something th
 - Not for errors that block, use the page state for those.
 - Motion: state changes fade with `motion-fast`; entrances use `motion-base` and `ease-enter`.
 - `floating` pins it to the foot of the window over the page, on the raised surface, a region named by its title: a choice the page waits on, such as cookie consent (Accept and Decline in the same weight, so saying no is as easy as yes, and Choose). It sits over the page's own bars and under Dialog and Sheet. One at a time; it leaves when answered. When narrow, its actions take a row of their own at equal widths.
+- **attention is amber:** a wash of `warning-subtle` with the `warning` mark. It asks for a second look; it never stands for something irreversible, which is what the brand colour says. Words stay `text-primary`. Mark contrast: light 4.6:1, dark 7.5:1 on its wash.
 
 ## Props
 
