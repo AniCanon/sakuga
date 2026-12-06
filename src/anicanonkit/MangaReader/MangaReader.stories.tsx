@@ -24,6 +24,14 @@ export const Spread: Story = () => <div style={desk}><MangaReader {...issue} com
 
 export const RightToLeft: Story = () => <div style={desk}><MangaReader {...issue} compact={false} spread defaultPage={3} defaultDirection="rtl" /></div>;
 
+export const ReadingOptions: Story = () => <div style={desk}><MangaReader {...issue} compact={false} defaultPage={3} optionsOpen /></div>;
+
+export const FillWidth: Story = () => <div style={desk}><MangaReader {...issue} compact={false} defaultPage={3} defaultFit="width" /></div>;
+
+export const Zoomed: Story = () => <div style={desk}><MangaReader {...issue} compact={false} spread defaultPage={3} zoom={{ scale: 2, x: 0.4, y: 0.35 }} /></div>;
+
+export const AtRest: Story = () => <div style={desk}><MangaReader {...issue} compact={false} spread defaultPage={3} chrome={false} /></div>;
+
 /* A phone held upright: one page, the controls floating over it */
 export const Phone: Story = () => <div style={phone}><MangaReader {...issue} compact spread={false} defaultPage={2} /></div>;
 

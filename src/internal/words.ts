@@ -25,6 +25,9 @@ export interface SakugaMessages {
   /** "Add" · Thumb onInsert */ insert?: SakugaMessage;
   /** "Add {name}" · Thumb onInsert */ insertName?: SakugaMessage;
   /** "Enter or a double-click adds it at the playhead; drag it onto the timeline to place it" · Thumb onInsert */ insertHelp?: SakugaMessage;
+  /** "Who must stay in view" · FocusPoint */ focusPoint?: SakugaMessage;
+  /** "{x}% across, {y}% down" · FocusPoint */ focusAt?: SakugaMessage;
+  /** "Drag the point, or use the arrow keys; Shift moves it further." · FocusPoint */ focusKeys?: SakugaMessage;
   /** "Lands at {time}" · Timeline onDrop */ landsAt?: SakugaMessage;
   /** "Fit the whole timeline" · Timeline onView */ fitCut?: SakugaMessage;
   /** "Resize the tool panel" · EditorShell */ resizeTool?: SakugaMessage;
@@ -234,7 +237,7 @@ export interface SakugaMessages {
   /** "conflict" · ProposalCard */ conflict?: SakugaMessage;
   /** "Inferred" · ProposalCard */ inferred?: SakugaMessage;
   /** "Clear selection" · FloatingToolbar */ clearSelection?: SakugaMessage;
-  /** "{label}, working" · Button, while busy without busyLabel */ busyItem?: SakugaMessage;
+  /** "{label}, working" · Button and ProviderButton, while busy without busyLabel */ busyItem?: SakugaMessage;
   /** "Waiting" · QuestionRow */ questionWaiting?: SakugaMessage;
   /** "Quiet" · QuestionRow */ questionQuiet?: SakugaMessage;
   /** "Answered" · QuestionRow */ answered?: SakugaMessage;
@@ -389,12 +392,21 @@ export interface SakugaMessages {
   /** "Left to right" · MangaReader direction */ leftToRight?: SakugaMessage;
   /** "Right to left" · MangaReader direction */ rightToLeft?: SakugaMessage;
   /** "Pages {from}–{to} of {total}" · MangaReader, a spread */ pagesOfTotal?: SakugaMessage;
-  /** "Cover · {total} pages" · MangaReader, the cover */ coverOfTotal?: SakugaMessage;
+  /** one: "Cover · {count} page" · other: "Cover · {count} pages" · MangaReader, the cover */ coverOfTotal?: SakugaMessage;
   /** "Cover" · MangaReader */ coverPage?: SakugaMessage;
   /** "Go to {name}" · MangaReader pages strip */ goToPage?: SakugaMessage;
   /** "Read next" · MangaReader next */ readNext?: SakugaMessage;
-  /** "Reading options" · MangaReader on a phone */ readingOptions?: SakugaMessage;
+  /** "Reading options" · MangaReader */ readingOptions?: SakugaMessage;
   /** "Turn your phone sideways to see two pages." · MangaReader on a phone */ turnSideways?: SakugaMessage;
+  /** "Pages" · MangaReader's Reading options, one page or two */ readerPages?: SakugaMessage;
+  /** "Two pages" · MangaReader's Reading options */ twoPages?: SakugaMessage;
+  /** "One page" · MangaReader's Reading options */ onePage?: SakugaMessage;
+  /** "Page size" · MangaReader's Reading options */ pageSize?: SakugaMessage;
+  /** "Whole page" · MangaReader's page size, and the zoom's way back */ wholePage?: SakugaMessage;
+  /** "Fill the width" · MangaReader's page size */ fillWidth?: SakugaMessage;
+  /** "{n}×" · MangaReader, how close the page is */ zoomLevel?: SakugaMessage;
+  /** "Zoomed in {n}×" · MangaReader, said once a zoom settles */ zoomedIn?: SakugaMessage;
+  /** "Whole page" · MangaReader, said once the zoom is back to the page */ zoomedOut?: SakugaMessage;
   /** "Show reader controls" · MangaReader on a phone */ showReaderControls?: SakugaMessage;
   /** "Hide reader controls" · MangaReader on a phone */ hideReaderControls?: SakugaMessage;
   /** "Play this panel" · MangaReader video panels */ playPanel?: SakugaMessage;
@@ -462,7 +474,7 @@ export type SakugaTranslate = (key: WordKey, values: Record<string, string | num
 
 /** The core's words in English: the ones more than one part says. Each component brings its own (its `words.ts`), so a page carries
  *  only the words of the parts it uses; `messages` (allWords) is every one, for an app that translates them. */
-export const core: Readonly<SakugaMessages> = Object.freeze({"pageNumber": "Page {n}", "cardNoPicture": "No picture yet", "pageOf": "Page {n} of {total}", "previousPage": "Previous page", "nextPage": "Next page", "pages": "Pages", "fullScreen": "Full screen", "captions": "Captions", "close": "Close", "insertName": "Add {name}", "insertHelp": "Enter or a double-click adds it at the playhead; drag it onto the timeline to place it", "back": "Back", "done": "Done", "search": "Search", "create": "Create", "removeItem": "Remove {name}", "loading": "Loading", "selected": "selected", "waitingForYou": "waiting for you", "optional": "optional", "character": "Character", "drawing": "Drawing", "fragments": "Fragments", "fragmentsUnit": "Fragments", "fragmentsBalance": "Fragments balance: {amount}", "playheadAt": "Playhead at {time}", "toldIn": "told in {list}", "notAtThisMoment": "not at this moment", "changed": "changed", "rejected": "rejected", "doneState": "done", "account": "Your account", "accountOf": "Your account, {name}", "steps": "Steps", "seconds": {"one": "{count} second", "other": "{count} seconds"}, "minutes": {"one": "{count} minute", "other": "{count} minutes"}, "minutesSeconds": "{minutes} {seconds}", "timeOf": "{value} of {total}", "seek": "Seek", "play": "Play {name}", "pause": "Pause {name}", "audio": "audio", "mute": "Mute {name}", "muted": "Muted", "choose": "Choose", "options": "Options", "more": "More {name}", "activity": "Activity", "running": {"one": "{count} running", "other": "{count} running"}, "zoomIn": "Zoom in", "eventEvent": "Event", "eventTitled": "{type}: {title}", "none": "None", "showMoment": "Show {name}", "conflict": "conflict", "inferred": "Inferred", "you": "You", "askMaki": "Ask Maki", "timeline": "Timeline", "frames": {"one": "{count} frame", "other": "{count} frames"}, "listAnd": "{list} and {last}", "missing": "missing", "backTo": "Back to {name}", "views": "Views", "tools": "Tools", "waiting": "Waiting", "pageTurn": "Page turn", "failed": "failed", "ready": "Ready", "zoomOut": "Zoom out", "eventTwist": "Twist", "eventRevelation": "Revelation", "eventClue": "Clue", "eventGoal": "Goal", "alreadyAnswered": "Already answered.", "outOfReach": "out of reach", "tryAgain": "Try again", "mentionCast": "Cast", "mentionPlaces": "Places", "outfitFor": "Outfit for {name}", "outfitDefault": "default"} as SakugaMessages);
+export const core: Readonly<SakugaMessages> = Object.freeze({"pageNumber": "Page {n}", "busyItem": "{label}, working", "cardNoPicture": "No picture yet", "pageOf": "Page {n} of {total}", "previousPage": "Previous page", "nextPage": "Next page", "pages": "Pages", "fullScreen": "Full screen", "captions": "Captions", "close": "Close", "insertName": "Add {name}", "insertHelp": "Enter or a double-click adds it at the playhead; drag it onto the timeline to place it", "back": "Back", "done": "Done", "search": "Search", "create": "Create", "removeItem": "Remove {name}", "loading": "Loading", "selected": "selected", "waitingForYou": "waiting for you", "optional": "optional", "character": "Character", "drawing": "Drawing", "fragments": "Fragments", "fragmentsUnit": "Fragments", "fragmentsBalance": "Fragments balance: {amount}", "playheadAt": "Playhead at {time}", "toldIn": "told in {list}", "notAtThisMoment": "not at this moment", "changed": "changed", "rejected": "rejected", "doneState": "done", "account": "Your account", "accountOf": "Your account, {name}", "steps": "Steps", "seconds": {"one": "{count} second", "other": "{count} seconds"}, "minutes": {"one": "{count} minute", "other": "{count} minutes"}, "minutesSeconds": "{minutes} {seconds}", "timeOf": "{value} of {total}", "seek": "Seek", "play": "Play {name}", "pause": "Pause {name}", "audio": "audio", "mute": "Mute {name}", "muted": "Muted", "choose": "Choose", "options": "Options", "more": "More {name}", "activity": "Activity", "running": {"one": "{count} running", "other": "{count} running"}, "zoomIn": "Zoom in", "eventEvent": "Event", "eventTitled": "{type}: {title}", "none": "None", "showMoment": "Show {name}", "conflict": "conflict", "inferred": "Inferred", "you": "You", "askMaki": "Ask Maki", "timeline": "Timeline", "frames": {"one": "{count} frame", "other": "{count} frames"}, "listAnd": "{list} and {last}", "missing": "missing", "backTo": "Back to {name}", "views": "Views", "tools": "Tools", "waiting": "Waiting", "pageTurn": "Page turn", "failed": "failed", "ready": "Ready", "zoomOut": "Zoom out", "eventTwist": "Twist", "eventRevelation": "Revelation", "eventClue": "Clue", "eventGoal": "Goal", "alreadyAnswered": "Already answered.", "outOfReach": "out of reach", "tryAgain": "Try again", "mentionCast": "Cast", "mentionPlaces": "Places", "outfitFor": "Outfit for {name}", "outfitDefault": "default"} as SakugaMessages);
 
 /** Words for a locale: tx(key, values) says one; tx.num formats a number and tx.list joins names, in the locale. */
 export interface Words {

@@ -1,5 +1,5 @@
 import { words as w42 } from '../ui/AudioPlayer/words';
-import { words as w43 } from '../ui/Button/words';
+import { words as wFocusPoint } from '../ui/FocusPoint/words';
 import { words as w44 } from '../ui/CastAvatar/words';
 import { words as wComment } from '../ui/Comment/words';
 import { words as wCommentField } from '../ui/CommentField/words';
@@ -35,4 +35,4 @@ import { core, type SakugaMessages } from './words';
 
 /** The core's words in English, by key: the core's own and every core component's. An app reads it to translate them; a
  *  component carries only its own. With AniCanonKit, its `messages` is every word, the Kit's included. */
-export const messages: Readonly<SakugaMessages> = Object.freeze({ ...core, ...w42, ...w43, ...w44, ...wComment, ...wCommentField, ...w45, ...wContents, ...w46, ...w47, ...w48, ...w49, ...w50, ...w51, ...w52, ...w53, ...w54, ...w55, ...w57, ...w58, ...w59, ...w60, ...w61, ...w62, ...w63, ...w64, ...w65, ...w66, ...wShelf, ...wSlideBars, ...w67, ...w68, ...w69, ...wList } as SakugaMessages);
+export const messages: Readonly<SakugaMessages> = Object.freeze({ ...core, ...w42, ...wFocusPoint, ...w44, ...wComment, ...wCommentField, ...w45, ...wContents, ...w46, ...w47, ...w48, ...w49, ...w50, ...w51, ...w52, ...w53, ...w54, ...w55, ...w57, ...w58, ...w59, ...w60, ...w61, ...w62, ...w63, ...w64, ...w65, ...w66, ...wShelf, ...wSlideBars, ...w67, ...w68, ...w69, ...wList } as SakugaMessages);

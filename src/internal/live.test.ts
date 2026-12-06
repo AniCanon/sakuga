@@ -1,4 +1,5 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+import { announce as publicAnnounce } from '../ui';
 import { announce, liveRegion } from './live';
 
 describe('the live region', () => {
@@ -38,5 +39,11 @@ describe('the live region', () => {
     announce('Scene unlinked');
     vi.advanceTimersByTime(60);
     expect(liveRegion()!.textContent).toBe('Scene unlinked');
+  });
+});
+
+describe('announce in the public package', () => {
+  it('is the same live region the components speak through', () => {
+    expect(publicAnnounce).toBe(announce);
   });
 });

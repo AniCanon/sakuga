@@ -14,6 +14,7 @@ Use it for wardrobe coverage across the cast: a row per character, a column per 
 
 - A cell says what they have (`own`, "2 looks"), that a scene needs a look and nothing fits (`gap`, "3 scenes · nothing"), or that nothing is needed yet (`idle`).
 - `legend` names the three states over the table; `summary` counts the gaps and says which script they come from.
+- Each row starts with the character's face (`CastAvatar`, extra small; `imageStyle` crops it); a character with no picture shows their initial (`initial`, else the name's first letter), so the names line up.
 - A gap is the only accent; nothing else is coloured.
 
 ## Props
@@ -24,6 +25,8 @@ Use it for wardrobe coverage across the cast: a row per character, a column per 
 | `rows` | `object[]` | required | One row per character, with a cell per occasion: `own`, `gap` or `idle`, and its words ("2 looks"). |
 | `rows[].name` | `string` | required |  |
 | `rows[].image` | `string` |  |  |
+| `rows[].imageStyle` | `string` |  |  |
+| `rows[].initial` | `string` |  |  |
 | `rows[].cells` | `object[]` | required |  |
 | `rows[].cells[].state` | `CoverState` | required |  |
 | `rows[].cells[].label` | `string` |  |  |
@@ -61,4 +64,4 @@ export function WardrobeCoverage() {
 Not focusable; a table named by `label` with a column header per occasion and a row header per character, each cell read as its label and its state in the legend's words ("2 looks, Has a look"; a cell without a label reads the state alone), and the legend reads as text with its swatches hidden.
 
 Used on: Web, iOS, Android
-Version: 1.0
+Version: 1.1

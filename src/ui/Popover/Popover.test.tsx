@@ -143,3 +143,70 @@ describe('Popover', () => {
     expect(screen.getByRole('dialog', { name: 'B' }).className).toBe('sk-popover');
   });
 });
+
+describe('Popover in the window', () => {
+  beforeEach(() => {
+    vi.spyOn(Element.prototype, 'getClientRects').mockReturnValue([{}] as unknown as DOMRectList);
+    Object.defineProperty(document.documentElement, 'clientWidth', { value: 1000, configurable: true });
+    Object.defineProperty(window, 'innerHeight', { value: 768, configurable: true });
+  });
+  /* jsdom lays nothing out: the popover's layout box and its anchor's rectangle are given */
+  function place(box: { left: number; top: number; width: number; height: number }, anchor?: { top: number; bottom: number }) {
+    const own = (el: HTMLElement) => el.classList.contains('sk-popover');
+    vi.spyOn(HTMLElement.prototype, 'offsetLeft', 'get').mockImplementation(function (this: HTMLElement) { return own(this) ? box.left : 0; });
+    vi.spyOn(HTMLElement.prototype, 'offsetTop', 'get').mockImplementation(function (this: HTMLElement) { return own(this) ? box.top : 0; });
+    vi.spyOn(HTMLElement.prototype, 'offsetWidth', 'get').mockImplementation(function (this: HTMLElement) { return own(this) ? box.width : 0; });
+    vi.spyOn(HTMLElement.prototype, 'offsetHeight', 'get').mockImplementation(function (this: HTMLElement) { return own(this) ? box.height : 0; });
+    if (anchor) vi.spyOn(HTMLElement.prototype, 'getBoundingClientRect').mockReturnValue({ left: 0, right: 0, width: 0, height: anchor.bottom - anchor.top, x: 0, y: anchor.top, ...anchor, toJSON: () => ({}) });
+  }
+  const pop = () => screen.getByRole('dialog', { name: 'Options' });
+
+  it('slides back in from past the side, keeping the edge margin', () => {
+    place({ left: 900, top: 100, width: 300, height: 200 });
+    render(<div><Popover label="Options">x</Popover></div>);
+    expect(pop().style.getPropertyValue('--popover-shift')).toBe('-208px');
+    expect(pop().hasAttribute('data-side')).toBe(false);
+  });
+
+  it('opens above when it runs past the bottom and there is more room above', () => {
+    place({ left: 10, top: 600, width: 200, height: 400 }, { top: 560, bottom: 596 });
+    render(<div><Popover label="Options">x</Popover></div>);
+    expect(pop().getAttribute('data-side')).toBe('above');
+    expect(pop().style.maxHeight).toBe('');
+  });
+
+  it('keeps the room below and scrolls when that side has more', () => {
+    place({ left: 10, top: 300, width: 200, height: 700 }, { top: 260, bottom: 296 });
+    render(<div><Popover label="Options">x</Popover></div>);
+    expect(pop().hasAttribute('data-side')).toBe(false);
+    expect(pop().style.maxHeight).toBe('460px');
+  });
+
+  it('places nothing when not anchored', () => {
+    place({ left: 900, top: 100, width: 300, height: 200 });
+    render(<Popover label="Options" anchored={false}>x</Popover>);
+    expect(pop().style.getPropertyValue('--popover-shift')).toBe('');
+  });
+
+  it('opens on the current choice, not the first control', () => {
+    function Choices() {
+      const [open, set] = useState(false);
+      return (
+        <div>
+          <button type="button" onClick={() => set(true)}>Options</button>
+          {open && (
+            <Popover label="Options" onClose={() => set(false)}>
+              <button type="button" aria-pressed="false">Two pages</button>
+              <button type="button" aria-pressed="true">One page</button>
+            </Popover>
+          )}
+        </div>
+      );
+    }
+    render(<Choices />);
+    const opener = screen.getByRole('button', { name: 'Options' });
+    opener.focus();
+    fireEvent.click(opener);
+    expect(document.activeElement).toBe(screen.getByRole('button', { name: 'One page' }));
+  });
+});

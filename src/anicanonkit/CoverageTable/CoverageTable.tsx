@@ -1,9 +1,9 @@
 import { cx } from '../../internal/cx';
 import { useWords, type WordKey } from '../../internal/words';
 import { words as ownWords } from './words';
+import { CastAvatar } from '@anicanon/sakuga/ui';
 import '../../base.css';
 import './CoverageTable.css';
-import { pictureNet } from '../../internal/picture';
 
 type CoverState = 'own' | 'gap' | 'idle';
 
@@ -12,7 +12,7 @@ export interface CoverageTableProps {
   /** The column headings: the occasions a look can be for. */
   occasions: string[];
   /** One row per character, with a cell per occasion: `own`, `gap` or `idle`, and its words ("2 looks"). */
-  rows: { name: string; image?: string; cells: { state: CoverState; label?: string }[] }[];
+  rows: { name: string; image?: string; /** The portrait's crop, as CastAvatar takes it. */ imageStyle?: string; /** Shown without an image; default the name's first letter. */ initial?: string; cells: { state: CoverState; label?: string }[] }[];
   /** Names the cell states, over the table. */
   legend?: { state: CoverState; label: string }[];
   /** Counts the gaps and says which script they come from. */
@@ -38,7 +38,7 @@ const COVER_SAID: Record<CoverState, WordKey> = { own: 'coverHas', gap: 'coverGa
  * cell read as its label and its state in the legend's words ("2 looks, Has a look"; a cell without a label reads the state
  * alone), and the legend reads as text with its swatches hidden.
  *
- * @version 1.0
+ * @version 1.1
  * @see README.md for when to use it, its states and its accessibility in full.
  */
 export function CoverageTable({ occasions, rows, legend, summary, rowLabel, label, className }: CoverageTableProps) {
@@ -59,7 +59,7 @@ export function CoverageTable({ occasions, rows, legend, summary, rowLabel, labe
         <tbody>
           {(rows || []).map((r) => (
             <tr key={r.name}>
-              <th scope="row" className="sk-cover__who"><span>{r.image && <img {...pictureNet} src={r.image} alt="" />}{r.name}</span></th>
+              <th scope="row" className="sk-cover__who"><span><CastAvatar image={r.image} imageStyle={r.imageStyle} initial={r.initial || String(r.name || '').charAt(0)} size="xs" className="sk-cover__face" />{r.name}</span></th>
               {(r.cells || []).map((c, i) => {
                 const st = c.state || 'idle';
                 return (

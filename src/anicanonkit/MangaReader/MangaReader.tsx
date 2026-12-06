@@ -1,5 +1,5 @@
 import { Fragment, useEffect, useLayoutEffect, useRef, useState, type CSSProperties, type KeyboardEvent, type MouseEvent, type PointerEvent, type ReactNode } from 'react';
-import { Button, Dialog, IconButton, List, ListRow, MediaCard, SegmentedControl, Thumb, VideoPlayer } from '@anicanon/sakuga/ui';
+import { Button, Dialog, IconButton, List, ListRow, MediaCard, Popover, SegmentedControl, Thumb, VideoPlayer } from '@anicanon/sakuga/ui';
 import { cx } from '../../internal/cx';
 import { slots } from '../../internal/slots';
 import { announce } from '../../internal/live';
@@ -93,19 +93,44 @@ export interface MangaReaderProps {
   onClose?(): void;
   /** Where close goes: the issue's or the series' page. */
   closeHref?: string;
+  /** One page or two. `auto`, the default, shows two where the window is wider than tall and the page size is the whole page. With onLayout it is the person's pick; `spread` is its forced form for a board. */
+  layout?: 'auto' | 'one' | 'two';
+  /** The layout it opens with. */
+  defaultLayout?: 'auto' | 'one' | 'two';
+  /** Called with one page or two, picked in Reading options. */
+  onLayout?(layout: 'one' | 'two'): void;
+  /** On a desk: the whole page in the window's height, or the page filling the width (at most 1100 px a page) and scrolled down. */
+  fit?: 'page' | 'width';
+  /** The page size it opens with. */
+  defaultFit?: 'page' | 'width';
+  /** Called with the page size picked in Reading options. */
+  onFit?(fit: 'page' | 'width'): void;
+  /** On a desk, how close the page is: scale 1 is the page size; x and y are the point in view, as fractions of the pages. Double-click, + and -, or a pinch change it. */
+  zoom?: ReaderZoom;
+  /** Called as the zoom changes. */
+  onZoom?(zoom: ReaderZoom): void;
   /** Forces the phone form (a board); otherwise from its own size. */
   compact?: boolean;
-  /** Forces two pages (a board); otherwise where a spread fits. */
+  /** Forces two pages (a board); otherwise from the layout and where a spread fits. */
   spread?: boolean;
-  /** Forces the controls shown or hidden on a phone (a board). */
+  /** Forces the controls shown or hidden (a board). On a desk, false is the reader at rest, its controls gone. */
   chrome?: boolean;
+  /** Draws Reading options open on a desk (a board). */
+  optionsOpen?: boolean;
   /** Extra class on the root element. */
   className?: string;
   /** Inline style on the root element. */
   style?: CSSProperties;
 }
 
+/** How close a desk reader is: scale 1 is the page size; x and y are the point in view, as fractions of the pages. */
+export interface ReaderZoom { scale: number; x: number; y: number }
+
 const READER_COMPACT_W = 900, READER_COMPACT_H = 600, PAGE_W = 1448, PAGE_H = 2048;
+/* Fill the width stops at this page width; + and - step through these; a pinch or the wheel goes up to the max. The desk's controls
+   leave after the idle time */
+const READER_FILL_MAX = 1100, READER_ZOOMS = [1, 1.5, 2, 3], READER_ZOOM_MAX = 4, READER_IDLE_MS = 2500;
+const NO_ZOOM: ReaderZoom = { scale: 1, x: 0.5, y: 0.5 };
 
 /** A page's width over its height, as the strip draws it (1 / 1.414). */
 const READER_PAGE = 1 / 1.414;
@@ -194,7 +219,10 @@ function ReaderFull({ panel, title, onClose }: { panel: ReaderPanel; title: stri
   );
 }
 
-interface ReaderState { page: number; dir: 'ltr' | 'rtl'; chrome: boolean; opts: boolean; full: boolean; w: number; h: number }
+interface ReaderState {
+  page: number; dir: 'ltr' | 'rtl'; chrome: boolean; opts: boolean; full: boolean; w: number; h: number;
+  layout: 'auto' | 'one' | 'two'; fit: 'page' | 'width'; zoom: ReaderZoom; idle: boolean; deskOpts: boolean; panning?: boolean;
+}
 
 /**
  * MangaReader reads an issue as it was drawn: the cover alone, then the pages in spreads where two fit (one page on a phone held
@@ -211,7 +239,7 @@ interface ReaderState { page: number; dir: 'ltr' | 'rtl'; chrome: boolean; opts:
  * and Reading options is a dialog. Video panels start silent, the viewer can turn a panel's sound on, and full screen is a dialog that
  * takes focus and gives it back on close; under reduced motion no panel plays until asked.
  *
- * @version 1.5
+ * @version 1.6
  * @see README.md for when to use it, its states and its accessibility in full.
  */
 export function MangaReader(props: MangaReaderProps) {
@@ -220,7 +248,13 @@ export function MangaReader(props: MangaReaderProps) {
   const swipe = useRef<{ x: number; y: number } | null>(null), optBtn = useRef<HTMLButtonElement & HTMLAnchorElement>(null);
   const [room, setRoom] = useState({ w: 0, h: 0 });
   const pages = props.pages || [], last = pages.length - 1, total = props.total || last, endNode = props.end || slots(props.children).get('end'), hasEnd = !!endNode, endK = last + 1;
-  const [s, setS] = useState<ReaderState>({ page: props.defaultPage || 0, dir: props.defaultDirection || 'ltr', chrome: true, opts: false, full: false, w: 0, h: 0 });
+  const [s, setS] = useState<ReaderState>({
+    page: props.defaultPage || 0, dir: props.defaultDirection || 'ltr', chrome: true, opts: false, full: false, w: 0, h: 0,
+    layout: props.defaultLayout || 'auto', fit: props.defaultFit || 'page', zoom: NO_ZOOM, idle: false, deskOpts: false,
+  });
+  const spreadEl = useRef<HTMLDivElement>(null), pan = useRef<{ x: number; y: number; zx: number; zy: number } | null>(null);
+  const idleT = useRef<ReturnType<typeof setTimeout>>(), sayT = useRef<ReturnType<typeof setTimeout>>(), deskOptBtn = useRef<HTMLButtonElement & HTMLAnchorElement>(null);
+  const wheelRef = useRef<((e: WheelEvent) => void) | null>(null);
   const set = (o: Partial<ReaderState>) => setS((p) => ({ ...p, ...o }));
   /* The panel playing full screen over the reader, if any; the panels on the page wait while it plays */
   const [fullPanel, setFullPanel] = useState<ReaderPanel | null>(null);
@@ -233,7 +267,8 @@ export function MangaReader(props: MangaReaderProps) {
     const ro2 = new ResizeObserver(() => {
       const cs = getComputedStyle(sg);
       let tw = 0;
-      sg.querySelectorAll<HTMLElement>(':scope > .sk-reader__turn').forEach((t) => { tw += t.offsetWidth + parseFloat(cs.columnGap || '0'); });
+      /* On a desk the turns float over the stage, so they take no room */
+      sg.querySelectorAll<HTMLElement>(':scope > .sk-reader__turn').forEach((t) => { if (getComputedStyle(t).position !== 'absolute') tw += t.offsetWidth + parseFloat(cs.columnGap || '0'); });
       setRoom({ w: sg.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight) - tw, h: sg.clientHeight - parseFloat(cs.paddingTop) - parseFloat(cs.paddingBottom) });
     });
     ro2.observe(sg);
@@ -244,11 +279,23 @@ export function MangaReader(props: MangaReaderProps) {
     document.addEventListener('fullscreenchange', onFull);
     return () => document.removeEventListener('fullscreenchange', onFull);
   }, []);
+  /* Ctrl or Cmd with the wheel (a trackpad's pinch) zooms the page; React's wheel listener is passive, so it is added here */
+  useEffect(() => {
+    const sg = stage.current;
+    if (!sg) return undefined;
+    const wheel = (e: WheelEvent) => { if (!(e.ctrlKey || e.metaKey) || !wheelRef.current) return; e.preventDefault(); wheelRef.current(e); };
+    sg.addEventListener('wheel', wheel, { passive: false });
+    return () => { sg.removeEventListener('wheel', wheel); clearTimeout(idleT.current); clearTimeout(sayT.current); };
+  }, []);
   const raw = props.page !== undefined ? props.page : s.page, dir = props.direction || s.dir, rtl = dir === 'rtl';
   const compact = props.compact !== undefined ? !!props.compact : s.w > 0 && (s.w < READER_COMPACT_W || s.h < READER_COMPACT_H);
-  /* Two pages where a spread fits (wider than it is tall); upright on a phone, one */
-  const spread = props.spread !== undefined ? !!props.spread : !compact || s.w > s.h;
-  const chrome = props.chrome !== undefined ? !!props.chrome : (!compact || s.chrome);
+  const layout = props.layout || s.layout, fit = compact ? 'page' : (props.fit || s.fit);
+  /* Two pages where a spread fits (wider than it is tall); upright on a phone, one. Filling the width is one page at a time */
+  const spread = props.spread !== undefined ? !!props.spread : layout === 'one' ? false : layout === 'two' ? (!compact || s.w > s.h) : fit === 'width' ? false : !compact || s.w > s.h;
+  const zoom = compact ? NO_ZOOM : (props.zoom || s.zoom), zoomed = zoom.scale > 1;
+  const optsOpen = props.optionsOpen !== undefined ? !!props.optionsOpen : s.deskOpts;
+  /* On a desk the controls leave while the person reads, and come back on a move, a key or focus */
+  const chrome = props.chrome !== undefined ? !!props.chrome : compact ? s.chrome : (!s.idle || optsOpen);
   /* `end` is one more step after the last page: the page index past the last */
   const onEnd = hasEnd && raw > last;
   const page = spread && raw > 1 && raw % 2 === 0 && !onEnd ? raw - 1 : Math.max(0, Math.min(last, raw));
@@ -259,7 +306,60 @@ export function MangaReader(props: MangaReaderProps) {
     if (k === (onEnd ? endK : page)) return;
     if (props.page === undefined) set({ page: k });
     if (props.onPage) props.onPage(k);
+    setZoom(1);
+    if (stage.current) stage.current.scrollTop = 0;
   }
+  function setZoom(scale: number, x?: number, y?: number) {
+    scale = Math.max(1, Math.min(READER_ZOOM_MAX, scale));
+    const half = 0.5 / scale;
+    const z = scale === 1 ? NO_ZOOM : { scale, x: Math.max(half, Math.min(1 - half, x === undefined ? zoom.x : x)), y: Math.max(half, Math.min(1 - half, y === undefined ? zoom.y : y)) };
+    if (z.scale === zoom.scale && z.x === zoom.x && z.y === zoom.y) return;
+    if (!props.zoom) set({ zoom: z });
+    if (props.onZoom) props.onZoom(z);
+    /* Said once the zoom settles, never per wheel tick or pinch frame, as a rounded level */
+    if (z.scale !== zoom.scale) {
+      clearTimeout(sayT.current);
+      sayT.current = setTimeout(() => announce(z.scale === 1 ? tx('zoomedOut') : tx('zoomedIn', { n: Math.round(z.scale * 10) / 10 })), 400);
+    }
+  }
+  /* The point under the pointer stays under it: f is its place on the pages, the new centre moves toward it by the change in scale */
+  function zoomAt(scale: number, cx0: number, cy0: number) {
+    const el = spreadEl.current;
+    if (!el) { setZoom(scale); return; }
+    const b = el.getBoundingClientRect(), r = zoom.scale / Math.max(1, Math.min(READER_ZOOM_MAX, scale));
+    const fx = (cx0 - b.left) / b.width, fy = (cy0 - b.top) / b.height;
+    setZoom(scale, fx - (fx - zoom.x) * r, fy - (fy - zoom.y) * r);
+  }
+  function step(dir: number) {
+    const up = READER_ZOOMS.filter((z) => z > zoom.scale), down = READER_ZOOMS.filter((z) => z < zoom.scale);
+    setZoom(dir > 0 ? (up.length ? up[0] : READER_ZOOM_MAX) : (down.length ? down[down.length - 1] : 1));
+  }
+  function pickLayout(v: string) {
+    const l = v === 'one' ? 'one' : 'two';
+    if (!props.layout) set({ layout: l, page: shown[0] });
+    if (props.onLayout) props.onLayout(l);
+    setZoom(1);
+  }
+  function pickFit(v: string) {
+    const f = v === 'width' ? 'width' : 'page';
+    if (!props.fit) set({ fit: f });
+    if (props.onFit) props.onFit(f);
+    setZoom(1);
+    if (stage.current) stage.current.scrollTop = 0;
+  }
+  /* The controls stay while focus is in them or in Reading options */
+  function wake() {
+    if (compact) return;
+    if (s.idle) set({ idle: false });
+    clearTimeout(idleT.current);
+    idleT.current = setTimeout(() => {
+      const r = root.current, a = document.activeElement;
+      if (r && a && r.contains(a) && a.closest('.sk-reader__head,.sk-reader__foot,.sk-popover')) return;
+      set({ idle: true });
+    }, READER_IDLE_MS);
+  }
+  /* A desk reader opened and left alone lets its controls go too */
+  useEffect(() => { if (props.chrome === undefined && !compact) wake(); }, [compact]);
   const canFwd = !onEnd && (shown[shown.length - 1] < last || hasEnd), canBack = onEnd || page > 0;
   const fwd = () => {
     if (!canFwd) return;
@@ -293,14 +393,25 @@ export function MangaReader(props: MangaReaderProps) {
     else if (k === 'Home') { e.preventDefault(); go(0); }
     else if (k === 'End') { e.preventDefault(); go(last); }
     else if (k === 'f' || k === 'F') { e.preventDefault(); full(); }
+    else if (!compact && !onEnd && (k === '+' || k === '=')) { e.preventDefault(); step(1); }
+    else if (!compact && !onEnd && k === '-') { e.preventDefault(); step(-1); }
+    else if (!compact && k === '0') { e.preventDefault(); setZoom(1); }
+    else if (k === 'Escape' && zoomed) { e.preventDefault(); setZoom(1); }
+    else if (!compact && fit === 'width' && !zoomed && (k === 'ArrowDown' || k === 'ArrowUp' || k === ' ') && stage.current) {
+      /* Filling the width, the page is read downward: Space at the bottom turns it */
+      const sg = stage.current, by = sg.clientHeight * 0.8 * (k === 'ArrowUp' || e.shiftKey ? -1 : 1);
+      e.preventDefault();
+      if (k === ' ' && by > 0 && sg.scrollTop + sg.clientHeight >= sg.scrollHeight - 2) fwd(); else sg.scrollBy({ top: by });
+    }
     else if (k === 'Escape' && props.onClose && !document.fullscreenElement) props.onClose();
   }
   const name = (k: number) => (k === 0 ? tx('coverPage') : tx('pageNumber', { n: k }));
-  const label = onEnd ? tx('readerEnd') : shown.length === 2 ? tx('pagesOfTotal', { from: shown[0], to: shown[1], total }) : page === 0 ? tx('coverOfTotal', { total }) : tx('pageOf', { n: page, total });
+  const label = onEnd ? tx('readerEnd') : shown.length === 2 ? tx('pagesOfTotal', { from: shown[0], to: shown[1], total }) : page === 0 ? tx('coverOfTotal', { count: total }) : tx('pageOf', { n: page, total });
   const short = onEnd ? tx('readerEnd') : shown.length === 2 ? shown[0] + '–' + shown[1] + ' / ' + total : page === 0 ? tx('coverPage') : page + ' / ' + total;
   const ordered = rtl ? shown.slice().reverse() : shown;
   /* MangaPage at the largest width the room holds for this many pages, at the page's trim */
-  const pw = Math.max(1, Math.floor(Math.min(room.h * PAGE_W / PAGE_H, room.w / ordered.length)));
+  const pw = Math.max(1, Math.floor(fit === 'width' && !onEnd ? Math.min(READER_FILL_MAX, room.w / ordered.length) : Math.min(room.h * PAGE_W / PAGE_H, room.w / ordered.length)));
+  wheelRef.current = compact || onEnd ? null : (e: WheelEvent) => zoomAt(zoom.scale * Math.exp(-e.deltaY * 0.01), e.clientX, e.clientY);
   const leaves = ordered.map((k, i) => {
     const pg = pages[k] || {};
     if (pg.failed) {
@@ -384,8 +495,29 @@ export function MangaReader(props: MangaReaderProps) {
   };
   /* A swipe turns the page; on a phone a press at the sides turns it too, in the middle it shows or hides the controls */
   const swipes = {
-    onPointerDown: (e: PointerEvent<HTMLDivElement>) => { swipe.current = { x: e.clientX, y: e.clientY }; },
+    onPointerDown: (e: PointerEvent<HTMLDivElement>) => {
+      wake();
+      /* Zoomed in, a drag moves the page under the window */
+      if (zoomed && !compact && !(e.target as HTMLElement).closest('button,a,.sk-reader__panel')) {
+        pan.current = { x: e.clientX, y: e.clientY, zx: zoom.x, zy: zoom.y };
+        e.currentTarget.setPointerCapture?.(e.pointerId);
+        return;
+      }
+      swipe.current = { x: e.clientX, y: e.clientY };
+    },
+    onPointerMove: (e: PointerEvent<HTMLDivElement>) => {
+      const p0 = pan.current, el = spreadEl.current;
+      if (!p0 || !el) return;
+      const b = el.getBoundingClientRect();
+      if (!s.panning) set({ panning: true });
+      setZoom(zoom.scale, p0.zx - (e.clientX - p0.x) / b.width, p0.zy - (e.clientY - p0.y) / b.height);
+    },
+    onDoubleClick: (e: MouseEvent<HTMLDivElement>) => {
+      if (compact || onEnd || (e.target as HTMLElement).closest('.sk-reader__panel,.sk-reader__turn,.sk-reader__failed')) return;
+      if (zoomed) setZoom(1); else zoomAt(2, e.clientX, e.clientY);
+    },
     onPointerUp: (e: PointerEvent<HTMLDivElement>) => {
+      if (pan.current) { pan.current = null; set({ panning: false }); return; }
       const sw = swipe.current;
       swipe.current = null;
       if (!sw) return;
@@ -426,10 +558,36 @@ export function MangaReader(props: MangaReaderProps) {
         {live}
         <span className="sk-reader__gap" />
         {props.actions && <span className="sk-reader__actions">{props.actions}</span>}
-        {seg}
+        <span className="sk-reader__optwrap">
+          <IconButton ref={deskOptBtn} variant="media" icon="settings" label={tx('readingOptions')} aria-haspopup="dialog" aria-expanded={optsOpen ? 'true' : 'false'}
+            onClick={() => set({ deskOpts: !optsOpen })} />
+          {optsOpen && (
+            <Popover anchored align="end" label={tx('readingOptions')} className="sk-reader__deskopts"
+              onClose={() => { set({ deskOpts: false }); deskOptBtn.current?.focus({ preventScroll: true }); }}>
+              <div className="sk-reader__optgroup">
+                <span className="sk-reader__optlabel">{tx('readingDirection')}</span>
+                <SegmentedControl label={tx('readingDirection')} options={dirs} value={dir} onChange={pickDir} fullWidth />
+              </div>
+              <div className="sk-reader__optgroup">
+                <span className="sk-reader__optlabel">{tx('readerPages')}</span>
+                <SegmentedControl label={tx('readerPages')} options={[{ label: tx('twoPages'), value: 'two' }, { label: tx('onePage'), value: 'one' }]} value={spread ? 'two' : 'one'} onChange={pickLayout} fullWidth />
+              </div>
+              <div className="sk-reader__optgroup">
+                <span className="sk-reader__optlabel">{tx('pageSize')}</span>
+                <SegmentedControl label={tx('pageSize')} options={[{ label: tx('wholePage'), value: 'page' }, { label: tx('fillWidth'), value: 'width' }]} value={fit} onChange={pickFit} fullWidth />
+              </div>
+            </Popover>
+          )}
+        </span>
         <IconButton variant="media" icon="fullscreen" pressed={s.full} label={tx('fullScreen')} onClick={full} />
       </header>
     );
+  const zoomPill = !compact && zoomed && !onEnd && (
+    <div className="sk-reader__zoom">
+      <span className="sk-reader__zoomlevel">{tx('zoomLevel', { n: Math.round(zoom.scale * 10) / 10 })}</span>
+      <Button variant="media-secondary" size="sm" onClick={() => setZoom(1)}>{tx('wholePage')}</Button>
+    </div>
+  );
   const foot = compact
     ? chrome && (
       <div className="sk-reader__dock">
@@ -447,19 +605,25 @@ export function MangaReader(props: MangaReaderProps) {
     )
     : <footer className="sk-reader__foot">{strip}{next}</footer>;
   return (
-    <div ref={root} data-theme="dark" className={cx('sk-reader', compact && 'is-compact', spread && 'is-spread', !chrome && !onEnd && 'is-bare', onEnd && 'is-end', props.className)} role="region"
-      aria-label={tx('readerNamed', { name: props.title || '' })} tabIndex={-1} onKeyDown={keys} style={props.style}>
+    <div ref={root} data-theme="dark" className={cx('sk-reader', compact && 'is-compact', spread && 'is-spread', !chrome && !onEnd && 'is-bare', onEnd && 'is-end',
+      !compact && fit === 'width' && !onEnd && 'is-fill', zoomed && !onEnd && 'is-zoomed', s.panning && 'is-panning', props.className)} role="region"
+      aria-label={tx('readerNamed', { name: props.title || '' })} tabIndex={-1} onKeyDown={(e) => { wake(); keys(e); }}
+      onPointerMove={props.chrome === undefined ? () => { if (!pan.current) wake(); } : undefined} onFocus={props.chrome === undefined ? wake : undefined} style={props.style}>
       {head}
       <div ref={stage} className="sk-reader__stage" {...swipes}>
         {!compact && turn('left')}
         {onEnd
           ? <div className="sk-reader__end" role="group" aria-label={tx('readerEnd')}>{endNode}</div>
-          : <div className="sk-reader__spread" role="group" aria-label={shown.map(name).join(', ')} style={{ '--reader-pages': ordered.length } as CSSProperties}>{leaves}</div>}
+          : (
+            <div ref={spreadEl} className="sk-reader__spread" role="group" aria-label={shown.map(name).join(', ')}
+              style={{ '--reader-pages': ordered.length, transform: zoomed ? `scale(${zoom.scale}) translate(${(0.5 - zoom.x) * 100}%, ${(0.5 - zoom.y) * 100}%)` : undefined } as CSSProperties}>{leaves}</div>
+          )}
         {!compact && turn('right')}
         {compact && !onEnd && <button type="button" className="sk-reader__chrome" aria-label={tx(chrome ? 'hideReaderControls' : 'showReaderControls')} onClick={() => set({ chrome: !s.chrome })} />}
       </div>
       {foot}
       {opts}
+      {zoomPill}
       {fullPanel && <ReaderFull panel={fullPanel} title={props.title} onClose={() => setFullPanel(null)} />}
     </div>
   );
