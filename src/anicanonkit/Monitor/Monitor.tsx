@@ -67,7 +67,7 @@ export function Monitor(props: MonitorProps) {
   const frame = useRef<HTMLDivElement>(null), pick = usePick(props, frame);
   const style = shaped ? (ratio ? ({ '--monitor-ratio': ratio } as CSSProperties) : undefined) : fill ? undefined : { height: height || 392 };
   const box = (
-    <div ref={frame} className={cx('sk-monitor', centered && 'is-centered', fill && !shaped && 'is-fill', shaped && 'is-picture', ratio && 'is-sized', fit === 'contain' && 'is-contain', className)} style={style}
+    <div ref={frame} data-theme="dark" className={cx('sk-monitor', centered && 'is-centered', fill && !shaped && 'is-fill', shaped && 'is-picture', ratio && 'is-sized', fit === 'contain' && 'is-contain', className)} style={style}
       {...(shaped ? null : pick.handlers)}>
       {image && <img {...pictureNet} className="sk-monitor__pic" src={image} alt={alt || ''} style={cssObj(imageStyle)} onLoad={shaped ? measure : undefined} />}
       {sl.body}

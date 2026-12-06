@@ -44,6 +44,8 @@ describe('EditorShell', () => {
     const root = container.firstElementChild as HTMLElement;
     expect(root.className).toBe('sk-editor is-focus x');
     expect(root.querySelector('.sk-editor__float')!.textContent).toBe('Float');
+    /* The panes are put away, so their resize handles go with them */
+    expect(screen.queryAllByRole('separator')).toHaveLength(0);
     cleanup();
     const plain = render(<EditorShell />);
     expect(plain.container.firstElementChild!.getAttribute('style')).toBeNull();
@@ -83,9 +85,9 @@ describe('EditorShell focus bars', () => {
   });
 
   it('resizes a pane by its handle between the min and max tokens, by keys and by drag, and reports each width', () => {
-    const real = window.getComputedStyle;
-    const vars: Record<string, string> = { '--editor-tool-min-width': '280px', '--editor-tool-max-width': '520px', '--editor-inspector-min-width': '260px', '--editor-inspector-max-width': '460px' };
-    vi.spyOn(window, 'getComputedStyle').mockImplementation((el) => { const c = real(el); return { ...c, getPropertyValue: (n: string) => vars[n] ?? c.getPropertyValue(n) } as CSSStyleDeclaration; });
+    /* jsdom resolves no var(): the shell measures each bound token on a probe as wide as it, so the probe reports the token's px */
+    const vars: Record<string, number> = { '--editor-tool-min-width': 280, '--editor-tool-max-width': 520, '--editor-inspector-min-width': 260, '--editor-inspector-max-width': 460 };
+    vi.spyOn(HTMLElement.prototype, 'getBoundingClientRect').mockImplementation(function (this: HTMLElement) { const m = /^var\((--[\w-]+)\)$/.exec(this.style.width); return { width: m ? vars[m[1]] ?? 0 : 0 } as DOMRect; });
     vi.spyOn(HTMLElement.prototype, 'offsetWidth', 'get').mockImplementation(function (this: HTMLElement) { return parseFloat(this.style.width) || 312; });
     const onResize = vi.fn();
     const { container } = render(
@@ -124,5 +126,21 @@ describe('EditorShell focus bars', () => {
     render(<EditorShell><span slot="tool">Tool</span></EditorShell>);
     expect(screen.getAllByRole('separator').map((s) => s.getAttribute('aria-label'))).toEqual(['Resize the tool panel']);
   });
-});
 
+  it('takes a pane width as px or a CSS length and follows a new one until the person drags', () => {
+    const { container, rerender } = render(<EditorShell toolWidth="32rem" inspectorWidth={280}><span slot="tool">Tool</span><span>Centre</span></EditorShell>);
+    const tool = () => container.querySelector('.sk-editor__tool') as HTMLElement;
+    const insp = () => container.querySelector('.sk-editor__inspector') as HTMLElement;
+    expect(tool().style.width).toBe('32rem');
+    expect(insp().style.width).toBe('280px');
+    rerender(<EditorShell toolWidth="460px" inspectorWidth={300}><span slot="tool">Tool</span><span>Centre</span></EditorShell>);
+    expect(tool().style.width).toBe('460px');
+    expect(insp().style.width).toBe('300px');
+  });
+
+  it('without a tool slot has no tool column and no tool handle', () => {
+    const { container } = render(<EditorShell><span>Centre</span></EditorShell>);
+    expect(container.querySelector('.sk-editor__tool')).toBeNull();
+    expect(screen.queryByRole('separator', { name: 'Resize the tool panel' })).toBeNull();
+  });
+});

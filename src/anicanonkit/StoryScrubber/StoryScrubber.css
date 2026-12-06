@@ -32,12 +32,12 @@
 .sk-scrub2__arcs{display:flex}
 .sk-scrub2__arc{min-width:0;padding:0 var(--scrub-arc-padding-x);display:flex;flex-direction:column;gap:var(--scrub-arc-gap)}
 .sk-scrub2__bracket{height:var(--scrub-bracket-height);border:var(--scrub-bracket-border-width) solid var(--scrub-arc);border-top:none;border-radius:0 0 var(--scrub-bracket-radius) var(--scrub-bracket-radius)}
-.sk-scrub2__arcname{font:var(--scrub-arcname-font);color:var(--scrub-label);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding:0 var(--scrub-arcname-padding-x)}
+.sk-scrub2__arcname{font:var(--scrub-arcname-font);color:var(--scrub-label);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding:0 var(--scrub-arcname-padding-x);position:sticky;left:0;align-self:flex-start;max-width:100%;box-sizing:border-box}
 .sk-scrub2__arc.is-on .sk-scrub2__arcname{color:var(--scrub-label-on)}
 .sk-scrub2__unplaced{flex:none;width:var(--scrub-unplaced-width);display:flex;flex-direction:column;align-items:center;gap:var(--scrub-unplaced-gap);padding-left:var(--scrub-unplaced-rule-gap);box-shadow:inset var(--scrub-unplaced-rule-width) 0 0 var(--scrub-unplaced-border)}
 .sk-scrub2__unplaced.is-out .sk-scrub2__node,.sk-scrub2__unplaced.is-out .sk-scrub2__told{opacity:var(--scrub-unplaced-out-opacity)}
 .sk-scrub2__ucol{display:flex;flex-direction:column;align-items:center;gap:var(--scrub-box-gap);padding:var(--scrub-box-padding-top) 0 var(--scrub-box-padding-bottom)}
-.sk-scrub2__foot{display:flex;align-items:center;justify-content:space-between;gap:var(--scrub-foot-gap)}
+.sk-scrub2__foot{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:var(--scrub-foot-gap)}
 .sk-scrub2__key{display:flex;gap:var(--scrub-key-gap);font:var(--scrub-key-font);color:var(--scrub-label)}
 .sk-scrub2__key span{display:inline-flex;align-items:center;gap:var(--scrub-key-span-gap)}
 :root{--scrub-col-opacity-duration:var(--duration-move);--scrub-col-easing:var(--ease-move);--scrub-col-box-shadow-duration:var(--duration-state);--scrub-node-duration:var(--duration-state);--scrub-node-easing:var(--ease-move)}
@@ -63,5 +63,5 @@
 
 /* StoryScrubber episode picker (Sakuga 260) */
 :root{--scrub-filters-gap:var(--gap-md);--scrub-episode-width:calc(var(--space-base) * 50)}
-.sk-scrub2__filters{display:flex;align-items:center;gap:var(--scrub-filters-gap);min-width:0}
+.sk-scrub2__filters{display:flex;flex-wrap:wrap;align-items:center;gap:var(--scrub-filters-gap);min-width:0}
 .sk-scrub2__episode{flex:none;width:var(--scrub-episode-width)}

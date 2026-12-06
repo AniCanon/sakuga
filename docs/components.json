@@ -1,6 +1,6 @@
 {
  "system": "Sakuga",
- "version": "314",
+ "version": "315",
  "site": "https://sakuga.design",
  "components": [
   {
@@ -52,7 +52,7 @@
     "reviewed": []
    },
    "accessibility_declared": {
-    "design": "A native button (a link with `href`): Tab reaches it, Enter activates it, and Space does too on a button; `disabled` takes a button out of the tab order. A screen reader hears its text (or `aria-label`), with `trailing`'s value and its `label` read after it (\"~100 fragments\"); icons and the mark are hidden. With `href` and `disabled` it is drawn as a disabled button, out of the tab order, since a link cannot be disabled. With `busy` it keeps focus and its place in the tab order but is `aria-disabled`, so Enter, Space and a click do nothing; after the delay a screen reader hears `busyLabel` once (or \"Save, working\" without it), and `doneLabel` when it ends; a wait shorter than the delay says nothing. In forced colours it keeps an edge in ButtonText, and a disabled one turns GrayText.",
+    "design": "A native button (a link with `href`): with `onFiles` it is still read as a button by its label, and the file input behind it is out of the tab order and hidden from screen readers; Tab reaches it, Enter activates it, and Space does too on a button; `disabled` takes a button out of the tab order. A screen reader hears its text (or `aria-label`), with `trailing`'s value and its `label` read after it (\"~100 fragments\"); icons and the mark are hidden. With `href` and `disabled` it is drawn as a disabled button, out of the tab order, since a link cannot be disabled. With `busy` it keeps focus and its place in the tab order but is `aria-disabled`, so Enter, Space and a click do nothing; after the delay a screen reader hears `busyLabel` once (or \"Save, working\" without it), and `doneLabel` when it ends; a wait shorter than the delay says nothing. In forced colours it keeps an edge in ButtonText, and a disabled one turns GrayText.",
     "gap": ""
    }
   },
@@ -2756,7 +2756,7 @@
     "reviewed": []
    },
    "accessibility_declared": {
-    "design": "A dialog named \"Activity\". With `onClose`, focus moves to the first job's link or button, Tab and Shift+Tab stay inside, and Escape or Close runs it. A job that opens its screen is a link (a button with `onClick` alone) named by its title and text; its action is a separate button after it, its bar is a named progress bar, and its `held` reads after its time (\"12 fragments held\"). The picture and figure are hidden, and the chevron is too.",
+    "design": "A dialog named \"Activity\". With `onClose`, focus moves to the first job's link or button, Tab and Shift+Tab stay inside, and Escape or Close runs it. A job that opens its screen is a link (a button with `onClick` alone) named by its title and text; its action is a separate button after it, its bar is a named progress bar, and its `held` reads after its time (\"12 fragments reserved\"). The picture and figure are hidden, and the chevron is too.",
     "gap": ""
    }
   },
@@ -4400,7 +4400,7 @@
     "reviewed": []
    },
    "accessibility_declared": {
-    "design": "The title is a level-1 heading; the timecode and status are read as text, the status's check is hidden, and the actions are their own buttons in order.",
+    "design": "The title is a level-1 heading; the timecode and status are read as text, the status is a live region, so a change to it is said once, its mark is hidden, and the actions are their own buttons in order.",
     "gap": ""
    }
   },
@@ -5602,6 +5602,33 @@
    "url": "https://sakuga.design/components#PeerPointer",
    "accessibility_declared": {
     "design": "The arrow and the tag are hidden from screen readers; who is here is said by CastStack. A note is a status, read once as \"Note from Ana\" and its words. The field you write in is a normal TextField and takes focus when / opens it; Escape closes it. In forced colours the arrow and tag are CanvasText and the note has a border.",
+    "gap": ""
+   },
+   "version": "1.0",
+   "used_on": [
+    "Web"
+   ]
+  },
+  {
+   "name": "SlideStage",
+   "title": "SlideStage",
+   "library": "Core",
+   "package": "@anicanon/sakuga/ui",
+   "summary": "SlideStage draws a slideshow's pictures and turns them with a swipe. Home's featured hero uses it.",
+   "use": "a slideshow of large pictures that a viewer can swipe through, such as Home's featured hero.",
+   "instead": [
+    {
+     "when": "the bars that pick a slide and show its time",
+     "use": "SlideBars"
+    },
+    {
+     "when": "a row of cards",
+     "use": "Shelf"
+    }
+   ],
+   "url": "https://sakuga.design/components#SlideStage",
+   "accessibility_declared": {
+    "design": "SlideStage adds no role of its own. The app's section names the carousel (`aria-roledescription=\"carousel\"`), and `SlideBars` is how a keyboard or screen reader picks a slide. Only the current picture is read out. Left and Right also work on the desk while focus is inside. A swipe can always be done another way: the bars are pressable.",
     "gap": ""
    },
    "version": "1.0",

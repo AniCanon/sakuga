@@ -11,10 +11,12 @@ import './EditorShell.css';
 export type EditorPane = 'tool' | 'inspector';
 
 export interface EditorShellProps {
-  /** Starting width of the tool pane (px); its handle resizes it between its min and max. */
-  toolWidth?: number;
-  /** Starting width of the inspector (px); its handle resizes it between its min and max. */
-  inspectorWidth?: number;
+  /** Width of the tool pane: px, or a CSS length ("460px", "32rem"). A new value moves the pane until the person drags its handle; the handle
+   *  resizes it between its min and max. A shell with no tool slot has no tool column. */
+  toolWidth?: number | string;
+  /** Width of the inspector: px, or a CSS length. A new value moves the pane until the person drags its handle; the handle resizes it between
+   *  its min and max. */
+  inspectorWidth?: number | string;
   /** Called as a pane is resized, to keep its width. */
   onResize?: (pane: EditorPane, width: number) => void;
   /** Slots: nav, header, tool, inspector, timeline (the whole width under the panels), overlay, float (focus mode only). Children are the centre column. */
@@ -30,6 +32,16 @@ export interface EditorShellProps {
 }
 
 
+/* A length token ("calc(var(--space-base) * 65)") in px, resolved where el is */
+function lengthPx(el: HTMLElement, name: string): number {
+  const probe = document.createElement('div');
+  probe.style.cssText = `position:absolute;visibility:hidden;height:0;width:var(${name})`;
+  el.appendChild(probe);
+  const px = probe.getBoundingClientRect().width;
+  el.removeChild(probe);
+  return px || 0;
+}
+
 /* The production editor: the rail, the tool panel, the monitor over the whole cut and the working timeline, the inspector */
 /**
  * EditorShell is the full-screen editor (Cut). Slots: `nav` (the `ProductionNav` rail), `header` (`EditorHeader`), `tool` (the
@@ -43,7 +55,7 @@ export interface EditorShellProps {
  *
  * Accessibility: A layout with no keyboard handling of its own: Tab moves through its slots in order (nav, header, tool,
  * the tool's resize handle, centre, the inspector's resize handle, inspector); each handle is a vertical separator named "Resize
- * the tool panel" or "Resize the inspector" with its width as its value (below 768 px the handles are gone), the inspector is a complementary region named by `inspectorLabel` (default "Inspector"), and
+ * the tool panel" or "Resize the inspector" with its width as its value (below 768 px, and in focus mode with the panes put away, the handles are gone), the inspector is a complementary region named by `inspectorLabel` (default "Inspector"), and
  * EditorHeader's title is a level-1 heading. CanvasStage's selection is a group named by `label` and described by its position
  * and size; with `onBox` it is an application (a "movable item") and one Tab stop where arrows move it and Shift with an arrow
  * resizes it, each change said aloud, and its handles are hidden.
@@ -56,13 +68,21 @@ export function EditorShell({ height, focus, inspectorLabel, toolWidth, inspecto
   const sl = slots(children);
   const toolRef = useRef<HTMLDivElement>(null), inspRef = useRef<HTMLElement>(null);
   const toolEnds = useScrollEnds(toolRef), inspEnds = useScrollEnds(inspRef);
-  const [widths, setWidths] = useState<Record<EditorPane, number | null>>({ tool: toolWidth || null, inspector: inspectorWidth || null });
+  const [widths, setWidths] = useState<Record<EditorPane, number | string | null>>({ tool: toolWidth || null, inspector: inspectorWidth || null });
+  /* A width the page sends moves its pane until the person drags that pane; from then their width stays */
+  const dragged = useRef<Record<EditorPane, boolean>>({ tool: false, inspector: false });
+  const follow = (pane: EditorPane, w: number | string | undefined) => {
+    if (dragged.current[pane]) return;
+    setWidths((o) => (o[pane] === (w || null) ? o : { ...o, [pane]: w || null }));
+  };
+  useEffect(() => follow('tool', toolWidth), [toolWidth]);
+  useEffect(() => follow('inspector', inspectorWidth), [inspectorWidth]);
   /* A focusable separator needs its value: each pane's laid-out width and its bounds, read after layout */
   const [range, setRange] = useState<Record<EditorPane, [number, number, number] | null>>({ tool: null, inspector: null });
   useLayoutEffect(() => {
     const read = (pane: EditorPane, el: HTMLElement | null): [number, number, number] | null => {
       if (!el) return null;
-      const cs = getComputedStyle(el), v = (n: string) => parseFloat(cs.getPropertyValue(`--editor-${pane}-${n}-width`)) || 0;
+      const v = (n: string) => Math.round(lengthPx(el, `--editor-${pane}-${n}-width`));
       return [Math.round(el.offsetWidth), v('min'), v('max')];
     };
     const next = { tool: read('tool', toolRef.current), inspector: read('inspector', inspRef.current) };
@@ -70,13 +90,15 @@ export function EditorShell({ height, focus, inspectorLabel, toolWidth, inspecto
   });
   /* A pane's width between its min and max (tokens), from a drag on its handle or the arrows; onResize(pane, px) to keep it */
   function grip(pane: EditorPane, ref: RefObject<HTMLElement>, side: 1 | -1) {
-    const css = (n: 'min' | 'max') => (ref.current ? parseFloat(getComputedStyle(ref.current).getPropertyValue(`--editor-${pane}-${n}-width`)) || 0 : 0);
+    const css = (n: 'min' | 'max') => (ref.current ? lengthPx(ref.current, `--editor-${pane}-${n}-width`) : 0);
     const set = (px: number) => {
+      dragged.current[pane] = true;
       const w = Math.round(Math.min(css('max'), Math.max(css('min'), px)));
       setWidths((o) => ({ ...o, [pane]: w }));
       onResize?.(pane, w);
     };
-    const [shown, least, most] = range[pane] || [widths[pane] || 0, 0, 0];
+    const now = widths[pane];
+    const [shown, least, most] = range[pane] || [typeof now === 'number' ? now : 0, 0, 0];
     const onKeyDown = (e: KeyboardEvent<HTMLDivElement>) => {
       if (!ref.current) return;
       if (e.key === 'Home') { e.preventDefault(); set(css('min')); return; }
@@ -107,7 +129,7 @@ export function EditorShell({ height, focus, inspectorLabel, toolWidth, inspecto
     };
     return (
       <div className={cx('sk-editor__grip', `is-${pane}`)} role="separator" aria-orientation="vertical" tabIndex={0}
-        aria-label={tx(pane === 'tool' ? 'resizeTool' : 'resizeInspector')} aria-valuenow={widths[pane] || shown} aria-valuemin={least || undefined} aria-valuemax={most || undefined}
+        aria-label={tx(pane === 'tool' ? 'resizeTool' : 'resizeInspector')} aria-valuenow={(typeof now === 'number' ? now : null) || shown || undefined} aria-valuemin={least || undefined} aria-valuemax={most || undefined}
         onKeyDown={onKeyDown} onPointerDown={onPointerDown} />
     );
   }
@@ -132,10 +154,10 @@ export function EditorShell({ height, focus, inspectorLabel, toolWidth, inspecto
       <div className="sk-editor__col">
         {sl.get('header')}
         <div className="sk-editor__body">
-          <div ref={toolRef} className={cx('sk-editor__tool', toolEnds)} style={widths.tool ? { width: widths.tool } : undefined}>{sl.get('tool')}</div>
-          {sl.get('tool') && grip('tool', toolRef, 1)}
+          {sl.get('tool') && <div ref={toolRef} className={cx('sk-editor__tool', toolEnds)} style={widths.tool ? { width: widths.tool } : undefined}>{sl.get('tool')}</div>}
+          {sl.get('tool') && !focus && grip('tool', toolRef, 1)}
           <div className="sk-editor__center">{sl.body}</div>
-          {sl.get('inspector') && grip('inspector', inspRef, -1)}
+          {sl.get('inspector') && !focus && grip('inspector', inspRef, -1)}
           <aside ref={inspRef} className={cx('sk-editor__inspector', inspEnds)} style={widths.inspector ? { width: widths.inspector } : undefined}
             aria-label={inspectorLabel || tx('inspector')}>{sl.get('inspector')}</aside>
         </div>

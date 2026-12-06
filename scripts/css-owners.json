@@ -135,7 +135,18 @@
     "--field-error-icon-size": "base",
     "--field-error-ring-width": "base",
     "--field-touch-font-size": "base",
-    "--swatch-radius": "base"
+    "--swatch-radius": "base",
+    "--stage-fade-duration": "SlideStage",
+    "--stage-fade-easing": "SlideStage",
+    "--stage-swipe-duration": "SlideStage",
+    "--stage-swipe-ms": "SlideStage",
+    "--stage-swipe-easing": "SlideStage",
+    "--stage-swipe-commit": "SlideStage",
+    "--stage-swipe-resist": "SlideStage",
+    "--stage-drift-duration": "SlideStage",
+    "--stage-drift-scale": "SlideStage",
+    "--stage-image-filter": "SlideStage",
+    "--stage-fill": "SlideStage"
   },
   "internal": {
     "MoreWrap": "ui",

@@ -226,6 +226,8 @@ export interface SakugaMessages {
   /** "Shorts" · StoryScrubber filter */ filterShorts?: SakugaMessage;
   /** "Which episode" · StoryScrubber's episode picker */ whichEpisode?: SakugaMessage;
   /** "All episodes" · StoryScrubber's episode picker */ allEpisodes?: SakugaMessage;
+  /** "Which issue" · StoryScrubber's issue picker */ whichIssue?: SakugaMessage;
+  /** "All issues" · StoryScrubber's issue picker */ allIssues?: SakugaMessage;
   /** "card open" · Mention */ cardOpen?: SakugaMessage;
   /** one: "{count} word" · other: "{count} words" · ManuscriptSection */ wordCount?: SakugaMessage;
   /** "Accept" · ProposalCard */ accept?: SakugaMessage;
@@ -364,7 +366,7 @@ export interface SakugaMessages {
   /** "no outfit yet" · PromptComposer cast row */ noOutfitYet?: SakugaMessage;
   /** "Outfit for {name}" · PromptComposer and ScreenplayEditor prose, the outfit step */ outfitFor?: SakugaMessage;
   /** "default" · PromptComposer and ScreenplayEditor prose, the first outfit */ outfitDefault?: SakugaMessage;
-  /** "held" · ActivityPanel, a job's fragments */ jobHeld?: SakugaMessage;
+  /** "reserved" · ActivityPanel, a job's fragments */ jobHeld?: SakugaMessage;
   /** "Play {name} again" · VideoPlayer, ended */ playAgain?: SakugaMessage;
   /** "{name} has ended" · VideoPlayer, its end screen */ videoEnded?: SakugaMessage;
   /** "{name}, video" · VideoPlayer */ videoNamed?: SakugaMessage;
@@ -421,7 +423,7 @@ export interface SakugaMessages {
   /** "Character" · ScreenplayEditor, a block's kind */ blockCue?: SakugaMessage;
   /** "Parenthetical" · ScreenplayEditor, a block's kind */ blockParen?: SakugaMessage;
   /** "Dialogue" · ScreenplayEditor, a block's kind */ blockDialogue?: SakugaMessage;
-  /** "Transition" · ScreenplayEditor, a block's kind */ blockTransition?: SakugaMessage;
+  /** "Join" · ScreenplayEditor, a block's kind */ blockTransition?: SakugaMessage;
   /** The editor's keys · ScreenplayEditor */ screenplayHelp?: SakugaMessage;
   /** "{kind}", said as a block changes kind · ScreenplayEditor */ blockNow?: SakugaMessage;
   /** "Script" · ScreenplayEditor */ screenplayScript?: SakugaMessage;

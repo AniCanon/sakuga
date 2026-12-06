@@ -22,7 +22,7 @@ Use it for choices that belong to the current phone screen: audio and subtitles,
 - The selected option's fill slides within its group, and its check settles in.
 - Group options with `Sheet.Group` (a short heading) and `Sheet.Option` (one choice, check on the selected one).
 - It is never taller than the screen less a band of scrim to tap away; its groups scroll between the handle and Done, which stay put.
-- `media` over video or manga pages, so it stays dark in either theme.
+- `media` over video or manga pages, so it stays dark in either theme. Its title is `text-on-media`, a chosen row is `sheet-row-selected-bg-media`, a light wash you can see on the glass in both themes, and its check is `sheet-check-media`, the rose made for dark media.
 - Desktop uses a popover menu for the same choices, not a sheet.
 - It stays silent, on the web and in the apps (README · Sound).
 - An option can hold a lead (a `CastAvatar`, a `Thumb`) and two lines of `Text`; the row grows past its 48 px when it needs to. `doneLabel={null}` drops Done when an option or a button below is the action.

@@ -12,7 +12,8 @@ Use it in `EditorShell`'s `header` slot.
 ## How it works
 
 - `title` is the production's name; `timecode` where the playhead is in the whole cut.
-- `status` is a short line with a check ("Rebuilds exactly"), `statusHint` its longer note on hover.
+- `status` is a short line ("Saved", "Rebuilds exactly"), `statusHint` its longer note on hover.
+- `statusState` says what the line means. `saved`, the default, has the check: only for something done. `working` has no mark ("Drawing 6.3…", "Opening…"), because the words already say it is under way. `unsaved` has the warning mark in `editor-status-warning` ("Not saved"). A check beside words that are still happening reads as done, so never leave a working line on the default.
 - Actions go in as children, at the right.
 
 ## Props
@@ -21,7 +22,8 @@ Use it in `EditorShell`'s `header` slot.
 |---|---|---|---|
 | `title` | `string` | required | The production's name. |
 | `timecode` | `string` |  | Where the playhead is in the whole cut. |
-| `status` | `string` |  | e.g. "Rebuilds exactly" |
+| `status` | `string` |  | e.g. "Saved", "Drawing 6.3…", "Not saved" |
+| `statusState` | `'saved' \| 'working' \| 'unsaved'` | `'saved'` | saved (default): the check. working: no mark, the words say it. unsaved: the warning. |
 | `statusHint` | `string` |  | The status's longer note, on hover and focus. |
 | `children` | `ReactNode` |  | The actions. |
 
@@ -42,7 +44,7 @@ export function EditorHeaderExample() {
 
 ## Accessibility
 
-The title is a level-1 heading; the timecode and status are read as text, the status's check is hidden, and the actions are their own buttons in order.
+The title is a level-1 heading; the timecode and status are read as text, the status is a live region, so a change to it is said once, its mark is hidden, and the actions are their own buttons in order.
 
 Used on: Web
 Version: 1.0

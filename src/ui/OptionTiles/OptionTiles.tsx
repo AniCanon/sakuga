@@ -69,6 +69,8 @@ export interface OptionTilesProps {
   helpOpen?: boolean;
   /** Names the group when there is no label. */
   ariaLabel?: string;
+  /** The id of words that describe the group, such as a status line under the tiles, heard with it. */
+  describedBy?: string;
   /** Called with the value chosen (or unchosen, with `multiple`). */
   onChange?: (value: string) => void;
   /** Extra class on the root element. */
@@ -121,7 +123,7 @@ export function OptionTiles(props: OptionTilesProps) {
         </div>
       )}
       <div ref={grid} className={cx('sk-tiles', lg && 'sk-tiles--lg', lg && props.columns === 1 && 'sk-tiles--rows', lg && props.art === 'fill' && 'sk-tiles--fill')} role={multi || ways ? 'group' : 'radiogroup'} onKeyDown={multi || ways ? undefined : rove}
-        aria-labelledby={props.label ? nameId : undefined} aria-label={props.label ? undefined : props.ariaLabel} style={{ gridTemplateColumns: 'repeat(' + (props.columns || (lg ? 3 : 4)) + ', minmax(0, 1fr))' }}>
+        aria-labelledby={props.label ? nameId : undefined} aria-label={props.label ? undefined : props.ariaLabel} aria-describedby={props.describedBy} style={{ gridTemplateColumns: 'repeat(' + (props.columns || (lg ? 3 : 4)) + ', minmax(0, 1fr))' }}>
         {multi ? null : <Glide />}
         {(props.options || []).map((o) => {
           const click = () => { if (props.onChange) props.onChange(o.value); };
@@ -129,8 +131,8 @@ export function OptionTiles(props: OptionTilesProps) {
             const card = (
               <>
                 {o.image && <span className="sk-tile__art" aria-hidden="true"><img {...pictureNet} src={o.image} alt="" style={o.imagePosition ? { objectPosition: o.imagePosition } : undefined} /></span>}
-                {(o.icon || o.badge || !o.image) && <span className="sk-tile__top">{o.icon && <Icon name={o.icon} size="var(--option-tile-top-icon-size)" />}{o.badge && <Badge>{o.badge}</Badge>}</span>}
-                <span className="sk-tile__title">{o.label}</span>
+                {(o.icon || o.badge || !o.image) && <span className="sk-tile__top">{o.icon && <Icon name={o.icon} size="var(--option-tile-top-icon-size)" />}{o.badge && <span aria-hidden="true"><Badge>{o.badge}</Badge></span>}</span>}
+                <span className="sk-tile__title">{o.label}{o.badge && <span className="sk-sr">{', ' + o.badge}</span>}</span>
                 {o.amount && price(o.amount, 'sk-tile__amount')}
                 {o.description && <span className="sk-tile__text">{o.description}</span>}
                 {o.cost && price(o.cost, 'sk-tile__cost')}

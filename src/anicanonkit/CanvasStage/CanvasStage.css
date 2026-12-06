@@ -18,7 +18,7 @@
 .sk-stage__h.is-sw{left:0;top:100%;cursor:nesw-resize}
 .sk-stage__h.is-w{left:0;top:50%;cursor:ew-resize}
 .sk-stage__item img{-webkit-user-drag:none}
-@media (prefers-reduced-motion:reduce){.sk-stage *{transition:none!important;animation:none!important}}
+@media (prefers-reduced-motion:reduce){.sk-stage :is(.sk-stage__frame,.sk-stage__item,.sk-stage__item img,.sk-stage__mask,.sk-stage__sel,.sk-stage__h){transition:none!important;animation:none!important}}
 .sk-stage__sel:focus-visible{outline-width:var(--focus-ring-width);outline-color:var(--focus-ring);outline-offset:var(--stages-item-sel-focus-outline-offset)}
 @media (forced-colors:active){.sk-stage__h{forced-color-adjust:none;background:Canvas;box-shadow:0 0 0 var(--stage-forced-handle-ring-width) Highlight}}
 @media (forced-colors:active){.sk-stage__sel{outline-color:Highlight}}

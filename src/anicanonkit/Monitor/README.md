@@ -20,6 +20,7 @@ Use it in `EditorShell`'s centre column for the picture being edited.
 - The corner labels wrap inside the frame, never past its edge.
 - Nothing floats over the picture except the labels and what you are editing on it.
 - `picks` with `onPick` lets the picture be clicked, as editors do on their program monitor: the page passes the items under the playhead, topmost first, each with its `box` in percent of the frame. A click takes the topmost one under the pointer; a click again where the selected one is takes the one beneath it, and round to the top; a click where none is — the ground around the frame, or a part of the frame nothing covers — calls `onPick(null)`. Hovering outlines what a click would take, with its name, so the one beneath shows before it is taken. A double-click on an `editable` pick calls `onEdit` (a title's words), even when its first click swapped the Monitor for a CanvasStage.
+- It is always dark, so it carries `data-theme="dark"`: a part placed inside it (a MangaPage with its caption, a SegmentedControl, a Thumb) takes the dark theme's colours in either theme, never light-theme words on the dark ground.
 
 ## Props
 

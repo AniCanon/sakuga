@@ -65,7 +65,7 @@ export function WorkInFlight({ onClose }: { onClose: () => void }) {
 
 ## Accessibility
 
-A dialog named "Activity". With `onClose`, focus moves to the first job's link or button, Tab and Shift+Tab stay inside, and Escape or Close runs it. A job that opens its screen is a link (a button with `onClick` alone) named by its title and text; its action is a separate button after it, its bar is a named progress bar, and its `held` reads after its time ("12 fragments held"). The picture and figure are hidden, and the chevron is too.
+A dialog named "Activity". With `onClose`, focus moves to the first job's link or button, Tab and Shift+Tab stay inside, and Escape or Close runs it. A job that opens its screen is a link (a button with `onClick` alone) named by its title and text; its action is a separate button after it, its bar is a named progress bar, and its `held` reads after its time ("12 fragments reserved"). The picture and figure are hidden, and the chevron is too.
 
 Used on: Web, iOS, Android
 Version: 1.3

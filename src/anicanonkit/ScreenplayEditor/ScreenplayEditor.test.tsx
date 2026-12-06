@@ -34,7 +34,7 @@ describe('ScreenplayEditor', () => {
     render(<ScreenplayEditor value={SCENE} />);
     const group = screen.getByRole('group', { name: 'Script' });
     expect(document.getElementById(group.getAttribute('aria-describedby')!)!.textContent).toContain('Escape, then Tab, leaves the script');
-    expect(lines().map((l) => l.getAttribute('aria-label'))).toEqual(['Scene heading', 'Action', 'Character', 'Parenthetical', 'Dialogue', 'Transition']);
+    expect(lines().map((l) => l.getAttribute('aria-label'))).toEqual(['Scene heading', 'Action', 'Character', 'Parenthetical', 'Dialogue', 'Join']);
     expect(lines().map((l) => l.tabIndex)).toEqual([0, -1, -1, -1, -1, -1]);
     expect(lines()[1].getAttribute('aria-multiline')).toBe('true');
     expect(lines()[0].getAttribute('aria-multiline')).toBe('false');
@@ -141,7 +141,7 @@ describe('ScreenplayEditor', () => {
     render(<ScreenplayEditor value={'## INT. FLAT\n\nCUT TO:'} />);
     act(() => { lines()[1].focus(); caretAt(lines()[1], 7); });
     fireEvent.keyDown(lines()[1], { key: 'Enter' });
-    expect(lines().map((l) => l.getAttribute('aria-label'))).toEqual(['Scene heading', 'Transition', 'Action']);
+    expect(lines().map((l) => l.getAttribute('aria-label'))).toEqual(['Scene heading', 'Join', 'Action']);
   });
 
   it('Tab never reaches a heading below the top line, even with onSplit, so a key can’t split a scene', () => {

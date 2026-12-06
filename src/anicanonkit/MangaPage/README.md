@@ -16,7 +16,7 @@ Use it for one page of an issue at its trim: its art once drawn, its layout's fr
 - `selected` rings the page; `selection` puts one item (a panel, a balloon) under handles, in percent. Only the editor's canvas shows a selection.
 - `title` and `meta` caption it under the page; on a spread the right page's caption takes `align="end"`.
 - `blank` is a page not made yet, such as the back cover. Never fake art for a page that is not drawn.
-- `mask` (percent) marks the area an edit redraws, on a page or a single panel's picture (`ratio` to its shape); `maskLabel` names it.
+- `mask` (percent) marks the area an edit redraws, on a page or a single panel's picture (`ratio` to its shape); `maskLabel` names it. The mask is `accent-on-media` in both themes, because it sits on the picture.
 - In `slot="action"` a caption takes its menu button (Rename, Move, Delete).
 
 ## Props

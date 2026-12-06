@@ -63,3 +63,5 @@
 .sk-editor__tool,.sk-editor__inspector{min-width:0}
 .sk-editor.is-resizing :is(.sk-editor__tool,.sk-editor__inspector){transition:none}
 @media (forced-colors:active){.sk-editor__grip:is(:hover,:focus-visible,.is-dragging)::after{background:Highlight}}
+.sk-editor__status.is-unsaved .sk-icon{color:var(--editor-status-warning)}
+:root,[data-theme]{--editor-status-warning:var(--warning)}

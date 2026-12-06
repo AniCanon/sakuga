@@ -38,6 +38,8 @@ export interface StoryScrubberProps {
   onFilter?: (filter: string) => void;
   /** With filter "ep": the story's episodes, for the picker beside the filter ("All episodes" comes first by itself). */
   episodes?: { label: string; value: string }[];
+  /** With filter "manga": the story's issues, for the same picker ("All issues" first). `episode` and `onEpisode` hold the pick. */
+  issues?: { label: string; value: string }[];
   /** The episode picked; "all" or left out for all of them. The page shows its events on the map and passes the rest with inside false. */
   episode?: string;
   /** An episode picked, or "all". */
@@ -150,7 +152,23 @@ export function StoryScrubber(props: StoryScrubberProps) {
     const calm = typeof matchMedia === 'function' && matchMedia('(prefers-reduced-motion: reduce)').matches;
     if (el.scrollTo) el.scrollTo({ left, behavior: calm ? 'auto' : 'smooth' }); else el.scrollLeft = left;
   }
+  /* An arc's name fits the part of the arc in view: shortened with an ellipsis, gone when it would be one letter */
+  function fitArcNames() {
+    const el = scroller.current;
+    if (!el) return;
+    const v = el.getBoundingClientRect();
+    el.querySelectorAll<HTMLElement>('.sk-scrub2__arc').forEach((a) => {
+      const n = a.querySelector<HTMLElement>('.sk-scrub2__arcname');
+      if (!n) return;
+      const r = a.getBoundingClientRect(), cs = getComputedStyle(a), pad = parseFloat(cs.paddingLeft) + parseFloat(cs.paddingRight);
+      const seen = Math.min(r.right, v.right) - Math.max(r.left, v.left) - pad;
+      n.style.maxWidth = seen >= r.width - pad - 0.5 ? '' : Math.max(0, Math.floor(seen)) + 'px';
+      n.style.visibility = seen < 40 ? 'hidden' : '';
+    });
+  }
+  useLayoutEffect(fitArcNames);
   function onScroll() {
+    fitArcNames();
     const el = scroller.current;
     if (el) {
       if (anchor.current == null) anchor.current = Math.round(lastL.current / (el.scrollWidth / N));
@@ -354,6 +372,11 @@ export function StoryScrubber(props: StoryScrubberProps) {
             {props.filter === 'ep' && props.episodes && props.episodes.length > 0 && (
               <span className="sk-scrub2__episode">
                 <Select placeholder={tx('whichEpisode')} value={props.episode || 'all'} onChange={props.onEpisode} options={[{ label: tx('allEpisodes'), value: 'all' }, ...props.episodes]} />
+              </span>
+            )}
+            {props.filter === 'manga' && props.issues && props.issues.length > 0 && (
+              <span className="sk-scrub2__episode">
+                <Select placeholder={tx('whichIssue')} value={props.episode || 'all'} onChange={props.onEpisode} options={[{ label: tx('allIssues'), value: 'all' }, ...props.issues]} />
               </span>
             )}
           </span>
