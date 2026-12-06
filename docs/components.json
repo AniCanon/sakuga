@@ -5144,10 +5144,10 @@
    ],
    "url": "https://sakuga.design/components#VideoPlayer",
    "accessibility_declared": {
-    "design": "A group named \"{name}, video\". Tab reaches play or pause (\"Play {name}\", \"Pause {name}\" or \"Play {name} again\"), an episode's back and forward (\"Back 10 seconds\"), the seek slider (\"Seek in {name}\"), mute, the captions toggle (\"Captions\", pressed while on), Audio and subtitles (expanded while open; the Picker is a listbox in two groups, the chosen ones selected) and full screen. With focus anywhere in the player, Space or K plays and pauses, M mutes, F goes full screen, C turns captions on and off, J and L step, Left and Right move; keyboard focus inside keeps the controls shown (a pointer's focus lets them fade); the large play hands its focus to play or pause. The loader is named \"Loading {name}\". Failed, the message is an alert and its action the one thing Tab reaches. Gaps: the time is read through the slider only, with no live update while it plays; captions are drawn text, not a text track a screen reader's own captions can read.",
+    "design": "A group named \"{name}, video\". Tab reaches play or pause (\"Play {name}\", \"Pause {name}\" or \"Play {name} again\"), an episode's back and forward (\"Back 10 seconds\"), the seek slider (\"Seek in {name}\"), mute, the captions toggle (\"Captions\", pressed while on), Audio and subtitles (expanded while open; the Picker is a listbox in two groups, the chosen ones selected) and full screen. With focus anywhere in the player, Space or K plays and pauses, M mutes, F goes full screen, C turns captions on and off, J and L step, Left and Right move; keyboard focus inside keeps the controls shown (a pointer's focus lets them fade); the large play hands its focus to play or pause. The loader is named \"Loading {name}\". Failed, the message is an alert and its action the one thing Tab reaches. Ended with `end`, the end screen is a group named \"{name} has ended\"; if focus was in the player it moves to the end screen's first button or link, so it never drops to the page. Gaps: the time is read through the slider only, with no live update while it plays; captions are drawn text, not a text track a screen reader's own captions can read.",
     "gap": ""
    },
-   "version": "2.4",
+   "version": "2.5",
    "used_on": [
     "Web"
    ]

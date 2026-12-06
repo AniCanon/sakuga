@@ -3,6 +3,7 @@ import type { SakugaMessages } from '../../internal/words';
 /** VideoPlayer's own words, in English. The app's `messages` and `t` still say them first. */
 export const words = Object.freeze({
   "playAgain": "Play {name} again",
+  "videoEnded": "{name} has ended",
   "videoNamed": "{name}, video",
   "seekIn": "Seek in {name}",
   "loadingItem": "Loading {name}",

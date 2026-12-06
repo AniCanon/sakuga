@@ -366,6 +366,7 @@ export interface SakugaMessages {
   /** "default" · PromptComposer and ScreenplayEditor prose, the first outfit */ outfitDefault?: SakugaMessage;
   /** "held" · ActivityPanel, a job's fragments */ jobHeld?: SakugaMessage;
   /** "Play {name} again" · VideoPlayer, ended */ playAgain?: SakugaMessage;
+  /** "{name} has ended" · VideoPlayer, its end screen */ videoEnded?: SakugaMessage;
   /** "{name}, video" · VideoPlayer */ videoNamed?: SakugaMessage;
   /** "Seek in {name}" · VideoPlayer */ seekIn?: SakugaMessage;
   /** "Full screen" · VideoPlayer */ fullScreen?: SakugaMessage;
