@@ -1,8 +1,12 @@
-import type { AnchorHTMLAttributes, ButtonHTMLAttributes, ReactNode } from 'react';
+import { useRef, type AnchorHTMLAttributes, type ButtonHTMLAttributes, type ElementType, type MouseEvent, type ReactNode } from 'react';
+import { useBusy } from '../../internal/busy';
 import { cx } from '../../internal/cx';
+import { useLoader } from '../../internal/loader';
 import { useWords } from '../../internal/words';
 import { words as ownWords } from './words';
 import '../../base.css';
+import '../Loader/Loader.css';
+import '../Button/Button.css';
 import './ProviderButton.css';
 
 type Native = Omit<ButtonHTMLAttributes<HTMLButtonElement> & AnchorHTMLAttributes<HTMLAnchorElement>, 'children' | 'className'>;
@@ -17,6 +21,12 @@ export interface ProviderButtonProps extends Native {
   shape?: 'rounded' | 'pill';
   /** Takes its column's width, in a sign-in column. */
   fullWidth?: boolean;
+  /** As on Button: waiting on the provider. The loader takes the mark's place, the fill and tab stop stay, a second press does nothing. Disable the other provider meanwhile. */
+  busy?: boolean;
+  /** What is happening, shown and announced once: "Signing in…". Without it the words stay as they are. */
+  busyLabel?: string;
+  /** As on Button. */
+  doneLabel?: string;
   /** The label. Defaults to "Continue with Apple" or "Continue with Google". */
   children?: ReactNode;
   /** Extra class on the root element. */
@@ -42,6 +52,11 @@ function ProviderMark({ provider }: { provider: 'apple' | 'google' }) {
   );
 }
 
+const drop = (e: MouseEvent) => {
+  e.preventDefault();
+  e.stopPropagation();
+};
+
 /**
  * ProviderButton is the button for signing in with Apple or Google, in the provider's own mark and colours as each provider
  * sets them.
@@ -51,26 +66,38 @@ function ProviderMark({ provider }: { provider: 'apple' | 'google' }) {
  *
  * Accessibility: A native button (a link with `href`): Tab reaches it, Enter activates it, and Space does too on a button;
  * `disabled` takes a button out of the tab order. A screen reader hears its label ("Continue with Apple"); the provider's mark
- * is hidden. With `href` and `disabled` it is a disabled button. Under reduced motion its press does not scale, and in forced
+ * is hidden. With `href` and `disabled` it is a disabled button. While `busy` it is `aria-disabled`, keeps focus, and
+ * `busyLabel` is said once; `doneLabel` is said when it ends. Under reduced motion its press does not scale, and in forced
  * colours it keeps an edge.
  *
  * @version 1.1
  * @see README.md for when to use it, its states and its accessibility in full.
  */
-export function ProviderButton({ provider: given, size: givenSize, shape, fullWidth, className, children, ...rest }: ProviderButtonProps) {
+export function ProviderButton({ provider: given, size: givenSize, shape, fullWidth, busy: busyProp, busyLabel, doneLabel, className, children, ...rest }: ProviderButtonProps) {
+  const AppLoader = useLoader();
   const tx = useWords(ownWords);
+  const ref = useRef<HTMLElement>(null);
   const provider = given === 'google' ? 'google' : 'apple', size = givenSize === 'md' ? 'md' : 'lg';
-  const link = !!rest.href && !rest.disabled;
+  const named = children || tx(provider === 'google' ? 'continueWithGoogle' : 'continueWithApple'), busy = !!busyProp && !rest.disabled;
+  const b = useBusy(busy, ref, busyLabel || (typeof named === 'string' ? tx('busyItem', { label: named }) : ''), doneLabel);
+  const held = busy ? { 'aria-disabled': true as const, onClick: drop, style: b.shown && b.width ? { minWidth: b.width, ...rest.style } : rest.style } : {};
+  const link = !!rest.href && !rest.disabled && !busy;
   if (!link) delete rest.href;
-  const Tag = link ? 'a' : 'button';
+  const Tag = (link ? 'a' : 'button') as ElementType;
   if (Tag === 'button' && rest.type === undefined) rest.type = 'button';
   return (
     <Tag
-      className={cx('sk-provider', 'sk-provider--' + provider, size === 'md' && 'sk-provider--md', shape === 'pill' && 'sk-provider--pill', fullWidth && 'sk-provider--full', className)}
+      ref={ref}
+      className={cx('sk-provider', 'sk-provider--' + provider, size === 'md' && 'sk-provider--md', shape === 'pill' && 'sk-provider--pill', fullWidth && 'sk-provider--full', busy && 'is-busy', className)}
       {...rest}
+      {...held}
     >
-      <ProviderMark provider={provider} />
-      {children || tx(provider === 'google' ? 'continueWithGoogle' : 'continueWithApple')}
+      {b.shown ? (
+        <span className="sk-btn__loader" aria-hidden="true">
+          <AppLoader size="var(--button-busy-loader-size)" />
+        </span>
+      ) : <ProviderMark provider={provider} />}
+      {b.shown && busyLabel ? busyLabel : named}
     </Tag>
   );
 }

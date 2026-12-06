@@ -2,6 +2,7 @@ import { useRef, useState, type MouseEvent as ReactMouseEvent, type MouseEventHa
 import { IconButton, TextLink, Thumb } from '@anicanon/sakuga/ui';
 import { cx } from '../../internal/cx';
 import { slots } from '../../internal/slots';
+import { useUid } from '../../internal/uid';
 import { useWords } from '../../internal/words';
 import { words as ownWords } from './words';
 import { FragmentSoul } from '../FragmentSoul/FragmentSoul';
@@ -65,6 +66,8 @@ export interface MakiComposerProps {
   hint?: string;
   /** A reply could use more than is left: Send waits, and the line under the container says so, with Get Fragments. */
   short?: { balance: string; href?: string; onGetMore?: MouseEventHandler };
+  /** Why Send can't go now, in words ("That’s too long for one message: keep it under 200,000 characters."): Send is off and described by them, Enter sends nothing, the field stays editable. Shown in the hint's place; `short` wins over it. */
+  blocked?: string;
   /** The selection as slot="context". */
   children?: ReactNode;
   /** Extra class on the root element. */
@@ -81,11 +84,12 @@ export interface MakiComposerProps {
  * Not for writing the prompt that makes a take (`PromptComposer`); a plain text field in a form (`TextField`); a message already
  * sent (`ChatMessage`).
  *
- * Accessibility: Tab reaches each context chip's remove ("Remove Kiko"), each file's Remove ("Remove lighthouse.png"; a file still
- * adding is busy), the field (named by `label`, default "Message to Maki"), "Attach", "Mention someone or something", then "Send" or
- * "Stop". Enter sends, Shift+Enter starts a new line; Send is unavailable until there are words.
+ * Accessibility: Tab reaches each context chip's remove ("Remove Kiko"), each file's Remove ("Remove lighthouse.png"; a file
+ * still adding is busy), the field (named by `label`, default "Message to Maki"), "Attach", "Mention someone or something",
+ * then "Send" or "Stop". Enter sends, Shift+Enter starts a new line; Send is unavailable until there are words, and while
+ * `blocked`, when it is described by the reason.
  *
- * @version 2.3
+ * @version 2.4
  * @see README.md for when to use it, its states and its accessibility in full.
  */
 export function MakiComposer(props: MakiComposerProps) {
@@ -94,7 +98,8 @@ export function MakiComposer(props: MakiComposerProps) {
   const field = useRef<HTMLTextAreaElement>(null), box = useRef<HTMLDivElement>(null), typed = useRef(props.value || ''), typeIn = useRef<((text: string) => void) | null>(null);
   const [has, setHas] = useState(!!props.value);
   function text() { return props.value !== undefined ? props.value : props.mentions ? typed.current : (field.current ? field.current.value : ''); }
-  function send() { if (!text().trim() || props.short) return; if (props.onSend) props.onSend(text()); }
+  const why = useUid('sk-mk-why');
+  function send() { if (!text().trim() || props.short || props.blocked) return; if (props.onSend) props.onSend(text()); }
   const empty = props.value !== undefined ? !String(props.value).trim() : !has;
   /* With mentions the field is the prompt's: @ cast, # places, & objects, $ references open their list where the caret is, and a
      chosen one is one solid piece. Enter still sends once the list is closed. */
@@ -124,7 +129,7 @@ export function MakiComposer(props: MakiComposerProps) {
   ));
   const go = props.writing
     ? <IconButton variant="primary" label={tx('stop')} className="sk-mk-tool sk-mk-composer__send" onClick={props.onStop}><svg width={12} height={12} viewBox="0 0 12 12" aria-hidden="true"><rect x={1} y={1} width={10} height={10} rx={2} fill="currentColor" /></svg></IconButton>
-    : <IconButton variant="primary" icon="forward" label={tx('send')} className="sk-mk-tool sk-mk-composer__send" disabled={(empty && !props.ready) || props.short ? true : undefined} onClick={send} />;
+    : <IconButton variant="primary" icon="forward" label={tx('send')} className="sk-mk-tool sk-mk-composer__send" disabled={(empty && !props.ready) || props.short || props.blocked ? true : undefined} aria-describedby={!props.short && props.blocked ? why : undefined} onClick={send} />;
   return (
     <div className={cx('sk-mk-composer', props.className)}>
       <div ref={box} className="sk-mk-composer__box" onMouseDown={(e) => { if (e.target === box.current) { e.preventDefault(); const f = box.current.querySelector<HTMLElement>('textarea,[contenteditable]'); if (f) f.focus(); } }}>
@@ -142,6 +147,7 @@ export function MakiComposer(props: MakiComposerProps) {
       </div>
       {props.short
         ? <p className="sk-mk-composer__hint sk-mk-composer__short">{tx('makiShort', { amount: props.cost, balance: props.short.balance })} <TextLink variant="strong" href={props.short.href} onClick={props.short.onGetMore}>{tx('getFragments')}</TextLink></p>
+        : props.blocked ? <p id={why} className="sk-mk-composer__hint sk-mk-composer__blocked">{props.blocked}</p>
         : props.hint && <p className="sk-mk-composer__hint">{props.hint}</p>}
     </div>
   );

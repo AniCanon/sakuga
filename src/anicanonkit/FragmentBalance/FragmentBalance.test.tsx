@@ -42,7 +42,7 @@ describe('FragmentBalance', () => {
     expect(card.querySelector('.sk-frag__big')!.textContent).toBe('9,427 Fragments');
     expect(card.querySelector('.sk-frag__plan')!.textContent).toBe('Creator');
     expect(card.querySelector('.sk-frag__caption')!.textContent).toBe('available');
-    expect(card.querySelector('.sk-frag__foot')!.textContent).toBe('520 heldfor 2 jobs in progress');
+    expect(card.querySelector('.sk-frag__foot')!.textContent).toBe('520 reservedfor 2 jobs in progress');
     expect(card.querySelector('img.sk-frag__art')!.getAttribute('alt')).toBe('');
     expect([...container.querySelectorAll('svg')].every((s) => s.getAttribute('aria-hidden') === 'true')).toBe(true);
   });
@@ -65,10 +65,10 @@ describe('FragmentBalance', () => {
   it('held is said once through the live region when it appears, then reads as its text', () => {
     const { container, rerender } = render(<FragmentBalance variant="held" amount="20" text="Charged when you approve it." />);
     act(() => { vi.advanceTimersByTime(100); });
-    expect(live()!.textContent).toBe('20 held. Charged when you approve it.');
+    expect(live()!.textContent).toBe('20 reserved. Charged when you approve it.');
     const held = container.firstElementChild as HTMLElement;
     expect(held.className).toBe('sk-frag sk-frag--held');
-    expect(held.textContent).toBe('20 heldCharged when you approve it.');
+    expect(held.textContent).toBe('20 reservedCharged when you approve it.');
     expect(held.getAttribute('role')).toBeNull();
     live()!.textContent = '';
     rerender(<FragmentBalance variant="held" amount="20" text="Charged when you approve it." />);

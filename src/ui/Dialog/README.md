@@ -19,11 +19,12 @@ Use it for a task or a check that needs the page's whole attention on desktop: c
 - Its scrim fades in over `motion-slow` and out over `motion-base`, both linear, so the fade reads as one.
 - With sound on, it plays the open sound as it arrives and the close sound as it leaves (README · Sound).
 - It sits on the screen, not on the page: its scrim covers the window wherever the page is scrolled to.
-- In a phone browser (below 768 px) it rises from the screen's foot at full width, top corners rounded, its foot clear of the home indicator. It slides in on `motion-slow` and out on `motion-base`. `width` applies from 768 px up.
-- The iOS and Android apps use Sheet instead.
-- The footer's buttons are `footer`, or children in `slot="footer"`.
+- In a phone browser (below 768 px) it stays a dialog, centred, all four corners round, `dialog-phone-inset` (16) from the screen's edges and inside the safe area. It arrives and leaves as it does on desk. Up to `width`, it takes the screen's width less the inset.
+- With the on-screen keyboard up, it fits the part of the screen the keyboard leaves: the scrim follows the visual viewport, the body scrolls, and the field being typed in scrolls into view. Nothing sits under the keyboard.
+- The iOS and Android apps use Sheet instead. A phone browser never uses Sheet; the component holds that, not each screen.
+- The footer's buttons are `footer`, or children in `slot="footer"`. A state with no action leaves the footer out, or renders nothing in it, and the Dialog then draws no foot: never an empty bar under a hairline. Leave out only the slot's contents, never the slot itself, so every state that has an action keeps it pinned.
 - The body stacks what it holds in one column, `dialog-body-gap` (16) apart: a drop area, the files, a notice, a field. Pass them as they are; don't wrap them to space them. A group that sits closer, such as a list of options, goes in one block of its own.
-- A body taller than the dialog scrolls between the head and the footer, which stay put; once it has scrolled a hairline parts the head from it, as the footer's does. Never shrink what the body holds to make it fit.
+- A body taller than the dialog scrolls between the head and the footer, which stay put; once it has scrolled a hairline parts the head from it, as the footer's does. Never shrink what the body holds to make it fit. On a phone this is what a long one does (Comments, a consent, a priced confirm).
 - The footer wraps at every width: actions wider than the dialog take a second line, kept to the end, so the primary stays last on the last line and a lead action first on the first.
 - While it is open the page behind it holds still: a drag on the scrim, on its head or foot, or on a body that fits never scrolls the page, and the page is where it was when it closes. One lock for every open overlay, so a second one on top never releases the first's.
 
@@ -70,7 +71,7 @@ export function DeleteScene({ onDelete }: { onDelete: () => void }) {
 
 ## Accessibility
 
-A modal dialog named by `title` and described by `description`: focus moves to the field a form leads with, else to the dialog itself, which draws no ring and is announced by its title and description; the first Tab reaches its first control, Tab and Shift+Tab stay inside it, a press on its words keeps focus inside, and Escape, "Close" or a click on the scrim run `onClose`. When it closes, focus goes back to what opened it.
+A modal dialog named by `title` and described by `description`: focus moves to the field a form leads with, else to the dialog itself, which draws no ring and is announced by its title and description; the first Tab reaches its first control, Tab and Shift+Tab stay inside it, a press on its words keeps focus inside, and Escape, "Close" or a click on the scrim run `onClose`. When it closes, focus goes back to what opened it. With the keyboard up, the field being typed in stays in view.
 
 Used on: Web (desktop and phone)
-Version: 1.8
+Version: 1.9

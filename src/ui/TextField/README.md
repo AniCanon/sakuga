@@ -16,6 +16,9 @@ Use it for words a person types, on one line or in a text area: a name, a descri
 
 - The label sits above, the hint below. Use `highlight` for a value that changed while editing.
 - Motion: state changes fade with `motion-fast`; entrances use `motion-base` and `ease-enter`.
+- **Disabled:** `disabled` when it can't be changed now (the issue is out, a draw is running). The control is natively disabled, so Tab skips it and nothing opens or types, and the whole field, label and hint with it, sits at `field-disabled-opacity` (the system's `opacity-disabled`, as on Button and DateField), so a locked form reads as one thing. Say why nearby, in a hint or a Notice: a dimmed field alone never explains itself. For a value that is final, show it as text instead of a disabled field.
+- **Error:** `error` is what to fix, in words: "The series already has Issue 3. Pick another number." The control is ringed in `field-error` (the danger text colour, at the focus ring's width), and the message takes the hint's place under it, after a warning mark at `field-error-icon-size`. Set it once the person has tried (on leaving the field or on sending), never while they type, and clear it when the value changes. A Notice can still say it for the whole form.
+- Touch: on a touch screen (`pointer: coarse`) the text you type is 16 px, from `--field-touch-font-size`, so Safari on iPhone doesn't zoom the page when the field takes focus. Desk sizes don't change.
 
 ## Props
 
@@ -42,6 +45,8 @@ Use it for words a person types, on one line or in a text area: a name, a descri
 | `help.text` | `ReactNode` | required |  |
 | `maxWidth` | `number` |  | The widest it grows, in pixels. |
 | `className` | `string` |  | Extra class on the root element. |
+| `disabled` | `boolean` |  | Can't be changed now: the control is natively disabled, and the whole field, label and hint with it, is dimmed. Say why nearby. |
+| `error` | `string` |  | What to fix, in words ("The series already has Issue 3. Pick another number."): rings the control in the danger colour, marks it invalid and takes the hint's place under it. |
 
 ## Example
 
@@ -57,7 +62,7 @@ export function TextFieldExample() {
 
 ## Accessibility
 
-A text input (a text area with `multiline`) that Tab reaches and that takes typing, named by the words of `label` (with "optional"), or by `placeholder` without one, and described by `hint`; `required` adds "required", and `readOnly` makes it read-only. `onChange` gets the text as it is typed. The icon is hidden.
+A text input (a text area with `multiline`) that Tab reaches and that takes typing, named by the words of `label` (with "optional"), or by `placeholder` without one, and described by `hint`; `required` adds "required", and `readOnly` makes it read-only. With `error` the control is `aria-invalid` and described by the message (the hint is not shown); with `disabled` it is disabled and Tab skips it. `onChange` gets the text as it is typed. The icon is hidden.
 
 Used on: Web, iOS, Android
-Version: 1.0
+Version: 1.1

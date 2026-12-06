@@ -18,6 +18,7 @@ Use it for switching between two to five views of the same thing (series section
 - With sound on, a new choice plays the choose sound, by press, key or slide; pressing the chosen segment is silent (README · Sound).
 - The selected segment uses `segmented-item-active-bg`, drawn as one indicator that slides to the new segment on `motion-base`; each segment is a button with `aria-pressed`, inside a group named by `label`.
 - With `onChange`, slide from the selected pill: it moves to the segment under the pointer, and letting go chooses that segment. It steps from segment to segment, rather than following the pointer exactly, so the label inside it always reads. A press still picks a segment.
+- `disabled` when no option can be chosen now (Publish while the issue is going out): every segment is disabled, the pill can't slide, and the control sits at `field-disabled-opacity`, the chosen segment still showing. Say why nearby.
 
 ## Props
 
@@ -31,6 +32,7 @@ Use it for switching between two to five views of the same thing (series section
 | `label` | `string` | required | Names the control. |
 | `variant` | `'fill' \| 'media'` |  | media: over a picture or video, the same surface as IconButton media (the design's pages may still pass its old name, glass, which draws the same). |
 | `fullWidth` | `boolean` |  | Takes its column's width. |
+| `disabled` | `boolean` |  | No option can be chosen now: every segment is disabled and the control is dimmed to --field-disabled-opacity. |
 | `className` | `string` |  | Extra class on the root element. |
 
 ## Example
@@ -47,7 +49,7 @@ export function Feed() {
 
 ## Accessibility
 
-Tab focuses each option; Enter or Space picks it. A screen reader hears the group's `label`, then each option as a button, "pressed" when selected. Dragging the pill is for the pointer; Enter or Space on an option does the same.
+Tab focuses each option; Enter or Space picks it. A screen reader hears the group's `label`, then each option as a button, "pressed" when selected. Dragging the pill is for the pointer; Enter or Space on an option does the same. With `disabled` every option is a disabled button and Tab skips them.
 
 Used on: Web, iOS, Android
-Version: 1.2
+Version: 1.3

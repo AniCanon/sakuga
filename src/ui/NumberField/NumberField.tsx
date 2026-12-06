@@ -22,6 +22,8 @@ export interface NumberFieldProps {
   onChange?: (value: number) => void;
   /** The value can't change: the buttons are off too. */
   readOnly?: boolean;
+  /** As readOnly, and the field is dimmed to --field-disabled-opacity: it can't change now at all. */
+  disabled?: boolean;
   /** The input's id; one is made without it. */
   id?: string;
   /** Extra class on the root element. */
@@ -45,12 +47,13 @@ function decimalComma(locale: string) { try { return new Intl.NumberFormat(local
  *
  * Accessibility: A spinbutton named by `label` that takes typing, handed over on Enter or leaving it: Up and Down step it
  * through `onStep` and its value is read with its unit, and `min` and `max` give its range. Tab also reaches the "Less" and
- * "More" buttons on either side ("More duration"), whose steps are said aloud.
+ * "More" buttons on either side ("More duration"), whose steps are said aloud. With `disabled` the value and both steps are
+ * disabled and Tab skips them.
  *
- * @version 1.1
+ * @version 1.2
  * @see README.md for when to use it, its states and its accessibility in full.
  */
-export function NumberField({ label, value, unit: given, onStep, onChange, readOnly, id: idGiven, className, min, max }: NumberFieldProps) {
+export function NumberField({ label, value, unit: given, onStep, onChange, readOnly, disabled, id: idGiven, className, min, max }: NumberFieldProps) {
   const tx = useWords(ownWords);
   const id = useUid('sk-num', idGiven), name = String(label || '').toLocaleLowerCase(tx.locale);
   const input = useRef<HTMLInputElement>(null), size = useRef<HTMLSpanElement>(null), byButton = useRef(false);
@@ -61,9 +64,9 @@ export function NumberField({ label, value, unit: given, onStep, onChange, readO
     if (size.current) size.current.textContent = text;
     if (byButton.current) { byButton.current = false; announce(label + ' ' + text); }
   }, [text]);
-  const live = !!onStep && !readOnly;
+  const live = !!onStep && !readOnly && !disabled;
   const step = (d: -1 | 1) => (live ? () => { byButton.current = true; onStep!(d); } : undefined);
-  const still = onStep ? { disabled: !!readOnly } : { tabIndex: -1, 'aria-hidden': true as const };
+  const still = onStep ? { disabled: !!readOnly || !!disabled } : { tabIndex: -1, 'aria-hidden': true as const };
   /* The typed words as a number: the unit and spaces fall away; a comma reads as a decimal point, and where the locale writes its
      decimals with a comma (pt-BR), a point groups thousands and falls away too; inside min and max */
   function commit(el: HTMLInputElement) {
@@ -87,14 +90,14 @@ export function NumberField({ label, value, unit: given, onStep, onChange, readO
     onStep!(d);
   }
   return (
-    <div className={cx('sk-num', className)}>
+    <div className={cx('sk-num', disabled && 'is-disabled', className)}>
       <label className="sk-num__label" htmlFor={id}>{label}</label>
       <div className="sk-num__row">
         <IconButton variant="plain" icon="chevron-down" label={tx('less', { name })} onClick={step(-1)} {...still} />
         <span className="sk-num__box">
           <span ref={size} className="sk-num__size" aria-hidden="true">{text}</span>
           <input
-            ref={input} id={id} className="sk-num__input" inputMode="decimal" defaultValue={text} readOnly={readOnly} role="spinbutton"
+            ref={input} id={id} className="sk-num__input" inputMode="decimal" defaultValue={text} readOnly={readOnly} disabled={disabled} role="spinbutton"
             aria-valuenow={isFinite(num) ? num : undefined} aria-valuetext={text} aria-valuemin={min} aria-valuemax={max} onKeyDown={keys}
             onBlur={(e) => { commit(e.currentTarget); }}
             onInput={(e) => { if (size.current) size.current.textContent = e.currentTarget.value; }}

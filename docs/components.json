@@ -1,6 +1,6 @@
 {
  "system": "Sakuga",
- "version": "310",
+ "version": "314",
  "site": "https://sakuga.design",
  "components": [
   {
@@ -89,7 +89,7 @@
     "reviewed": []
    },
    "accessibility_declared": {
-    "design": "A native button (a link with `href`): Tab reaches it, Enter activates it, and Space does too on a button; `disabled` takes a button out of the tab order. A screen reader hears its label (\"Continue with Apple\"); the provider's mark is hidden. With `href` and `disabled` it is a disabled button. Under reduced motion its press does not scale, and in forced colours it keeps an edge.",
+    "design": "A native button (a link with `href`): Tab reaches it, Enter activates it, and Space does too on a button; `disabled` takes a button out of the tab order. A screen reader hears its label (\"Continue with Apple\"); the provider's mark is hidden. With `href` and `disabled` it is a disabled button. While `busy` it is `aria-disabled`, keeps focus, and `busyLabel` is said once; `doneLabel` is said when it ends. Under reduced motion its press does not scale, and in forced colours it keeps an edge.",
     "gap": ""
    }
   },
@@ -165,7 +165,7 @@
     "iOS",
     "Android"
    ],
-   "version": "1.0",
+   "version": "1.1",
    "url": "https://sakuga.design/components#Chip",
    "accessibility": {
     "standard": "WCAG 2.2 A and AA",
@@ -175,7 +175,7 @@
     "reviewed": []
    },
    "accessibility_declared": {
-    "design": "Tab focuses each chip; Enter or Space runs `onClick`. A screen reader hears the group named by Chip.Group's `label`, then each chip as a button, \"pressed\" when `selected` (a `removable` one is a plain button, \"Remove Smith\"); the icon is hidden. When a keyed chip leaves the group with focus on it, focus goes to the chip now in its place, else the last one. In forced colours each chip keeps an edge, and a selected one takes Highlight. A soft chip is a 44px target, though it draws at 32px.",
+    "design": "Tab focuses each chip; Enter or Space runs `onClick`. A screen reader hears the group named by Chip.Group's `label`, then each chip as a button, \"pressed\" when `selected` (a `removable` one is a plain button, \"Remove Smith\"); the icon is hidden. When a keyed chip leaves the group with focus on it, focus goes to the chip now in its place, else the last one. In forced colours each chip keeps an edge, and a selected one takes Highlight, its icon in HighlightText. A soft chip is a 44px target, though it draws at 32px.",
     "gap": ""
    }
   },
@@ -210,7 +210,7 @@
     "iOS",
     "Android"
    ],
-   "version": "1.2",
+   "version": "1.3",
    "url": "https://sakuga.design/components#SegmentedControl",
    "accessibility": {
     "standard": "WCAG 2.2 A and AA",
@@ -225,7 +225,7 @@
     ]
    },
    "accessibility_declared": {
-    "design": "Tab focuses each option; Enter or Space picks it. A screen reader hears the group's `label`, then each option as a button, \"pressed\" when selected. Dragging the pill is for the pointer; Enter or Space on an option does the same.",
+    "design": "Tab focuses each option; Enter or Space picks it. A screen reader hears the group's `label`, then each option as a button, \"pressed\" when selected. Dragging the pill is for the pointer; Enter or Space on an option does the same. With `disabled` every option is a disabled button and Tab skips them.",
     "gap": ""
    }
   },
@@ -434,7 +434,7 @@
     "iOS",
     "Android"
    ],
-   "version": "1.0",
+   "version": "1.1",
    "url": "https://sakuga.design/components#TextField",
    "accessibility": {
     "standard": "WCAG 2.2 A and AA",
@@ -444,7 +444,7 @@
     "reviewed": []
    },
    "accessibility_declared": {
-    "design": "A text input (a text area with `multiline`) that Tab reaches and that takes typing, named by the words of `label` (with \"optional\"), or by `placeholder` without one, and described by `hint`; `required` adds \"required\", and `readOnly` makes it read-only. `onChange` gets the text as it is typed. The icon is hidden.",
+    "design": "A text input (a text area with `multiline`) that Tab reaches and that takes typing, named by the words of `label` (with \"optional\"), or by `placeholder` without one, and described by `hint`; `required` adds \"required\", and `readOnly` makes it read-only. With `error` the control is `aria-invalid` and described by the message (the hint is not shown); with `disabled` it is disabled and Tab skips it. `onChange` gets the text as it is typed. The icon is hidden.",
     "gap": ""
    }
   },
@@ -513,7 +513,7 @@
     "iOS",
     "Android"
    ],
-   "version": "1.3",
+   "version": "1.5",
    "url": "https://sakuga.design/components#Select",
    "accessibility": {
     "standard": "WCAG 2.2 A and AA",
@@ -523,7 +523,7 @@
     "reviewed": []
    },
    "accessibility_declared": {
-    "design": "A select-only combobox named by the words of `label` together with its value (\"Faction Heros\"), else by `placeholder`, and described by `hint`; Tab reaches it, and focus stays on it while its list is open. Down, Up, Enter or Space open the list, the arrows, Home, End and a first letter move the active option (read as the active descendant, \"selected\" on the chosen one), Enter or Space picks it, and Escape or Tab closes the list. The arrows still reach a `disabled` option, read as unavailable with its reason after its label, and it can't be picked. The active option is kept in view, and with no `options` the field is unavailable. When the page changes `value` the name follows it, and a `value` not among the options is named by the placeholder, never by its key, with no option read as selected.",
+    "design": "A select-only combobox named by the words of `label` together with its value (\"Faction Heros\"), else by `placeholder`, and described by `hint`; Tab reaches it, and focus stays on it while its list is open. Down, Up, Enter or Space open the list, the arrows, Home, End and a first letter move the active option (read as the active descendant, \"selected\" on the chosen one), Enter or Space picks it, and Escape or Tab closes the list. The arrows still reach a `disabled` option, read as unavailable with its reason after its label, and it can't be picked. The active option is kept in view, and with no `options` the field is unavailable. A swatch is hidden from screen readers: the option's label names the colour. In forced colours the chip keeps its colour and takes a `CanvasText` edge. When the page changes `value` the name follows it, and a `value` not among the options is named by the placeholder, never by its key, with no option read as selected. With `error` the control is `aria-invalid` and described by the message (the hint is not shown); with `disabled` it is disabled and Tab skips it.",
     "gap": ""
    }
   },
@@ -883,7 +883,7 @@
    "used_on": [
     "Web"
    ],
-   "version": "1.1",
+   "version": "1.2",
    "url": "https://sakuga.design/components#NumberField",
    "accessibility": {
     "standard": "WCAG 2.2 A and AA",
@@ -893,7 +893,7 @@
     "reviewed": []
    },
    "accessibility_declared": {
-    "design": "A spinbutton named by `label` that takes typing, handed over on Enter or leaving it: Up and Down step it through `onStep` and its value is read with its unit, and `min` and `max` give its range. Tab also reaches the \"Less\" and \"More\" buttons on either side (\"More duration\"), whose steps are said aloud.",
+    "design": "A spinbutton named by `label` that takes typing, handed over on Enter or leaving it: Up and Down step it through `onStep` and its value is read with its unit, and `min` and `max` give its range. Tab also reaches the \"Less\" and \"More\" buttons on either side (\"More duration\"), whose steps are said aloud. With `disabled` the value and both steps are disabled and Tab skips them.",
     "gap": ""
    }
   },
@@ -1513,7 +1513,7 @@
     "iOS",
     "Android"
    ],
-   "version": "1.9",
+   "version": "1.10",
    "url": "https://sakuga.design/components#Thumb",
    "accessibility": {
     "standard": "WCAG 2.2 A and AA",
@@ -1523,7 +1523,7 @@
     "reviewed": []
    },
    "accessibility_declared": {
-    "design": "With `onInsert`, Enter or a double-click inserts (the item is described \"Enter or a double-click inserts it at the playhead; drag it onto the timeline to place it\") and Insert is its own button named \"Insert\" and the name. A picture whose alt is `alt` (empty, so hidden, by default), with \"selected\" and \"rejected\" (`muted`) said after it, and with `title` or `meta` a figure captioned by them. With `onClick` it is a toggle button that Tab reaches and Enter or Space presses, \"pressed\" when `selected`: name it with `label` (or `alt`), since without one it has no name. With `href` its title is a link named by the title (or `label`), the meta read after it, and its action a separate control after the link. Without `href` an action is a separate control after the frame, before its caption. In forced colours a selected frame keeps its ring, in Highlight, and a placeholder keeps a hairline edge.",
+    "design": "With `onInsert`, Enter or a double-click inserts (the item is described \"Enter or a double-click inserts it at the playhead; drag it onto the timeline to place it\") and Insert is its own button named \"Insert\" and the name. A picture whose alt is `alt` (empty, so hidden, by default), with \"selected\" and \"rejected\" (`muted`) said after it, and with `title` or `meta` a figure captioned by them. With `onClick` it is a toggle button that Tab reaches and Enter or Space presses, \"pressed\" when `selected`: name it with `label` (or `alt`), since without one it has no name. With `href` its title is a link named by the title (or `label`), the meta read after it, and its action a separate control after the link. Without `href` an action is a separate control after the frame, before its caption. In forced colours a selected frame keeps its ring, in Highlight, a placeholder's too, and a placeholder keeps a hairline edge.",
     "gap": ""
    }
   },
@@ -2266,7 +2266,7 @@
    "used_on": [
     "Web (desktop and phone)"
    ],
-   "version": "1.8",
+   "version": "1.9",
    "url": "https://sakuga.design/components#Dialog",
    "accessibility": {
     "standard": "WCAG 2.2 A and AA",
@@ -2276,7 +2276,7 @@
     "reviewed": []
    },
    "accessibility_declared": {
-    "design": "A modal dialog named by `title` and described by `description`: focus moves to the field a form leads with, else to the dialog itself, which draws no ring and is announced by its title and description; the first Tab reaches its first control, Tab and Shift+Tab stay inside it, a press on its words keeps focus inside, and Escape, \"Close\" or a click on the scrim run `onClose`. When it closes, focus goes back to what opened it.",
+    "design": "A modal dialog named by `title` and described by `description`: focus moves to the field a form leads with, else to the dialog itself, which draws no ring and is announced by its title and description; the first Tab reaches its first control, Tab and Shift+Tab stay inside it, a press on its words keeps focus inside, and Escape, \"Close\" or a click on the scrim run `onClose`. When it closes, focus goes back to what opened it. With the keyboard up, the field being typed in stays in view.",
     "gap": ""
    }
   },
@@ -2502,7 +2502,7 @@
     "iOS",
     "Android"
    ],
-   "version": "1.6",
+   "version": "1.7",
    "url": "https://sakuga.design/components#Icon",
    "accessibility": {
     "standard": "WCAG 2.2 A and AA",
@@ -2512,7 +2512,7 @@
     "reviewed": []
    },
    "accessibility_declared": {
-    "design": "Decorative by default: hidden from screen readers and never focusable. With `title` it is an image named by that title.",
+    "design": "Decorative by default: hidden from screen readers and never focusable. With `title` it is an image named by that title. In right-to-left the five listed icons point the other way, so a back arrow still points back.",
     "gap": ""
    }
   },
@@ -2612,8 +2612,8 @@
    "library": "Kit",
    "group": "AniCanon",
    "package": "@anicanon/sakuga/anicanonkit",
-   "summary": "The Fragments balance in its places: a pill in top bars, a block in the sidebar, a held line while a generation is running, `inline`: the mark and an amount inside a sentence (\"~520 is held when you start\"), and `card`: the balance as a wallet card.",
-   "use": "the Fragments balance in its places: a pill in a top bar, a block in the sidebar, a hold while a generation runs, an amount inside a sentence (\"~520 is held when you start\"), and the wallet card that leads the Fragments page on desktop and phone.",
+   "summary": "The Fragments balance in its places: a pill in top bars, a block in the sidebar, a reserved line while a generation is running, `inline`: the mark and an amount inside a sentence (\"~520 is reserved when you start\"), and `card`: the balance as a wallet card.",
+   "use": "the Fragments balance in its places: a pill in a top bar, a block in the sidebar, a reservation while a generation runs, an amount inside a sentence (\"~520 is reserved when you start\"), and the wallet card that leads the Fragments page on desktop and phone.",
    "instead": [
     {
      "when": "the bare mark or a medallion with no amount",
@@ -2633,7 +2633,7 @@
     "iOS",
     "Android"
    ],
-   "version": "1.1",
+   "version": "1.2",
    "url": "https://sakuga.design/components#FragmentBalance",
    "accessibility": {
     "standard": "WCAG 2.2 A and AA",
@@ -2643,7 +2643,7 @@
     "reviewed": []
    },
    "accessibility_declared": {
-    "design": "The `variant` decides: block is a link named \"Fragments balance: 1,240\" (a button running `onClick` without `href`), card a group of that name, and pill, card and inline read their amount as \"1,240 fragments\"; held is said once through the page's live region when it appears (\"120 held\"), then reads as its text. The mark is hidden in every variant.",
+    "design": "The `variant` decides: block is a link named \"Fragments balance: 1,240\" (a button running `onClick` without `href`), card a group of that name, and pill, card and inline read their amount as \"1,240 fragments\"; held is said once through the page's live region when it appears (\"120 reserved\"), then reads as its text. The mark is hidden in every variant.",
     "gap": ""
    }
   },
@@ -3767,7 +3767,7 @@
     "iOS",
     "Android"
    ],
-   "version": "2.3",
+   "version": "2.4",
    "url": "https://sakuga.design/components#MakiComposer",
    "accessibility": {
     "standard": "WCAG 2.2 A and AA",
@@ -3777,7 +3777,7 @@
     "reviewed": []
    },
    "accessibility_declared": {
-    "design": "Tab reaches each context chip's remove (\"Remove Kiko\"), each file's Remove (\"Remove lighthouse.png\"; a file still adding is busy), the field (named by `label`, default \"Message to Maki\"), \"Attach\", \"Mention someone or something\", then \"Send\" or \"Stop\". Enter sends, Shift+Enter starts a new line; Send is unavailable until there are words.",
+    "design": "Tab reaches each context chip's remove (\"Remove Kiko\"), each file's Remove (\"Remove lighthouse.png\"; a file still adding is busy), the field (named by `label`, default \"Message to Maki\"), \"Attach\", \"Mention someone or something\", then \"Send\" or \"Stop\". Enter sends, Shift+Enter starts a new line; Send is unavailable until there are words, and while `blocked`, when it is described by the reason.",
     "gap": ""
    }
   },

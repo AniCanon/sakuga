@@ -25,5 +25,7 @@ export const LongLabel: Story = () => <div style={col}><Live label="Space betwee
 
 export const ReadOnly: Story = () => <div style={col}><NumberField label="Frames" value={24} unit="fps" readOnly /></div>;
 
+export const Disabled: Story = () => <div style={col}><NumberField label="Pages" value={12} onStep={() => {}} disabled /></div>;
+
 export const Playground: Story<NumberFieldProps> = (args) => <div style={col}><NumberField {...args} /></div>;
 Playground.args = { label: 'Border', value: 1, unit: 'px', readOnly: false };

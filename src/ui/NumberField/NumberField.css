@@ -11,3 +11,6 @@
 :root{--num-forced-edge-width:var(--line-hairline);--num-forced-focus-width:var(--line-strong)}
 @media (forced-colors:active){.sk-num__input{outline:var(--num-forced-edge-width) solid ButtonText;outline-offset:calc(-1 * var(--num-forced-edge-width))}}
 @media (forced-colors:active){.sk-num__input:focus{outline:var(--num-forced-focus-width) solid Highlight;outline-offset:calc(-1 * var(--num-forced-focus-width))}}
+@media (pointer:coarse){.sk-num__input{font-size:var(--field-touch-font-size)}}
+.sk-num.is-disabled{opacity:var(--field-disabled-opacity)}
+.sk-num.is-disabled .sk-num__input{cursor:default}

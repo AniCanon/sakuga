@@ -20,6 +20,8 @@ export const Takes: Story = () => {
 
 export const Selected: Story = () => <div style={row}><Thumb image={art} alt="Take 2" width={128} height={72} selected /></div>;
 
+export const PlaceholderSelected: Story = () => <div style={row}><Thumb placeholder="A page didn't load" width={72} height={102} selected /></div>;
+
 export const Muted: Story = () => <div style={row}><Thumb image={art} alt="Take 3" width={128} height={72} muted /></div>;
 
 export const Captioned: Story = () => (

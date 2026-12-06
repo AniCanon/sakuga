@@ -24,3 +24,5 @@
 .sk-frag__foot{display:inline-flex;align-items:center;gap:var(--fragments-foot-gap);margin-top:auto;padding-top:var(--fragments-foot-padding-top);font:var(--fragments-foot-font);color:var(--fragments-caption)}
 .sk-frag__foot b{color:var(--fragments-amount);font-weight:var(--fragments-foot-b-font-weight)}
 :root,[data-theme]{--frag-text-primary:var(--text-primary)}
+:root{--fragments-card-foot-max-width:62%}
+.sk-frag--card .sk-frag__foot{flex-wrap:wrap;max-width:var(--fragments-card-foot-max-width);row-gap:0}

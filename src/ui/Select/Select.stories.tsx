@@ -22,5 +22,13 @@ export const Optional: Story = () => <div style={box}><Select label="Faction" op
 /* Studio's What it is for, on a plan with no room for another frame */
 export const DisabledOption: Story = () => <div style={{ ...box, minHeight: 260 }}><Select label="What it is for" placeholder="What is it for?" open options={[{ label: 'Source still', value: 'SOURCE_STILL' }, { label: 'Storyboard frame', value: 'STORYBOARD_FRAME', disabled: true, reason: 'Pro sends 12 storyboard frames, and this clip has 12.' }, { label: 'Place lock', value: 'ENVIRONMENT_LOCK' }]} /></div>;
 
+const tones = [{ label: 'White', value: 'white', swatch: '#FFFFFF' }, { label: 'Warm white', value: 'warm', swatch: '#F6F0E3' }, { label: 'Newsprint', value: 'news', swatch: '#E5E1D7' }];
+
+export const Swatch: Story = () => <div style={{ ...box, minHeight: 220 }}><Select label="Paper tone" value="warm" options={tones} open /></div>;
+
+export const Disabled: Story = () => <div style={box}><Select label="Faction" value="Heros" options={factions} hint="It's set while the issue is out." disabled /></div>;
+
+export const WithError: Story = () => <div style={box}><Select label="Faction" placeholder="Pick a faction" options={factions} error="Pick who he stands with." /></div>;
+
 export const Playground: Story<SelectProps> = (args) => <div style={{ ...box, minHeight: 220 }}><Select key={String(args.open) + args.value} {...args} options={factions} /></div>;
 Playground.args = { label: 'Faction', value: 'Heros', placeholder: 'Pick a faction', hint: '', optional: false, highlight: false, open: false };

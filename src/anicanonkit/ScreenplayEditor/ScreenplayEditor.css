@@ -51,3 +51,4 @@
 .sk-prose__card b{font:var(--text-body-strong, 600 14px/20px var(--font-body));color:var(--text-primary)}
 .sk-prose.is-readonly .sk-prose__page{caret-color:transparent}
 @media (forced-colors:active){.sk-prose__card{outline:1px solid CanvasText}}
+@media (pointer:coarse){.sk-sped__page,.sk-prose__placeholder,.sk-sped__line,.sk-sped__line.sk-spl--cue,.sk-sped__line.sk-spl--paren{font-size:var(--field-touch-font-size)}}

@@ -4,6 +4,9 @@ import { MakiComposer } from './MakiComposer';
 
 afterEach(cleanup);
 
+
+const described = (el: Element) => (el.getAttribute('aria-describedby') || '').split(' ').map((id) => document.getElementById(id)?.textContent || '').join(' ').trim();
+
 describe('MakiComposer', () => {
   it('Tab reaches the field (named "Message to Maki"), Attach, then Send; Send waits for words', () => {
     const onSend = vi.fn();
@@ -95,5 +98,22 @@ describe('MakiComposer', () => {
     expect(screen.queryByText('A quiet hint')).toBeNull();
     fireEvent.click(screen.getByText('Get Fragments'));
     expect(onGetMore).toHaveBeenCalledTimes(1);
+  });
+});
+
+describe('MakiComposer blocked', () => {
+  const why = 'That’s too long for one message: keep it under 200,000 characters.';
+
+  it('turns Send off, described by the reason, which takes the hint\'s place; Enter sends nothing and the field stays editable', () => {
+    const onSend = vi.fn();
+    render(<MakiComposer value="A very long message" onChange={() => {}} hint="Maki reads the whole issue." blocked={why} onSend={onSend} />);
+    const send = screen.getByRole('button', { name: 'Send' }) as HTMLButtonElement;
+    expect(send.disabled).toBe(true);
+    expect(described(send)).toBe(why);
+    expect(screen.queryByText('Maki reads the whole issue.')).toBeNull();
+    const field = screen.getByRole('textbox', { name: 'Message to Maki' }) as HTMLTextAreaElement;
+    expect(field.readOnly).toBe(false);
+    fireEvent.keyDown(field, { key: 'Enter' });
+    expect(onSend).not.toHaveBeenCalled();
   });
 });

@@ -19,6 +19,8 @@ export interface SegmentedControlProps {
   variant?: 'fill' | 'media';
   /** Takes its column's width. */
   fullWidth?: boolean;
+  /** No option can be chosen now: every segment is disabled and the control is dimmed to --field-disabled-opacity. */
+  disabled?: boolean;
   /** Extra class on the root element. */
   className?: string;
 }
@@ -33,12 +35,13 @@ const PRESSED = 'button[aria-pressed="true"]';
  * to another part of the product (`TabBar`).
  *
  * Accessibility: Tab focuses each option; Enter or Space picks it. A screen reader hears the group's `label`, then each option
- * as a button, "pressed" when selected. Dragging the pill is for the pointer; Enter or Space on an option does the same.
+ * as a button, "pressed" when selected. Dragging the pill is for the pointer; Enter or Space on an option does the same. With
+ * `disabled` every option is a disabled button and Tab skips them.
  *
- * @version 1.2
+ * @version 1.3
  * @see README.md for when to use it, its states and its accessibility in full.
  */
-export function SegmentedControl({ options, value, onChange, label, variant, fullWidth, className }: SegmentedControlProps) {
+export function SegmentedControl({ options, value, onChange, label, variant, fullWidth, disabled, className }: SegmentedControlProps) {
   const ref = useRef<HTMLDivElement>(null), opts = options || [];
   const slide = useRef<{ g: HTMLElement | null; at: number }>({ g: null, at: 0 });
   useGlide(ref, PRESSED, false, [value, options, fullWidth, className]);
@@ -47,7 +50,7 @@ export function SegmentedControl({ options, value, onChange, label, variant, ful
   /* Slide from the selected pill: it moves to the segment under the pointer (gliding there on motion-base, so its label always
      reads inside it), and letting go chooses that segment */
   const drag = useDrag({
-    can: (e) => !!onChange && !!(e.target as Element).closest(PRESSED),
+    can: (e) => !!onChange && !disabled && !!(e.target as Element).closest(PRESSED),
     start: (s) => {
       slide.current = { g: ref.current!.querySelector<HTMLElement>(':scope > .sk-glide'), at: Array.prototype.indexOf.call(buttons(), (s.target as Element).closest('button')) };
     },
@@ -69,11 +72,11 @@ export function SegmentedControl({ options, value, onChange, label, variant, ful
     },
   });
   return (
-    <div ref={ref} role="group" aria-label={label} className={cx('sk-seg', (variant === 'media' || (variant as string) === 'glass') && 'sk-seg--glass', fullWidth && 'sk-seg--full', drag.dragging && 'is-dragging', className)} {...drag.handlers}>
+    <div ref={ref} role="group" aria-label={label} className={cx('sk-seg', (variant === 'media' || (variant as string) === 'glass') && 'sk-seg--glass', fullWidth && 'sk-seg--full', drag.dragging && 'is-dragging', disabled && 'is-disabled', className)} {...drag.handlers}>
       <Glide />
       {opts.map((o) => {
         const v = key(o);
-        return <button key={v} type="button" aria-pressed={v === value ? 'true' : 'false'} onClick={() => onChange && onChange(v)}>{o.label}</button>;
+        return <button key={v} type="button" disabled={disabled} aria-pressed={v === value ? 'true' : 'false'} onClick={() => onChange && onChange(v)}>{o.label}</button>;
       })}
     </div>
   );

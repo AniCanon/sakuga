@@ -122,13 +122,18 @@ interface Lookup {
  *
  * Accessibility: A group named by `label` (default "Script") and described by its keys ("Enter starts the next block, … Escape,
  * then Tab, leaves the script"). Each block is a textbox named by its kind ("Scene heading", "Action", "Character",
- * "Parenthetical", "Dialogue", "Transition"), multi-line for action and dialogue, one Tab stop for the whole script (the block last
- * written in). A change of kind is said in a polite live region, and a heading that opens a new scene says "New scene". The mention
- * list is a listbox the line controls, its active option the line's active descendant. Plain is one multi-line textbox named by
- * `label`, described by the plain text's rules; moving into another scene says "Scene n" and a new heading "New scene", politely; a
- * told row is text, not a textbox; the current scene's rule and the unknown-name underline also show in forced colours, and an
- * unknown name's note is words, not colour alone. Prose is one multi-line textbox named by `label`, described by its keys; its @/#
- * list is a listbox named Cast, Places or "Outfit for {name}".
+ * "Parenthetical", "Dialogue", "Transition"), multi-line for action and dialogue, one Tab stop for the whole script (the block
+ * last written in). A change of kind is said in a polite live region. The mention list is a listbox the line controls, its
+ * active option the line's active descendant. On the page, `onKind`'s offered kinds let a Block bar hide what Tab won't reach,
+ * and a heading that opens a new scene says "New scene". Plain is one multi-line textbox named by `label` (default "Script"),
+ * described by the plain text's rules; moving into another scene says "Scene n", and a line that becomes a heading says "New
+ * scene", politely. A told row is text ("Told at the same time…"), not a textbox and not colour alone. The @/# list is a
+ * listbox the text box controls, its active option the text box's active descendant. The current scene's rule and the
+ * unknown-name underline also show in forced colours, and an unknown name's note is words, not colour alone. Prose is one
+ * multi-line textbox named by `label` (default "Script", aria-readonly when read-only), described by its keys ("Type @ for cast
+ * or # for places. …"). A mention reads as its sign and label. The @/# list is a listbox named Cast, Places or "Outfit for
+ * {name}", tied with aria-controls and aria-activedescendant; its group names are drawn, not read. The hover card is a tooltip
+ * and repeats the label; nothing in it is needed to write.
  *
  * @version 1.3
  * @see README.md for when to use it, its states and its accessibility in full.

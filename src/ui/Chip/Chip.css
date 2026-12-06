@@ -33,3 +33,6 @@
 @media (prefers-reduced-motion:reduce){.sk-chip.is-leaving{animation:var(--motion-reduced-out) both!important}}
 /* At a desk (a mouse, 768px and up) the control takes the desk scale */
 @media (pointer:fine) and (min-width:768px){:root,[data-theme]{--chip-padding-x:var(--inset-md)}}
+:root{--chip-active-icon:var(--chip-active-fg)}
+.sk-chip[aria-pressed="true"]:not(.sk-chip--soft) .sk-chip__icon,.sk-chip.is-removable:not(.sk-chip--soft) .sk-chip__icon{color:var(--chip-active-icon)}
+@media (forced-colors:active){.sk-chip[aria-pressed="true"] .sk-chip__icon,.sk-chip.is-removable .sk-chip__icon{color:HighlightText}}

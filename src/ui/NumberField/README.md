@@ -13,12 +13,13 @@ Use it for a number where one unit matters, typed or stepped a unit at a time: a
 ## How it works
 
 - Use it, not a slider, when one unit matters: a 1px border, 2° of rotation, a font size. A slider is for a feel (strength, mix), where the readout is the point.
-- `unit` follows the value ("px", "°", "pt"). Steps call `onStep` with −1 or +1; without `onStep` the buttons only draw, and `readOnly` turns them off.
+- `unit` follows the value ("px", "°", "pt"). Steps call `onStep` with −1 or +1; without `onStep` the buttons only draw, and `readOnly` turns them off. `disabled` turns off the steps and the typing, and dims the whole field to `field-disabled-opacity`: use it when the number can't change now, and say why nearby.
 - What is typed goes to `onChange` as a number (the unit dropped, kept inside `min` and `max`) on Enter or leaving the field, and an arrow pressed after typing hands it over first. Without `onChange`, the field goes back to `value`.
 - A number `value` is shown the locale's way ("1.5", "1,5" in pt-BR; README · Words), never grouped. A typed comma reads as the decimal point; where the locale writes decimals with a comma, a typed point is a thousands separator and falls away.
 - In a narrow inspector stack one per row; two may share a row only when both fit at their longest value.
 - The value box is as wide as the value and its unit ("24.99 USD"), 72 px at least, and follows what is typed. A label longer than its room wraps onto a second line instead of running under the steps.
 - The value is a spinbutton: Up and Down step it through `onStep`, as the buttons do. `min` and `max` give the range a screen reader is told.
+- Touch: on a touch screen (`pointer: coarse`) the text you type is 16 px, from `--field-touch-font-size`, so Safari on iPhone doesn't zoom the page when the field takes focus. Desk sizes don't change.
 
 ## Props
 
@@ -30,6 +31,7 @@ Use it for a number where one unit matters, typed or stepped a unit at a time: a
 | `onStep` | `(delta: -1 \| 1) => void` |  | Called with −1 or +1. Without it the buttons only draw. |
 | `onChange` | `(value: number) => void` |  | Called with the typed number (unit dropped, inside min and max) on Enter or leaving the field; without it what is typed goes back to value. |
 | `readOnly` | `boolean` |  | The value can't change: the buttons are off too. |
+| `disabled` | `boolean` |  | As readOnly, and the field is dimmed to --field-disabled-opacity: it can't change now at all. |
 | `id` | `string` |  | The input's id; one is made without it. |
 | `className` | `string` |  | Extra class on the root element. |
 | `min` | `number` |  | The range a screen reader is told. |
@@ -49,7 +51,7 @@ export function NumberFieldExample() {
 
 ## Accessibility
 
-A spinbutton named by `label` that takes typing, handed over on Enter or leaving it: Up and Down step it through `onStep` and its value is read with its unit, and `min` and `max` give its range. Tab also reaches the "Less" and "More" buttons on either side ("More duration"), whose steps are said aloud.
+A spinbutton named by `label` that takes typing, handed over on Enter or leaving it: Up and Down step it through `onStep` and its value is read with its unit, and `min` and `max` give its range. Tab also reaches the "Less" and "More" buttons on either side ("More duration"), whose steps are said aloud. With `disabled` the value and both steps are disabled and Tab skips them.
 
 Used on: Web
-Version: 1.1
+Version: 1.2

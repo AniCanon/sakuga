@@ -49,3 +49,4 @@
 /* PromptComposer revisions: drawn as Revision's insertions, over the live words */
 ::highlight(sk-revision){background-color:var(--revision-ins-bg)}
 @media (forced-colors:active){::highlight(sk-revision){background-color:Mark;color:MarkText}}
+@media (pointer:coarse){.sk-composer__prompt,.sk-composer--media .sk-composer__prompt,.sk-composer--web .sk-composer__prompt{font-size:var(--field-touch-font-size)}}

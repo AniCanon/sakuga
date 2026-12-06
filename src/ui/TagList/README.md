@@ -18,6 +18,7 @@ Use it for words kept as tags, each one removable and restorable: a character's 
 - With a `placeholder` the tags sit in a field you type more into.
 - Short words, lower case unless a name.
 - `onRemove(label, index)` and `onRestore(label, index)` make the tag buttons work; `onAdd(words)` takes what is typed in the box when Enter is pressed.
+- Touch: on a touch screen (`pointer: coarse`) the text you type is 16 px, from `--field-touch-font-size`, so Safari on iPhone doesn't zoom the page when the field takes focus. Desk sizes don't change.
 
 ## Props
 

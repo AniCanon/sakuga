@@ -43,7 +43,7 @@ export interface CommentFieldProps {
  * Where a viewer writes a comment: their face, a field that grows with the words, and Post. Signed out it asks them to sign in;
  * with `off` it says why comments are closed, and nothing can be written.
  *
- * Accessibility: the field is named by its placeholder ("Add a comment"); Post is a submit button. Signed out, Sign in is a
+ * Accessibility: The field is named by its placeholder ("Add a comment"); Post is a submit button. Signed out, Sign in is a
  * button after the words that ask for it.
  *
  * @version 1.0

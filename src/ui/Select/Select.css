@@ -41,3 +41,8 @@
 .sk-select__option.has-reason{padding-top:var(--select-option-reason-padding-y);padding-bottom:var(--select-option-reason-padding-y)}
 .sk-select__lines{display:flex;flex-direction:column;gap:var(--select-option-reason-gap);min-width:0}
 .sk-select__reason{font:var(--select-option-reason-font);color:var(--select-text-muted)}
+:root{--select-swatch-size:var(--select-option-icon-size);--select-value-swatch-size:var(--select-value-icon-size);--select-swatch-radius:var(--swatch-radius);--select-swatch-ring-width:var(--line-hairline);--select-swatch-edge:var(--border-placeholder);--select-swatch-disabled-opacity:var(--opacity-disabled)}
+.sk-select__swatch{flex:none;box-sizing:border-box;width:var(--select-swatch-size);height:var(--select-swatch-size);border-radius:var(--select-swatch-radius);background:var(--select-swatch-colour);box-shadow:inset 0 0 0 var(--select-swatch-ring-width) var(--select-swatch-edge)}
+.sk-select__value .sk-select__swatch{width:var(--select-value-swatch-size);height:var(--select-value-swatch-size)}
+.sk-select__option.is-disabled .sk-select__swatch{opacity:var(--select-swatch-disabled-opacity)}
+@media (forced-colors:active){.sk-select__swatch{forced-color-adjust:none;box-shadow:inset 0 0 0 var(--select-swatch-ring-width) CanvasText}}

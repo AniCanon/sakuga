@@ -39,4 +39,11 @@ describe('Icon', () => {
     rerender(<Icon name="play" size="100%" />);
     expect((container.querySelector('svg') as SVGElement).style.aspectRatio).toBe('');
   });
+
+  it('marks the icons that point along the reading direction to mirror in right-to-left, and no others', () => {
+    const { container, rerender } = render(<Icon name="back" />);
+    expect(container.querySelector('svg')?.getAttribute('data-rtl')).toBe('mirror');
+    rerender(<Icon name="play" />);
+    expect(container.querySelector('svg')?.hasAttribute('data-rtl')).toBe(false);
+  });
 });

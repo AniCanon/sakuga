@@ -121,10 +121,23 @@ describe('Dialog', () => {
 });
 
 describe('Dialog in a phone browser', () => {
-  it('rises from the screen\'s foot at full width below 768 px, its foot clear of the home indicator', () => {
+  it('stays a centred dialog below 768 px, all corners round, inset from the edges inside the safe area, never a bottom sheet', () => {
     const css = readFileSync('src/ui/Dialog/Dialog.css', 'utf8');
-    expect(css).toContain('@media (max-width:767px){.sk-dialog-scrim{align-items:flex-end}}');
-    expect(css).toContain('@media (max-width:767px){.sk-dialog{width:100%;max-height:var(--dialog-phone-max-height);border-radius:var(--dialog-radius) var(--dialog-radius) 0 0;padding-bottom:env(safe-area-inset-bottom,0px)}}');
+    expect(css).toContain('@media (max-width:767px){.sk-dialog-scrim{align-items:center;box-sizing:border-box;padding:max(var(--dialog-phone-inset),env(safe-area-inset-top,0px))');
+    expect(css).toContain('@media (max-width:767px){.sk-dialog{width:100%;max-width:var(--dialog-width);max-height:100%;border-radius:var(--dialog-radius);padding-bottom:0}}');
+    expect(css).toContain('.sk-dialog__foot:empty{display:none}');
+  });
+  it('with the on-screen keyboard up, the scrim covers only what the keyboard leaves', () => {
+    const vv = Object.assign(new EventTarget(), { height: 812, offsetTop: 0 });
+    vi.stubGlobal('visualViewport', vv);
+    render(<Plan body={<p>Plan cards</p>} />);
+    openIt();
+    const scrim = document.querySelector('.sk-dialog-scrim') as HTMLElement;
+    expect(scrim.style.getPropertyValue('--dialog-viewport-height')).toBe('812px');
+    act(() => { vv.height = 460; vv.offsetTop = 12; vv.dispatchEvent(new Event('resize')); });
+    expect(scrim.style.getPropertyValue('--dialog-viewport-height')).toBe('460px');
+    expect(scrim.style.getPropertyValue('--dialog-viewport-top')).toBe('12px');
+    vi.unstubAllGlobals();
   });
   it('a body that has scrolled marks the dialog is-scrolled, so a hairline parts the head from it; back at the top it goes', () => {
     render(<Plan body={<p>Plan cards</p>} />);

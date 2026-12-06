@@ -22,6 +22,8 @@ export const Cost: Story = () => <div style={col}><MakiComposer cost={12} /></di
 export const Hint: Story = () => <div style={col}><MakiComposer hint="Explaining an issue is free." attach={false} /></div>;
 
 /* Maki is writing: Send becomes Stop */
+export const Blocked: Story = () => <div style={col}><MakiComposer value="Read every page of Issue 2 and tell me where Jen's calls start." onChange={() => {}} cost={12} blocked="Someone else is asking Maki about this issue." /></div>;
+
 export const Writing: Story = () => <div style={col}><MakiComposer writing cost={12} /></div>;
 
 export const Typing: Story = () => {

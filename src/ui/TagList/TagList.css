@@ -24,3 +24,4 @@
 @media (prefers-reduced-motion:reduce){.sk-tag.is-arriving{animation:var(--motion-reduced-in) both!important}}
 @media (prefers-reduced-motion:reduce){.sk-tag.is-leaving{animation:var(--motion-reduced-out) both!important}}
 :root,[data-theme]{--tags-border-control:var(--border-control);--tags-bg-canvas:var(--bg-canvas);--tag-bg-fill-subtle:var(--bg-fill-subtle);--tag-text-primary:var(--text-primary);--tag-text-muted:var(--text-muted);--tag-bg-fill:var(--bg-fill);--tags-text-primary:var(--text-primary);--tags-text-muted:var(--text-muted)}
+@media (pointer:coarse){.sk-tags__input{font-size:var(--field-touch-font-size)}}

@@ -19,10 +19,11 @@ Use it for narrowing what a feed or a list shows, one kind at a time; with `vari
 - A chip sinks on press and its fill changes on `motion-fast`.
 - With sound on, a press plays the press sound (README · Sound).
 - On phones pass `scroll` to `Chip.Group`: one row that scrolls sideways instead of wrapping.
+- `icon` adds a leading glyph in the accent. On the solid selected or removable fill it takes `chip-active-icon`, the label's colour: the accent there read 2.6:1 in dark, under the 3:1 a mark needs. A soft chip keeps the accent, which reads on its pale fill. `removable` is a choice already made that a press takes away (a filter): it draws chosen, `onClick` removes it, and it is named "Remove" and its words (`removeLabel` changes the verb). A soft chip with no icon is padded alike on both sides. In a `Chip.Group`, chips given keys arrive and leave by their motion: one added after the group first draws rises in, and one removed (a `removable` chip pressed) keeps its place while it fades out. `variant="soft"` is for multi-select sets such as traits: selected chips take `chip-soft-selected-bg` with an accent edge instead of the solid fill.
 
 ### Icon and soft
 
-- `icon` adds a leading glyph in the accent. `removable` is a choice already made that a press takes away (a filter): it draws chosen, `onClick` removes it, and it is named "Remove" and its words (`removeLabel` changes the verb). A soft chip with no icon is padded alike on both sides. In a `Chip.Group`, chips given keys arrive and leave by their motion: one added after the group first draws rises in, and one removed (a `removable` chip pressed) keeps its place while it fades out. `variant="soft"` is for multi-select sets such as traits: selected chips take `chip-soft-selected-bg` with an accent edge instead of the solid fill.
+- `removable` is a choice already made that a press takes away (a filter): it draws chosen, `onClick` removes it, and it is named "Remove" and its words (`removeLabel` changes the verb). A soft chip with no icon is padded alike on both sides. In a `Chip.Group`, chips given keys arrive and leave by their motion: one added after the group first draws rises in, and one removed (a `removable` chip pressed) keeps its place while it fades out. `variant="soft"` is for multi-select sets such as traits: selected chips take `chip-soft-selected-bg` with an accent edge instead of the solid fill.
 
 ## Props
 
@@ -42,7 +43,7 @@ export function ChipExample() {
 
 ## Accessibility
 
-Tab focuses each chip; Enter or Space runs `onClick`. A screen reader hears the group named by Chip.Group's `label`, then each chip as a button, "pressed" when `selected` (a `removable` one is a plain button, "Remove Smith"); the icon is hidden. When a keyed chip leaves the group with focus on it, focus goes to the chip now in its place, else the last one. In forced colours each chip keeps an edge, and a selected one takes Highlight. A soft chip is a 44px target, though it draws at 32px.
+Tab focuses each chip; Enter or Space runs `onClick`. A screen reader hears the group named by Chip.Group's `label`, then each chip as a button, "pressed" when `selected` (a `removable` one is a plain button, "Remove Smith"); the icon is hidden. When a keyed chip leaves the group with focus on it, focus goes to the chip now in its place, else the last one. In forced colours each chip keeps an edge, and a selected one takes Highlight, its icon in HighlightText. A soft chip is a 44px target, though it draws at 32px.
 
 Used on: Web, iOS, Android
-Version: 1.0
+Version: 1.1

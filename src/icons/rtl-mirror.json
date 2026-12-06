@@ -1,0 +1,11 @@
+{
+  "version": 1,
+  "mirrorInRightToLeft": [
+    "back",
+    "forward",
+    "chevron-left",
+    "chevron-right",
+    "sidebar"
+  ],
+  "note": "Icons that point along the reading direction. Everything else keeps its physical direction: play, the skips, camera pans."
+}

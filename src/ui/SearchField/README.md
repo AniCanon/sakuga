@@ -15,6 +15,7 @@ Use it for finding something by its words: in a series, the library, all of AniC
 - The results drop in and leave as Popover does. Group titles say why results are together; put the series' own things above plain matches.
 - In `TopNav`, pass `search` as an object of these props plus `open`, `onOpen` and `onClose`: the Search button calls `onOpen`, and while `open` the field takes the links' place with Close search after it. Escape on an empty field calls `onClose`.
 - Motion: the results use Popover's drop-in and drop-out; the clear button fades with `motion-fast`.
+- Touch: on a touch screen (`pointer: coarse`) the text you type is 16 px, from `--field-touch-font-size`, so Safari on iPhone doesn't zoom the page when the field takes focus. Desk sizes don't change.
 
 ## Props
 

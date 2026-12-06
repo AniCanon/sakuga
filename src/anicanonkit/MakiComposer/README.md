@@ -18,7 +18,8 @@ Use it for where the person writes to Maki.
 - The placeholder is short ("Ask Maki…") so it never cuts. `hint` is a quiet line under the container, only when something is at stake.
 - `mentions` makes the field `PromptComposer`'s own: `@` the cast (a question to Maki names people, not outfits: no outfit line and no outfit to choose; someone with no portrait shows their age figure), `#` the places, `&` the objects, `$` references, where the caret is. Enter sends once the list is closed; Shift+Enter starts a new line.
 - `cost` reads "Up to 12 a reply": what a reply can use, not what it will. With less left than that (`short`, with `balance`), Send waits and the line under the container says so, with Get Fragments (`href` or `onGetMore`); the `hint` gives way to it.
-
+- `blocked` says why Send can't go now, in words: the message is too long ("That’s too long for one message: keep it under 200,000 characters."), or someone else is asking Maki about this issue. Send is off, Enter sends nothing, and the words stay editable so the person can fix them. The reason takes the hint's place, in `text-secondary` rather than the quiet hint colour. A Send that looks live and then refuses is never right. `short` wins over it.
+- Touch: on a touch screen (`pointer: coarse`) the text you type is 16 px, from `--field-touch-font-size`, so Safari on iPhone doesn't zoom the page when the field takes focus. Desk sizes don't change.
 
 ### Differs from the design
 
@@ -79,6 +80,7 @@ Use it for where the person writes to Maki.
 | `short.balance` | `string` | required |  |
 | `short.href` | `string` |  |  |
 | `short.onGetMore` | `MouseEventHandler` |  |  |
+| `blocked` | `string` |  | Why Send can't go now, in words ("That’s too long for one message: keep it under 200,000 characters."): Send is off and described by them, Enter sends nothing, the field stays editable. Shown in the hint's place; `short` wins over it. |
 | `children` | `ReactNode` |  | The selection as slot="context". |
 | `className` | `string` |  | Extra class on the root element. |
 
@@ -96,7 +98,7 @@ export function MakiComposerExample() {
 
 ## Accessibility
 
-Tab reaches each context chip's remove ("Remove Kiko"), each file's Remove ("Remove lighthouse.png"; a file still adding is busy), the field (named by `label`, default "Message to Maki"), "Attach", "Mention someone or something", then "Send" or "Stop". Enter sends, Shift+Enter starts a new line; Send is unavailable until there are words.
+Tab reaches each context chip's remove ("Remove Kiko"), each file's Remove ("Remove lighthouse.png"; a file still adding is busy), the field (named by `label`, default "Message to Maki"), "Attach", "Mention someone or something", then "Send" or "Stop". Enter sends, Shift+Enter starts a new line; Send is unavailable until there are words, and while `blocked`, when it is described by the reason.
 
 Used on: Web, iOS, Android
-Version: 2.3
+Version: 2.4

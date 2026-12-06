@@ -32,3 +32,6 @@
 @media (forced-colors:active){.sk-seg button[aria-pressed="true"],.sk-seg[data-glide] button[aria-pressed="true"]{forced-color-adjust:none;background:Highlight;color:HighlightText}}
 /* At a desk (a mouse, 768px and up) the control takes the desk scale */
 @media (pointer:fine) and (min-width:768px){:root,[data-theme]{--segmented-height:var(--size-control-sm);--segmented-padding:calc((var(--size-control-md) - var(--size-control-sm)) / 2)}}
+.sk-seg.is-disabled{opacity:var(--field-disabled-opacity)}
+.sk-seg.is-disabled button{cursor:default}
+.sk-seg.is-disabled button:active{transform:none}

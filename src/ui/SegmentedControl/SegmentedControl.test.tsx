@@ -96,3 +96,15 @@ describe('SegmentedControl', () => {
     expect((container.firstChild as HTMLElement).className).toBe('sk-seg sk-seg--glass');
   });
 });
+
+describe('SegmentedControl disabled', () => {
+  it('disables every segment, so none can be picked, and dims the group', () => {
+    const onChange = vi.fn();
+    render(<SegmentedControl label="Reading" options={[{ label: 'Left to right' }, { label: 'Right to left' }]} value="Left to right" onChange={onChange} disabled />);
+    const group = screen.getByRole('group', { name: 'Reading' });
+    expect(group.className).toContain('is-disabled');
+    for (const b of screen.getAllByRole('button')) expect((b as HTMLButtonElement).disabled).toBe(true);
+    fireEvent.click(screen.getByRole('button', { name: 'Right to left' }));
+    expect(onChange).not.toHaveBeenCalled();
+  });
+});

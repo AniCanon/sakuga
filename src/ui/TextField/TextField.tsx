@@ -2,11 +2,11 @@ import type { ChangeEvent } from 'react';
 import { useUid } from '../../internal/uid';
 import { cx } from '../../internal/cx';
 import { Icon, type IconName } from '../Icon/Icon';
-import { fieldAria, fieldShell, type FieldShellProps } from './field';
+import { fieldAria, fieldShell, type FieldShellProps, type FieldStateProps } from './field';
 import '../../base.css';
 import './TextField.css';
 
-export interface TextFieldProps extends FieldShellProps {
+export interface TextFieldProps extends FieldShellProps, FieldStateProps {
   /** Leading icon for single-line fields, e.g. search. */
   icon?: IconName;
   /** Controlled text. Update it through onChange, or use readOnly. */
@@ -44,20 +44,22 @@ export interface TextFieldProps extends FieldShellProps {
  *
  * Accessibility: A text input (a text area with `multiline`) that Tab reaches and that takes typing, named by the words of
  * `label` (with "optional"), or by `placeholder` without one, and described by `hint`; `required` adds "required", and
- * `readOnly` makes it read-only. `onChange` gets the text as it is typed. The icon is hidden.
+ * `readOnly` makes it read-only. With `error` the control is `aria-invalid` and described by the message (the hint is not
+ * shown); with `disabled` it is disabled and Tab skips it. `onChange` gets the text as it is typed. The icon is hidden.
  *
- * @version 1.0
+ * @version 1.1
  * @see README.md for when to use it, its states and its accessibility in full.
  */
 export function TextField(props: TextFieldProps) {
   const id = useUid('sk-tf', props.id);
   const common = {
     id,
-    className: cx('sk-tf__control', props.multiline && 'sk-tf__control--area', props.highlight && 'is-highlight'),
+    className: cx('sk-tf__control', props.multiline && 'sk-tf__control--area', props.highlight && 'is-highlight', props.error && 'is-error'),
     value: props.value,
     defaultValue: props.value === undefined ? props.defaultValue : undefined,
     placeholder: props.placeholder,
     readOnly: props.readOnly,
+    disabled: props.disabled,
     'aria-required': props.required ? ('true' as const) : undefined,
     onChange: props.onChange ? (e: ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => props.onChange!(e.target.value) : undefined,
     ...fieldAria(props, id),
