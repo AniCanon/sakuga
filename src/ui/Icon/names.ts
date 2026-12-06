@@ -31,6 +31,10 @@ export type IconName =
   | 'auto'
   | 'back'
   | 'backdrops'
+  | 'balloon-narration'
+  | 'balloon-no-tail'
+  | 'balloon-shout'
+  | 'balloon-speech'
   | 'bell'
   | 'body-athletic'
   | 'body-average'
@@ -128,6 +132,7 @@ export type IconName =
   | 'height-very-short'
   | 'height-very-tall'
   | 'home'
+  | 'hypothesis'
   | 'image'
   | 'info'
   | 'jersey'
@@ -255,6 +260,11 @@ export type IconName =
 
 /** Every icon, in the order Version 221 lists them (Sakuga.iconNames): the path icons, then the drawn ones. */
 export const iconNames: readonly IconName[] = [
+  'balloon-speech',
+  'balloon-no-tail',
+  'balloon-shout',
+  'balloon-narration',
+  'hypothesis',
   'play',
   'pause',
   'chevron-up-down',

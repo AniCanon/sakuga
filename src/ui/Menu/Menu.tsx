@@ -51,7 +51,7 @@ export interface MenuProps {
  * unavailable; the rule is a separator. In forced colours the focused row keeps its ring and the check is drawn, both in
  * Highlight.
  *
- * @version 1.1
+ * @version 1.2
  * @see README.md for when to use it, its states and its accessibility in full.
  */
 export function Menu({ label, items, open, onClose, anchored, align, className }: MenuProps) {

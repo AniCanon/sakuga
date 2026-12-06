@@ -19,6 +19,8 @@ export interface ProductionNavProps {
   /** The production's cover, title and format. */
   production?: {
     title: string; meta?: string; image?: string;
+    /** The cover's shape, "16:9" by default; a tall one ("9:16") is drawn tall, its height capped. */
+    ratio?: string;
     /** The production's ⋯ (Rename, Delete), on its picture, on every view; the collapsed rail leaves it out. */
     menu?: CardMenu;
   };
@@ -71,6 +73,12 @@ export interface ProductionNavProps {
   className?: string;
 }
 
+
+/* A ratio taller than it is wide ("9:16", "3 / 4") */
+function tallRatio(r: string | undefined): boolean {
+  const m = String(r || '').split(/[:/]/).map(parseFloat);
+  return m.length === 2 && m[0] < m[1];
+}
 /**
  * ProductionNav is the side bar inside a production (an episode, a short, and later a manga issue). The app's SideNav is not
  * shown there: a production is a focused, full-screen workspace.
@@ -86,12 +94,12 @@ export interface ProductionNavProps {
  * still a link named "Fragments balance: 1,240"; pictures, icons and the attention dot are hidden. With `production.menu`, the ⋯
  * is a button after the production's heading, named "More for" and the title, with a menu popup.
  *
- * @version 1.8.1
+ * @version 1.9
  * @see README.md for when to use it, its states and its accessibility in full.
  */
 export function ProductionNav({ back, production, views: given, current: cur, sections: sec, facts, balance, balanceHref, onBalance, collapsed, tools, currentTool, label, className }: ProductionNavProps) {
   const tx = useWords(ownWords);
-  const p: { title?: string; meta?: string; image?: string; menu?: CardMenu } = production || {}, bk: { label?: string; href?: string; onClick?: MouseEventHandler } = back || {}, views = given || [];
+  const p: { title?: string; meta?: string; image?: string; ratio?: string; menu?: CardMenu } = production || {}, bk: { label?: string; href?: string; onClick?: MouseEventHandler } = back || {}, views = given || [];
   /* The rail's tools scroll when the window is too short for them all: an edge marks each end with more past it */
   const toolsRef = useRef<HTMLElement>(null), [ends, setEnds] = useState(''), toolsLen = (tools || []).length;
   useLayoutEffect(() => {
@@ -148,7 +156,7 @@ export function ProductionNav({ back, production, views: given, current: cur, se
       </aside>
     );
   }
-  const head = <div className="sk-prodnav__head"><Pic src={p.image} /><b title={p.title} role="heading" aria-level={2}>{p.title}</b>{p.meta && <span>{p.meta}</span>}</div>;
+  const head = <div className="sk-prodnav__head"><Pic src={p.image} className={tallRatio(p.ratio) ? 'is-tall' : undefined} style={p.ratio ? { aspectRatio: p.ratio.replace(':', ' / ') } : undefined} /><b title={p.title} role="heading" aria-level={2}>{p.title}</b>{p.meta && <span>{p.meta}</span>}</div>;
   return (
     <aside className={cx('sk-prodnav', className)} aria-label={label || tx('production')}>
       <GoLink href={bk.href} onClick={bk.onClick} className="sk-prodnav__back"><Icon name="back" size="var(--prodnav-back-icon-size)" />{bk.label || tx('back')}</GoLink>

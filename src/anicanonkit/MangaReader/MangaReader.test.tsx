@@ -48,6 +48,7 @@ describe('MangaReader', () => {
   it('lets the viewer change the direction, and hands it to onDirection', () => {
     const onDirection = vi.fn();
     render(<MangaReader {...issue} compact={false} spread onDirection={onDirection} />);
+    fireEvent.click(screen.getByRole('button', { name: 'Reading options' }));
     fireEvent.click(screen.getByRole('button', { name: 'Right to left' }));
     expect(onDirection).toHaveBeenCalledWith('rtl');
   });

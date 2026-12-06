@@ -15,3 +15,6 @@
 .sk-cover__cell.is-gap,.sk-cover__key.is-gap{background:var(--cover-accent-subtle);color:var(--cover-text-accent);box-shadow:inset 0 0 0 var(--coverage-gap-inset-ring-width) var(--cover-accent)}
 .sk-cover__cell.is-idle,.sk-cover__key.is-idle{background:transparent;color:var(--cover-text-muted);box-shadow:inset 0 0 0 var(--coverage-idle-inset-ring-width) var(--cover-border-hairline)}
 :root,[data-theme]{--cover-text-secondary:var(--text-secondary);--cover-text-muted:var(--text-muted);--cover-text-primary:var(--text-primary);--cover-bg-surface:var(--bg-surface);--cover-accent-subtle:var(--accent-subtle);--cover-text-accent:var(--text-accent);--cover-accent:var(--accent);--cover-border-hairline:var(--border-hairline)}
+/* A row's face, its initial when it has no picture */
+.sk-cover__face .sk-cast__face{width:var(--coverage-who-img-size);height:var(--coverage-who-img-size)}
+.sk-cover__face .sk-cast__face img{object-position:top}

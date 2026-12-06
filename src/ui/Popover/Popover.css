@@ -1,5 +1,5 @@
 /* Popover: split from Sakuga Version 215's bundle.css by scripts/css-split.mjs. */
-:root{--popover-gap:var(--gap-xs);--popover-padding:var(--inset-sm);--popover-radius:var(--radius-control);--popover-ring-width:var(--line-hairline);--popover-drop-in-animation:var(--motion-drop-in);--popover-aligned-max-width:calc(100vw - 2 * var(--inset-lg));--popover-anchored-top:var(--inset-xs)}
+:root{--popover-gap:var(--gap-xs);--popover-padding:var(--inset-sm);--popover-edge-margin:var(--inset-sm);--popover-radius:var(--radius-control);--popover-ring-width:var(--line-hairline);--popover-drop-in-animation:var(--motion-drop-in);--popover-aligned-max-width:calc(100vw - 2 * var(--inset-lg));--popover-anchored-top:var(--inset-xs)}
 .sk-popover{display:flex;flex-direction:column;gap:var(--popover-gap);padding:var(--popover-padding);border-radius:var(--popover-radius);background:var(--popover-bg);box-shadow:0 0 0 var(--popover-ring-width) var(--popover-border),var(--popover-shadow-overlay);transform-origin:top center;animation:var(--popover-drop-in-animation) both}
 .sk-popover.is-anchored{position:absolute;left:0;right:0;top:calc(100% + var(--popover-anchored-top));z-index:30}
 .sk-popover.is-anchored.is-start{right:auto;width:max-content;max-width:var(--popover-aligned-max-width)}
@@ -16,3 +16,6 @@
 .sk-popover.sk-picker.is-anchored:is(.is-start,.is-end){max-width:var(--picker-aligned-max-width)}
 .sk-popover{overscroll-behavior:contain}
 .sk-popover .sk-picker__list{touch-action:pan-y;overscroll-behavior:contain}
+/* Anchored, it is kept inside the window once open: moved sideways, or opened above, then scrolled where it still runs over */
+.sk-popover.is-anchored{box-sizing:border-box;translate:var(--popover-shift,0) 0;overflow-y:auto}
+.sk-popover.is-anchored[data-side="above"]{top:auto;bottom:calc(100% + var(--popover-anchored-top));transform-origin:bottom center}

@@ -71,4 +71,4 @@ export function CharacterMore({ onDelete }: { onDelete: () => void }) {
 A menu named by `label`, its rows menu items (a link or a button) and one Tab stop: Up and Down move and wrap, Home and End go to the first and last, Enter or Space chooses, Escape closes it and focus goes back to the control that opened it. A row with `checked` is a menu item radio, read as checked or not checked. A disabled row is skipped and said as unavailable; the rule is a separator. In forced colours the focused row keeps its ring and the check is drawn, both in Highlight.
 
 Used on: Web
-Version: 1.1
+Version: 1.2

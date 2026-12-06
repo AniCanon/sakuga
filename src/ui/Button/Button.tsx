@@ -2,7 +2,6 @@ import { useRef, type AnchorHTMLAttributes, type ButtonHTMLAttributes, type Chan
 import { cx } from '../../internal/cx';
 import { useBusy } from '../../internal/busy';
 import { useWords } from '../../internal/words';
-import { words as ownWords } from './words';
 import { Icon, type IconName } from '../Icon/Icon';
 import { useLoader } from '../../internal/loader';
 import '../../base.css';
@@ -89,7 +88,7 @@ const drop = (e: MouseEvent) => {
  */
 export function Button({ variant = 'primary', size = 'md', shape, icon, iconEnd, fullWidth, trailing, busy: busyProp, busyLabel, doneLabel, onFiles, accept, multiple, as, className, children, ...rest }: ButtonProps) {
   const AppLoader = useLoader();
-  const tx = useWords(ownWords);
+  const tx = useWords();
   const ref = useRef<HTMLElement>(null);
   const picker = useRef<HTMLInputElement>(null);
   /* A disabled link is drawn as a disabled button: an anchor cannot be disabled, and would stay focusable and clickable */

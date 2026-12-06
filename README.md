@@ -138,6 +138,16 @@ sound.volume(0.8);  // 0 to 1
 sound('published'); // 'ready' | 'failed' | 'published' | 'fragments' | 'maki'
 ```
 
+### Screen reader announcements
+
+Say what just happened that nothing on screen says through Sakuga's one polite live region, never a region of your own:
+
+```tsx
+import { announce } from '@anicanon/sakuga/ui';
+
+announce('3 balloons added'); // the same words within a second are said once
+```
+
 ### Image cropping
 
 Use [`Cropper`](src/ui/Cropper/README.md) to crop an image, and `cropStyle()` to preview the crop in `Thumb`, `CastAvatar`, `MentionChip`, or `CharacterCard`:
@@ -161,7 +171,7 @@ Every component folder in [`src/ui/`](src/ui) and [`src/anicanonkit/`](src/anica
 | :--- | :--- |
 | **Foundations** | [`Badge`](src/ui/Badge/README.md) · [`Caption`](src/ui/Caption/README.md) · [`EmptyState`](src/ui/EmptyState/README.md) · [`FieldHelp`](src/ui/FieldHelp/README.md) · [`Icon`](src/ui/Icon/README.md) · [`Loader`](src/ui/Loader/README.md) · [`Notice`](src/ui/Notice/README.md) · [`Progress`](src/ui/Progress/README.md) · [`SectionHeader`](src/ui/SectionHeader/README.md) · [`Text`](src/ui/Text/README.md) · [`TextLink`](src/ui/TextLink/README.md) · [`Thumb`](src/ui/Thumb/README.md) · [`Toast`](src/ui/Toast/README.md) |
 | **Buttons** | [`Button`](src/ui/Button/README.md) · [`Checkbox`](src/ui/Checkbox/README.md) · [`Chip`](src/ui/Chip/README.md) · [`IconButton`](src/ui/IconButton/README.md) · [`OptionTiles`](src/ui/OptionTiles/README.md) · [`ProviderButton`](src/ui/ProviderButton/README.md) · [`SegmentedControl`](src/ui/SegmentedControl/README.md) · [`Switch`](src/ui/Switch/README.md) |
-| **Inputs** | [`ColorPicker`](src/ui/ColorPicker/README.md) · [`Cropper`](src/ui/Cropper/README.md) · [`DateField`](src/ui/DateField/README.md) · [`DropZone`](src/ui/DropZone/README.md) · [`Field`](src/ui/Field/README.md) · [`NumberField`](src/ui/NumberField/README.md) · [`Picker`](src/ui/Picker/README.md) · [`SearchField`](src/ui/SearchField/README.md) · [`Select`](src/ui/Select/README.md) · [`SliderRow`](src/ui/SliderRow/README.md) · [`SwatchPicker`](src/ui/SwatchPicker/README.md) · [`TextField`](src/ui/TextField/README.md) |
+| **Inputs** | [`ColorPicker`](src/ui/ColorPicker/README.md) · [`Cropper`](src/ui/Cropper/README.md) · [`DateField`](src/ui/DateField/README.md) · [`DropZone`](src/ui/DropZone/README.md) · [`Field`](src/ui/Field/README.md) · [`FocusPoint`](src/ui/FocusPoint/README.md) · [`NumberField`](src/ui/NumberField/README.md) · [`Picker`](src/ui/Picker/README.md) · [`SearchField`](src/ui/SearchField/README.md) · [`Select`](src/ui/Select/README.md) · [`SliderRow`](src/ui/SliderRow/README.md) · [`SwatchPicker`](src/ui/SwatchPicker/README.md) · [`TextField`](src/ui/TextField/README.md) |
 | **Layout & Navigation** | [`Contents`](src/ui/Contents/README.md) · [`FlowFooter`](src/ui/FlowFooter/README.md) · [`FlowHeader`](src/ui/FlowHeader/README.md) · [`PageHeader`](src/ui/PageHeader/README.md) · [`Pagination`](src/ui/Pagination/README.md) · [`Panel`](src/ui/Panel/README.md) · [`PanelRow`](src/ui/PanelRow/README.md) · [`SideNav`](src/ui/SideNav/README.md) · [`SidePanel`](src/ui/SidePanel/README.md) · [`StatusBar`](src/ui/StatusBar/README.md) · [`Stepper`](src/ui/Stepper/README.md) · [`TabBar`](src/ui/TabBar/README.md) · [`TopNav`](src/ui/TopNav/README.md) |
 | **Overlays** | [`Dialog`](src/ui/Dialog/README.md) · [`FloatingToolbar`](src/ui/FloatingToolbar/README.md) · [`Menu`](src/ui/Menu/README.md) · [`Popover`](src/ui/Popover/README.md) · [`Sheet`](src/ui/Sheet/README.md) |
 | **Data & Lists** | [`CastAvatar`](src/ui/CastAvatar/README.md) · [`CastStack`](src/ui/CastStack/README.md) · [`FactList`](src/ui/FactList/README.md) · [`List`](src/ui/List/README.md) · [`ListRow`](src/ui/ListRow/README.md) · [`PropertyList`](src/ui/PropertyList/README.md) · [`TagList`](src/ui/TagList/README.md) |

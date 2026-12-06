@@ -1,5 +1,6 @@
 import { useRef, useState, type CSSProperties, type FocusEvent, type MouseEventHandler, type ReactNode } from 'react';
 import { cssObj } from '../../internal/css';
+import { focusPos, type SubjectPoint } from '../../internal/subject';
 import { cx } from '../../internal/cx';
 import { lightAt, lightLayer, lightRest } from '../../internal/light';
 import { slots } from '../../internal/slots';
@@ -42,6 +43,8 @@ export interface ThumbProps {
   image?: string;
   /** CSS, e.g. "object-position:30% 40%". */
   imageStyle?: string;
+  /** The subject's point (0–1 across and down): every crop of the picture keeps it in view. An imageStyle object-position wins. */
+  focus?: SubjectPoint;
   /** The picture's baked light map: it glows with its own highlights under the pointer (light on art). Never on muted. */
   lightMap?: string;
   /** On wherever there is a lightMap; false turns it off (a poster the moment its video plays). */
@@ -83,7 +86,7 @@ function ThumbFrame(props: ThumbProps) {
   const button = props.onClick ? { type: 'button' as const, onClick: props.onClick, 'aria-pressed': props.selected ? 'true' as const : 'false' as const, 'aria-label': props.label && props.label + (props.muted ? ', ' + tx('rejected') : '') } : null;
   const words = [!button && props.selected && tx('selected'), props.muted && !(button && props.label) && tx('rejected')].filter(Boolean).join(', ');
   const pic = useImage(props.image), broken = !!props.image && !pic.src;
-  const empty = !pic.src && (props.placeholder !== undefined || broken), crop = cssObj(props.imageStyle);
+  const empty = !pic.src && (props.placeholder !== undefined || broken), crop = props.focus ? { objectPosition: focusPos(props.focus), ...cssObj(props.imageStyle) } : cssObj(props.imageStyle);
   const says = props.placeholder !== undefined ? props.placeholder : tx('cardNoPicture');
   /* A new picture develops in over the one it replaces; the old one stays under it until the new one has loaded and arrived */
   const was = useRef<{ now?: string; prev: string | null }>({ now: props.image, prev: null });
@@ -141,7 +144,7 @@ function ThumbFrame(props: ThumbProps) {
  * action is a separate control after the frame, before its caption. In forced colours a selected frame keeps its ring, in
  * Highlight, a placeholder's too, and a placeholder keeps a hairline edge.
  *
- * @version 1.10
+ * @version 1.11
  * @see README.md for when to use it, its states and its accessibility in full.
  */
 export function Thumb(props: ThumbProps) {

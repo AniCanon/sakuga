@@ -2,6 +2,7 @@ export { Sakuga, useTheme, type SakugaProps, type ThemeControl } from './Sakuga'
 export type { Theme } from './theme';
 export { sound, type SoundMoment } from './sound/sound';
 export { transition, type TransitionOptions } from './transition';
+export { announce } from '../internal/live';
 export { messages } from '../internal/allWords';
 export type { SakugaMessage, SakugaMessages, SakugaTranslate } from '../internal/words';
 
@@ -20,6 +21,8 @@ export { PageHeader, type PageHeaderProps } from './PageHeader/PageHeader';
 export { SectionHeader, type SectionHeaderProps } from './SectionHeader/SectionHeader';
 export { FieldHelp, type FieldHelpExample, type FieldHelpProps } from './FieldHelp/FieldHelp';
 export { Thumb, type ThumbProps } from './Thumb/Thumb';
+export { FocusPoint, type FocusPointProps } from './FocusPoint/FocusPoint';
+export type { SubjectPoint } from '../internal/subject';
 export { Button, buttonIconSize, type ButtonProps, type ButtonTrailing } from './Button/Button';
 export { ProviderButton, type ProviderButtonProps } from './ProviderButton/ProviderButton';
 export { IconButton, type IconButtonProps } from './IconButton/IconButton';

@@ -157,3 +157,17 @@ describe('ProductionNav', () => {
     expect(screen.getByText('1:06').closest('button')).toBeNull();
   });
 });
+
+describe('ProductionNav cover', () => {
+  it('draws a tall cover tall at its own shape, a wide one at its shape, and none without a ratio', () => {
+    const { container, rerender } = render(<ProductionNav production={{ title: 'Rooftop', image: 'c.jpg', ratio: '9:16' }} views={views} />);
+    const img = () => container.querySelector('.sk-prodnav__head img') as HTMLImageElement;
+    expect(img().className).toBe('is-tall');
+    expect(img().style.aspectRatio).toBe('9 / 16');
+    rerender(<ProductionNav production={{ title: 'Rooftop', image: 'c.jpg', ratio: '16:9' }} views={views} />);
+    expect(img().className).toBe('');
+    expect(img().style.aspectRatio).toBe('16 / 9');
+    rerender(<ProductionNav production={{ title: 'Rooftop', image: 'c.jpg' }} views={views} />);
+    expect(img().style.aspectRatio).toBe('');
+  });
+});

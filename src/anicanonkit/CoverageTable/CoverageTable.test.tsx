@@ -20,9 +20,21 @@ describe('CoverageTable', () => {
     const { container } = render(<CoverageTable {...props} />);
     const t = screen.getByRole('table', { name: 'Wardrobe coverage' });
     expect(screen.getAllByRole('columnheader').map((c) => c.textContent)).toEqual(['Character', 'Everyday', 'Uniform', 'Combat']);
-    expect(screen.getAllByRole('rowheader').map((c) => c.textContent)).toEqual(['Kiko', 'The Professor']);
+    /* What a screen reader hears: the face is hidden, so the name alone */
+    const heard = (el: Element) => { const c = el.cloneNode(true) as Element; c.querySelectorAll('[aria-hidden="true"]').forEach((n) => n.remove()); return c.textContent; };
+    expect(screen.getAllByRole('rowheader').map(heard)).toEqual(['Kiko', 'The Professor']);
     expect(t.querySelector('th[scope="row"] img')!.getAttribute('alt')).toBe('');
     expect(container.querySelectorAll('button, a, [tabindex]')).toHaveLength(0);
+  });
+
+  it('starts each row with the face, a character with no picture showing their initial', () => {
+    const { container } = render(<CoverageTable {...props} rows={[...props.rows, { name: 'Mika', initial: 'M̃', cells: [] }]} />);
+    const faces = container.querySelectorAll('th[scope="row"] .sk-cover__face');
+    expect(faces).toHaveLength(3);
+    expect(faces[0].querySelector('img')!.getAttribute('src')).toBe('kiko.jpg');
+    expect(faces[1].querySelector('.sk-cast__initial')!.textContent).toBe('T');
+    expect(faces[1].querySelector('.sk-cast__initial')!.getAttribute('aria-hidden')).toBe('true');
+    expect(faces[2].querySelector('.sk-cast__initial')!.textContent).toBe('M̃');
   });
 
   it('each cell reads its label and its state in the legend’s words; one without a label reads the state alone', () => {

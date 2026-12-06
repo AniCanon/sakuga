@@ -17,7 +17,8 @@ Use it for a picture in a frame: a take (`selected`, or `muted` when rejected), 
 ## How it works
 
 - Give it `width` and `height`, or leave them out for a full-width 16:9 frame (`ratio` changes it). A character's portrait is `ratio="9 / 16"`, standing on white seamless; a creature's is `16 / 9`. Never a portrait in another ratio: the frame would crop its head or feet.
-- `imageStyle` moves the crop (`object-position:30% 40%`).
+- `focus: { x, y }` (0–1 across and down) is the subject's point: every crop of the picture keeps it in view, wide or tall, so one picture serves a banner, a card and a square. Set it with `FocusPoint`.
+- `imageStyle` moves the crop (`object-position:30% 40%`) and wins over `focus`.
 - `figure` lays a cut-out over the picture (a character on a place). Prefer a real render.
 - `lightMap` gives the picture light on art, as on `MediaCard`: its own highlights glow where the pointer is. It is on wherever there is a map and never on `muted`; `light={false}` turns it off. `ListRow` and `PlaceCard` pass `lightMap` to their picture. A player's poster is a `Thumb` with its map before play, and `light={false}` the moment the video plays.
 - `onClick` makes it a toggle button (`aria-pressed` follows `selected`) that sinks on press; the accent ring grows in on `motion-fast`.
@@ -56,6 +57,9 @@ Use it for a picture in a frame: a take (`selected`, or `muted` when rejected), 
 | `develop` | `boolean` |  | Kept so older pages still work: every picture already develops in once as it arrives. |
 | `image` | `string` |  | The picture. |
 | `imageStyle` | `string` |  | CSS, e.g. "object-position:30% 40%". |
+| `focus` | `SubjectPoint` |  | The subject's point (0–1 across and down): every crop of the picture keeps it in view. An imageStyle object-position wins. |
+| `focus.x` | `number` | required | Across, 0 at the left edge to 1 at the right. |
+| `focus.y` | `number` | required | Down, 0 at the top to 1 at the bottom. |
 | `lightMap` | `string` |  | The picture's baked light map: it glows with its own highlights under the pointer (light on art). Never on muted. |
 | `light` | `boolean` |  | On wherever there is a lightMap; false turns it off (a poster the moment its video plays). |
 | `figure` | `string` |  | A cut-out laid over the picture (a character on a place). |
@@ -90,4 +94,4 @@ export function ThumbExample() {
 With `onInsert`, Enter or a double-click inserts (the item is described "Enter or a double-click inserts it at the playhead; drag it onto the timeline to place it") and Insert is its own button named "Insert" and the name. A picture whose alt is `alt` (empty, so hidden, by default), with "selected" and "rejected" (`muted`) said after it, and with `title` or `meta` a figure captioned by them. With `onClick` it is a toggle button that Tab reaches and Enter or Space presses, "pressed" when `selected`: name it with `label` (or `alt`), since without one it has no name. With `href` its title is a link named by the title (or `label`), the meta read after it, and its action a separate control after the link. Without `href` an action is a separate control after the frame, before its caption. In forced colours a selected frame keeps its ring, in Highlight, a placeholder's too, and a placeholder keeps a hairline edge.
 
 Used on: Web, iOS, Android
-Version: 1.10
+Version: 1.11

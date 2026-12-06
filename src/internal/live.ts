@@ -33,6 +33,11 @@ export function liveRegion(): HTMLDivElement | null {
   return liveBox;
 }
 
+/**
+ * Says words to a screen reader through Sakuga's one polite live region, for what just happened that nothing on screen says
+ * ("3 balloons added"). The same words within a second are said once; they are cleared 7 s later. Never for what a control
+ * already says.
+ */
 export function announce(text: string): void {
   const box = liveRegion(), now = Date.now();
   if (!box || !text || (text === liveLast.text && now - liveLast.at < 1000)) return;

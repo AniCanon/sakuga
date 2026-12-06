@@ -1,5 +1,6 @@
 import { useRef, type ReactNode } from 'react';
 import { cx } from '../../internal/cx';
+import { focusPos, type SubjectPoint } from '../../internal/subject';
 import { lightAt, lightLayer, lightRest } from '../../internal/light';
 import { tokenPx } from '../../internal/size';
 import { Badge } from '../Badge/Badge';
@@ -29,6 +30,8 @@ export interface MediaCardProps {
   alt?: string;
   /** Where the art's subject sits, as CSS object-position, so the crop keeps it. */
   imagePosition?: string;
+  /** The subject's point (0–1 across and down), kept in view by the crop; imagePosition wins. */
+  focus?: SubjectPoint;
   /** The art's baked light map: it glows with its own highlights under the pointer, at its centre under keyboard focus (light on art). */
   lightMap?: string;
   /** On wherever there is a lightMap; false turns it off on a surface that must stay still. */
@@ -94,13 +97,13 @@ export interface MediaCardProps {
  * title, after the card in the Tab order; it opens on focus as on hover, and Escape closes it. With `summary`, its text is read after
  * the meta, all of it. With `layout="row"`, `action` is its own Tab stop after the card. With `menu`, its ⋯ is a button after the link, named "More for" and the title, with a menu popup: Tab reaches it after the card.
  *
- * @version 1.11
+ * @version 1.12
  * @see README.md for when to use it, its states and its accessibility in full.
  */
 export function MediaCard(props: MediaCardProps) {
   const tx = useWords(ownWords);
   const Waiting = useLoader(), Brand = useMark();
-  const kind = props.kind || 'episode', crop = props.imagePosition ? { objectPosition: props.imagePosition } : undefined;
+  const kind = props.kind || 'episode', crop = props.imagePosition || props.focus ? { objectPosition: props.imagePosition || focusPos(props.focus) } : undefined;
   const pic = useImage(props.image), logoPic = useImage(props.logo);
   const frameRef = useRef<HTMLDivElement>(null), lit = props.light !== false && !!props.lightMap && !!pic.src;
   const Tag = props.href ? 'a' : 'div', row = props.layout === 'row';

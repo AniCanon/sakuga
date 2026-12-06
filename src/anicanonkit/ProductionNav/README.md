@@ -16,6 +16,7 @@ Use it for the side bar inside a production (an episode, a short, a manga issue)
 - The app's SideNav is not shown there: a production is a focused, full-screen workspace.
 - Expanded (Script, Plan, Cut, Screen, Publish): back to the list, the production's cover, title and format; the views with their state (`note`, and `state: 'attention'` when something needs you; `disabled` for a view that is not open yet, drawn waiting in the muted ink with its note saying when it opens, as Plan before there is a script); the scenes with their picture and state (`sections.selected` is the open scene's `number`, not its place in the list); the facts that matter while making it (runtime against plan, story place, video plan); the Fragments balance.
 - A fact can be the episode's spending: `fragments` shows its value with the fragment mark ("3,420 of ~4,100", spent against the plan, with `percent`), and `href` or `onClick` makes it open what it sums up, by scene and by kind. It reads as the other facts, and underlines under the pointer.
+- `production.ratio` is the cover's shape, "16:9" by default. A tall one (a short's "9:16") is drawn tall at its own width, at most 160 px high, never cropped to a strip.
 - `collapsed` (Cut): one 72px rail with the cover, the views as icons, a separator and the editor's `tools` (`currentTool` marks the open one), so the picture gets the room.
 - A picture that fails to load is treated as none: the production's head shows its words alone, and a scene's picture is a flat well (`pic-empty-bg`), the same well a scene with no picture yet shows.
 - The rail fits a short window: under 820 px tall its cover and rows tighten, under 740 px tighter, and when its tools still do not fit they scroll, a hairline at each end that has more past it. Every tool is always reachable, by wheel, drag or Tab (a focused tool scrolls into view).
@@ -36,6 +37,7 @@ Use it for the side bar inside a production (an episode, a short, a manga issue)
 | `production.title` | `string` | required |  |
 | `production.meta` | `string` |  |  |
 | `production.image` | `string` |  |  |
+| `production.ratio` | `string` |  | The cover's shape, "16:9" by default; a tall one ("9:16") is drawn tall, its height capped. |
 | `production.menu` | `CardMenu` |  | The production's ⋯ (Rename, Delete), on its picture, on every view; the collapsed rail leaves it out. |
 | `production.menu.label` | `string` |  |  |
 | `production.menu.items` | `MenuProps['items']` | required |  |
@@ -109,4 +111,4 @@ export function EpisodeRail({ cover }: { cover: string }) {
 A complementary region named by `label` (default "Production"): Tab moves through Back, the links of a navigation named "Views" (the current one "current page", with its note; a `disabled` view is a disabled link, out of the tab order, still read with its note: "Plan, After the script, dimmed"), the scene links ("current" on the selected one) and the balance link, while the production's title is a level-2 heading, the scenes' title a level-3 one, and each fact reads its value and percent; a Fragments fact adds "Fragments" after its amount, and one that opens something is a link or button named by `linkLabel` ("Spent 3,420 of about 4,100 Fragments planned: see what it went on"). Collapsed, the rail's links are named by their titles ("Cast · 3 waiting"), a `disabled` one the same way and out of the tab order, the tools sit in a navigation named "Tools" and are named by their `label` (not the short word under them), and the balance is the mark alone, still a link named "Fragments balance: 1,240"; pictures, icons and the attention dot are hidden. With `production.menu`, the ⋯ is a button after the production's heading, named "More for" and the title, with a menu popup.
 
 Used on: Web
-Version: 1.8.1
+Version: 1.9

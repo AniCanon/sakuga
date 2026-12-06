@@ -14,6 +14,8 @@ Use it for a raised surface anchored to what opened it: a menu, a hover card on 
 
 - `anchored` (default) pins it under its field: wrap the field in a relative container and put the Popover inside. Pass `anchored={false}` and a `style` with a position to place it yourself, as for a hover card on a mention.
 - Content is yours. For a list of choices use `Picker`, which is a Popover with search and options.
+- **It stays inside the window.** Once open, an anchored Popover measures itself: past a side it slides back in, keeping `popover-edge-margin` (8 px) from the edge; past the bottom it opens upward when there is more room above, else it keeps the room below and scrolls. It refits when the window changes size and when fonts arrive. The control that opened it never moves. Phones keep their own placement.
+- **A Popover of choices opens on the current choice**, as Picker does: focus lands on the pressed or checked control, not the first one.
 - One Popover open at a time. Escape, a click outside and Tab out of it close it.
 - With sound on, it plays the open sound as it arrives and the close sound as it leaves (README · Sound).
 - It drops from its field on `motion-fast` with `ease-enter`. `open={false}` plays its exit (`motion-instant`, `ease-exit`) and then removes it.
@@ -21,6 +23,10 @@ Use it for a raised surface anchored to what opened it: a menu, a hover card on 
 - `onKeyDown` gets the keys pressed inside it, before its own Escape.
 - `id` goes on the surface, so the control that opens it can name it in `aria-controls`.
 - On a phone a floating Popover (a menu, a Picker) holds the page behind it still while it is open, as a Dialog does; on a desk the page stays live. One inside the page (`anchored={false}`) never holds it.
+
+### Differs from the design
+
+- The design opens on any pressed, checked or selected control. The port leaves a list's selected option (`aria-selected`) to the list, so a Picker with search still opens in its field.
 
 ## Props
 
@@ -30,7 +36,7 @@ Use it for a raised surface anchored to what opened it: a menu, a hover card on 
 | `open` | `boolean` |  | false plays its exit, then it unmounts. Default true. |
 | `onKeyDown` | `KeyboardEventHandler` |  | Keys pressed inside it, before its own Escape. |
 | `onClose` | `() => void` |  | With it, the popover takes focus while open; Escape or a press outside runs it, and focus goes back. |
-| `anchored` | `boolean` |  | Pinned under what opened it (default): wrap that in a relative container and put the Popover inside. `false` places it by `style`. |
+| `anchored` | `boolean` |  | Pinned under what opened it (default): wrap that in a relative container and put the Popover inside. It stays inside the window: it moves sideways off an edge, opens above where there is more room there, and scrolls where neither side holds it. `false` places it by `style`. |
 | `align` | `'start' \| 'end'` |  | Anchored with its own width, lined up with the anchor's start or end edge (default: the anchor's width). |
 | `label` | `string` |  | Names the surface for screen readers. |
 | `role` | `string` |  | The surface's role (default dialog), e.g. menu. |
@@ -55,4 +61,4 @@ export function PopoverExample() {
 A dialog named by `label` (`role` changes the role). With `onClose` it takes focus while open (its first control, else itself), and a press on its words keeps focus inside; Escape, a press outside or Tab out of it runs `onClose`, and after Escape focus goes back to what opened it; without `onClose` it never moves focus.
 
 Used on: Web
-Version: 1.1
+Version: 1.2

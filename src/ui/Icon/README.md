@@ -28,6 +28,8 @@ Use it for one glyph from AniCanon's outline set inside a control or beside word
 - `heart-filled` is the liked state of `heart`. `captions`, `volume-off`, `clock` and `sliders` cover player and reader controls.
 - The set now holds AniCanon's own drawn icons, copied exactly from the portal: shot, angle, depth, movement, composition, lens, mood, lighting, weather, effects, frames, and the registry icons (`camera`, `characters`, `backdrops`, `collection`, `folder`, `video`…). `auto` marks every Auto option, where the director chooses for you: four framing marks around the subject, like a viewfinder. It is never a sparkle.
 - Character pickers use filled silhouettes that follow the world's morphology: human (`body-*`, `height-*`, `age-*`, `figure-*`), anthro (`anthro-*`) and creature (`creature-age-*`, `creature-build-*`, `creature-size-*`). Pick the set from the project's morphology, never mix them. `gender-*`, `faction-*` and `trait-*` are shared.
+- **Balloon shapes:** `balloon-speech` (an oval with a tail), `balloon-no-tail`, `balloon-shout` (a burst) and `balloon-narration` (a box): the picture tiles of Lettering. Alone, their names are Speech, No tail, Shout and Narration.
+- `hypothesis` is a dashed circle round a question mark: a story event kept as a hypothesis, not yet a fact. It is never `info`.
 - **Right to left:** five icons point along the reading direction and mirror under `dir="rtl"`: `back`, `forward`, `chevron-left`, `chevron-right` and `sidebar`. Everything else keeps its physical direction: `play`, `skip-back`, `skip-forward` and the camera pans point the way time or the camera moves, whatever the language. The list lives in `src/icons/rtl-mirror.json`, the single source the web package and iOS both read; on the web it is `rtlMirroredIcons` from `@anicanon/sakuga/ui`, and a test keeps the two the same. A listed icon carries `data-rtl="mirror"`, and the flip happens inside the icon's own box, so a part that turns its icon (a Select's chevron, a press) still turns it. A `dir="ltr"` island inside a right-to-left page keeps its icons unflipped. Add an icon to the list only when it points along the reading direction, and change the JSON, never a platform's own copy.
 
 ## Props
@@ -57,4 +59,4 @@ export function IconExample() {
 Decorative by default: hidden from screen readers and never focusable. With `title` it is an image named by that title. In right-to-left the five listed icons point the other way, so a back arrow still points back.
 
 Used on: Web, iOS, Android
-Version: 1.7
+Version: 1.8
