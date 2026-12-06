@@ -48,6 +48,7 @@ Use it to write a scene of a script on the page, inside a `ManuscriptSection`, t
   - Undo and redo are the editor's own (Cmd/Ctrl+Z, Shift+Cmd/Ctrl+Z, Ctrl+Y, the Edit menu): a token, a line break, a paste or a cut is one step; a typing run is one step.
   - `readOnly` shows the text and its mentions (with hover), and takes no edits. `placeholder` shows while it's empty.
   - It renders `.sk-sped.sk-prose`, the text box `.sk-prose__page`, and mentions as `.sk-prose__tok[data-tok][data-id][data-cat]`. Its sizes are component variables, not tokens: `--prose-min-lines` (3), `--prose-card-width` (space-base × 64), `--prose-card-img` (40px).
+- Touch: on a touch screen (`pointer: coarse`) the text you type is 16 px, from `--field-touch-font-size`, so Safari on iPhone doesn't zoom the page when the field takes focus. Desk sizes don't change.
 
 ## Props
 

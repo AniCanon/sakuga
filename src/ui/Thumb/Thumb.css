@@ -82,3 +82,5 @@ button.sk-thumb.has-light:focus-visible>.sk-clip>.sk-light{opacity:var(--light-s
 @media (forced-colors:active){.sk-thumb.is-placeholder{outline:var(--line-hairline) solid CanvasText}}
 /* Tokens that read a theme role, re-read in a section with its own theme */
 [data-theme]{--thumb-drawing-bg:var(--bg-canvas)}
+.sk-thumb.is-placeholder.is-selected{box-shadow:0 0 0 var(--thumb-selected-ring-width) var(--thumb-accent)}
+@media (forced-colors:active){.sk-thumb.is-placeholder.is-selected{outline:var(--thumb-selected-ring-width) solid Highlight}}

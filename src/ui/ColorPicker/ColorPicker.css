@@ -19,3 +19,4 @@
 :root{--colorpick-hue-target-size:var(--target-dense)}
 .sk-colorpick__hue::before{content:"";position:absolute;left:0;right:0;top:calc((var(--colorpick-hue-height) - var(--colorpick-hue-target-size)) / 2);bottom:calc((var(--colorpick-hue-height) - var(--colorpick-hue-target-size)) / 2)}
 :root,[data-theme]{--colorpick-text-on-media:var(--text-on-media);--colorpick-shadow-raised:var(--shadow-raised);--colorpick-border-divider:var(--border-divider);--colorpick-border-control:var(--border-control);--colorpick-text-primary:var(--text-primary);--colorpick-text-muted:var(--text-muted)}
+@media (pointer:coarse){.sk-colorpick__hex{font-size:var(--field-touch-font-size)}}

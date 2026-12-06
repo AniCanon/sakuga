@@ -13,6 +13,7 @@ Use it above or below a list of `Comment`.
 - Post shows once there are words and stays off until then; Cmd or Ctrl and Enter posts too. `busy` holds it while it posts. `onCancel` adds Cancel beside it.
 - `signedOut` puts "Sign in to comment" and Sign in in place of the field. `off` puts the reason comments are closed ("Comments are off for this episode") in place of all of it.
 - It sits at the top of a comment list on a desk, and at the foot of the comments sheet on a phone, above the keyboard.
+- Touch: on a touch screen (`pointer: coarse`) the text you type is 16 px, from `--field-touch-font-size`, so Safari on iPhone doesn't zoom the page when the field takes focus. Desk sizes don't change.
 
 ## Props
 

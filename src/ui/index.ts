@@ -7,6 +7,7 @@ export type { SakugaMessage, SakugaMessages, SakugaTranslate } from '../internal
 
 export { Icon, type IconProps, type IconName } from './Icon/Icon';
 export { iconNames } from './Icon/names';
+export { rtlMirroredIcons, type RtlMirroredIcon } from './Icon/rtl';
 export { Text, type TextProps, type TextVariant } from './Text/Text';
 export { TextLink, type TextLinkProps } from './TextLink/TextLink';
 export { Badge, type BadgeProps } from './Badge/Badge';

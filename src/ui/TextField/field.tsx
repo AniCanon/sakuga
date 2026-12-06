@@ -1,6 +1,7 @@
 import type { ReactNode } from 'react';
 import { cx } from '../../internal/cx';
 import { FieldHelp } from '../FieldHelp/FieldHelp';
+import { Icon } from '../Icon/Icon';
 import { useWords } from '../../internal/words';
 import '../../base.css';
 import './TextField.css';
@@ -21,10 +22,18 @@ export interface FieldShellProps {
   className?: string;
 }
 
-export function fieldShell(props: FieldShellProps, control: ReactNode, id: string) {
+/** A field that can be off for now, or name what to fix (TextField, Select). */
+export interface FieldStateProps {
+  /** Can't be changed now: the control is natively disabled, and the whole field, label and hint with it, is dimmed. Say why nearby. */
+  disabled?: boolean;
+  /** What to fix, in words ("The series already has Issue 3. Pick another number."): rings the control in the danger colour, marks it invalid and takes the hint's place under it. */
+  error?: string;
+}
+
+export function fieldShell(props: FieldShellProps & FieldStateProps, control: ReactNode, id: string) {
   const tx = useWords();
   return (
-    <div className={cx('sk-tf', props.className)} style={props.maxWidth ? { maxWidth: props.maxWidth } : undefined}>
+    <div className={cx('sk-tf', props.disabled && 'is-disabled', props.className)} style={props.maxWidth ? { maxWidth: props.maxWidth } : undefined}>
       {props.label && (
         <label className="sk-tf__label" htmlFor={id}>
           <span id={id + '-name'}>{props.label}</span>
@@ -33,15 +42,18 @@ export function fieldShell(props: FieldShellProps, control: ReactNode, id: strin
         </label>
       )}
       {control}
-      {props.hint && <span className="sk-tf__hint" id={id + '-hint'}>{props.hint}</span>}
+      {props.error
+        ? <span className="sk-tf__error" id={id + '-error'}><Icon name="warning" size="var(--field-error-icon-size)" /><span>{props.error}</span></span>
+        : props.hint && <span className="sk-tf__hint" id={id + '-hint'}>{props.hint}</span>}
     </div>
   );
 }
 
 /* The control is named by the label's words (and "optional") alone, so a help button inside the label stays out of its name */
-export function fieldAria(props: FieldShellProps, id: string) {
+export function fieldAria(props: FieldShellProps & FieldStateProps, id: string) {
   return {
     'aria-labelledby': props.label ? id + '-name' + (props.optional ? ' ' + id + '-opt' : '') : undefined,
-    'aria-describedby': props.hint ? id + '-hint' : undefined,
+    'aria-describedby': props.error ? id + '-error' : props.hint ? id + '-hint' : undefined,
+    'aria-invalid': props.error ? ('true' as const) : undefined,
   };
 }

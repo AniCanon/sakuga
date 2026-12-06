@@ -36,3 +36,10 @@
 .sk-dialog{overscroll-behavior:contain}
 .sk-dialog-scrim{touch-action:none;overscroll-behavior:contain}
 .sk-dialog__body{touch-action:pan-y;overscroll-behavior:contain}
+.sk-dialog__foot:empty{display:none}
+@media (max-width:767px){.sk-dialog{width:100%;max-width:var(--dialog-width);max-height:100%;border-radius:var(--dialog-radius);padding-bottom:0}}
+@media (max-width:767px) and (prefers-reduced-motion:no-preference){.sk-dialog{animation:var(--dialog-in-animation) both}}
+:root{--dialog-phone-inset:var(--space-400)}
+.sk-dialog-scrim{bottom:auto;top:var(--dialog-viewport-top,0px);height:var(--dialog-viewport-height,100%)}
+@media (max-width:767px){.sk-dialog-scrim{align-items:center;box-sizing:border-box;padding:max(var(--dialog-phone-inset),env(safe-area-inset-top,0px)) max(var(--dialog-phone-inset),env(safe-area-inset-right,0px)) max(var(--dialog-phone-inset),env(safe-area-inset-bottom,0px)) max(var(--dialog-phone-inset),env(safe-area-inset-left,0px))}}
+@media (max-width:767px) and (prefers-reduced-motion:no-preference){.sk-dialog-scrim.is-leaving .sk-dialog{animation:var(--dialog-scrim-leaving-out-animation) both}}

@@ -23,6 +23,7 @@ Use it for a date or a span of dates someone picks or reads by period.
 - Opened by `open` or a pointer, the focused day draws no ring until a key is pressed; opened from the keyboard, it does.
 - For a board: `open`, `month` (the first month shown, `'YYYY-MM'` or a day in it), `today` and `weekStartsOn` (default from the locale) fix what it shows.
 - A range can also be set in one gesture: press on the start, slide to the end and let go; sliding backwards sets the range the other way round. Let go where no day in reach was crossed, and only the start is set, as after a first press.
+- Touch: on a touch screen (`pointer: coarse`) the text you type is 16 px, from `--field-touch-font-size`, so Safari on iPhone doesn't zoom the page when the field takes focus. Desk sizes don't change.
 
 ## Props
 

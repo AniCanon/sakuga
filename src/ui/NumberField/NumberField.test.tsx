@@ -132,3 +132,13 @@ describe('NumberField', () => {
     expect(step).not.toHaveBeenCalled();
   });
 });
+
+describe('NumberField disabled', () => {
+  it('turns the field and its steps off and dims it', () => {
+    const onStep = vi.fn();
+    const { container } = render(<NumberField label="Pages" value={12} onStep={onStep} disabled />);
+    expect((screen.getByRole('spinbutton', { name: 'Pages' }) as HTMLInputElement).disabled).toBe(true);
+    for (const b of screen.getAllByRole('button')) expect((b as HTMLButtonElement).disabled).toBe(true);
+    expect(container.firstElementChild!.className).toContain('is-disabled');
+  });
+});

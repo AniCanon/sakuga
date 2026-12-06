@@ -1,4 +1,4 @@
-import { useRef, type CSSProperties, type ReactNode } from 'react';
+import { useEffect, useRef, type CSSProperties, type ReactNode } from 'react';
 import { cx } from '../../internal/cx';
 import { focusables, useFocusScope } from '../../internal/focus';
 import { usePresence } from '../../internal/presence';
@@ -29,6 +29,27 @@ export interface DialogProps {
   className?: string;
 }
 
+/* The scrim covers only what the keyboard leaves, so a phone dialog fits above it, and the focused field stays in view in the
+   body. Without a visual viewport the scrim keeps the whole window */
+function useKeyboardRoom(ref: { current: HTMLElement | null }, on: boolean) {
+  useEffect(() => {
+    const vv = window.visualViewport;
+    if (!on || !vv) return undefined;
+    const sync = () => {
+      const el = ref.current;
+      if (!el) return;
+      el.style.setProperty('--dialog-viewport-height', vv.height + 'px');
+      el.style.setProperty('--dialog-viewport-top', vv.offsetTop + 'px');
+      const f = document.activeElement as HTMLElement | null;
+      if (f && el.contains(f) && f.closest('.sk-dialog__body') && f.scrollIntoView) f.scrollIntoView({ block: 'nearest' });
+    };
+    sync();
+    vv.addEventListener('resize', sync);
+    vv.addEventListener('scroll', sync);
+    return () => { vv.removeEventListener('resize', sync); vv.removeEventListener('scroll', sync); };
+  }, [on]);
+}
+
 /**
  * Dialog is a window over the page on the web: pickers (references, opening frame, video plan), confirmations (story conflicts)
  * and last checks (clip options).
@@ -37,18 +58,20 @@ export interface DialogProps {
  * choosing from a searchable list under a field (`Picker`); a confirmation that needs no answer (`Toast`).
  *
  * Accessibility: A modal dialog named by `title` and described by `description`: focus moves to the field a form leads with,
- * else the chosen option in its body (a pressed or checked control), else its first control (else its footer, else "Close"),
- * Tab and Shift+Tab stay inside it, a press on its words keeps focus inside, and Escape, "Close" or a click on the scrim run
- * `onClose`. When it closes, focus goes back to what opened it.
+ * else to the dialog itself, which draws no ring and is announced by its title and description; the first Tab reaches its first
+ * control, Tab and Shift+Tab stay inside it, a press on its words keeps focus inside, and Escape, "Close" or a click on the
+ * scrim run `onClose`. When it closes, focus goes back to what opened it. With the keyboard up, the field being typed in stays
+ * in view.
  *
- * @version 1.8
+ * @version 1.9
  * @see README.md for when to use it, its states and its accessibility in full.
  */
 export function Dialog({ open, title, description, footer, width, onClose, children, className }: DialogProps) {
   const tx = useWords();
   const p = usePresence(!!open, '--dialog-scrim-leaving-out-animation'), sl = slots(children), foot = footer || sl.get('footer');
   usePageLock(p.mounted);
-  const box = useRef<HTMLDivElement>(null), desc = useUid('sk-dialog') + '-desc';
+  const box = useRef<HTMLDivElement>(null), scrim = useRef<HTMLDivElement>(null), desc = useUid('sk-dialog') + '-desc';
+  useKeyboardRoom(scrim, p.mounted);
   /* Focus starts in the field a form leads with, so typing starts there; anything else opens on the dialog itself, which draws
      no ring, and the first Tab reaches its first control */
   const keys = useFocusScope(box, { open: !!open, onClose, trap: true,
@@ -58,7 +81,7 @@ export function Dialog({ open, title, description, footer, width, onClose, child
     } });
   if (!p.mounted) return null;
   return (
-    <div className={cx('sk-dialog-scrim', p.leaving && 'is-leaving')} onClick={(e) => { if (e.target === e.currentTarget && onClose) onClose(); }}>
+    <div ref={scrim} className={cx('sk-dialog-scrim', p.leaving && 'is-leaving')} onClick={(e) => { if (e.target === e.currentTarget && onClose) onClose(); }}>
       <div ref={box} role="dialog" aria-modal="true" aria-label={title} aria-describedby={description ? desc : undefined} onKeyDown={keys} className={cx('sk-dialog', className)} style={width ? ({ '--dialog-width': typeof width === 'number' ? width + 'px' : width } as CSSProperties) : undefined}>
         <div className="sk-dialog__head">
           <div style={{ flex: 1 }}>

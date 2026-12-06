@@ -23,5 +23,14 @@ export const Highlight: Story = () => <div style={col}><TextField label="Name" d
 
 export const Search: Story = () => <div style={col}><TextField icon="search" placeholder="Search characters" /></div>;
 
+export const Disabled: Story = () => (
+  <div style={col}>
+    <TextField label="Issue" defaultValue="Issue 3" hint="It's out, so its number can't change." disabled />
+    <TextField label="Describe it" multiline defaultValue="An open plaid overshirt over a black tee." disabled />
+  </div>
+);
+
+export const WithError: Story = () => <div style={col}><TextField label="Issue" defaultValue="3" hint="The issue's number." error="The series already has Issue 3. Pick another number." /></div>;
+
 export const Playground: Story<TextFieldProps> = (args) => <div style={col}><TextField {...args} /></div>;
 Playground.args = { label: 'Name', defaultValue: 'Plaid overshirt', placeholder: '', hint: '', optional: false, multiline: false, highlight: false, readOnly: false, required: false };

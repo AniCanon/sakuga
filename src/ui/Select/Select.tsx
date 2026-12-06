@@ -1,10 +1,10 @@
-import { useEffect, useLayoutEffect, useRef, useState, type KeyboardEvent, type MouseEvent } from 'react';
+import { useEffect, useLayoutEffect, useRef, useState, type CSSProperties, type KeyboardEvent, type MouseEvent } from 'react';
 import { cssLength } from '../../internal/cssLength';
 import { cx } from '../../internal/cx';
 import { usePresence } from '../../internal/presence';
 import { useUid } from '../../internal/uid';
 import { Icon, type IconName } from '../Icon/Icon';
-import { fieldAria, fieldShell, type FieldShellProps } from '../TextField/field';
+import { fieldAria, fieldShell, type FieldShellProps, type FieldStateProps } from '../TextField/field';
 import { useWords } from '../../internal/words';
 import '../../base.css';
 import '../TextField/TextField.css';
@@ -17,6 +17,8 @@ export interface SelectOption {
   value?: string;
   /** Leading glyph for the value. */
   icon?: IconName;
+  /** A CSS colour drawn beside the name, in the icon's place, and beside the field's value once chosen: the thing's own colour (a paper tone), never a UI token. The label still names it. */
+  swatch?: string;
   /** A quiet word at the row's end in the open list. */
   hint?: string;
   /** Shown, but can't be picked now. */
@@ -25,7 +27,7 @@ export interface SelectOption {
   reason?: string;
 }
 
-export interface SelectProps extends FieldShellProps {
+export interface SelectProps extends FieldShellProps, FieldStateProps {
   /** The option's `value` (or `label`) to show. The page's value always wins: when it changes, the field shows the new one. Empty, or not among `options`, shows the placeholder, never the key. */
   value?: string;
   /** Shown while nothing is chosen. */
@@ -47,13 +49,17 @@ export interface SelectProps extends FieldShellProps {
 /* React draws the attribute; its types here don't know it yet */
 const POPOVER = { popover: 'manual' } as Record<string, string>;
 
+/* A colour beside an option's name (a paper tone): the thing's own colour, not a UI token. The name says the colour, so the
+   swatch is hidden from screen readers */
+const selectSwatch = (colour: string) => <span className="sk-select__swatch" aria-hidden="true" style={{ '--select-swatch-colour': colour } as CSSProperties} />;
+
 const key = (o: SelectOption) => (o.value !== undefined ? o.value : o.label);
 
 /* A select-only combobox: focus stays on the field while the list is open, and the option the arrows reach is its active
    descendant, so the field's name, value and open state keep being read. The value is also part of its name, since not every
    screen reader reads a button-based combobox's text as its value. */
 /**
- * A labelled single-choice control that opens a list. Shows the chosen value with an optional leading icon.
+ * A labelled single-choice control that opens a list. Shows the chosen value with an optional leading icon, or a swatch of its colour.
  *
  * Not for one thing among many, with search and groups (`Picker`); two to four named values seen at once (`SegmentedControl`);
  * a choice that is clearer seen than read (`OptionTiles`); a colour chosen by eye (`SwatchPicker`).
@@ -63,10 +69,13 @@ const key = (o: SelectOption) => (o.value !== undefined ? o.value : o.label);
  * Space open the list, the arrows, Home, End and a first letter move the active option (read as the active descendant,
  * "selected" on the chosen one), Enter or Space picks it, and Escape or Tab closes the list. The arrows still reach a
  * `disabled` option, read as unavailable with its reason after its label, and it can't be picked. The active option is kept in
- * view, and with no `options` the field is unavailable. When the page changes `value` the name follows it, and a `value` not
- * among the options is named by the placeholder, never by its key, with no option read as selected.
+ * view, and with no `options` the field is unavailable. A swatch is hidden from screen readers: the option's label names the
+ * colour. In forced colours the chip keeps its colour and takes a `CanvasText` edge. When the page changes `value` the name
+ * follows it, and a `value` not among the options is named by the placeholder, never by its key, with no option read as
+ * selected. With `error` the control is `aria-invalid` and described by the message (the hint is not shown); with `disabled` it
+ * is disabled and Tab skips it.
  *
- * @version 1.3
+ * @version 1.5
  * @see README.md for when to use it, its states and its accessibility in full.
  */
 export function Select(props: SelectProps) {
@@ -86,7 +95,7 @@ export function Select(props: SelectProps) {
   const active = Math.min(activeAt, opts.length - 1);
   /* A value that isn't among the options shows the placeholder, never its key */
   const shown = cur ? cur.label : (opts.length ? '' : value);
-  const icon = cur ? cur.icon || props.icon : (opts.length ? undefined : props.icon);
+  const icon = cur ? cur.icon || props.icon : (opts.length ? undefined : props.icon), swatch = cur && cur.swatch;
   const expanded = open && opts.length > 0;
   const wrap = useRef<HTMLDivElement>(null), list = useRef<HTMLUListElement>(null), menuShown = usePresence(expanded, '--select-menu-leaving-drop-out-animation'), named = fieldAria(props, id);
   useEffect(() => {
@@ -164,12 +173,12 @@ export function Select(props: SelectProps) {
   }
   const control = (
     <button
-      type="button" id={id} className={cx('sk-tf__control', 'sk-select', !shown && 'is-empty', props.highlight && 'is-highlight')} role="combobox" aria-haspopup="listbox" aria-expanded={expanded ? 'true' : 'false'} aria-disabled={opts.length ? undefined : 'true'}
+      type="button" id={id} className={cx('sk-tf__control', 'sk-select', !shown && 'is-empty', props.highlight && 'is-highlight', props.error && 'is-error')} disabled={props.disabled} role="combobox" aria-haspopup="listbox" aria-expanded={expanded ? 'true' : 'false'} aria-disabled={opts.length ? undefined : 'true'}
       aria-controls={expanded ? listId : undefined} aria-activedescendant={expanded ? listId + '-' + active : undefined} aria-label={props.label ? undefined : props.placeholder}
-      aria-labelledby={props.label ? named['aria-labelledby'] + ' ' + id + '-value' : undefined} aria-describedby={named['aria-describedby']} onClick={click} onKeyDown={keys}
+      aria-labelledby={props.label ? named['aria-labelledby'] + ' ' + id + '-value' : undefined} aria-describedby={named['aria-describedby']} aria-invalid={named['aria-invalid']} onClick={click} onKeyDown={keys}
     >
       <span className="sk-select__value">
-        {icon && <Icon name={icon} size="var(--select-value-icon-size)" />}
+        {swatch ? selectSwatch(swatch) : icon && <Icon name={icon} size="var(--select-value-icon-size)" />}
         <span className="sk-select__text" id={id + '-value'}>{shown || props.placeholder || tx('choose')}</span>
       </span>
       <Icon name="chevron-down" size="var(--select-chevron-icon-size)" className="sk-select__chevron" />
@@ -182,7 +191,7 @@ export function Select(props: SelectProps) {
         const on = key(o) === value;
         return (
           <li key={key(o)} id={listId + '-' + i} role="option" aria-selected={on ? 'true' : 'false'} aria-disabled={o.disabled ? 'true' : undefined} className={cx('sk-select__option', on && 'is-selected', o.disabled && 'is-disabled', o.reason && 'has-reason', expanded && i === active && 'is-active')} onClick={() => pick(i)}>
-            {o.icon && <Icon name={o.icon} size="var(--select-option-icon-size)" />}
+            {o.swatch ? selectSwatch(o.swatch) : o.icon && <Icon name={o.icon} size="var(--select-option-icon-size)" />}
             {o.reason
               ? <span className="sk-select__lines"><span className="sk-select__text">{o.label}<span className="sk-sr">, </span></span><span className="sk-select__reason">{o.reason}</span></span>
               : <span className="sk-select__text">{o.label}</span>}

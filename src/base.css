@@ -103,3 +103,4 @@ html[data-sk-move^=takeover][data-sk-reduced]::view-transition-new(root){animati
 [data-theme]{--pic-empty-bg:var(--bg-fill);--pic-empty-fg:var(--text-muted)}
 img[data-sk-broken]{visibility:hidden}
 .sk-pic-initial{display:inline-flex;align-items:center;justify-content:center;flex:none;border-radius:50%;background:var(--pic-empty-bg);color:var(--pic-empty-fg);font:var(--pic-empty-font)}
+:root{--swatch-radius:var(--radius-pill);--field-touch-font-size:16px;--field-disabled-opacity:var(--opacity-disabled);--field-error:var(--text-danger);--field-error-ring-width:var(--field-control-focus-inset-ring-width);--field-error-icon-size:var(--field-icon-size);--field-error-gap:var(--field-label-gap)}

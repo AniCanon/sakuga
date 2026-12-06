@@ -17,3 +17,13 @@
 :root{--field-forced-edge-width:var(--line-hairline);--field-forced-focus-width:var(--line-strong)}
 @media (forced-colors:active){.sk-tf__control{outline:var(--field-forced-edge-width) solid ButtonText;outline-offset:calc(-1 * var(--field-forced-edge-width))}}
 @media (forced-colors:active){.sk-tf__control:focus-visible,.sk-tf__control.is-highlight{outline:var(--field-forced-focus-width) solid Highlight;outline-offset:calc(-1 * var(--field-forced-focus-width))}}
+@media (pointer:coarse){.sk-tf__control{font-size:var(--field-touch-font-size)}}
+.sk-tf.is-disabled{opacity:var(--field-disabled-opacity)}
+.sk-tf.is-disabled .sk-tf__control{cursor:default}
+.sk-tf__control:disabled{-webkit-text-fill-color:currentColor;opacity:1;resize:none}
+.sk-tf__control.is-error{box-shadow:inset 0 0 0 var(--field-error-ring-width) var(--field-error)}
+.sk-tf__control.is-error:focus-visible{box-shadow:inset 0 0 0 var(--field-error-ring-width) var(--focus-ring)}
+.sk-tf__error{display:flex;align-items:flex-start;gap:var(--field-error-gap);font:var(--field-hint-font);color:var(--field-error)}
+.sk-tf__error>.sk-icon{flex:none;margin-top:.1em}
+@media (forced-colors:active){.sk-tf__control.is-error{outline:var(--field-forced-focus-width) solid CanvasText;outline-offset:calc(-1 * var(--field-forced-focus-width))}}
+@media (forced-colors:active){.sk-tf__error{color:CanvasText}}

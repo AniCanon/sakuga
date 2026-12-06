@@ -31,6 +31,7 @@ Use it for the prompt that makes a take (in Studio, and for episodes in Quick mo
 - A mention is one solid piece, drawn as `Mention` with a character's outfit after it, muted ("@Kiko (casual)"): the caret steps over it, Backspace takes it whole and Undo brings it back. A pasted token becomes a mention again.
 - A view is saved as its backdrop, `@[view name:backdrop:viewId]`, and a place with views is never saved itself. A loose `#Name` binds a view by its name, and a place with one view by the place's name.
 - The saved prompt is the server's: text with `@[name:character:id:outfit:outfitId]`, `@[name:backdrop:id]` and `$alias`. The id binds and the name is refreshed from `mentions`. A loose `@Name` or `#Place` typed without choosing, that is exactly a name in `mentions`, is saved as its token (the longest name first), since the Studio path reads only tokens; any other stays text, and so does an unclosed `@[`.
+- Touch: on a touch screen (`pointer: coarse`) the text you type is 16 px, from `--field-touch-font-size`, so Safari on iPhone doesn't zoom the page when the field takes focus. Desk sizes don't change.
 
 ## Props
 

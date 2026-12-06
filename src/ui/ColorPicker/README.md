@@ -17,6 +17,7 @@ Use it when the colour can be any colour: a brand colour, a design's own colour.
 - `fromPicture` are the colours read from an uploaded picture, such as a logo, as a second row (`pictureLabel`, default "From the picture").
 - Typing a full hex (3 or 6 digits, with or without `#`) moves the field and track to it.
 - For a compact form, open it in a `Popover` from a swatch or a field.
+- Touch: on a touch screen (`pointer: coarse`) the text you type is 16 px, from `--field-touch-font-size`, so Safari on iPhone doesn't zoom the page when the field takes focus. Desk sizes don't change.
 
 ## Props
 

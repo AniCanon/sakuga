@@ -128,7 +128,14 @@
     "--app-view-still-radius": "AppView",
     "--app-view-still-width": "AppView",
     "--app-view-title": "AppView",
-    "--app-view-title-font": "AppView"
+    "--app-view-title-font": "AppView",
+    "--field-disabled-opacity": "base",
+    "--field-error": "base",
+    "--field-error-gap": "base",
+    "--field-error-icon-size": "base",
+    "--field-error-ring-width": "base",
+    "--field-touch-font-size": "base",
+    "--swatch-radius": "base"
   },
   "internal": {
     "MoreWrap": "ui",

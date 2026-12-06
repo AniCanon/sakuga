@@ -25,3 +25,5 @@
 .sk-mk-composer__short{color:var(--text-secondary)}
 .sk-mk-composer__context .sk-mchip.is-event .sk-mchip__slot{border-radius:50%;background:var(--bg-fill-subtle);color:var(--mk-conflict)}
 @media (forced-colors:active){.sk-mk-composer__box{outline:var(--line-hairline) solid ButtonText}}
+@media (pointer:coarse){.sk-mk-composer__input,.sk-mk-composer__prompt .sk-composer__prompt{font-size:var(--field-touch-font-size)}}
+.sk-mk-composer__blocked{color:var(--text-secondary)}

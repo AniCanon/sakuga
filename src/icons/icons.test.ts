@@ -59,3 +59,11 @@ it.skipIf(!existsSync(join(process.cwd(), '.design/bundle.js')))('rebuilds deter
   originals.forEach((symbol, i) => expect(attributes(optimized[i])).toEqual(attributes(symbol)));
   expect(sprite.match(/var\(--icon-stroke-width,2\)/g)?.length).toBe(result.source.match(/var\(--icon-stroke-width,2\)/g)?.length);
 });
+
+describe('right-to-left icons', () => {
+  it('mirrors in right-to-left exactly the icons rtl-mirror.json lists, the file the iOS library reads', async () => {
+    const file = JSON.parse(readFileSync(join(process.cwd(), 'src/icons/rtl-mirror.json'), 'utf8')) as { mirrorInRightToLeft: string[] };
+    const { rtlMirroredIcons } = await import('../ui/Icon/rtl');
+    expect([...rtlMirroredIcons]).toEqual(file.mirrorInRightToLeft);
+  });
+});

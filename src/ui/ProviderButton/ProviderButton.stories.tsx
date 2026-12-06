@@ -25,3 +25,11 @@ export const InSettings: Story = () => (
     <ProviderButton provider="google" size="md" disabled>Connect Google</ProviderButton>
   </div>
 );
+
+/* The loader shows at once here: in an app it waits --button-busy-delay, so a quick answer never flickers */
+export const Busy: Story = () => (
+  <div style={{ ...col, ['--button-busy-delay' as string]: '0ms' }}>
+    <ProviderButton provider="apple" busy busyLabel="Signing in…" fullWidth />
+    <ProviderButton provider="google" disabled fullWidth />
+  </div>
+);

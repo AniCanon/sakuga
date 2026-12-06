@@ -132,16 +132,16 @@ function ThumbFrame(props: ThumbProps) {
  * backdrop being made, on the left of its flow (`PlaceCard`); a whole page or list with nothing in it yet (`EmptyState`); a
  * character on the cast page (`CastCard`).
  *
- * Accessibility: With `onInsert`, Enter or a double-click inserts (the item is described "Enter or a double-click inserts it
- * at the playhead; drag it onto the timeline to place it") and Insert is its own button named "Insert" and the name. A picture
+ * Accessibility: With `onInsert`, Enter or a double-click inserts (the item is described "Enter or a double-click inserts it at
+ * the playhead; drag it onto the timeline to place it") and Insert is its own button named "Insert" and the name. A picture
  * whose alt is `alt` (empty, so hidden, by default), with "selected" and "rejected" (`muted`) said after it, and with `title`
  * or `meta` a figure captioned by them. With `onClick` it is a toggle button that Tab reaches and Enter or Space presses,
- * "pressed" when `selected`: name it with `label` (or `alt`), since without one it has no name. With `href` its title is a
- * link named by the title (or `label`), the meta read after it, and its action a separate control after the link. Without
- * `href` an action is a separate control after the frame, before its caption. In forced colours a selected frame keeps its
- * ring, in Highlight, and a placeholder keeps a hairline edge.
+ * "pressed" when `selected`: name it with `label` (or `alt`), since without one it has no name. With `href` its title is a link
+ * named by the title (or `label`), the meta read after it, and its action a separate control after the link. Without `href` an
+ * action is a separate control after the frame, before its caption. In forced colours a selected frame keeps its ring, in
+ * Highlight, a placeholder's too, and a placeholder keeps a hairline edge.
  *
- * @version 1.9
+ * @version 1.10
  * @see README.md for when to use it, its states and its accessibility in full.
  */
 export function Thumb(props: ThumbProps) {

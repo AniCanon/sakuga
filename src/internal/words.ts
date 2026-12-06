@@ -167,7 +167,7 @@ export interface SakugaMessages {
   /** "Previous month" · DateField */ previousMonth?: SakugaMessage;
   /** "Next month" · DateField */ nextMonth?: SakugaMessage;
   /** "Presets" · DateField */ presets?: SakugaMessage;
-  /** "{amount} held" · FragmentBalance */ held?: SakugaMessage;
+  /** "{amount} reserved" · FragmentBalance */ held?: SakugaMessage;
   /** "available" · FragmentBalance card */ available?: SakugaMessage;
   /** "Activity" · ActivityPanel */ activity?: SakugaMessage;
   /** "Close activity" · ActivityPanel */ closeActivity?: SakugaMessage;

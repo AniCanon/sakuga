@@ -18,6 +18,7 @@ Use it for signing in or creating an account with Apple or Google.
 - The mark is `provider-button-lg-mark-size` (20) on lg and `provider-button-md-mark-size` (18) on md, read from the tokens on every platform.
 - Apple's white button is Apple's, not the view's primary action: a view can have both.
 - Pressing sinks it to 97% on `motion-instant`, like Button.
+- `busy`, as on Button, while the provider answers: the loader takes the mark's place after `button-busy-delay`, `busyLabel` ("Signing in…") takes the words' place, the fill and the tab stop stay, and a second press does nothing. Disable the other provider meanwhile, so only one sign-in runs.
 
 ## Props
 
@@ -27,6 +28,9 @@ Use it for signing in or creating an account with Apple or Google.
 | `size` | `'md' \| 'lg'` |  | lg (default) on sign-in pages; md where it sits in a row of settings. |
 | `shape` | `'rounded' \| 'pill'` |  | pill on phones; rounded (radius-md) on desktop. |
 | `fullWidth` | `boolean` |  | Takes its column's width, in a sign-in column. |
+| `busy` | `boolean` |  | As on Button: waiting on the provider. The loader takes the mark's place, the fill and tab stop stay, a second press does nothing. Disable the other provider meanwhile. |
+| `busyLabel` | `string` |  | What is happening, shown and announced once: "Signing in…". Without it the words stay as they are. |
+| `doneLabel` | `string` |  | As on Button. |
 | `children` | `ReactNode` |  | The label. Defaults to "Continue with Apple" or "Continue with Google". |
 | `className` | `string` |  | Extra class on the root element. |
 
@@ -46,7 +50,7 @@ export function ProviderButtonExample() {
 
 ## Accessibility
 
-A native button (a link with `href`): Tab reaches it, Enter activates it, and Space does too on a button; `disabled` takes a button out of the tab order. A screen reader hears its label ("Continue with Apple"); the provider's mark is hidden. With `href` and `disabled` it is a disabled button. Under reduced motion its press does not scale, and in forced colours it keeps an edge.
+A native button (a link with `href`): Tab reaches it, Enter activates it, and Space does too on a button; `disabled` takes a button out of the tab order. A screen reader hears its label ("Continue with Apple"); the provider's mark is hidden. With `href` and `disabled` it is a disabled button. While `busy` it is `aria-disabled`, keeps focus, and `busyLabel` is said once; `doneLabel` is said when it ends. Under reduced motion its press does not scale, and in forced colours it keeps an edge.
 
 Used on: Web, iOS, Android
 Version: 1.1

@@ -24,3 +24,10 @@ export const Sizes: Story = () => (
 );
 
 export const Named: Story = () => <Icon name="search" title="Search" />;
+
+/* back, forward, the chevrons and sidebar point along the reading direction; play keeps its physical direction */
+export const RightToLeft: Story = () => (
+  <div dir="rtl" style={{ display: 'flex', gap: 12 }}>
+    {(['back', 'forward', 'chevron-left', 'chevron-right', 'sidebar', 'play'] as const).map((n) => <Icon key={n} name={n} size={24} />)}
+  </div>
+);

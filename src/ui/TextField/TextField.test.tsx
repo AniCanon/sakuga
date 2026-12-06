@@ -4,6 +4,9 @@ import { TextField } from './TextField';
 
 afterEach(cleanup);
 
+
+const described = (el: Element) => (el.getAttribute('aria-describedby') || '').split(' ').map((id) => document.getElementById(id)?.textContent || '').join(' ').trim();
+
 describe('TextField', () => {
   it('is a text input Tab reaches, named by its label and holding its value', () => {
     render(<TextField label="Name" defaultValue="Plaid overshirt" />);
@@ -96,4 +99,23 @@ it.each([false, true])('keeps uncontrolled edits across parent updates (multilin
   fireEvent.change(field, { target: { value: 'Edited' } });
   rerender(<TextField label="New label" multiline={multiline} defaultValue="Replacement" />);
   expect(field.value).toBe('Edited');
+});
+
+describe('TextField states', () => {
+  it('disabled: the control is natively disabled, so Tab skips it, and the whole field is dimmed', () => {
+    const { container } = render(<TextField label="Issue" defaultValue="3" hint="It is out." disabled />);
+    const f = screen.getByRole('textbox', { name: 'Issue' }) as HTMLInputElement;
+    expect(f.disabled).toBe(true);
+    expect(container.firstElementChild!.className).toBe('sk-tf is-disabled');
+  });
+
+  it('error: rings the control, marks it invalid and is described by the message, which takes the hint\'s place', () => {
+    const { container } = render(<TextField label="Issue" defaultValue="3" hint="The issue's number." error="The series already has Issue 3. Pick another number." />);
+    const f = screen.getByRole('textbox', { name: 'Issue' });
+    expect(f.getAttribute('aria-invalid')).toBe('true');
+    expect(f.className).toContain('is-error');
+    expect(described(f)).toBe('The series already has Issue 3. Pick another number.');
+    expect(container.querySelector('.sk-tf__hint')).toBeNull();
+    expect(container.querySelector('.sk-tf__error .sk-icon')!.getAttribute('aria-hidden')).toBe('true');
+  });
 });

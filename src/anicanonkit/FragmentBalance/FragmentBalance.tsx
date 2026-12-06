@@ -14,15 +14,15 @@ export interface FragmentBalanceProps {
    * `card` as the wallet card.
    */
   variant?: 'pill' | 'block' | 'held' | 'inline' | 'card';
-  /** The balance, or the amount held, as text ("1,240"). */
+  /** The balance, or the amount reserved, as text ("1,240"). */
   amount: string;
   /** A line beside or under the amount; on the card, the promise ("available · Fragments never expire"). */
   caption?: string;
   /** card: the plan's name, in its corner. */
   title?: string;
-  /** held: what it is held for; card: a line along the foot. */
+  /** held: what it is reserved for; card: a line along the foot. */
   text?: string;
-  /** card: what jobs in progress hold, read along the foot with the mark ("520" is read "520 held"). */
+  /** card: what jobs in progress have reserved, read along the foot with the mark ("520" is read "520 reserved"). */
   held?: string;
   /** card: the plan's own art, resting in the far corner. */
   image?: string;
@@ -32,10 +32,10 @@ export interface FragmentBalanceProps {
   onClick?: MouseEventHandler;
 }
 
-/* A held amount is said once through the page's live region when it appears */
+/* A reserved amount is said once through the page's live region when it appears */
 /**
- * The Fragments balance in its places: a pill in top bars, a block in the sidebar, a held line while a generation is running,
- * `inline`: the mark and an amount inside a sentence ("~520 is held when you start"), and `card`: the balance as a wallet card.
+ * The Fragments balance in its places: a pill in top bars, a block in the sidebar, a reserved line while a generation is running,
+ * `inline`: the mark and an amount inside a sentence ("~520 is reserved when you start"), and `card`: the balance as a wallet card.
  * Built only from core components and tokens; it lives in AniCanonKit, not the core.
  *
  * Not for the bare mark or a medallion with no amount (`FragmentSoul`); the price on the action that spends it (`SpendButton`);
@@ -43,9 +43,9 @@ export interface FragmentBalanceProps {
  *
  * Accessibility: The `variant` decides: block is a link named "Fragments balance: 1,240" (a button running `onClick` without
  * `href`), card a group of that name, and pill, card and inline read their amount as "1,240 fragments"; held is said once
- * through the page's live region when it appears ("120 held"), then reads as its text. The mark is hidden in every variant.
+ * through the page's live region when it appears ("120 reserved"), then reads as its text. The mark is hidden in every variant.
  *
- * @version 1.1
+ * @version 1.2
  * @see README.md for when to use it, its states and its accessibility in full.
  */
 export function FragmentBalance({ variant, amount, caption, title, text, held, image, href, onClick }: FragmentBalanceProps) {

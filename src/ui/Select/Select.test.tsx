@@ -13,6 +13,9 @@ const key = (k: string) => fireEvent.keyDown(field(), { key: k });
 const press = () => fireEvent.click(field(), { detail: 0 });
 const settle = () => act(() => { vi.advanceTimersByTime(400); });
 
+
+const described = (el: Element) => (el.getAttribute('aria-describedby') || '').split(' ').map((id) => document.getElementById(id)?.textContent || '').join(' ').trim();
+
 describe('Select', () => {
   it('is a select-only combobox Tab reaches, named by its label and its value, described by its hint', () => {
     render(<Select label="Faction" value="Heros" options={factions} hint="Who he stands with." />);
@@ -226,5 +229,34 @@ describe('Select', () => {
     rerender(<Select label="Kind" value="SUIT" options={thing} placeholder="Choose a kind" onChange={() => {}} />);
     expect(screen.getByRole('combobox').textContent).not.toContain('SUIT');
     expect(screen.getByRole('combobox').textContent).toContain('Choose a kind');
+  });
+});
+
+describe('Select states', () => {
+  const tones = [{ label: 'White', value: 'white', swatch: '#FFFFFF' }, { label: 'Warm white', value: 'warm', swatch: '#F6F0E3' }, { label: 'Newsprint', value: 'news', swatch: '#E5E1D7', disabled: true }];
+
+  it('swatch: draws the option\'s own colour beside its name, in the list and the field, hidden from screen readers', () => {
+    const { container } = render(<Select label="Paper tone" value="warm" options={tones} open />);
+    const field = screen.getByRole('combobox', { name: 'Paper tone Warm white' });
+    const chip = field.querySelector('.sk-select__swatch') as HTMLElement;
+    expect(chip.getAttribute('aria-hidden')).toBe('true');
+    expect(chip.style.getPropertyValue('--select-swatch-colour')).toBe('#F6F0E3');
+    expect(container.ownerDocument.querySelectorAll('[role="option"] .sk-select__swatch')).toHaveLength(3);
+    expect(container.ownerDocument.querySelector('[role="option"] .sk-icon:not(.sk-select__check)')).toBeNull();
+  });
+
+  it('disabled: the field is natively disabled and does not open', () => {
+    render(<Select label="Paper tone" value="warm" options={tones} disabled />);
+    const field = screen.getByRole('combobox', { name: 'Paper tone Warm white' }) as HTMLButtonElement;
+    expect(field.disabled).toBe(true);
+    fireEvent.click(field);
+    expect(screen.queryByRole('listbox')).toBeNull();
+  });
+
+  it('error: invalid and described by the message', () => {
+    render(<Select label="Paper tone" value="warm" options={tones} hint="The page's paper." error="Pick a tone the printer has." />);
+    const field = screen.getByRole('combobox', { name: 'Paper tone Warm white' });
+    expect(field.getAttribute('aria-invalid')).toBe('true');
+    expect(described(field)).toBe('Pick a tone the printer has.');
   });
 });
