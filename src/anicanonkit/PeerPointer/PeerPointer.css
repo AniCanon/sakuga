@@ -1,0 +1,15 @@
+/* PeerPointer: someone else on the same page. Ported from Sakuga Version 308's bundle.css. */
+:root{--peer-pointer-size:var(--icon-size-sm);--peer-pointer-edge-width:var(--line-strong);--peer-pointer-gap:var(--gap-2xs);--peer-pointer-offset:var(--gap-sm);--peer-pointer-tag-padding-x:var(--inset-xs);--peer-pointer-tag-radius:var(--radius-xs);--peer-pointer-tag-font:var(--text-small-strong);--peer-pointer-note-max-width:240px;--peer-pointer-note-padding-y:var(--inset-xs);--peer-pointer-note-padding-x:var(--inset-sm);--peer-pointer-note-radius:var(--radius-md);--peer-pointer-note-gap:var(--gap-2xs);--peer-pointer-note-font:var(--text-small);--peer-pointer-meta-font:var(--text-micro);--peer-pointer-note-edge-width:var(--line-hairline);--peer-pointer-duration:var(--duration-reveal);--peer-pointer-ease:var(--ease-arrive)}
+.sk-peer{--peer-ink:var(--peer-1);--peer-fg:var(--peer-1-fg);position:absolute;z-index:1;display:flex;flex-direction:column;align-items:flex-start;pointer-events:none;transform:translate(calc(var(--peer-pointer-size) * -0.08),calc(var(--peer-pointer-size) * -0.06))}
+.sk-peer.is-inline{position:relative;transform:none}
+.sk-peer.is-ink-2{--peer-ink:var(--peer-2);--peer-fg:var(--peer-2-fg)}.sk-peer.is-ink-3{--peer-ink:var(--peer-3);--peer-fg:var(--peer-3-fg)}.sk-peer.is-ink-4{--peer-ink:var(--peer-4);--peer-fg:var(--peer-4-fg)}
+.sk-peer__arrow{display:block;width:var(--peer-pointer-size);height:var(--peer-pointer-size);overflow:visible}
+.sk-peer__arrow path{fill:var(--peer-ink);stroke:var(--peer-fg);stroke-width:var(--peer-pointer-edge-width);stroke-linejoin:round;paint-order:stroke}
+.sk-peer__under{display:flex;flex-direction:column;align-items:flex-start;gap:var(--peer-pointer-gap);margin-inline-start:var(--peer-pointer-offset)}
+.sk-peer__tag{padding:0 var(--peer-pointer-tag-padding-x);border-radius:var(--peer-pointer-tag-radius);background:var(--peer-ink);color:var(--peer-fg);font:var(--peer-pointer-tag-font);white-space:nowrap}
+.sk-peer__note{display:flex;flex-direction:column;gap:var(--peer-pointer-note-gap);max-width:var(--peer-pointer-note-max-width);padding:var(--peer-pointer-note-padding-y) var(--peer-pointer-note-padding-x);border-radius:var(--peer-pointer-note-radius);background:var(--peer-pointer-note-bg);color:var(--peer-pointer-note-fg);box-shadow:0 0 0 var(--peer-pointer-note-edge-width) var(--peer-pointer-note-edge);font:var(--peer-pointer-note-font);animation:sk-peer-note var(--peer-pointer-duration) var(--peer-pointer-ease) both}
+.sk-peer__note small{font:var(--peer-pointer-meta-font);color:var(--peer-pointer-note-meta)}
+.sk-peer__note.is-writing{pointer-events:auto;max-width:none}
+@keyframes sk-peer-note{from{opacity:0}to{opacity:1}}
+@media (prefers-reduced-motion:reduce){.sk-peer__note{animation:none}}
+@media (forced-colors:active){.sk-peer__arrow path{fill:CanvasText;stroke:Canvas}.sk-peer__tag{forced-color-adjust:none;background:CanvasText;color:Canvas}.sk-peer__note{border:var(--peer-pointer-note-edge-width) solid CanvasText}}

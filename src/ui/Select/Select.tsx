@@ -1,4 +1,5 @@
 import { useEffect, useLayoutEffect, useRef, useState, type KeyboardEvent, type MouseEvent } from 'react';
+import { cssLength } from '../../internal/cssLength';
 import { cx } from '../../internal/cx';
 import { usePresence } from '../../internal/presence';
 import { useUid } from '../../internal/uid';
@@ -103,8 +104,7 @@ export function Select(props: SelectProps) {
     if (!m.matches(':popover-open')) m.showPopover();
     function place() {
       if (!m || !field) return;
-      const r = field.getBoundingClientRect(), cs = getComputedStyle(m);
-      const gap = parseFloat(cs.getPropertyValue('--select-menu-top')) || 0, edge = parseFloat(cs.getPropertyValue('--select-menu-edge')) || 0;
+      const r = field.getBoundingClientRect(), gap = cssLength(m, '--select-menu-top'), edge = cssLength(m, '--select-menu-edge');
       m.style.maxHeight = '';
       const want = m.offsetHeight, below = window.innerHeight - r.bottom - gap - edge, above = r.top - gap - edge, up = want > below && above > below;
       m.classList.toggle('is-up', up);

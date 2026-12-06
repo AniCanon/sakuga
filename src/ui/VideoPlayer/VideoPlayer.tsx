@@ -43,6 +43,9 @@ export interface VideoPlayerProps {
   /** It couldn't load: the message ("The video didn’t load." by default) and its action over a dimmed picture, with no play,
    *  controls or captions. Its own video's error shows it too, with Try again; `null` keeps it out. */
   failed?: { message?: string; action?: { label?: string; onClick?: () => void; busy?: boolean } } | null;
+  /** Shown once it has ended (Up next, Watch again): over the dimmed picture, inside the player, so it stays in full screen; the
+   *  controls, captions, Skip intro, the overlay and the keys go while it shows. Or a child with slot="end". */
+  end?: ReactNode;
   /** The frame shown before it plays, and the picture without `src`. */
   poster?: string;
   /** Names it in every control: "Play {name}". */
@@ -150,10 +153,11 @@ function videoAt<T>(list: T[] | undefined, t: number, at: (item: T) => number): 
  * full screen. With focus anywhere in the player, Space or K plays and pauses, M mutes, F goes full screen, C turns captions on and
  * off, J and L step, Left and Right move; keyboard focus inside keeps the controls shown (a pointer's focus lets them fade); the
  * large play hands its focus to play or pause. The loader is named "Loading {name}". Failed, the message is an alert and its action
- * the one thing Tab reaches. Gaps: the time is read through the slider
+ * the one thing Tab reaches. Ended with `end`, it is a group named "{name} has ended"; focus inside the player moves to its first
+ * button. Gaps: the time is read through the slider
  * only, with no live update while it plays; captions are drawn text, not a text track a screen reader's own captions can read.
  *
- * @version 2.3
+ * @version 2.5
  * @see README.md for when to use it, its states and its accessibility in full.
  */
 export function VideoPlayer(props: VideoPlayerProps) {
@@ -241,6 +245,9 @@ export function VideoPlayer(props: VideoPlayerProps) {
   const failed = props.failed !== undefined
     ? props.failed
     : s.err ? { action: { label: tx('tryAgain'), onClick: () => { const v = vid.current; set({ err: false }); if (v) v.load(); } } } : null;
+  /* Ended, with the app's end screen: it replaces everything that answers a press, as failed does */
+  const endNode = props.end !== undefined ? props.end : slots(props.children).get('end');
+  const ending = !failed && ended && endNode != null && endNode !== false, off = !!failed || ending;
   const cc = props.captions !== undefined ? !!props.captions : s.cc, hasCc = !!(props.cues || props.caption);
   function captions() { set({ cc: !cc }); if (props.onCaptions) props.onCaptions(!cc); wake(); }
   const menu = props.tracksOpen !== undefined ? !!props.tracksOpen : s.menu;
@@ -253,7 +260,7 @@ export function VideoPlayer(props: VideoPlayerProps) {
   const step = props.step || 0;
   function keys(e: KeyboardEvent<HTMLDivElement>) {
     const target = e.target as HTMLElement;
-    if (failed || target.closest('.sk-video__tracks')) return;
+    if (off || target.closest('.sk-video__tracks')) return;
     if (target.closest('input,textarea,[role="slider"]') && e.key !== 'k' && e.key !== 'm' && e.key !== 'f') return;
     const k = e.key.toLowerCase();
     if ((k === ' ' && !target.closest('button')) || k === 'k') { e.preventDefault(); toggle(); }
@@ -355,13 +362,26 @@ export function VideoPlayer(props: VideoPlayerProps) {
       </div>
     );
   /* An episode shows the large play before it starts and when it has ended; a clip whenever it is paused */
-  const showBig = !failed && !compact && !playing && (!episode || ended || time === 0);
-  const pick = menu && groups && (compact
+  const showBig = !off && !compact && !playing && (!episode || ended || time === 0);
+  const pick = !off && menu && groups && (compact
     ? <Dialog open title={tx('audioAndSubtitles')} onClose={() => tracks(false)} className="sk-video__tracks sk-video__tracks--sheet"><Picker label={tx('audioAndSubtitles')} groups={groups} anchored={false} onSelect={chose} /></Dialog>
     : <div className="sk-video__tracks" data-theme="dark"><Picker label={tx('audioAndSubtitles')} groups={groups} anchored={false} onSelect={chose} onClose={() => tracks(false)} /></div>);
   const style = { ...(props.ratio ? { '--video-ratio': props.ratio } : {}), ...box, ...props.style } as CSSProperties;
+  /* The end screen takes focus from inside the player, so a keyboard viewer lands on Up next, not on a control that went. Read as
+     it renders, while the control that had focus is still in the page */
+  const endFocus = useRef(false), wasEnding = useRef(false);
+  if (ending !== wasEnding.current) {
+    if (ending) endFocus.current = !!(root.current && root.current.contains(document.activeElement));
+    wasEnding.current = ending;
+  }
+  useEffect(() => {
+    const r = root.current;
+    if (!ending || !r || !endFocus.current) return;
+    const f = r.querySelector<HTMLElement>('.sk-video__end button, .sk-video__end a[href], .sk-video__end [tabindex]:not([tabindex="-1"])');
+    (f || r).focus({ preventScroll: true });
+  }, [ending]);
   const player = (
-    <div ref={root} className={cx('sk-video', episode && 'sk-video--episode', compact && 'is-compact', playing && 'is-playing', shown && !failed && 'is-shown', failed && 'is-failed', s.full && 'is-full', props.className)} role="group" aria-label={tx('videoNamed', { name })}
+    <div ref={root} className={cx('sk-video', episode && 'sk-video--episode', compact && 'is-compact', playing && 'is-playing', shown && !off && 'is-shown', failed && 'is-failed', ending && 'is-ending', s.full && 'is-full', props.className)} role="group" aria-label={tx('videoNamed', { name })}
       style={style} tabIndex={-1} onKeyDown={keys} onPointerMove={wake} onFocus={wake}>
       {picture}
       <span className="sk-video__dim" aria-hidden="true" />
@@ -369,13 +389,13 @@ export function VideoPlayer(props: VideoPlayerProps) {
           controls, taking no press */}
       {layer && (
         <div className="sk-video__picture">
-          {overlay && <div className="sk-video__overlay">{overlay}</div>}
-          {!failed && drawn && hasCc && cc && line && <div className="sk-video__overlay sk-video__lines">{props.renderCue!(line)}</div>}
+          {!ending && overlay && <div className="sk-video__overlay">{overlay}</div>}
+          {!off && drawn && hasCc && cc && line && <div className="sk-video__overlay sk-video__lines">{props.renderCue!(line)}</div>}
         </div>
       )}
-      {!failed && <button type="button" className="sk-video__surface" tabIndex={-1} aria-hidden="true" onClick={compact ? () => { if (s.shown && playing) set({ shown: false }); else wake(); } : toggle} />}
-      {!failed && !drawn && hasCc && cc && cue && <div className="sk-video__cap"><Caption size={compact ? 'md' : 'lg'}>{cue}</Caption></div>}
-      {skip && !compact && <div className="sk-video__skipwrap">{skip}</div>}
+      {!off && <button type="button" className="sk-video__surface" tabIndex={-1} aria-hidden="true" onClick={compact ? () => { if (s.shown && playing) set({ shown: false }); else wake(); } : toggle} />}
+      {!off && !drawn && hasCc && cc && cue && <div className="sk-video__cap"><Caption size={compact ? 'md' : 'lg'}>{cue}</Caption></div>}
+      {skip && !off && !compact && <div className="sk-video__skipwrap">{skip}</div>}
       {failed
         ? (
           <div className="sk-video__failed" role="alert">
@@ -387,11 +407,13 @@ export function VideoPlayer(props: VideoPlayerProps) {
             )}
           </div>
         )
-        : loading
+        : ending
+          ? <div className="sk-video__end" role="group" aria-label={tx('videoEnded', { name })} data-theme="dark">{endNode}</div>
+          : loading
           ? <div className="sk-video__wait"><AppLoader size="var(--video-loader-size)" label={tx('loadingItem', { name })} /></div>
           : showBig && <div className="sk-video__mid">{big}</div>}
-      {!failed && controls}
-      {!failed && pick}
+      {!off && controls}
+      {pick}
     </div>
   );
   return props.fill ? <div className="sk-video-room">{player}</div> : player;

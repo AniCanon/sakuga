@@ -1,6 +1,6 @@
 {
  "system": "Sakuga",
- "version": "302",
+ "version": "310",
  "site": "https://sakuga.design",
  "components": [
   {
@@ -79,7 +79,7 @@
     "iOS",
     "Android"
    ],
-   "version": "1.0",
+   "version": "1.1",
    "url": "https://sakuga.design/components#ProviderButton",
    "accessibility": {
     "standard": "WCAG 2.2 A and AA",
@@ -120,7 +120,7 @@
     "iOS",
     "Android"
    ],
-   "version": "1.4",
+   "version": "1.6",
    "url": "https://sakuga.design/components#IconButton",
    "accessibility": {
     "standard": "WCAG 2.2 A and AA",
@@ -185,11 +185,11 @@
    "library": "Core",
    "group": "Actions",
    "package": "@anicanon/sakuga/ui",
-   "summary": "SegmentedControl switches between two to four views of the same thing: series sections, Following / For you, reading direction.",
-   "use": "switching between two to four views of the same thing (series sections, Following and For you), or a setting with two to four named values.",
+   "summary": "SegmentedControl switches between two to five views of the same thing: series sections, Following / For you, reading direction, a script's blocks.",
+   "use": "switching between two to five views of the same thing (series sections, Following and For you), or a setting with two to five named values.",
    "instead": [
     {
-     "when": "five options or more",
+     "when": "six options or more, or where five don't fit",
      "use": "Select"
     },
     {
@@ -210,7 +210,7 @@
     "iOS",
     "Android"
    ],
-   "version": "1.1",
+   "version": "1.2",
    "url": "https://sakuga.design/components#SegmentedControl",
    "accessibility": {
     "standard": "WCAG 2.2 A and AA",
@@ -1748,7 +1748,7 @@
    "library": "Core",
    "group": "Feedback",
    "package": "@anicanon/sakuga/ui",
-   "summary": "A single line of context inside a page: something to know (info) or something that needs action (attention), with an optional action on the right.",
+   "summary": "A single line of context inside a page: something to know (info) or something that needs action (attention), with an optional action on the right, or under the words when it is narrow.",
    "use": "one line of context inside a page: something to know, or something that needs action, with an optional action.",
    "instead": [
     {
@@ -1769,7 +1769,7 @@
     "iOS",
     "Android"
    ],
-   "version": "1.1",
+   "version": "1.2",
    "url": "https://sakuga.design/components#Notice",
    "accessibility": {
     "standard": "WCAG 2.2 A and AA",
@@ -3996,8 +3996,8 @@
    "library": "Kit",
    "group": "Productions",
    "package": "@anicanon/sakuga/anicanonkit",
-   "summary": "Revision shows a proposed change in place: the old words struck, the new ones underlined.",
-   "use": "a proposed change shown in place, the old words struck and the new ones underlined, with Accept, Decline and Why beside it, or a new line where there was none.",
+   "summary": "Revision shows a proposed change in place: the old words struck, the new ones on a quiet tint.",
+   "use": "a proposed change shown in place, the old words struck and the new ones on a quiet tint, with Accept, Decline and Why beside it, or a new line where there was none.",
    "instead": [
     {
      "when": "a change of state, such as alive to dead",
@@ -4019,7 +4019,7 @@
    "used_on": [
     "Web"
    ],
-   "version": "1.0",
+   "version": "1.1",
    "url": "https://sakuga.design/components#Revision",
    "accessibility": {
     "standard": "WCAG 2.2 A and AA",
@@ -4269,7 +4269,7 @@
    "used_on": [
     "Web"
    ],
-   "version": "1.8",
+   "version": "1.8.1",
    "url": "https://sakuga.design/components#ProductionNav",
    "accessibility": {
     "standard": "WCAG 2.2 A and AA",
@@ -4279,7 +4279,7 @@
     "reviewed": []
    },
    "accessibility_declared": {
-    "design": "A complementary region named by `label` (default \"Production\"): Tab moves through Back, the links of a navigation named \"Views\" (the current one \"current page\", with its note; a `disabled` view is a disabled link, out of the tab order, still read with its note: \"Plan, After the script, dimmed\"), the scene links (\"current\" on the selected one) and the balance link, while the production's title is a level-2 heading, the scenes' title a level-3 one, and each fact reads its value and percent; a fragments fact adds \"fragments\" after its amount, and one that opens something is a link or button named by `linkLabel` (\"Spent 3,420 of about 4,100 fragments planned: see what it went on\"). Collapsed, the rail's links are named by their titles (\"Cast · 3 waiting\"), a `disabled` one the same way and out of the tab order, the tools sit in a navigation named \"Tools\" and are named by their `label` (not the short word under them), and the balance is the mark alone, still a link named \"Fragments balance: 1,240\"; pictures, icons and the attention dot are hidden. With `production.menu`, the ⋯ is a button after the production's heading, named \"More for\" and the title, with a menu popup.",
+    "design": "A complementary region named by `label` (default \"Production\"): Tab moves through Back, the links of a navigation named \"Views\" (the current one \"current page\", with its note; a `disabled` view is a disabled link, out of the tab order, still read with its note: \"Plan, After the script, dimmed\"), the scene links (\"current\" on the selected one) and the balance link, while the production's title is a level-2 heading, the scenes' title a level-3 one, and each fact reads its value and percent; a Fragments fact adds \"Fragments\" after its amount, and one that opens something is a link or button named by `linkLabel` (\"Spent 3,420 of about 4,100 Fragments planned: see what it went on\"). Collapsed, the rail's links are named by their titles (\"Cast · 3 waiting\"), a `disabled` one the same way and out of the tab order, the tools sit in a navigation named \"Tools\" and are named by their `label` (not the short word under them), and the balance is the mark alone, still a link named \"Fragments balance: 1,240\"; pictures, icons and the attention dot are hidden. With `production.menu`, the ⋯ is a button after the production's heading, named \"More for\" and the title, with a menu popup.",
     "gap": ""
    }
   },
@@ -4355,7 +4355,7 @@
    "used_on": [
     "Web"
    ],
-   "version": "1.6",
+   "version": "1.7",
    "url": "https://sakuga.design/components#EditorShell",
    "accessibility": {
     "standard": "WCAG 2.2 A and AA",
@@ -4365,7 +4365,7 @@
     "reviewed": []
    },
    "accessibility_declared": {
-    "design": "A layout with no keyboard handling of its own: Tab moves through its slots in order (nav, header, tool, the tool's resize handle, centre, the inspector's resize handle, inspector); each handle is a vertical separator named \"Resize the tool panel\" or \"Resize the inspector\", its value always the pane's width as laid out, its least and most the pane's min and max, the inspector is a complementary region named by `inspectorLabel` (default \"Inspector\"), and EditorHeader's title is a level-1 heading. CanvasStage's selection is a group named by `label` and described by its position and size; with `onBox` it is an application (a \"movable item\") and one Tab stop where arrows move it and Shift with an arrow resizes it, each change said aloud, and its handles are hidden.",
+    "design": "A layout with no keyboard handling of its own: Tab moves through its slots in order (nav, header, tool, the tool's resize handle, centre, the inspector's resize handle, inspector); each handle is a vertical separator named \"Resize the tool panel\" or \"Resize the inspector\", its value always the pane's width as laid out, its least and most the pane's min and max, (below 768 px the handles are gone, and Tab goes nav, header, tool, centre, inspector), the inspector is a complementary region named by `inspectorLabel` (default \"Inspector\"), and EditorHeader's title is a level-1 heading. CanvasStage's selection is a group named by `label` and described by its position and size; with `onBox` it is an application (a \"movable item\") and one Tab stop where arrows move it and Shift with an arrow resizes it, each change said aloud, and its handles are hidden.",
     "gap": ""
    }
   },
@@ -5013,8 +5013,8 @@
    "library": "Kit",
    "group": "Fragments",
    "package": "@anicanon/sakuga/anicanonkit",
-   "summary": "An action that spends fragments: Sakuga's `Button` with AniCanon's price after the label: the fragment mark and the amount, in regular weight and the muted ink, part of the one action with no rule between them.",
-   "use": "an action that spends fragments: Generate, Draw it again, Make the clip, Plan scene 5.",
+   "summary": "An action that spends Fragments: Sakuga's `Button` with AniCanon's price after the label, behind the hairline, with the fragment mark.",
+   "use": "an action that spends Fragments: Generate, Draw it again, Make the clip, Plan scene 5.",
    "instead": [
     {
      "when": "an action that costs nothing",
@@ -5031,10 +5031,10 @@
    ],
    "url": "https://sakuga.design/components#SpendButton",
    "accessibility_declared": {
-    "design": "Button's own: a native button (a link with `href`), so Tab reaches it, Enter activates it, and Space does too on a button. A screen reader hears its label, then the price as \"~100 fragments\"; the mark and icons are hidden. With `href` and `disabled` it is a disabled button, out of the tab order, so a price can't be spent through a disabled link. While `busy` it stays focusable and a second press can't spend twice; a screen reader hears `busyLabel` once.",
+    "design": "Button's own: a native button (a link with `href`), so Tab reaches it, Enter activates it, and Space does too on a button. A screen reader hears its label, then the price as \"~100 Fragments\"; the mark and icons are hidden. With `href` and `disabled` it is a disabled button, out of the tab order, so a price can't be spent through a disabled link. While `busy` it stays focusable and a second press can't spend twice; a screen reader hears `busyLabel` once.",
     "gap": ""
    },
-   "version": "1.2",
+   "version": "1.3.1",
    "used_on": [
     "Web",
     "iOS",
@@ -5144,10 +5144,10 @@
    ],
    "url": "https://sakuga.design/components#VideoPlayer",
    "accessibility_declared": {
-    "design": "A group named \"{name}, video\". Tab reaches play or pause (\"Play {name}\", \"Pause {name}\" or \"Play {name} again\"), an episode's back and forward (\"Back 10 seconds\"), the seek slider (\"Seek in {name}\"), mute, the captions toggle (\"Captions\", pressed while on), Audio and subtitles (expanded while open; the Picker is a listbox in two groups, the chosen ones selected) and full screen. With focus anywhere in the player, Space or K plays and pauses, M mutes, F goes full screen, C turns captions on and off, J and L step, Left and Right move; keyboard focus inside keeps the controls shown (a pointer's focus lets them fade); the large play hands its focus to play or pause. The loader is named \"Loading {name}\". Failed, the message is an alert and its action the one thing Tab reaches. Gaps: the time is read through the slider only, with no live update while it plays; captions are drawn text, not a text track a screen reader's own captions can read.",
+    "design": "A group named \"{name}, video\". Tab reaches play or pause (\"Play {name}\", \"Pause {name}\" or \"Play {name} again\"), an episode's back and forward (\"Back 10 seconds\"), the seek slider (\"Seek in {name}\"), mute, the captions toggle (\"Captions\", pressed while on), Audio and subtitles (expanded while open; the Picker is a listbox in two groups, the chosen ones selected) and full screen. With focus anywhere in the player, Space or K plays and pauses, M mutes, F goes full screen, C turns captions on and off, J and L step, Left and Right move; keyboard focus inside keeps the controls shown (a pointer's focus lets them fade); the large play hands its focus to play or pause. The loader is named \"Loading {name}\". Failed, the message is an alert and its action the one thing Tab reaches. Ended with `end`, the end screen is a group named \"{name} has ended\"; if focus was in the player it moves to the end screen's first button or link, so it never drops to the page. Gaps: the time is read through the slider only, with no live update while it plays; captions are drawn text, not a text track a screen reader's own captions can read.",
     "gap": ""
    },
-   "version": "2.3",
+   "version": "2.5",
    "used_on": [
     "Web"
    ]
@@ -5305,7 +5305,7 @@
    "library": "Kit",
    "package": "@anicanon/sakuga/anicanonkit",
    "summary": "ScreenplayEditor is a scene written on the page: each block is a `ScreenplayLine` of its kind, typed in place, with no box around the words.",
-   "use": "to write a scene of a script on the page, inside a `ManuscriptSection`, the blocks typed as screenplay lines.",
+   "use": "to write a scene of a script on the page, inside a `ManuscriptSection`, the blocks typed as screenplay lines; with `prose`, prose with cast and places as tokens in it (manga Script sections).",
    "instead": [
     {
      "when": "a scene that only reads",
@@ -5322,10 +5322,10 @@
    ],
    "url": "https://sakuga.design/components#ScreenplayEditor",
    "accessibility_declared": {
-    "design": "A group named by `label` (default \"Script\") and described by its keys (\"Enter starts the next block, … Escape, then Tab, leaves the script\"). Each block is a textbox named by its kind (\"Scene heading\", \"Action\", \"Character\", \"Parenthetical\", \"Dialogue\", \"Transition\"), multi-line for action and dialogue, one Tab stop for the whole script (the block last written in). A change of kind is said in a polite live region. The mention list is a listbox the line controls, its active option the line's active descendant. In plain, the group is described by the plain text's rules; each scene is a region named \"Scene n\" and its words a multi-line textbox of the same name; a told row is text, not a textbox; the unknown-name underline also shows in forced colours, and its note is words, not colour alone.",
+    "design": "A group named by `label` (default \"Script\") and described by its keys (\"Enter starts the next block, … Escape, then Tab, leaves the script\"). Each block is a textbox named by its kind (\"Scene heading\", \"Action\", \"Character\", \"Parenthetical\", \"Dialogue\", \"Transition\"), multi-line for action and dialogue, one Tab stop for the whole script (the block last written in). A change of kind is said in a polite live region. The mention list is a listbox the line controls, its active option the line's active descendant. On the page, `onKind`'s offered kinds let a Block bar hide what Tab won't reach, and a heading that opens a new scene says \"New scene\". Plain is one multi-line textbox named by `label` (default \"Script\"), described by the plain text's rules; moving into another scene says \"Scene n\", and a line that becomes a heading says \"New scene\", politely. A told row is text (\"Told at the same time…\"), not a textbox and not colour alone. The @/# list is a listbox the text box controls, its active option the text box's active descendant. The current scene's rule and the unknown-name underline also show in forced colours, and an unknown name's note is words, not colour alone. Prose is one multi-line textbox named by `label` (default \"Script\", aria-readonly when read-only), described by its keys (\"Type @ for cast or # for places. …\"). A mention reads as its sign and label. The @/# list is a listbox named Cast, Places or \"Outfit for {name}\", tied with aria-controls and aria-activedescendant; its group names are drawn, not read. The hover card is a tooltip and repeats the label; nothing in it is needed to write.",
     "gap": ""
    },
-   "version": "1.1",
+   "version": "1.3",
    "used_on": [
     "Web"
    ]
@@ -5520,10 +5520,10 @@
    ],
    "url": "https://sakuga.design/components#MangaReader",
    "accessibility_declared": {
-    "design": "The end page is a group named \"The end\", reached and left like a page, its arrival said through the live region. A region named \"{title}, reader\", taking the keys while focus is in it. The open page or pages are a group named for them, each picture named by its `alt`; the count is said through Sakuga's live region as it changes. Close, the turns (\"Next page\", \"Previous page\", named for the direction they go; at the first or last page they say they are unavailable and keep focus), the direction (a group of two pressed buttons), full screen and each strip thumbnail (\"Go to page 3\", the open one pressed) are buttons; the strip keeps the open page in view. On a phone, the middle of the page is a button that shows or hides the controls, and Reading options is a dialog. Video panels are silent; under reduced motion they do not play until asked.",
+    "design": "The end page is a group named \"The end\", reached and left like a page, its arrival said through the live region. A region named \"{title}, reader\", taking the keys while focus is in it. The open page or pages are a group named for them, each picture named by its `alt`; the count is said through Sakuga's live region as it changes. Close, the turns (\"Next page\", \"Previous page\", named for the direction they go; at the first or last page they say they are unavailable and keep focus), the direction (a group of two pressed buttons), full screen and each strip thumbnail (\"Go to page 3\", the open one pressed) are buttons; the strip keeps the open page in view. On a phone, the middle of the page is a button that shows or hides the controls, and Reading options is a dialog. Video panels start silent; their buttons are named \"Turn the sound on\" / \"Turn the sound off\" (pressed), \"Play this panel\", \"Play this panel full screen\" and \"Play full screen\", each with a 44px press area. Full screen is a dialog that takes focus and gives it back on close. Under reduced motion no panel plays until asked.",
     "gap": ""
    },
-   "version": "1.3",
+   "version": "1.5",
    "used_on": [
     "Web"
    ]
@@ -5580,6 +5580,33 @@
     "Web",
     "iOS",
     "Android"
+   ]
+  },
+  {
+   "name": "PeerPointer",
+   "title": "PeerPointer",
+   "library": "Kit",
+   "package": "@anicanon/sakuga/anicanonkit",
+   "summary": "PeerPointer is someone else working on the same page: an arrow in their ink, their first name on a tag, and their note under it while it lasts.",
+   "use": "the people on the same page as you, live: their pointers, and the short notes they send with / that last a few seconds and aren't saved.",
+   "instead": [
+    {
+     "when": "who is on the issue at all",
+     "use": "CastStack"
+    },
+    {
+     "when": "a note that stays on a page or a take",
+     "use": "Comment"
+    }
+   ],
+   "url": "https://sakuga.design/components#PeerPointer",
+   "accessibility_declared": {
+    "design": "The arrow and the tag are hidden from screen readers; who is here is said by CastStack. A note is a status, read once as \"Note from Ana\" and its words. The field you write in is a normal TextField and takes focus when / opens it; Escape closes it. In forced colours the arrow and tag are CanvasText and the note has a border.",
+    "gap": ""
+   },
+   "version": "1.0",
+   "used_on": [
+    "Web"
    ]
   }
  ]

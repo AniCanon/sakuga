@@ -34,3 +34,15 @@ export const Floating: Story = () => (
     </Notice>
   </div>
 );
+
+/* Panel edit's inspector is 268 wide: the action drops under the words there */
+const narrow = { display: 'grid', gap: 12, width: 268 } as const;
+
+export const Narrow: Story = () => (
+  <div style={narrow}>
+    <Notice tone="attention" title="The price didn’t load" text="Edit panel waits for it. Your painting and words are kept.">
+      <Button size="sm" variant="secondary">Load the price again</Button>
+    </Notice>
+    <Notice title="Build changed." text="New looks use it." />
+  </div>
+);

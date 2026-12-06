@@ -30,7 +30,7 @@ describe('PromptComposer', () => {
     expect(r.querySelector('.sk-composer__prompt')!.textContent).toBe('@Lisa waits for the last train.');
     expect(r.querySelector('.sk-composer__prompt')!.getAttribute('tabindex')).toBeNull();
     expect(screen.queryByRole('textbox')).toBeNull();
-    expect([...container.querySelectorAll('a, button')].map((el) => el.getAttribute('aria-label') || el.textContent)).toEqual(['@Lisa', 'Opening frame', '10 s', 'Generate~100 fragments']);
+    expect([...container.querySelectorAll('a, button')].map((el) => el.getAttribute('aria-label') || el.textContent)).toEqual(['@Lisa', 'Opening frame', '10 s', 'Generate~100 Fragments']);
     rerender(<PromptComposer placeholder="Describe the moment" />);
     expect(screen.getByRole('region', { name: 'Prompt' }).querySelector('.sk-composer__prompt')!.className).toBe('sk-composer__prompt is-empty');
     expect(container.querySelector('.sk-composer__prompt')!.textContent).toBe('Describe the moment');

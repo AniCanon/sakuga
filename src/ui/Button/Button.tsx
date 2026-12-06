@@ -17,7 +17,7 @@ export interface ButtonTrailing {
   value: ReactNode;
   /** Drawn before the value, at buttonIconSize(size). It must hide itself from a screen reader (aria-hidden); the label speaks for it. */
   mark?: ReactNode;
-  /** Read after the value, e.g. "fragments", so "~100" is heard as "~100 fragments". */
+  /** Read after the value, e.g. "Fragments", so "~100" is heard as "~100 Fragments". */
   label?: string;
 }
 

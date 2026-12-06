@@ -7,7 +7,8 @@
 .sk-provider:active:not(:disabled){transform:scale(var(--provider-button-active-scale));transition-duration:var(--provider-button-active-duration)}
 .sk-provider:focus-visible{outline:var(--focus-ring-width) solid var(--focus-ring);outline-offset:var(--focus-ring-offset)}
 .sk-provider:disabled{opacity:var(--provider-button-disabled-opacity);cursor:default}
-.sk-provider__mark{flex:none;display:block}
+.sk-provider__mark{flex:none;display:block;width:var(--provider-button-lg-mark-size);height:var(--provider-button-lg-mark-size)}
+.sk-provider--md .sk-provider__mark{width:var(--provider-button-md-mark-size);height:var(--provider-button-md-mark-size)}
 .sk-provider--apple{background:var(--provider-button-apple-bg);color:var(--provider-button-apple-fg)}
 .sk-provider--google{background:var(--provider-button-google-bg);color:var(--provider-button-google-fg);box-shadow:inset 0 0 0 var(--provider-button-google-inset-ring-width) var(--provider-button-google-edge)}
 :root{--provider-button-forced-edge-width:var(--line-hairline)}

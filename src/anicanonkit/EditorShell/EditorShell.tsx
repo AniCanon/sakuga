@@ -34,19 +34,21 @@ export interface EditorShellProps {
 /**
  * EditorShell is the full-screen editor (Cut). Slots: `nav` (the `ProductionNav` rail), `header` (`EditorHeader`), `tool` (the
  * open tool’s panel, 312 px), `inspector` (the selected item, 300 px), `overlay` (a dialog over the editor). Its main content
- * is the centre column: `Monitor`, `MonitorBar`, the `ProgramBar` and the `Timeline`.
+ * is the centre column: `Monitor`, `MonitorBar`, the `ProgramBar` and the `Timeline`. Below 768 px wide, measured on the shell
+ * itself, it is one column: a collapsed rail lies flat over the header's ends, the resize handles go, and the panes stack tool,
+ * centre, inspector, scrolling as one.
  *
  * Not for a production view outside the editor (`ViewHeader`); a full-screen flow that makes one thing step by step
  * (`FlowHeader`); a task over the page (`Dialog`).
  *
  * Accessibility: A layout with no keyboard handling of its own: Tab moves through its slots in order (nav, header, tool,
  * the tool's resize handle, centre, the inspector's resize handle, inspector); each handle is a vertical separator named "Resize
- * the tool panel" or "Resize the inspector" with its width as its value, the inspector is a complementary region named by `inspectorLabel` (default "Inspector"), and
+ * the tool panel" or "Resize the inspector" with its width as its value (below 768 px the handles are gone), the inspector is a complementary region named by `inspectorLabel` (default "Inspector"), and
  * EditorHeader's title is a level-1 heading. CanvasStage's selection is a group named by `label` and described by its position
  * and size; with `onBox` it is an application (a "movable item") and one Tab stop where arrows move it and Shift with an arrow
  * resizes it, each change said aloud, and its handles are hidden.
  *
- * @version 1.6
+ * @version 1.7
  * @see README.md for when to use it, its states and its accessibility in full.
  */
 export function EditorShell({ height, focus, inspectorLabel, toolWidth, inspectorWidth, onResize, children, className }: EditorShellProps) {

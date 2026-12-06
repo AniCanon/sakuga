@@ -20,7 +20,7 @@ describe('SpendTiles', () => {
   it('is OptionTiles’ radio group, each card heard with its amount as fragments, the mark hidden', () => {
     const { container } = render(<Live />);
     expect(screen.getByRole('radiogroup', { name: 'Fragments packs' })).toBeTruthy();
-    expect(screen.getByRole('radio', { name: /^Best value\s*Bloom\s*24,990 fragments\s*\$24\.99 · never expires$/, checked: true })).toBeTruthy();
+    expect(screen.getByRole('radio', { name: /^Best value\s*Bloom\s*24,990 Fragments\s*\$24\.99 · never expires$/, checked: true })).toBeTruthy();
     const amount = container.querySelector('.sk-tile__amount')!;
     expect(amount.querySelector('svg')!.getAttribute('aria-hidden')).toBe('true');
     expect(amount.querySelector<SVGElement>('svg')!.style.width).toBe('var(--option-tile-amount-icon-size)');
@@ -36,9 +36,9 @@ describe('SpendTiles', () => {
     expect(changed).toHaveBeenCalledWith('cascade');
   });
 
-  it('hears a cost with words after its number as "~10 fragments a second"', () => {
+  it('hears a cost with words after its number as "~10 Fragments a second"', () => {
     const { container } = render(<SpendTiles size="lg" label="How to make it" value="words" options={[{ value: 'words', label: 'From words', icon: 'document', cost: '~10 a second' }, { value: 'free', label: 'From a sketch' }]} />);
-    expect(screen.getByRole('radio', { name: /^From words\s*~10 fragments a second$/ })).toBeTruthy();
+    expect(screen.getByRole('radio', { name: /^From words\s*~10 Fragments a second$/ })).toBeTruthy();
     expect(container.querySelector<SVGElement>('.sk-tile__cost svg')!.style.width).toBe('var(--option-tile-cost-icon-size)');
     expect(screen.getByRole('radio', { name: 'From a sketch' }).querySelector('.sk-tile__cost')).toBeNull();
   });

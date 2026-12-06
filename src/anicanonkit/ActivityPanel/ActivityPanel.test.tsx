@@ -145,7 +145,7 @@ describe('ActivityPanel', () => {
     expect(take.className).toBe('sk-job__av sk-job__av--figure sk-job__av--frame');
     expect(place.className).toBe('sk-job__av sk-job__av--frame');
     const time = container.querySelector('.sk-job__time')!;
-    expect(time.textContent).toBe('0:42' + '63 fragments held');
+    expect(time.textContent).toBe('0:42' + '63 Fragments held');
     expect(time.querySelector('.sk-frag__caption')!.textContent).toBe(' held');
   });
 });

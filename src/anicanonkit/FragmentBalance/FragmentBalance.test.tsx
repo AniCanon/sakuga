@@ -14,8 +14,8 @@ describe('FragmentBalance', () => {
     const pill = container.firstElementChild as HTMLElement;
     expect(pill.tagName).toBe('SPAN');
     expect(pill.className).toBe('sk-frag sk-frag--pill');
-    expect(pill.textContent).toBe('9,427 fragmentsleft');
-    expect(pill.querySelector('.sk-sr')!.textContent).toBe(' fragments');
+    expect(pill.textContent).toBe('9,427 Fragmentsleft');
+    expect(pill.querySelector('.sk-sr')!.textContent).toBe(' Fragments');
     expect(pill.querySelector('svg')!.getAttribute('aria-hidden')).toBe('true');
     expect(pill.querySelector('svg')!.style.width).toBe('var(--fragments-pill-mark-size)');
   });
@@ -39,7 +39,7 @@ describe('FragmentBalance', () => {
     const { container } = render(<FragmentBalance variant="card" amount="9,427" title="Creator" held="520" text="for 2 jobs in progress" image="plan.png" />);
     const card = screen.getByRole('group', { name: 'Fragments balance: 9,427' });
     expect(card.className).toBe('sk-frag sk-frag--card');
-    expect(card.querySelector('.sk-frag__big')!.textContent).toBe('9,427 fragments');
+    expect(card.querySelector('.sk-frag__big')!.textContent).toBe('9,427 Fragments');
     expect(card.querySelector('.sk-frag__plan')!.textContent).toBe('Creator');
     expect(card.querySelector('.sk-frag__caption')!.textContent).toBe('available');
     expect(card.querySelector('.sk-frag__foot')!.textContent).toBe('520 heldfor 2 jobs in progress');
@@ -59,7 +59,7 @@ describe('FragmentBalance', () => {
     const { container } = render(<FragmentBalance variant="inline" amount="~520" caption="is held" />);
     const s = container.firstElementChild as HTMLElement;
     expect(s.className).toBe('sk-frag sk-frag--inline');
-    expect(s.textContent).toBe('~520 fragments is held');
+    expect(s.textContent).toBe('~520 Fragments is held');
   });
 
   it('held is said once through the live region when it appears, then reads as its text', () => {

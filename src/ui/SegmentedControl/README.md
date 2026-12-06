@@ -1,19 +1,19 @@
 # SegmentedControl
 
-SegmentedControl switches between two to four views of the same thing: series sections, Following / For you, reading direction.
+SegmentedControl switches between two to five views of the same thing: series sections, Following / For you, reading direction, a script's blocks.
 
 ## When to use
 
-Use it for switching between two to four views of the same thing (series sections, Following and For you), or a setting with two to four named values.
+Use it for switching between two to five views of the same thing (series sections, Following and For you), or a setting with two to five named values.
 
-- Not for five options or more: use `Select`.
+- Not for six options or more, or where five don't fit: use `Select`.
 - Not for one setting that is on or off: use `Switch`.
 - Not for narrowing a feed by kind: use `Chip`.
 - Not for going to another part of the product: use `TabBar`.
 
 ## How it works
 
-- 2–4 short options. More than four is a list, not a segment.
+- 2–5 short options. Where the space is narrower than they need, use a Select instead. More than five is a list, not a segment.
 - **fill** on the page; **media** when it floats over artwork or video (the shorts feed), the same surface as IconButton `media`. `glass` is its old name and draws the same.
 - With sound on, a new choice plays the choose sound, by press, key or slide; pressing the chosen segment is silent (README · Sound).
 - The selected segment uses `segmented-item-active-bg`, drawn as one indicator that slides to the new segment on `motion-base`; each segment is a button with `aria-pressed`, inside a group named by `label`.
@@ -23,7 +23,7 @@ Use it for switching between two to four views of the same thing (series section
 
 | Prop | Type | Default | What it does |
 |---|---|---|---|
-| `options` | `object[]` | required | The two to four views; each value is its label without one. |
+| `options` | `object[]` | required | Up to 5 short labels; each value is its label without one. Where the space is narrower than they need, use a Select instead. |
 | `options[].label` | `string` | required |  |
 | `options[].value` | `string` |  |  |
 | `value` | `string` | required | The one chosen. |
@@ -50,4 +50,4 @@ export function Feed() {
 Tab focuses each option; Enter or Space picks it. A screen reader hears the group's `label`, then each option as a button, "pressed" when selected. Dragging the pill is for the pointer; Enter or Space on an option does the same.
 
 Used on: Web, iOS, Android
-Version: 1.1
+Version: 1.2

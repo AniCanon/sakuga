@@ -1,5 +1,5 @@
 import { Fragment, useEffect, useLayoutEffect, useRef, useState, type CSSProperties, type KeyboardEvent, type MouseEvent, type PointerEvent, type ReactNode } from 'react';
-import { Button, Dialog, IconButton, List, ListRow, MediaCard, SegmentedControl, Thumb } from '@anicanon/sakuga/ui';
+import { Button, Dialog, IconButton, List, ListRow, MediaCard, SegmentedControl, Thumb, VideoPlayer } from '@anicanon/sakuga/ui';
 import { cx } from '../../internal/cx';
 import { announce } from '../../internal/live';
 import { useWords } from '../../internal/words';
@@ -19,10 +19,38 @@ export interface ReaderPage {
   thumb?: string;
   /** Describes the page; "Page {n}" otherwise. */
   alt?: string;
-  /** Video panels over the art, in percent of the page; each plays in place, silent and looping. */
-  panels?: { x: number; y: number; w: number; h: number; src: string; poster?: string; alt?: string }[];
+  /** Moving panels over the art, in percent of the page, each played the way it was published. */
+  panels?: ReaderPanel[];
   /** It didn't load: its frame keeps its place and says so, with Try again. */
   failed?: { onRetry?: () => void };
+}
+
+/** A moving panel, placed in percent of its page, played the way it was published. */
+export interface ReaderPanel {
+  /** Its left edge, in percent of the page. */
+  x: number;
+  /** Its top edge, in percent of the page. */
+  y: number;
+  /** Its width, in percent of the page. */
+  w: number;
+  /** Its height, in percent of the page. */
+  h: number;
+  /** The video it plays in place. */
+  src: string;
+  /** Its still: shown before it plays, and alone when it plays full screen only. */
+  poster?: string;
+  /** Names the panel, here and full screen ("Page 2, panel 1"). */
+  alt?: string;
+  /** The panel's shape: points [x, y] in percent of the panel, for a slanted or cut panel. Left out, it plays as its box. */
+  clip?: [number, number][];
+  /** It has sound: it plays silent, and the viewer can turn the sound on. Full screen it plays with sound. */
+  sound?: boolean;
+  /** inline: plays in place (the default). both: in place, and full screen on a press. fullscreen: the still, and plays full screen only. */
+  mode?: 'inline' | 'both' | 'fullscreen';
+  /** false: waits for a press to play. Reduced motion waits too. */
+  autoplay?: boolean;
+  /** The full-screen video, when it differs from the inline one. */
+  fullSrc?: string;
 }
 
 export interface MangaReaderProps {
@@ -54,8 +82,10 @@ export interface MangaReaderProps {
   end?: ReactNode;
   /** The next issue in the series: Read next. */
   next?: { title: string; meta?: string; image?: string; href?: string; onClick?(): void };
-  /** The reader's own actions, in the header before the direction (Like, Save, Share). */
+  /** The reader's own actions (Like, Save, Share): in the header before the direction on a desk; in Reading options on a phone, unless compactActions. */
   actions?: ReactNode;
+  /** On a phone, what Reading options shows under the direction in place of `actions`: rows such as Like and My list. */
+  compactActions?: ReactNode;
   /** Runs on close and on Escape. */
   onClose?(): void;
   /** Where close goes: the issue's or the series' page. */
@@ -74,27 +104,90 @@ export interface MangaReaderProps {
 
 const READER_COMPACT_W = 900, READER_COMPACT_H = 600, PAGE_W = 1448, PAGE_H = 2048;
 
+/** A page's width over its height, as the strip draws it (1 / 1.414). */
+const READER_PAGE = 1 / 1.414;
+
 const stillNow = () => typeof window !== 'undefined' && !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
 
-/* A page's video panel plays in place, silent and looping; under reduced motion it stays still with a play of its own */
-function ReaderPanel({ panel }: { panel: NonNullable<ReaderPage['panels']>[number] }) {
+/* A moving panel on its page, played the way it was published: in place, silent and looping (the viewer can turn on its sound), in
+   place with a full-screen play, or full screen only. One that doesn't autoplay, or any under reduced motion, waits for a press. The
+   video is clipped to the panel's shape; its buttons stay inside the panel's box, so a slant never cuts one off. */
+function ReaderPanelView({ panel, paused, onOpen }: { panel: ReaderPanel; paused: boolean; onOpen: (panel: ReaderPanel) => void }) {
   const tx = useWords(ownWords);
   const v = useRef<HTMLVideoElement>(null);
+  const mode = panel.mode || 'inline';
   const [still] = useState(stillNow);
-  const [on, setOn] = useState(!still);
+  const waits = still || panel.autoplay === false;
+  const [on, setOn] = useState(!waits), [quiet, setQuiet] = useState(true);
   useEffect(() => {
     const el = v.current;
     if (!el) return;
-    if (on) el.play()?.catch(() => {}); else el.pause();
-  }, [on]);
+    if (on && !paused) el.play()?.catch(() => {}); else el.pause();
+  }, [on, paused]);
+  useEffect(() => { if (v.current) v.current.muted = quiet; }, [quiet]);
+  const shape: CSSProperties | undefined = panel.clip && panel.clip.length > 2 ? { clipPath: 'polygon(' + panel.clip.map((c) => c[0] + '% ' + c[1] + '%').join(', ') + ')' } : undefined;
+  const stop = (fn: () => void) => (e: MouseEvent) => { e.stopPropagation(); fn(); };
+  const open = () => onOpen(panel);
+  const box = { left: panel.x + '%', top: panel.y + '%', width: panel.w + '%', height: panel.h + '%' };
+  if (mode === 'fullscreen') {
+    return (
+      <span className="sk-reader__panel is-still" style={box}>
+        {panel.poster && <img src={panel.poster} alt="" style={shape} />}
+        <span className="sk-reader__panelmid">
+          <Button variant="media-secondary" icon="fullscreen" aria-label={tx('playPanelFull')} onClick={stop(open)}>{tx('playFullScreen')}</Button>
+        </span>
+      </span>
+    );
+  }
   return (
-    <span className="sk-reader__panel" style={{ left: panel.x + '%', top: panel.y + '%', width: panel.w + '%', height: panel.h + '%' }}>
-      <video ref={v} src={panel.src} poster={panel.poster} muted loop playsInline preload="metadata" aria-label={panel.alt} />
-      {still && (
-        <IconButton className="sk-reader__panelplay" variant="media" icon={on ? 'pause' : 'play'} label={tx(on ? 'pausePanel' : 'playPanel')}
-          onClick={(e: MouseEvent) => { e.stopPropagation(); setOn(!on); }} />
+    <span className="sk-reader__panel" style={box}>
+      <video ref={v} src={panel.src} poster={panel.poster} muted loop playsInline preload="metadata" aria-label={panel.alt} style={shape} />
+      {waits && !on && (
+        <span className="sk-reader__panelmid">
+          <IconButton variant="media" size="lg" icon="play" label={tx('playPanel')} onClick={stop(() => setOn(true))} />
+        </span>
+      )}
+      {((waits && on) || panel.sound || mode === 'both') && (
+        <span className="sk-reader__panelctl">
+          {waits && on && <IconButton variant="media" icon="pause" label={tx('pausePanel')} onClick={stop(() => setOn(false))} />}
+          {panel.sound && (
+            <IconButton variant="media" icon={quiet ? 'volume-off' : 'volume'} pressed={!quiet} label={tx(quiet ? 'soundOn' : 'soundOff')} onClick={stop(() => setQuiet(!quiet))} />
+          )}
+          {mode === 'both' && <IconButton variant="media" icon="fullscreen" label={tx('playPanelFull')} onClick={stop(open)} />}
+        </span>
       )}
     </span>
+  );
+}
+
+/* A panel played full screen over the reader: its name and the issue's, Close (or Escape), and the clip in VideoPlayer with its own
+   sound, time and pause. It starts playing, with sound when the panel has it; closing returns the press to where it was. */
+function ReaderFull({ panel, title, onClose }: { panel: ReaderPanel; title: string; onClose: () => void }) {
+  const tx = useWords(ownWords);
+  const closeRef = useRef<HTMLButtonElement & HTMLAnchorElement>(null), back = useRef(typeof document !== 'undefined' ? (document.activeElement as HTMLElement | null) : null);
+  useEffect(() => {
+    closeRef.current?.focus({ preventScroll: true });
+    const b = back.current;
+    return () => { b?.focus?.({ preventScroll: true }); };
+  }, []);
+  const keys = (e: KeyboardEvent) => { if (e.key === 'Escape') { e.preventDefault(); e.stopPropagation(); onClose(); } };
+  const ratio = panel.w > 0 && panel.h > 0 ? (panel.w / panel.h) * READER_PAGE : undefined;
+  return (
+    <div className="sk-reader__full" role="dialog" aria-modal="true" aria-label={tx('panelFull', { name: panel.alt || '' })} onKeyDown={keys}>
+      <div className="sk-reader__fullbar">
+        <span className="sk-reader__names">
+          {panel.alt && <span className="sk-reader__title">{panel.alt}</span>}
+          {title && <span className="sk-reader__meta">{title}</span>}
+        </span>
+        <span className="sk-reader__gap" />
+        <IconButton ref={closeRef} variant="media" icon="close" label={tx('close')} onClick={onClose} />
+      </div>
+      <div className="sk-reader__fullroom">
+        {/* onMedia makes the source the reader's own (VideoPlayer sets none then), so it is set here before playing */}
+        <VideoPlayer src={panel.fullSrc || panel.src} poster={panel.poster} ratio={ratio} muted={!panel.sound} alt={panel.alt} fill
+          onMedia={(el) => { if (!el) return; el.src = panel.fullSrc || panel.src; el.play()?.catch(() => {}); }} />
+      </div>
+    </div>
   );
 }
 
@@ -112,9 +205,10 @@ interface ReaderState { page: number; dir: 'ltr' | 'rtl'; chrome: boolean; opts:
  * page", "Previous page", named for the direction they go; at the first or last page they say they are unavailable and keep focus),
  * the direction (a group of two pressed buttons), full screen and each strip thumbnail ("Go to page 3", the open one pressed) are
  * buttons; the strip keeps the open page in view. On a phone, the middle of the page is a button that shows or hides the controls,
- * and Reading options is a dialog. Video panels are silent; under reduced motion they do not play until asked.
+ * and Reading options is a dialog. Video panels start silent, the viewer can turn a panel's sound on, and full screen is a dialog that
+ * takes focus and gives it back on close; under reduced motion no panel plays until asked.
  *
- * @version 1.3
+ * @version 1.5
  * @see README.md for when to use it, its states and its accessibility in full.
  */
 export function MangaReader(props: MangaReaderProps) {
@@ -125,6 +219,8 @@ export function MangaReader(props: MangaReaderProps) {
   const pages = props.pages || [], last = pages.length - 1, total = props.total || last, hasEnd = !!props.end, endK = last + 1;
   const [s, setS] = useState<ReaderState>({ page: props.defaultPage || 0, dir: props.defaultDirection || 'ltr', chrome: true, opts: false, full: false, w: 0, h: 0 });
   const set = (o: Partial<ReaderState>) => setS((p) => ({ ...p, ...o }));
+  /* The panel playing full screen over the reader, if any; the panels on the page wait while it plays */
+  const [fullPanel, setFullPanel] = useState<ReaderPanel | null>(null);
   useLayoutEffect(() => {
     const el = root.current, sg = stage.current;
     if (!el || !sg || typeof ResizeObserver === 'undefined') return undefined;
@@ -217,7 +313,7 @@ export function MangaReader(props: MangaReaderProps) {
     }
     return (
       <MangaPage key={k} className={cx('sk-reader__page', ordered.length === 2 && (i === 0 ? 'is-left' : 'is-right'))} image={pg.image} label={pg.alt || name(k)} width={pw}>
-        {(pg.panels || []).filter((pn) => pn.src).map((pn, j) => <ReaderPanel key={j} panel={pn} />)}
+        {(pg.panels || []).filter((pn) => pn.src).map((pn, j) => <ReaderPanelView key={j} panel={pn} paused={!!fullPanel} onOpen={setFullPanel} />)}
       </MangaPage>
     );
   });
@@ -292,7 +388,7 @@ export function MangaReader(props: MangaReaderProps) {
       if (!sw) return;
       const dx = e.clientX - sw.x, dy = e.clientY - sw.y;
       if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy)) { if (dx < 0) right(); else left(); return; }
-      if (!compact || onEnd || (e.target as HTMLElement).closest('.sk-reader__panelplay') || !stage.current) return;
+      if (!compact || onEnd || (e.target as HTMLElement).closest('.sk-reader__panelctl,.sk-reader__panelmid') || !stage.current) return;
       const b = stage.current.getBoundingClientRect(), x = (e.clientX - b.left) / b.width;
       if (x < 0.28) left(); else if (x > 0.72) right(); else set({ chrome: !s.chrome });
     },
@@ -304,14 +400,17 @@ export function MangaReader(props: MangaReaderProps) {
         {!spread && <p className="sk-reader__opthint">{tx('turnSideways')}</p>}
         {seg}
       </div>
+      {(props.compactActions || props.actions) && (
+        <div className="sk-reader__optgroup sk-reader__optactions">{props.compactActions || <span className="sk-reader__actions">{props.actions}</span>}</div>
+      )}
     </Dialog>
   );
   const head = compact
     ? chrome && (
       <header className="sk-reader__bar">
         {close}
-        <span className="sk-reader__capsule">{logo}<h1 className="sk-reader__title">{props.title}</h1><span className="sk-reader__gap" />{live}</span>
-        {props.actions}
+        {/* The capsule holds the whole title and where the reader is; on its side the count is the pager's. The actions are in Reading options */}
+        <span className="sk-reader__capsule"><h1 className="sk-reader__title">{props.title}</h1><span className="sk-reader__gap" />{!spread && live}</span>
         <IconButton ref={optBtn} variant="media" icon="settings" label={tx('readingOptions')} aria-haspopup="dialog" aria-expanded={s.opts ? 'true' : 'false'} onClick={() => set({ opts: !s.opts })} />
       </header>
     )
@@ -358,6 +457,7 @@ export function MangaReader(props: MangaReaderProps) {
       </div>
       {foot}
       {opts}
+      {fullPanel && <ReaderFull panel={fullPanel} title={props.title} onClose={() => setFullPanel(null)} />}
     </div>
   );
 }

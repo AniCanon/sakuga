@@ -31,5 +31,13 @@ export const Plain: Story = () => {
   return <div style={{ width: 960 }}><ScreenplayEditor plain value={value} onChange={setValue} mentions={{ cast, places }} toldLabel={() => 'Cut between scene 1 and scene 2'} showKeys /></div>;
 };
 
+const prose = '@[Kiko (Winter):character:c1] climbs to the roof of @[The tower:location:p1]. Below her, @[Old town:district:d1] is dark.';
+
+export const Prose: Story = () => {
+  const [value, setValue] = useState(prose);
+  const proseMentions = { cast: [{ id: 'c1', name: 'Kiko', looks: [{ name: 'Winter' }], line: 'The courier' }, { id: 'c2', name: 'Toddy' }], places: [{ id: 'p1', name: 'The tower' }, { id: 'd1', name: 'Old town', category: 'district' as const }] };
+  return <div style={page}><ScreenplayEditor prose label="Section 2" value={value} onChange={(v) => setValue(v)} mentions={proseMentions} placeholder="What happens here" /></div>;
+};
+
 export const Playground: Story<ScreenplayEditorProps> = (args) => <div style={page}><ScreenplayEditor {...args} /></div>;
 Playground.args = { value: scene, mentions: { cast, places }, plain: false, showKeys: false };

@@ -275,6 +275,40 @@ describe('VideoPlayer, an episode', () => {
     expect(screen.queryByRole('alert')).toBeNull();
   });
 
+  it('ended with `end`, shows the end screen alone, named "{name} has ended", and moves focus from inside the player to it', () => {
+    const end = <button type="button">Play Episode 3</button>;
+    const { rerender } = render(<VideoPlayer {...clip} time={7} playing overlay={<span>Logo</span>} end={end} />);
+    expect(screen.queryByRole('group', { name: 'Red Line fight has ended' })).toBeNull();
+    screen.getByRole('button', { name: 'Pause Red Line fight' }).focus();
+    rerender(<VideoPlayer {...clip} time={8} ended overlay={<span>Logo</span>} end={end} />);
+    const screenEnd = screen.getByRole('group', { name: 'Red Line fight has ended' });
+    expect(screenEnd.getAttribute('data-theme')).toBe('dark');
+    expect(document.activeElement).toBe(screen.getByRole('button', { name: 'Play Episode 3' }));
+    expect(screen.queryByRole('button', { name: 'Play Red Line fight again' })).toBeNull();
+    expect(screen.queryByRole('slider')).toBeNull();
+    expect(screen.queryByText('Logo')).toBeNull();
+    const root = screen.getByRole('group', { name: 'Red Line fight, video' });
+    expect(root.className).toContain('is-ending');
+    fireEvent.keyDown(screenEnd, { key: 'k' });
+    expect(root.className).not.toContain('is-playing');
+    rerender(<VideoPlayer {...clip} time={2} end={end} />);
+    expect(screen.queryByRole('group', { name: 'Red Line fight has ended' })).toBeNull();
+    expect(screen.getAllByRole('button', { name: 'Play Red Line fight' }).length).toBeGreaterThan(0);
+  });
+
+  it('ended with `end` from the slot, focus outside the player stays where it is; failed wins over the end screen', () => {
+    const outside = document.createElement('button');
+    document.body.appendChild(outside);
+    outside.focus();
+    const { rerender } = render(<VideoPlayer {...clip} time={8} ended><div slot="end"><button type="button">Watch again</button></div></VideoPlayer>);
+    expect(screen.getByRole('group', { name: 'Red Line fight has ended' })).toBeTruthy();
+    expect(document.activeElement).toBe(outside);
+    rerender(<VideoPlayer {...clip} time={8} ended failed={{ message: 'No.' }}><div slot="end"><button type="button">Watch again</button></div></VideoPlayer>);
+    expect(screen.queryByRole('group', { name: 'Red Line fight has ended' })).toBeNull();
+    expect(screen.getByRole('alert').textContent).toContain('No.');
+    outside.remove();
+  });
+
   it('takes the phone form\'s Minimise as `start`, a node, beside `startAt`, a number', () => {
     render(<VideoPlayer name="The Legacy of Blood" src="/legacy.mp4" step={10} compact startAt={30} start={<button type="button">Minimise player</button>} />);
     expect(document.querySelector('.sk-video__start')!.textContent).toBe('Minimise player');

@@ -14,7 +14,7 @@ export interface RevisionProps {
 }
 
 /**
- * Revision shows a proposed change in place: the old words struck, the new ones underlined. Accept, Decline and Why sit beside
+ * Revision shows a proposed change in place: the old words struck, the new ones on a quiet tint. Accept, Decline and Why sit beside
  * it, per cut. Without `before` it is only an insertion: a new line proposed where there was none.
  *
  * Not for a change of state, such as alive to dead (`StateChange`); the Director's note on a cut (`Slip`); something Maki
@@ -23,7 +23,7 @@ export interface RevisionProps {
  * Accessibility: Not focusable; read as "Removed:" and the old words, then "Added:" and the new ones, the two labels said but
  * not shown.
  *
- * @version 1.0
+ * @version 1.1
  * @see README.md for when to use it, its states and its accessibility in full.
  */
 export function Revision({ before, after, className }: RevisionProps) {

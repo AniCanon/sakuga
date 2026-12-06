@@ -22,6 +22,8 @@
 .sk-composer__mention{user-select:none}
 .sk-composer__menu{position:absolute;z-index:30;margin:0 0 var(--composer-menu-gap);width:var(--composer-menu-width);max-width:calc(100% - 2 * var(--composer-menu-inset))}
 .sk-composer__menu.is-below{margin:var(--composer-menu-gap) 0 0}
+.sk-composer__menu:popover-open{position:fixed;inset:auto;margin:0;border:0;box-sizing:border-box;color:inherit;overflow:hidden;max-width:calc(100vw - 2 * var(--composer-menu-inset))}
+.sk-composer__menu>.sk-picker__list{min-height:0;flex:1 1 auto;overflow:auto}
 .sk-composer__menu-note{padding:var(--composer-menu-note-padding)}
 /* variant="web": the phone browser's dock. The media dock's layout (refs on one line, the words large, the tools with no rule over them)
    on a solid surface across the width, its top edge a hairline as TabBar's web form has */
@@ -45,4 +47,5 @@
 .sk-composer.is-fill{cursor:text}
 .sk-composer.is-fill :is(.sk-composer__refs,.sk-composer__tools,.sk-composer__foot){cursor:default}
 /* PromptComposer revisions: drawn as Revision's insertions, over the live words */
-::highlight(sk-revision){text-decoration:underline;text-decoration-color:var(--revision-mark);text-decoration-thickness:var(--revision-ins-underline-thickness);text-underline-offset:var(--revision-ins-underline-offset)}
+::highlight(sk-revision){background-color:var(--revision-ins-bg)}
+@media (forced-colors:active){::highlight(sk-revision){background-color:Mark;color:MarkText}}

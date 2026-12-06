@@ -86,7 +86,7 @@ export interface ProductionNavProps {
  * still a link named "Fragments balance: 1,240"; pictures, icons and the attention dot are hidden. With `production.menu`, the ⋯
  * is a button after the production's heading, named "More for" and the title, with a menu popup.
  *
- * @version 1.8
+ * @version 1.8.1
  * @see README.md for when to use it, its states and its accessibility in full.
  */
 export function ProductionNav({ back, production, views: given, current: cur, sections: sec, facts, balance, balanceHref, onBalance, collapsed, tools, currentTool, label, className }: ProductionNavProps) {

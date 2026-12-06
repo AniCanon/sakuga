@@ -35,7 +35,7 @@ describe('Stages', () => {
     expect(failed.querySelector('b')!.textContent).toBe('Voice, failed');
     expect(running.querySelector('b')!.textContent).toBe('Designing the first look');
     expect(todo.querySelector('b')!.textContent).toBe('Composing the identity sheet');
-    expect(todo.querySelector('.sk-stages__time')!.textContent).toBe('—');
+    expect(todo.querySelector('.sk-stages__time')!.textContent).toBe('');
     expect(todo.querySelector('.sk-stages__mark')!.textContent).toBe('3');
     expect(done.querySelector('.sk-stages__mark svg.sk-icon')).toBeTruthy();
   });
