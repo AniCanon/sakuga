@@ -1,6 +1,6 @@
 {
  "system": "Sakuga",
- "version": "316",
+ "version": "317",
  "site": "https://sakuga.design",
  "components": [
   {
@@ -2305,7 +2305,7 @@
    "used_on": [
     "Web"
    ],
-   "version": "1.2",
+   "version": "1.3",
    "url": "https://sakuga.design/components#Popover",
    "accessibility": {
     "standard": "WCAG 2.2 A and AA",
@@ -3102,7 +3102,7 @@
     "iOS",
     "Android"
    ],
-   "version": "1.1",
+   "version": "1.2",
    "url": "https://sakuga.design/components#CoverageTable",
    "accessibility": {
     "standard": "WCAG 2.2 A and AA",
@@ -5628,10 +5628,10 @@
    ],
    "url": "https://sakuga.design/components#SlideStage",
    "accessibility_declared": {
-    "design": "SlideStage adds no role of its own. The app's section names the carousel (`aria-roledescription=\"carousel\"`), and `SlideBars` is how a keyboard or screen reader picks a slide. Only the current picture is read out. Left and Right also work on the desk while focus is inside. A swipe can always be done another way: the bars are pressable.",
+    "design": "SlideStage adds no role of its own. The app's section names the carousel (`aria-roledescription=\"carousel\"`), and `SlideBars` is how a keyboard or screen reader picks a slide. Only the current picture is read out. Left and Right also work on the desk while focus is inside, and a trackpad’s sideways swipe turns it as a finger does. A swipe can always be done another way: the bars are pressable.",
     "gap": ""
    },
-   "version": "1.0",
+   "version": "1.1",
    "used_on": [
     "Web"
    ]

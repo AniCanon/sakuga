@@ -40,6 +40,9 @@ export interface SlideStageProps {
 
 /* A swipe's own state on top of the drag's: its axis, the stage's width, whether motion is reduced, how far it went and the slide
    coming in */
+/* A trackpad gesture: how far it went, when its last event came, whether it turned a slide already, and the wait for its end */
+type Wheel = { dx: number; t: number; done: boolean; quiet?: ReturnType<typeof setTimeout> };
+
 type Swipe = DragState & { axis?: 'x' | 'y'; w?: number; still?: boolean; dx?: number; nb?: number };
 
 const FIELDS = 'input,textarea,select,[contenteditable="true"],[contenteditable="plaintext-only"]';
@@ -51,14 +54,15 @@ const FIELDS = 'input,textarea,select,[contenteditable="true"],[contenteditable=
  *
  * Accessibility: SlideStage adds no role of its own. The app's section names the carousel (`aria-roledescription="carousel"`), and
  * `SlideBars` is how a keyboard or screen reader picks a slide. Only the current picture is read out. Left and Right also work on the
- * desk while focus is inside. A swipe can always be done another way: the bars are pressable.
+ * desk while focus is inside, and a trackpad’s sideways swipe turns it as a finger does. A swipe can always be done another way: the bars are pressable.
  *
- * @version 1.0
+ * @version 1.1
  * @see README.md for when to use it, its states and its accessibility in full.
  */
 export function SlideStage({ slides, current, onPick, onHold, loop = true, onImageError, children, className, style }: SlideStageProps) {
   const list = slides || [], n = list.length, cur = Math.max(0, Math.min(current || 0, n - 1));
-  const art = useRef<HTMLDivElement>(null), settle = useRef<ReturnType<typeof setTimeout>>(), hold = useRef(onHold);
+  const art = useRef<HTMLDivElement>(null), root = useRef<HTMLDivElement>(null), settle = useRef<ReturnType<typeof setTimeout>>(), hold = useRef(onHold);
+  const wh = useRef<Wheel>({ dx: 0, t: 0, done: false });
   hold.current = onHold;
   const to = (d: number) => { const i = cur + d; if (loop) return (i + n) % n; return i < 0 || i >= n ? -1 : i; };
   const pick = (i: number) => { if (i >= 0 && i !== cur) onPick?.(i); };
@@ -69,6 +73,52 @@ export function SlideStage({ slides, current, onPick, onHold, loop = true, onIma
     requestAnimationFrame(() => els.forEach((el) => { if (el) el.style.transition = ''; }));
   };
   useEffect(() => () => clearTimeout(settle.current), []);
+  /* A trackpad swipe arrives as wheel events with no end: one gesture is the run of events with less than --stage-wheel-gap between
+     them. It turns at most one slide; a vertical wheel scrolls the page as before. */
+  const turn = useRef({ cur, n, to, pick, layer, num, clear });
+  turn.current = { cur, n, to, pick, layer, num, clear };
+  useEffect(() => {
+    const el = root.current;
+    if (!el) return;
+    const wheel = (e: WheelEvent) => {
+      const t = turn.current, w = wh.current;
+      if (t.n < 2 || e.ctrlKey || Math.abs(e.deltaX) <= Math.abs(e.deltaY)) return;
+      e.preventDefault();
+      const now = e.timeStamp || Date.now(), gap = t.num(el, '--stage-wheel-gap', 200), ms = t.num(el, '--stage-swipe-ms', 240);
+      if (now - w.t > gap) { w.dx = 0; w.done = false; }
+      w.t = now;
+      clearTimeout(w.quiet);
+      if (w.done) return;
+      w.dx -= e.deltaX * (e.deltaMode === 1 ? 16 : e.deltaMode === 2 ? el.offsetWidth : 1);
+      const wd = el.offsetWidth || 1, d = w.dx < 0 ? 1 : -1, nb = t.to(d), dx = nb < 0 ? w.dx * t.num(el, '--stage-swipe-resist', 0.25) : w.dx;
+      const far = nb >= 0 && Math.abs(dx) > wd * t.num(el, '--stage-swipe-commit', 0.33), still = prefersReducedMotion();
+      const c = t.layer(t.cur), m = nb >= 0 ? t.layer(nb) : null, o = t.layer(t.to(-d));
+      if (o && o !== m && o !== c) t.clear([o]);
+      if (far) {
+        w.done = true;
+        if (!still) {
+          if (c) { c.style.transition = ''; c.style.transform = 'translateX(' + -d * wd + 'px)'; }
+          if (m) { m.style.transition = ''; m.style.transform = 'translateX(0)'; }
+          settle.current = setTimeout(() => t.clear([c, m]), ms);
+        }
+        t.pick(nb);
+        return;
+      }
+      if (!still) {
+        if (c) { c.style.transition = 'none'; c.style.transform = 'translateX(' + dx + 'px)'; }
+        if (m) { m.style.transition = 'none'; m.style.opacity = '1'; m.style.transform = 'translateX(' + (dx + d * wd) + 'px)'; }
+      }
+      w.quiet = setTimeout(() => {
+        if (still) return;
+        if (c) { c.style.transition = ''; c.style.transform = ''; }
+        if (m) { m.style.transition = ''; m.style.transform = 'translateX(' + d * wd + 'px)'; }
+        settle.current = setTimeout(() => t.clear([c, m]), ms);
+      }, gap);
+    };
+    // Not passive: a sideways swipe it takes must not also go back a page
+    el.addEventListener('wheel', wheel, { passive: false });
+    return () => { el.removeEventListener('wheel', wheel); clearTimeout(wh.current.quiet); };
+  }, []);
   const drag = useDrag({
     can: (e) => n > 1 && !(e.target as Element).closest(FIELDS + ',.sk-slides'),
     start: (st, e) => {
@@ -139,7 +189,7 @@ export function SlideStage({ slides, current, onPick, onHold, loop = true, onIma
     pick(i);
   };
   return (
-    <div className={cx('sk-slidestage', drag.dragging && 'is-dragging', className)} style={style} onPointerDown={down} onKeyDown={keys}>
+    <div ref={root} className={cx('sk-slidestage', drag.dragging && 'is-dragging', className)} style={style} onPointerDown={down} onKeyDown={keys}>
       <div ref={art} className="sk-slidestage__art">
         {list.map((s, i) => {
           const on = i === cur;

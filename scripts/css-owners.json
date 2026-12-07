@@ -143,6 +143,7 @@
     "--stage-swipe-easing": "SlideStage",
     "--stage-swipe-commit": "SlideStage",
     "--stage-swipe-resist": "SlideStage",
+    "--stage-wheel-gap": "SlideStage",
     "--stage-drift-duration": "SlideStage",
     "--stage-drift-scale": "SlideStage",
     "--stage-image-filter": "SlideStage",

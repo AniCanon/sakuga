@@ -18,13 +18,14 @@ Use it for a slideshow of large pictures that a viewer can swipe through, such a
   - The picture follows the finger and the next one comes in behind it.
   - Let go past `stage-swipe-commit` (a third of the width) and it goes on. Short of that, it springs back.
   - A swipe that starts on a button or a link turns it too, and that press is not sent.
+- **Trackpad.** A two-finger sideways swipe turns it the same way: the picture follows the swipe, and past `stage-swipe-commit` it goes on. One swipe turns one slide, however far it runs. It counts as one swipe until the fingers have been still for `stage-wheel-gap` (200 ms); short of the commit it springs back then. A mostly vertical swipe scrolls the page, and a pinch is left alone.
 - **Scroll.** A vertical drag scrolls the page (`touch-action: pan-y`) and leaves the slide where it is.
 - **Hold.** `onHold(true)` fires when a finger or the pointer goes down, and `onHold(false)` when it lets go. The app holds its time while it is down and starts it again after. A viewer's pause stays as it was.
 - **Keys.** Left and Right turn it while focus is inside, unless a part inside took the key. `SlideBars` takes its own arrows, so a key never turns it twice.
 - **Ends.** `loop`, on by default, goes from the last slide to the first and back, as the bars do. Without `loop` the ends don't wrap: a drag past them resists (`stage-swipe-resist`) and springs back.
 - `children` sit over the pictures: the scrim, the words, the actions and `SlideBars`. Put them inside SlideStage, so a swipe that starts on them still turns it.
 - `onImageError(index)` reports a picture that didn't load. Where a slide has no picture, the frame shows the `stage-fill` colour.
-- **Reduced motion.** The pictures don't lean in or follow the finger. A swipe past a third swaps the slide, and it never starts a paused slideshow.
+- **Reduced motion.** The pictures don't lean in or follow the finger or the trackpad. A swipe past a third swaps the slide, and it never starts a paused slideshow.
 - Its parts are its own (`sk-slidestage`, `__art`, `__slide`, `__img`), never CanvasStage's, so its fade and drift keep their own reduced-motion rule.
 
 ## Props
@@ -65,7 +66,7 @@ export function SlideStageExample() {
 
 ## Accessibility
 
-SlideStage adds no role of its own. The app's section names the carousel (`aria-roledescription="carousel"`), and `SlideBars` is how a keyboard or screen reader picks a slide. Only the current picture is read out. Left and Right also work on the desk while focus is inside. A swipe can always be done another way: the bars are pressable.
+SlideStage adds no role of its own. The app's section names the carousel (`aria-roledescription="carousel"`), and `SlideBars` is how a keyboard or screen reader picks a slide. Only the current picture is read out. Left and Right also work on the desk while focus is inside, and a trackpad’s sideways swipe turns it as a finger does. A swipe can always be done another way: the bars are pressable.
 
 Used on: Web
-Version: 1.0
+Version: 1.1

@@ -38,7 +38,7 @@ const COVER_SAID: Record<CoverState, WordKey> = { own: 'coverHas', gap: 'coverGa
  * cell read as its label and its state in the legend's words ("2 looks, Has a look"; a cell without a label reads the state
  * alone), and the legend reads as text with its swatches hidden.
  *
- * @version 1.1
+ * @version 1.2
  * @see README.md for when to use it, its states and its accessibility in full.
  */
 export function CoverageTable({ occasions, rows, legend, summary, rowLabel, label, className }: CoverageTableProps) {

@@ -64,4 +64,4 @@ export function WardrobeCoverage() {
 Not focusable; a table named by `label` with a column header per occasion and a row header per character, each cell read as its label and its state in the legend's words ("2 looks, Has a look"; a cell without a label reads the state alone), and the legend reads as text with its swatches hidden.
 
 Used on: Web, iOS, Android
-Version: 1.1
+Version: 1.2

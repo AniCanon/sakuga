@@ -47,7 +47,7 @@ export interface PopoverProps {
  * choice, else its first control, else itself), and a press on its words keeps focus inside; Escape, a press outside or Tab out of it runs `onClose`,
  * and after Escape focus goes back to what opened it; without `onClose` it never moves focus.
  *
- * @version 1.2
+ * @version 1.3
  * @see README.md for when to use it, its states and its accessibility in full.
  */
 export function Popover({ id, open, onKeyDown, onClose, anchored, align, label, role, style, children, className }: PopoverProps) {
