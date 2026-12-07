@@ -15,7 +15,7 @@ Use it for a raised surface anchored to what opened it: a menu, a hover card on 
 - `anchored` (default) pins it under its field: wrap the field in a relative container and put the Popover inside. Pass `anchored={false}` and a `style` with a position to place it yourself, as for a hover card on a mention.
 - Content is yours. For a list of choices use `Picker`, which is a Popover with search and options.
 - **It stays inside the window.** Once open, an anchored Popover measures itself: past a side it slides back in, keeping `popover-edge-margin` (8 px) from the edge; past the bottom it opens upward when there is more room above, else it keeps the room below and scrolls. It refits when the window changes size and when fonts arrive. The control that opened it never moves. Phones keep their own placement.
-- **A Popover of choices opens on the current choice**, as Picker does: focus lands on the pressed or checked control, not the first one.
+- **A Popover of choices opens on the current choice**, as Picker does: focus lands on the pressed or checked control, not the first one, so two options never read as two choices. A selected option in a list inside it (`aria-selected`) doesn’t count: the list keeps its own selection, and a search field first in the Popover keeps focus, as Picker needs.
 - One Popover open at a time. Escape, a click outside and Tab out of it close it.
 - With sound on, it plays the open sound as it arrives and the close sound as it leaves (README · Sound).
 - It drops from its field on `motion-fast` with `ease-enter`. `open={false}` plays its exit (`motion-instant`, `ease-exit`) and then removes it.
@@ -23,10 +23,6 @@ Use it for a raised surface anchored to what opened it: a menu, a hover card on 
 - `onKeyDown` gets the keys pressed inside it, before its own Escape.
 - `id` goes on the surface, so the control that opens it can name it in `aria-controls`.
 - On a phone a floating Popover (a menu, a Picker) holds the page behind it still while it is open, as a Dialog does; on a desk the page stays live. One inside the page (`anchored={false}`) never holds it.
-
-### Differs from the design
-
-- The design opens on any pressed, checked or selected control. The port leaves a list's selected option (`aria-selected`) to the list, so a Picker with search still opens in its field.
 
 ## Props
 
@@ -61,4 +57,4 @@ export function PopoverExample() {
 A dialog named by `label` (`role` changes the role). With `onClose` it takes focus while open (its first control, else itself), and a press on its words keeps focus inside; Escape, a press outside or Tab out of it runs `onClose`, and after Escape focus goes back to what opened it; without `onClose` it never moves focus.
 
 Used on: Web
-Version: 1.2
+Version: 1.3

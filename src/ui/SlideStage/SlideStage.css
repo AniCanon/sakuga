@@ -1,5 +1,5 @@
 /* SlideStage: split from Sakuga Version 221's bundle.css by scripts/css-split.mjs. */
-:root{--stage-fade-duration:1.4s;--stage-fade-easing:var(--ease-move);--stage-swipe-duration:var(--duration-move);--stage-swipe-ms:240;--stage-swipe-easing:var(--ease-move);--stage-swipe-commit:.33;--stage-swipe-resist:.25;--stage-drift-duration:10s;--stage-drift-scale:1.05;--stage-image-filter:saturate(.88) brightness(.9);--stage-fill:var(--bg-fill)}
+:root{--stage-fade-duration:1.4s;--stage-fade-easing:var(--ease-move);--stage-swipe-duration:var(--duration-move);--stage-swipe-ms:240;--stage-swipe-easing:var(--ease-move);--stage-swipe-commit:.33;--stage-wheel-gap:200;--stage-swipe-resist:.25;--stage-drift-duration:10s;--stage-drift-scale:1.05;--stage-image-filter:saturate(.88) brightness(.9);--stage-fill:var(--bg-fill)}
 .sk-slidestage{position:relative;overflow:hidden;isolation:isolate;touch-action:pan-y;-webkit-user-select:none;user-select:none}
 .sk-slidestage__art{position:absolute;inset:0;z-index:0;background:var(--stage-fill)}
 .sk-slidestage__slide{position:absolute;inset:0;opacity:0;transition:opacity var(--stage-fade-duration) var(--stage-fade-easing),transform var(--stage-swipe-duration) var(--stage-swipe-easing)}

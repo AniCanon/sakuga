@@ -37,6 +37,35 @@ describe('SlideStage', () => {
     expect(onPick).toHaveBeenCalledTimes(2);
   });
 
+  it('a trackpad’s sideways swipe turns one slide per gesture, and a vertical one leaves the page to scroll', () => {
+    vi.useFakeTimers();
+    try {
+      const onPick = vi.fn();
+      const { container } = render(<SlideStage slides={slides} current={0} onPick={onPick} />);
+      const root = container.firstElementChild as HTMLElement;
+      // A mostly vertical wheel is the page's: not taken, nothing turns
+      expect(fireEvent.wheel(root, { deltaX: 4, deltaY: 30 })).toBe(true);
+      expect(onPick).not.toHaveBeenCalled();
+      // One sideways gesture, however long, turns one slide; it is taken, so the browser never goes back a page
+      expect(fireEvent.wheel(root, { deltaX: 40 })).toBe(false);
+      fireEvent.wheel(root, { deltaX: 40 });
+      fireEvent.wheel(root, { deltaX: 40 });
+      expect(onPick).toHaveBeenCalledTimes(1);
+      expect(onPick).toHaveBeenLastCalledWith(1);
+      // Still for longer than --stage-wheel-gap: the next swipe is a new gesture, and a swipe right goes back
+      vi.advanceTimersByTime(300);
+      fireEvent.wheel(root, { deltaX: -40 });
+      expect(onPick).toHaveBeenCalledTimes(2);
+      expect(onPick).toHaveBeenLastCalledWith(2);
+      // A pinch (ctrlKey) is left alone
+      vi.advanceTimersByTime(300);
+      expect(fireEvent.wheel(root, { deltaX: 40, ctrlKey: true })).toBe(true);
+      expect(onPick).toHaveBeenCalledTimes(2);
+    } finally {
+      vi.useRealTimers();
+    }
+  });
+
   it('one slide turns nowhere', () => {
     const onPick = vi.fn();
     const { container } = render(<SlideStage slides={[slides[0]]} current={0} onPick={onPick} />);
