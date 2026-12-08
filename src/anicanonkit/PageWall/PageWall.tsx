@@ -5,18 +5,25 @@ import { useRoving } from '../../internal/roving';
 import { useUid } from '../../internal/uid';
 import { MoreWrap, type CardMenu } from '../../ui/MoreWrap/MoreWrap';
 import { MangaPage, type MangaPageProps } from '../MangaPage/MangaPage';
+import { fragmentPrice } from '../fragmentPrice';
 import { useWords } from '../../internal/words';
 import { words as ownWords } from './words';
 import '../../base.css';
 import '../IssueStrip/IssueStrip.css';
 import './PageWall.css';
 
+/** A page's ⋯: Menu rows, each of which may cost Fragments. */
+export type WallMenu = Omit<CardMenu, 'items'> & {
+  /** As on Menu; `cost` ("~68") draws the fragment mark and the amount at the row's end, read as "~68 Fragments". */
+  items: (CardMenu['items'][number] & { cost?: string })[];
+};
+
 /** A page on the wall: a MangaPage with its stage and its own ⋯. */
 export type WallPage = MangaPageProps & {
   /** 0–4: how many of `steps` it has passed. */
   stage?: number;
   /** The page's ⋯ (Add after, Rename, Delete): a Menu beside the page, never inside it. */
-  menu?: CardMenu;
+  menu?: WallMenu;
 };
 
 /** Manga: every page at once, in spreads, each with its caption and its stage; with onSelect, menu and onMove the editor's page rail. */
@@ -31,7 +38,7 @@ export interface PageWallProps {
    */
   onMove?: (from: number, to: number) => boolean;
   /** A ⋯ for every page, from the page and its place. */
-  menu?: (page: MangaPageProps, index: number) => CardMenu | undefined;
+  menu?: (page: MangaPageProps, index: number) => WallMenu | undefined;
   /** Each page's width in px. */
   size?: number;
   /** Spreads to a row (3 on desktop). */
@@ -63,11 +70,13 @@ type Drop = { k: number; after: boolean };
  * moved to place {place} of {count}" is said aloud; each page tells how ("Alt and an arrow key move it"). Each ⋯ is its own Tab stop, named "More for
  * {name}". In forced colours the drop line is Highlight.
  *
- * @version 1.2
+ * @version 1.3
  * @see README.md for when to use it, its states and its accessibility in full.
  */
 export function PageWall({ spreads: given, onSelect, onMove, menu: menuOf, size, columns, steps: names, notStarted, label, className }: PageWallProps) {
   const tx = useWords(ownWords);
+  const priced = (m: WallMenu | undefined): CardMenu | undefined =>
+    m && { ...m, items: m.items.map(({ cost, ...it }) => (cost ? { ...it, trailing: fragmentPrice(cost, 'var(--menu-item-icon-size)', tx) } : it)) };
   const w = size || 104, cols = columns || 3, steps = names || [tx('wallLaidOut'), tx('wallDrawn'), tx('wallLettered'), tx('wallProofed')], spreads = given || [];
   const live = !!(onSelect || onMove);
   const box = useRef<HTMLDivElement>(null), drag = useRef<{ n: number; x: number; y: number; on: boolean } | null>(null), target = useRef<Drop | null>(null);
@@ -163,7 +172,7 @@ export function PageWall({ spreads: given, onSelect, onMove, menu: menuOf, size,
                     </button>
                   );
                 }
-                const menu = own || (menuOf && menuOf(page, n));
+                const menu = priced(own || (menuOf && menuOf(page, n)));
                 const more = menu && <MoreWrap menu={menu} name={nameOf(p)} className="sk-wall__more" align="start" />;
                 return (
                   <div key={j} className={cx('sk-wall__page', dz)} style={{ width: w }}>

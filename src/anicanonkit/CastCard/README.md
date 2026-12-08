@@ -40,6 +40,7 @@ Use it for one cast member on the cast page: the portrait, role and name, what t
 | `menu.items[].checked` | `boolean` |  | One choice among several: true draws a check at its end and it reads as checked; false reads as not checked. Left out, the item is an action. |
 | `menu.items[].separated` | `boolean` |  | A rule before it, to set it apart. |
 | `menu.items[].disabled` | `boolean` |  |  |
+| `menu.items[].trailing` | `ButtonTrailing` |  | A value at the row's end, as on Button: what the action costs, its mark hidden from a screen reader and its label read after the value. |
 | `menu.open` | `boolean` |  |  |
 | `placeholderIcon` | `IconName` |  | No portrait yet: the character's age figure (age-adult, anthro-age-*, creature-age-*) on the canvas colour, in place of the initial. |
 | `role` | `string` |  | A few words a viewer understands ("Leads the E.R.A."), under the name. |

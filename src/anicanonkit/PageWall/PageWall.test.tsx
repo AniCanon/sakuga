@@ -107,4 +107,13 @@ describe('PageWall', () => {
     fireEvent.click(more);
     expect(screen.getByRole('menuitem', { name: 'Delete page' })).toBeTruthy();
   });
+
+  it('a ⋯ row with a cost draws the fragment mark and the amount at its end, read as Fragments', () => {
+    const pages: PageWallProps['spreads'] = [[{ image: '1.jpg', label: 'Page 1', title: '1', menu: { items: [{ label: 'Suggest a name', cost: '~68' }, { label: 'Delete page' }] } }]];
+    render(<PageWall spreads={pages} />);
+    fireEvent.click(screen.getByRole('button', { name: 'More for Page 1' }));
+    const row = screen.getByRole('menuitem', { name: /^Suggest a name ?~68 Fragments$/ });
+    expect(row.querySelector('.sk-menu__cost svg[aria-hidden="true"]')).toBeTruthy();
+    expect(screen.getByRole('menuitem', { name: 'Delete page' }).querySelector('.sk-menu__cost')).toBeNull();
+  });
 });

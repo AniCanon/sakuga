@@ -20,3 +20,6 @@
 .sk-menu__items{touch-action:pan-y;overscroll-behavior:contain}
 /* Tokens that read a theme role, re-read in a section with its own theme */
 [data-theme]{--menu-item-fg:var(--text-primary);--menu-item-icon-fg:var(--text-secondary);--menu-item-hover-bg:var(--bg-fill-subtle);--menu-item-danger-fg:var(--text-danger);--menu-rule:var(--border-hairline)}
+/* Menu: a row's trailing value (what it costs) sits at its end, as on Button, never breaking */
+:root,[data-theme]{--menu-item-cost-fg:var(--text-secondary);--menu-item-cost-gap:var(--gap-xs)}
+.sk-menu__cost{flex:none;display:inline-flex;align-items:center;gap:var(--menu-item-cost-gap);white-space:nowrap;color:var(--menu-item-cost-fg);font-variant-numeric:tabular-nums}

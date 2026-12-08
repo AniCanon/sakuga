@@ -150,4 +150,10 @@ describe('Button', () => {
       expect(container.querySelector('input')).toBeNull();
     });
   });
+
+  it('wraps a long label inside its column when full width, growing taller, the trailing value never breaking', () => {
+    expect(css).toContain('.sk-btn--full{white-space:normal;text-align:center;text-wrap:balance;height:auto;padding-block:var(--button-wrap-padding-y)}');
+    expect(css).toContain('.sk-btn--full.sk-btn--md{min-height:var(--button-height-md)}');
+    expect(css).toContain('.sk-btn__cost{flex:none;white-space:nowrap}');
+  });
 });

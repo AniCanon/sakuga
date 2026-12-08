@@ -30,7 +30,7 @@ Use it for an action that spends Fragments: Generate, Draw it again, Make the cl
 | `size` | `'sm' \| 'md' \| 'lg'` |  | `lg` for hero actions, `md` by default, `sm` for desktop-only secondary actions. |
 | `shape` | `'rounded' \| 'pill'` |  | pill on phones; rounded (radius-md) on desktop. |
 | `iconEnd` | `IconName` |  | An icon after the label. |
-| `fullWidth` | `boolean` |  | Takes its column's width. |
+| `fullWidth` | `boolean` |  | Takes its column's width; a label longer than the column wraps onto a second line, with the trailing value kept beside it. |
 | `busyLabel` | `string` |  | What is happening while busy, the label's verb in -ing with its object: "Plan the shoot" → "Planning the shoot…". Shown and announced once. |
 | `doneLabel` | `string` |  | Announced when busy ends, when the screen itself says nothing new: "Shoot planned". |
 | `onFiles` | `(files: File[]) => void` |  | File picking: pressing the button opens the system's file picker, and the files chosen come back here (never empty). The button stays the one control; there is no visible file input. |

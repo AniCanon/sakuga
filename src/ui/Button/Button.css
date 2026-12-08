@@ -36,3 +36,11 @@ a.sk-btn{text-decoration:none}
 /* At a desk (a mouse, 768px and up) the control takes the desk scale */
 @media (pointer:fine) and (min-width:768px){:root,[data-theme]{--button-padding-x-md:var(--inset-md)}}
 :root,[data-theme]{--button-cost-hairline:color-mix(in srgb,currentColor 25%,transparent)}
+/* A full-width button can't grow past its column, so a label longer than the column wraps onto a second line and the button
+   grows taller; the trailing value never breaks and stays beside the label's last words */
+:root{--button-wrap-padding-y:var(--inset-xs)}
+.sk-btn--full{white-space:normal;text-align:center;text-wrap:balance;height:auto;padding-block:var(--button-wrap-padding-y)}
+.sk-btn--full.sk-btn--sm{min-height:var(--button-height-sm)}
+.sk-btn--full.sk-btn--md{min-height:var(--button-height-md)}
+.sk-btn--full.sk-btn--lg{min-height:var(--button-height-lg)}
+.sk-btn__cost{flex:none;white-space:nowrap}

@@ -25,6 +25,7 @@ Use it for an action with a word on it: the one main action of a view, the actio
 - `shape="pill"` on phones; the default rounded corner (`radius-md`) on desktop.
 - Labels say what happens, in sentence case. Add `aria-label` when the visible label needs its object ("Follow" → "Follow EBA").
 - Pass `href` to render a link that looks like a button.
+- `fullWidth` takes its column's width. A label longer than the column wraps onto a second line and the button grows taller, never spilling past its edges; the `trailing` value never breaks and stays beside the label's last words.
 - `trailing` puts a value after the label, behind a hairline: `{ value, mark, label }`. `mark` is drawn before the value as given: size it at the button's icon size and hide it from a screen reader (`aria-hidden`), as `SpendButton` does; `label` is read after the value, so "~100" is heard as "~100 fragments". The core knows no unit. An action that spends fragments is AniCanonKit's `SpendButton`, which fills `trailing` with the fragment mark. Keep the label a plain verb ("Generate", "Start", "Retake"); never write the price into the label.
 - **media** and **media-secondary**: the same two roles drawn over video or key art (hero Play and More info, Skip intro, shorts CTA). They never change with the theme.
 - Pressing sinks it to 97% on `motion-instant`; it settles back on `motion-fast`.
@@ -44,7 +45,7 @@ Use it for an action with a word on it: the one main action of a view, the actio
 | `shape` | `'rounded' \| 'pill'` |  | pill on phones; rounded (radius-md) on desktop. |
 | `icon` | `IconName` |  | An icon before the label. |
 | `iconEnd` | `IconName` |  | An icon after the label. |
-| `fullWidth` | `boolean` |  | Takes its column's width. |
+| `fullWidth` | `boolean` |  | Takes its column's width; a label longer than the column wraps onto a second line, with the trailing value kept beside it. |
 | `trailing` | `ButtonTrailing` |  | A value after the label, behind the hairline: what the action costs, in whatever unit the product counts. AniCanon's fragment price is AniCanonKit.SpendButton. |
 | `trailing.value` | `ReactNode` | required | What sits after the label, behind the hairline ("~100"). |
 | `trailing.mark` | `ReactNode` |  | Drawn before the value, at buttonIconSize(size). It must hide itself from a screen reader (aria-hidden); the label speaks for it. |
@@ -78,4 +79,4 @@ export function ButtonExample() {
 A native button (a link with `href`): with `onFiles` it is still read as a button by its label, and the file input behind it is out of the tab order and hidden from screen readers; Tab reaches it, Enter activates it, and Space does too on a button; `disabled` takes a button out of the tab order. A screen reader hears its text (or `aria-label`), with `trailing`'s value and its `label` read after it ("~100 fragments"); icons and the mark are hidden. With `href` and `disabled` it is drawn as a disabled button, out of the tab order, since a link cannot be disabled. With `busy` it keeps focus and its place in the tab order but is `aria-disabled`, so Enter, Space and a click do nothing; after the delay a screen reader hears `busyLabel` once (or "Save, working" without it), and `doneLabel` when it ends; a wait shorter than the delay says nothing. In forced colours it keeps an edge in ButtonText, and a disabled one turns GrayText.
 
 Used on: Web, iOS, Android
-Version: 1.2
+Version: 1.3

@@ -32,7 +32,7 @@ export interface ButtonProps extends Native {
   icon?: IconName;
   /** An icon after the label. */
   iconEnd?: IconName;
-  /** Takes its column's width. */
+  /** Takes its column's width; a label longer than the column wraps onto a second line, with the trailing value kept beside it. */
   fullWidth?: boolean;
   /** A value after the label, behind the hairline: what the action costs, in whatever unit the product counts. AniCanon's fragment price is AniCanonKit.SpendButton. */
   trailing?: ButtonTrailing;
@@ -83,7 +83,7 @@ const drop = (e: MouseEvent) => {
  * (or "Save, working" without it), and `doneLabel` when it ends; a wait shorter than the delay says nothing. In forced colours
  * it keeps an edge in ButtonText, and a disabled one turns GrayText.
  *
- * @version 1.2
+ * @version 1.3
  * @see README.md for when to use it, its states and its accessibility in full.
  */
 export function Button({ variant = 'primary', size = 'md', shape, icon, iconEnd, fullWidth, trailing, busy: busyProp, busyLabel, doneLabel, onFiles, accept, multiple, as, className, children, ...rest }: ButtonProps) {
