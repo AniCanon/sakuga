@@ -42,7 +42,7 @@
     "iOS",
     "Android"
    ],
-   "version": "1.2",
+   "version": "1.3",
    "url": "https://sakuga.design/components#Button",
    "accessibility": {
     "standard": "WCAG 2.2 A and AA",
@@ -2340,7 +2340,7 @@
    "used_on": [
     "Web"
    ],
-   "version": "1.2",
+   "version": "1.3",
    "url": "https://sakuga.design/components#Menu",
    "accessibility": {
     "standard": "WCAG 2.2 A and AA",
@@ -2350,7 +2350,7 @@
     "reviewed": []
    },
    "accessibility_declared": {
-    "design": "A menu named by `label`, its rows menu items (a link or a button) and one Tab stop: Up and Down move and wrap, Home and End go to the first and last, Enter or Space chooses, Escape closes it and focus goes back to the control that opened it. A row with `checked` is a menu item radio, read as checked or not checked. A disabled row is skipped and said as unavailable; the rule is a separator. In forced colours the focused row keeps its ring and the check is drawn, both in Highlight.",
+    "design": "A menu named by `label`, its rows menu items (a link or a button) and one Tab stop: Up and Down move and wrap, Home and End go to the first and last, Enter or Space chooses, Escape closes it and focus goes back to the control that opened it. A row with `checked` is a menu item radio, read as checked or not checked. A disabled row is skipped and said as unavailable; the rule is a separator. A row's `trailing` value is read after its label, its mark hidden. In forced colours the focused row keeps its ring and the check is drawn, both in Highlight.",
     "gap": ""
    }
   },
@@ -4751,7 +4751,7 @@
    "used_on": [
     "Web"
    ],
-   "version": "1.1",
+   "version": "1.3",
    "url": "https://sakuga.design/components#PageWall",
    "accessibility": {
     "standard": "WCAG 2.2 A and AA",
@@ -4761,7 +4761,7 @@
     "reviewed": []
    },
    "accessibility_declared": {
-    "design": "Without `onSelect` or `onMove`, not focusable; a list named by `label` (default \"The whole issue\") with a spread per item: each page is an image named by its `label`, `alt` or `title`, then its title, meta and stage (an image named by its step) read as text, with a \"Page turn\" separator between spreads. With `onSelect` or `onMove` each page is a button named by its title, the current one `aria-current=\"page\"`; the arrows move between pages, Home and End to the ends. With `onMove`, Alt and an arrow moves the focused page (mirrored in right-to-left), focus stays on it, and \"{name} moved to place {place} of {count}\" is said aloud; each page tells how (\"Alt and an arrow key move it\"). Each ⋯ is its own Tab stop, named \"More for {name}\". In forced colours the drop line is Highlight.",
+    "design": "Without `onSelect` or `onMove`, not focusable; a list named by `label` (default \"The whole issue\") with a spread per item: each page is an image named by its `label`, `alt` or `title`, then its title, meta and stage (an image named by its step) read as text, with a \"Page turn\" separator between spreads; a page that has passed no step is \"Not laid out\". With `onSelect` or `onMove` each page is a button named by its title, the current one `aria-current=\"page\"`; the arrows move between pages, Home and End to the ends. With `onMove`, Alt and an arrow moves the focused page (mirrored in right-to-left); when `onMove` takes the move, focus stays on it and \"{name} moved to place {place} of {count}\" is said aloud; each page tells how (\"Alt and an arrow key move it\"). Each ⋯ is its own Tab stop, named \"More for {name}\". In forced colours the drop line is Highlight.",
     "gap": ""
    }
   },

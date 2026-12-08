@@ -3,6 +3,7 @@ import { cx } from '../../internal/cx';
 import { GoLink } from '../../internal/link';
 import { useRoving } from '../../internal/roving';
 import { Icon, type IconName } from '../Icon/Icon';
+import type { ButtonTrailing } from '../Button/Button';
 import { Popover } from '../Popover/Popover';
 import '../../base.css';
 import './Menu.css';
@@ -24,6 +25,8 @@ export interface MenuProps {
     /** A rule before it, to set it apart. */
     separated?: boolean;
     disabled?: boolean;
+    /** A value at the row's end, as on Button: what the action costs, its mark hidden from a screen reader and its label read after the value. */
+    trailing?: ButtonTrailing;
   }[];
   /** As on Popover: whether it shows. */
   open?: boolean;
@@ -48,10 +51,10 @@ export interface MenuProps {
  * Accessibility: A menu named by `label`, its rows menu items (a link or a button) and one Tab stop: Up and Down move and wrap,
  * Home and End go to the first and last, Enter or Space chooses, Escape closes it and focus goes back to the control that
  * opened it. A row with `checked` is a menu item radio, read as checked or not checked. A disabled row is skipped and said as
- * unavailable; the rule is a separator. In forced colours the focused row keeps its ring and the check is drawn, both in
+ * unavailable; the rule is a separator. A row's `trailing` value is read after its label, its mark hidden. In forced colours the focused row keeps its ring and the check is drawn, both in
  * Highlight.
  *
- * @version 1.2
+ * @version 1.3
  * @see README.md for when to use it, its states and its accessibility in full.
  */
 export function Menu({ label, items, open, onClose, anchored, align, className }: MenuProps) {
@@ -74,6 +77,13 @@ export function Menu({ label, items, open, onClose, anchored, align, className }
                 aria-disabled={it.disabled ? 'true' : undefined} tabIndex={it.disabled ? -1 : undefined} data-first={i === 0 ? '' : undefined}>
                 {it.icon && <Icon name={it.icon} size="var(--menu-item-icon-size)" />}
                 <span className="sk-menu__label">{it.label}</span>
+                {it.trailing && (
+                  <span className="sk-menu__cost">
+                    {it.trailing.mark}
+                    {it.trailing.value}
+                    {it.trailing.label && <span className="sk-sr">{' ' + it.trailing.label}</span>}
+                  </span>
+                )}
                 {it.checked && <Icon name="check" size="var(--menu-item-icon-size)" className="sk-menu__check" />}
               </GoLink>
             </Fragment>

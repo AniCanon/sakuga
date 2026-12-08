@@ -88,6 +88,7 @@ Use it for one episode, short or manga issue: its art at its real shape (16:9, 9
 | `menu.items[].checked` | `boolean` |  | One choice among several: true draws a check at its end and it reads as checked; false reads as not checked. Left out, the item is an action. |
 | `menu.items[].separated` | `boolean` |  | A rule before it, to set it apart. |
 | `menu.items[].disabled` | `boolean` |  |  |
+| `menu.items[].trailing` | `ButtonTrailing` |  | A value at the row's end, as on Button: what the action costs, its mark hidden from a screen reader and its label read after the value. |
 | `menu.open` | `boolean` |  |  |
 | `className` | `string` |  | Extra class on the root element. |
 

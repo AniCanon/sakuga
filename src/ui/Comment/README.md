@@ -52,6 +52,7 @@ Use it in a list of comments under an episode, beside a short or at the end of a
 | `menu.items[].checked` | `boolean` |  | One choice among several: true draws a check at its end and it reads as checked; false reads as not checked. Left out, the item is an action. |
 | `menu.items[].separated` | `boolean` |  | A rule before it, to set it apart. |
 | `menu.items[].disabled` | `boolean` |  |  |
+| `menu.items[].trailing` | `ButtonTrailing` |  | A value at the row's end, as on Button: what the action costs, its mark hidden from a screen reader and its label read after the value. |
 | `menu.open` | `boolean` |  |  |
 | `pending` | `boolean` |  | Dimmed, "Posting…", while it posts. |
 | `failed` | `object` |  | It couldn't be posted: says so, with Try again. |

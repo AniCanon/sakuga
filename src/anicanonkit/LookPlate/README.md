@@ -33,6 +33,7 @@ Use it for one look as a 9:16 plate on white with its occasion, in each of its s
 | `menu.items[].checked` | `boolean` |  | One choice among several: true draws a check at its end and it reads as checked; false reads as not checked. Left out, the item is an action. |
 | `menu.items[].separated` | `boolean` |  | A rule before it, to set it apart. |
 | `menu.items[].disabled` | `boolean` |  |  |
+| `menu.items[].trailing` | `ButtonTrailing` |  | A value at the row's end, as on Button: what the action costs, its mark hidden from a screen reader and its label read after the value. |
 | `menu.open` | `boolean` |  |  |
 | `creature` | `boolean` |  | A creature's look: a 16:9 frame (a character's is 9:16). |
 | `placeholder` | `string` |  | No picture yet: what will fill it, under the silhouette. |

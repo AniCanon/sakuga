@@ -17,6 +17,7 @@ Use it for the actions behind a ⋯: go somewhere (Face sheet and variants), or 
 - Vermilion is for the row that deletes or takes access away, and that row comes last, after a rule. Its confirmation is the `Dialog` it opens, never the menu itself.
 - The control that opens it says so: `aria-haspopup="menu"` and `aria-expanded`.
 - A choice among several (how two scenes are told) gives each of its rows `checked`: the one that holds now draws a check at its end, in the accent, and the rest draw nothing. Rows without `checked` stay actions, so a choice and an action can share a menu (Not at the same time, after a rule).
+- `trailing` puts a value at a row's end, as on Button: `{ value, mark, label }`, the mark hidden and the label read after the value. A row that spends fragments takes AniCanon's price through AniCanonKit (PageWall's `cost`); the core knows no unit.
 - Never a Popover of ghost Buttons: a Button centres its label, and its keys are a Tab stop each.
 
 ## Props
@@ -33,6 +34,10 @@ Use it for the actions behind a ⋯: go somewhere (Face sheet and variants), or 
 | `items[].checked` | `boolean` |  | One choice among several: true draws a check at its end and it reads as checked; false reads as not checked. Left out, the item is an action. |
 | `items[].separated` | `boolean` |  | A rule before it, to set it apart. |
 | `items[].disabled` | `boolean` |  |  |
+| `items[].trailing` | `ButtonTrailing` |  | A value at the row's end, as on Button: what the action costs, its mark hidden from a screen reader and its label read after the value. |
+| `items[].trailing.value` | `ReactNode` | required | What sits after the label, behind the hairline ("~100"). |
+| `items[].trailing.mark` | `ReactNode` |  | Drawn before the value, at buttonIconSize(size). It must hide itself from a screen reader (aria-hidden); the label speaks for it. |
+| `items[].trailing.label` | `string` |  | Read after the value, e.g. "Fragments", so "~100" is heard as "~100 Fragments". |
 | `open` | `boolean` |  | As on Popover: whether it shows. |
 | `onClose` | `() => void` |  | Runs on Escape, a press outside and after a row is chosen; focus goes back to the control. |
 | `anchored` | `boolean` |  | As on Popover: sits under what opened it. |
@@ -71,4 +76,4 @@ export function CharacterMore({ onDelete }: { onDelete: () => void }) {
 A menu named by `label`, its rows menu items (a link or a button) and one Tab stop: Up and Down move and wrap, Home and End go to the first and last, Enter or Space chooses, Escape closes it and focus goes back to the control that opened it. A row with `checked` is a menu item radio, read as checked or not checked. A disabled row is skipped and said as unavailable; the rule is a separator. In forced colours the focused row keeps its ring and the check is drawn, both in Highlight.
 
 Used on: Web
-Version: 1.2
+Version: 1.3

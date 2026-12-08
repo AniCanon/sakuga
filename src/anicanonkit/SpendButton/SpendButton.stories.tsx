@@ -22,3 +22,11 @@ export const Variants: Story = () => (
 );
 
 export const Disabled: Story = () => <SpendButton cost="~100" disabled>Generate</SpendButton>;
+
+/* An inspector's column: a label longer than the column wraps onto a second line, and the price stays beside it */
+export const FullWidthLongLabel: Story = () => (
+  <div style={{ width: 240, display: 'grid', gap: 12 }}>
+    <SpendButton fullWidth variant="secondary" cost="~153">Draw a cover from the script</SpendButton>
+    <SpendButton fullWidth cost="~12">Draw</SpendButton>
+  </div>
+);

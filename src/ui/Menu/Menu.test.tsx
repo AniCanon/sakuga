@@ -103,4 +103,13 @@ describe('Menu', () => {
     const css = readFileSync('src/ui/Menu/Menu.css', 'utf8');
     expect(css).toContain('[data-theme]{--menu-item-fg:var(--text-primary);--menu-item-icon-fg:var(--text-secondary);--menu-item-hover-bg:var(--bg-fill-subtle);--menu-item-danger-fg:var(--text-danger);--menu-rule:var(--border-hairline)}');
   });
+
+  it('reads a row\'s trailing value after its label, its mark hidden, at the row\'s end', () => {
+    render(<Menu open label="More for Page 1" items={[{ label: 'Suggest a name', trailing: { mark: <svg aria-hidden="true" />, value: '~68', label: 'Fragments' } }]} />);
+    const row = screen.getByRole('menuitem', { name: /^Suggest a name ?~68 Fragments$/ });
+    const cost = row.querySelector('.sk-menu__cost')!;
+    expect(cost.previousElementSibling!.className).toBe('sk-menu__label');
+    expect(cost.querySelector('svg')!.getAttribute('aria-hidden')).toBe('true');
+    expect(css).toContain('.sk-menu__cost{flex:none;');
+  });
 });

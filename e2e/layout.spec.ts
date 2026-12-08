@@ -24,3 +24,18 @@ test('timeline markers remeasure after a container resize without a React update
   await page.locator('.sk-tl').evaluate(el => { (el.parentElement as HTMLElement).style.width = '400px'; });
   await expect.poll(() => flag.evaluate(el => parseFloat((el as HTMLElement).style.maxWidth))).toBeLessThan(before);
 });
+
+test('a full-width spend button wraps a long label inside its column, the price on one line beside it', async ({ page }) => {
+  await page.goto('/?story=anicanonkit--fragments--spendbutton--full-width-long-label&mode=preview');
+  await page.waitForSelector('html[data-storyloaded]', { state: 'attached' });
+  await page.evaluate(() => document.fonts.ready);
+  const fit = await page.evaluate(() => [...document.querySelectorAll('.sk-btn')].map((b) => {
+    const col = b.parentElement!.getBoundingClientRect(), r = b.getBoundingClientRect();
+    const cost = b.querySelector('.sk-btn__cost')!.getBoundingClientRect();
+    const line = parseFloat(getComputedStyle(b).lineHeight);
+    return { inside: r.left >= col.left - 0.5 && r.right <= col.right + 0.5 && b.scrollWidth <= b.clientWidth, costInside: cost.right <= r.right, costOneLine: cost.height < line * 1.5, height: r.height };
+  }));
+  expect(fit).toHaveLength(2);
+  for (const f of fit) expect(f).toMatchObject({ inside: true, costInside: true, costOneLine: true });
+  expect(fit[0].height).toBeGreaterThan(fit[1].height);
+});

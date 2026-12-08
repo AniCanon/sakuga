@@ -6,6 +6,7 @@ export const words = Object.freeze({
   "wallDrawn": "Drawn",
   "wallLettered": "Lettered",
   "wallProofed": "Proofed",
+  "wallNotStarted": "Not laid out",
   "wholeIssue": "The whole issue",
   "pageMovedTo": "{name} moved to place {place} of {count}",
   "pageMoveHint": "Alt and an arrow key move it"
