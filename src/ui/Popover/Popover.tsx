@@ -2,6 +2,8 @@ import { useLayoutEffect, useRef, type CSSProperties, type KeyboardEvent, type K
 import { cx } from '../../internal/cx';
 import { useFocusScope } from '../../internal/focus';
 import { usePresence } from '../../internal/presence';
+import { cssLength } from '../../internal/cssLength';
+import { follow, lift, placedAgainst, unlift } from '../../internal/lift';
 import { isPhone, usePageLock } from '../../internal/pageLock';
 import '../../base.css';
 import './Popover.css';
@@ -47,7 +49,7 @@ export interface PopoverProps {
  * choice, else its first control, else itself), and a press on its words keeps focus inside; Escape, a press outside or Tab out of it runs `onClose`,
  * and after Escape focus goes back to what opened it; without `onClose` it never moves focus.
  *
- * @version 1.3
+ * @version 1.4
  * @see README.md for when to use it, its states and its accessibility in full.
  */
 export function Popover({ id, open, onKeyDown, onClose, anchored, align, label, role, style, children, className }: PopoverProps) {
@@ -60,28 +62,14 @@ export function Popover({ id, open, onKeyDown, onClose, anchored, align, label, 
   });
   useLayoutEffect(() => {
     const el = box.current;
-    if (!p.mounted || !el || anchored === false || isPhone()) return undefined;
-    const fit = () => {
-      el.style.removeProperty('--popover-shift'); el.removeAttribute('data-side'); el.style.maxHeight = '';
-      const m = parseFloat(getComputedStyle(el).getPropertyValue('--popover-edge-margin')) || 8;
-      /* Layout boxes, not the drawn one: the drop-in animation's transform never moves what is measured */
-      const op = el.offsetParent, opr = op ? op.getBoundingClientRect() : { left: 0, top: 0 };
-      const left = opr.left + (op ? op.clientLeft : 0) + el.offsetLeft, top = opr.top + (op ? op.clientTop : 0) + el.offsetTop;
-      const right = left + el.offsetWidth, height = el.offsetHeight, vw = document.documentElement.clientWidth, vh = window.innerHeight;
-      let dx = 0;
-      if (right > vw - m) dx = vw - m - right;
-      if (left + dx < m) dx = m - left;
-      if (dx) el.style.setProperty('--popover-shift', Math.round(dx) + 'px');
-      const below = vh - m - top;
-      if (height <= below) return;
-      const at = el.parentElement ? el.parentElement.getBoundingClientRect() : { top, bottom: top }, above = at.top - (top - at.bottom) - m;
-      if (above > below) { el.setAttribute('data-side', 'above'); if (height > above) el.style.maxHeight = Math.floor(above) + 'px'; }
-      else el.style.maxHeight = Math.floor(below) + 'px';
-    };
+    if (!p.mounted || !el) return undefined;
+    if (anchored === false || isPhone()) { unlift(el); return undefined; }
+    const lifted = lift(el);
+    const fit = lifted ? () => fitLifted(el, align) : () => fitInPlace(el);
     fit();
-    window.addEventListener('resize', fit);
+    const stop = lifted ? follow(el, fit) : (window.addEventListener('resize', fit), () => window.removeEventListener('resize', fit));
     if (document.fonts && document.fonts.status !== 'loaded') void document.fonts.ready.then(() => { if (box.current === el) fit(); });
-    return () => window.removeEventListener('resize', fit);
+    return stop;
   }, [p.mounted, align, anchored]);
   if (!p.mounted) return null;
   const onKey = onKeyDown || onClose ? (e: KeyboardEvent) => { if (onKeyDown) onKeyDown(e); if (onClose) keys(e); } : undefined;
@@ -90,4 +78,44 @@ export function Popover({ id, open, onKeyDown, onClose, anchored, align, label, 
       {children}
     </div>
   );
+}
+
+/* In the top layer, against the window: under the box it hangs from (its width, or its own lined up with that box's start or
+   end), moved sideways off an edge, opened above where there is more room there, and scrolled where neither side holds it */
+function fitLifted(el: HTMLElement, align: PopoverProps['align']) {
+  el.removeAttribute('data-side'); el.style.maxHeight = '';
+  const m = cssLength(el, '--popover-edge-margin') || 8, gap = cssLength(el, '--popover-anchored-top');
+  const at = placedAgainst(el), r = at.getBoundingClientRect();
+  const boxLeft = r.left + at.clientLeft, boxTop = r.top + at.clientTop, boxWidth = at.clientWidth, boxBottom = boxTop + at.clientHeight;
+  if (align) el.style.removeProperty('width'); else el.style.width = boxWidth + 'px';
+  const vw = document.documentElement.clientWidth, vh = document.documentElement.clientHeight, w = el.offsetWidth;
+  const left = Math.max(m, Math.min(align === 'end' ? boxLeft + boxWidth - w : boxLeft, vw - m - w));
+  const below = vh - m - (boxBottom + gap), above = boxTop - gap - m;
+  let top = boxBottom + gap;
+  if (el.offsetHeight > below && above > below) {
+    el.setAttribute('data-side', 'above');
+    if (el.offsetHeight > above) el.style.maxHeight = Math.floor(above) + 'px';
+    top = boxTop - gap - el.offsetHeight;
+  } else if (el.offsetHeight > below) el.style.maxHeight = Math.floor(below) + 'px';
+  el.style.left = Math.round(left) + 'px';
+  el.style.top = Math.round(top) + 'px';
+}
+
+/* Where the browser has no top layer: kept inside the window from where its CSS puts it */
+function fitInPlace(el: HTMLElement) {
+  el.style.removeProperty('--popover-shift'); el.removeAttribute('data-side'); el.style.maxHeight = '';
+  const m = parseFloat(getComputedStyle(el).getPropertyValue('--popover-edge-margin')) || 8;
+  /* Layout boxes, not the drawn one: the drop-in animation's transform never moves what is measured */
+  const op = el.offsetParent, opr = op ? op.getBoundingClientRect() : { left: 0, top: 0 };
+  const left = opr.left + (op ? op.clientLeft : 0) + el.offsetLeft, top = opr.top + (op ? op.clientTop : 0) + el.offsetTop;
+  const right = left + el.offsetWidth, height = el.offsetHeight, vw = document.documentElement.clientWidth, vh = window.innerHeight;
+  let dx = 0;
+  if (right > vw - m) dx = vw - m - right;
+  if (left + dx < m) dx = m - left;
+  if (dx) el.style.setProperty('--popover-shift', Math.round(dx) + 'px');
+  const below = vh - m - top;
+  if (height <= below) return;
+  const at = el.parentElement ? el.parentElement.getBoundingClientRect() : { top, bottom: top }, above = at.top - (top - at.bottom) - m;
+  if (above > below) { el.setAttribute('data-side', 'above'); if (height > above) el.style.maxHeight = Math.floor(above) + 'px'; }
+  else el.style.maxHeight = Math.floor(below) + 'px';
 }

@@ -289,6 +289,7 @@ export type IconName =
   | 'weather-snow'
   | 'weather-storm'
   | 'weather-wind'
+  | 'whole-issue'
   | 'you';
 
 /** Every icon, in the order Version 221 lists them (Sakuga.iconNames): the path icons, then the drawn ones. */
@@ -368,6 +369,7 @@ export const iconNames: readonly IconName[] = [
   'spread',
   'fit',
   'grid',
+  'whole-issue',
   'undo',
   'redo',
   'shape-rect',

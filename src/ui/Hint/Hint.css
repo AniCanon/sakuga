@@ -1,5 +1,5 @@
 /* Hint: split from Sakuga Version 221's bundle.css by scripts/css-split.mjs. */
-:root{--hint-gap:var(--gap-sm);--hint-padding:6px 8px 6px 10px;--hint-radius:var(--radius-sm);--hint-bg:var(--text-primary);--hint-fg:var(--bg-canvas);--hint-font:var(--text-small-strong);--hint-kbd-font:var(--text-micro);--hint-kbd-padding:1px 5px;--hint-kbd-radius:var(--radius-xs);--hint-offset:8px;--hint-z:30;--hint-delay:400ms}
+:root{--hint-gap:var(--gap-sm);--hint-padding:6px 8px 6px 10px;--hint-radius:var(--radius-sm);--hint-bg:var(--text-primary);--hint-fg:var(--bg-canvas);--hint-font:var(--text-small-strong);--hint-kbd-font:var(--text-micro);--hint-kbd-padding:1px 5px;--hint-kbd-radius:var(--radius-xs);--hint-offset:8px;--hint-edge-margin:var(--inset-sm);--hint-z:30;--hint-delay:400ms}
 .sk-hintwrap{position:relative;display:inline-flex}
 .sk-hint{position:absolute;z-index:var(--hint-z);display:flex;align-items:center;gap:var(--hint-gap);padding:var(--hint-padding);border-radius:var(--hint-radius);background:var(--hint-bg);color:var(--hint-fg);font:var(--hint-font);white-space:nowrap;box-shadow:var(--shadow-overlay);pointer-events:none;animation:sk-fade-in var(--duration-state) var(--ease-move)}
 .sk-hint b{font:inherit}
@@ -10,3 +10,6 @@
 .sk-hintwrap.is-start>.sk-hint{inset-inline-end:calc(100% + var(--hint-offset));top:50%;transform:translateY(-50%)}
 @media (forced-colors:active){.sk-hint{border:1px solid CanvasText}}
 @media (prefers-reduced-motion:reduce){.sk-hint{animation:none}}
+/* In the top layer (where the browser has one), placed against the window by its script: no scroll box it sits in cuts it off */
+.sk-hintwrap>.sk-hint[data-lifted]{position:fixed;inset:auto;margin:0;border:0;overflow:visible;transform:none}
+@media (forced-colors:active){.sk-hintwrap>.sk-hint[data-lifted]{border:1px solid CanvasText}}

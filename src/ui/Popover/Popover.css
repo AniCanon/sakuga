@@ -19,3 +19,5 @@
 /* Anchored, it is kept inside the window once open: moved sideways, or opened above, then scrolled where it still runs over */
 .sk-popover.is-anchored{box-sizing:border-box;translate:var(--popover-shift,0) 0;overflow-y:auto}
 .sk-popover.is-anchored[data-side="above"]{top:auto;bottom:calc(100% + var(--popover-anchored-top));transform-origin:bottom center}
+/* In the top layer (where the browser has one), placed against the window by its script: no scroll box it sits in cuts it off */
+.sk-popover.is-anchored[data-lifted],.sk-popover.is-anchored[data-lifted][data-side="above"]{position:fixed;inset:auto;margin:0;border:0;color:inherit;translate:none}

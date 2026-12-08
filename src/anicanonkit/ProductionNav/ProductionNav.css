@@ -65,7 +65,7 @@
 .sk-prodnav__tools.is-more-above{box-shadow:inset 0 var(--line-hairline) 0 var(--prodnav-tools-edge)}
 .sk-prodnav__tools.is-more-below{box-shadow:inset 0 calc(-1 * var(--line-hairline)) 0 var(--prodnav-tools-edge)}
 .sk-prodnav__tools.is-more-above.is-more-below{box-shadow:inset 0 var(--line-hairline) 0 var(--prodnav-tools-edge),inset 0 calc(-1 * var(--line-hairline)) 0 var(--prodnav-tools-edge)}
-.sk-prodnav.is-collapsed>:is(.sk-prodnav__railhead,.sk-prodnav__rail:not(.sk-prodnav__tools),.sk-prodnav__sep){flex:none}
+.sk-prodnav.is-collapsed>:is(.sk-prodnav__tip,.sk-prodnav__rail:not(.sk-prodnav__tools),.sk-prodnav__sep){flex:none}
 @media (max-height:820px){.sk-prodnav.is-collapsed{gap:var(--prodnav-short-collapsed-gap)}}
 @media (max-height:820px){.sk-prodnav__railhead{width:var(--prodnav-short-railhead-size);height:var(--prodnav-short-railhead-size)}}
 @media (max-height:820px){.sk-prodnav__railhead img{width:var(--prodnav-short-railhead-size);height:var(--prodnav-short-railhead-size)}}

@@ -1,6 +1,6 @@
 {
  "system": "Sakuga",
- "version": "318",
+ "version": "319",
  "site": "https://sakuga.design",
  "components": [
   {
@@ -2305,7 +2305,7 @@
    "used_on": [
     "Web"
    ],
-   "version": "1.3",
+   "version": "1.4",
    "url": "https://sakuga.design/components#Popover",
    "accessibility": {
     "standard": "WCAG 2.2 A and AA",
@@ -2340,7 +2340,7 @@
    "used_on": [
     "Web"
    ],
-   "version": "1.3",
+   "version": "1.4",
    "url": "https://sakuga.design/components#Menu",
    "accessibility": {
     "standard": "WCAG 2.2 A and AA",
@@ -2502,7 +2502,7 @@
     "iOS",
     "Android"
    ],
-   "version": "1.9",
+   "version": "1.10",
    "url": "https://sakuga.design/components#Icon",
    "accessibility": {
     "standard": "WCAG 2.2 A and AA",
@@ -4273,7 +4273,7 @@
    "used_on": [
     "Web"
    ],
-   "version": "1.9",
+   "version": "1.10",
    "url": "https://sakuga.design/components#ProductionNav",
    "accessibility": {
     "standard": "WCAG 2.2 A and AA",
@@ -4283,7 +4283,7 @@
     "reviewed": []
    },
    "accessibility_declared": {
-    "design": "A complementary region named by `label` (default \"Production\"): Tab moves through Back, the links of a navigation named \"Views\" (the current one \"current page\", with its note; a `disabled` view is a disabled link, out of the tab order, still read with its note: \"Plan, After the script, dimmed\"), the scene links (\"current\" on the selected one) and the balance link, while the production's title is a level-2 heading, the scenes' title a level-3 one, and each fact reads its value and percent; a Fragments fact adds \"Fragments\" after its amount, and one that opens something is a link or button named by `linkLabel` (\"Spent 3,420 of about 4,100 Fragments planned: see what it went on\"). Collapsed, the rail's links are named by their titles (\"Cast · 3 waiting\"), a `disabled` one the same way and out of the tab order, the tools sit in a navigation named \"Tools\" and are named by their `label` (not the short word under them), and the balance is the mark alone, still a link named \"Fragments balance: 1,240\"; pictures, icons and the attention dot are hidden. With `production.menu`, the ⋯ is a button after the production's heading, named \"More for\" and the title, with a menu popup.",
+    "design": "A complementary region named by `label` (default \"Production\"): Tab moves through Back, the links of a navigation named \"Views\" (the current one \"current page\", with its note; a `disabled` view is a disabled link, out of the tab order, still read with its note: \"Plan, After the script, dimmed\"), the scene links (\"current\" on the selected one) and the balance link, while the production's title is a level-2 heading, the scenes' title a level-3 one, and each fact reads its value and percent; a Fragments fact adds \"Fragments\" after its amount, and one that opens something is a link or button named by `linkLabel` (\"Spent 3,420 of about 4,100 Fragments planned: see what it went on\"). Collapsed, the rail's links are named by their label and note (\"Cast · 3 waiting\"), and each one's name shows in a Hint on hover and keyboard focus, hidden from screen readers since the link says it, a `disabled` one the same way and out of the tab order, the tools sit in a navigation named \"Tools\" and are named by their `label` (not the short word under them), and the balance is the mark alone, still a link named \"Fragments balance: 1,240\"; pictures, icons and the attention dot are hidden. With `production.menu`, the ⋯ is a button after the production's heading, named \"More for\" and the title, with a menu popup.",
     "gap": ""
    }
   },
@@ -5689,7 +5689,7 @@
     "design": "The hint is hidden from screen readers: the control's own name says it, and `keys` sets `aria-keyshortcuts` on an `IconButton`. It shows on keyboard focus as on hover, and Escape hides it without moving focus. It holds still under reduced motion. In forced colours it has a border.",
     "gap": ""
    },
-   "version": "1.0",
+   "version": "1.1",
    "used_on": [
     "Web"
    ]

@@ -1,4 +1,4 @@
-import { cleanup, fireEvent, render, screen, within } from '@testing-library/react';
+import { act, cleanup, fireEvent, render, screen, within } from '@testing-library/react';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { ProductionNav, type ProductionNavProps } from './ProductionNav';
 
@@ -61,7 +61,7 @@ describe('ProductionNav', () => {
     expect((dds[0].querySelector('em') as HTMLElement).style.width).toBe('60.4%');
   });
 
-  it('collapsed, the rail\'s views are named by their titles, the tools by their labels in a navigation named Tools, the balance is "Fragments balance", and pictures and the dot are hidden', () => {
+  it('collapsed, the rail\'s views are named by their titles, with no native title, the tools by their labels in a navigation named Tools, the balance is "Fragments balance", and pictures and the dot are hidden', () => {
     const bal = vi.fn();
     const { container } = render(
       <ProductionNav collapsed views={views} current="Cut" back={{ label: 'Episodes' }}
@@ -69,10 +69,11 @@ describe('ProductionNav', () => {
     );
     const nav = screen.getByRole('complementary', { name: 'Production' });
     expect(nav.className).toBe('sk-prodnav is-collapsed');
-    expect(nav.querySelector('.sk-prodnav__railhead')!.getAttribute('title')).toBe('Back to Episodes');
+    expect(nav.querySelector('.sk-prodnav__railhead')!.getAttribute('aria-label')).toBe('Back to Episodes');
+    expect(nav.querySelector('[title]')).toBeNull();
     const rail = screen.getByRole('navigation', { name: 'Views' });
     expect(within(rail).getByRole('link', { name: 'Script · 5 scenes' }).getAttribute('href')).toBe('/script');
-    expect(within(rail).getAllByRole('button').map((l) => l.getAttribute('title'))).toEqual(['Make · 3 to review', 'Cut · 6:40']);
+    expect(within(rail).getAllByRole('button').map((l) => l.getAttribute('aria-label'))).toEqual(['Make · 3 to review', 'Cut · 6:40']);
     expect(within(rail).getByRole('button', { name: 'Cut · 6:40' }).getAttribute('aria-current')).toBe('page');
     expect(rail.querySelector('i')!.getAttribute('aria-hidden')).toBe('true');
     const toolsNav = screen.getByRole('navigation', { name: 'Tools' });
@@ -84,11 +85,27 @@ describe('ProductionNav', () => {
     expect(container.querySelector('.sk-frag--block')).toBeNull();
     const mark = screen.getByRole('button', { name: 'Fragments balance: 9,427' });
     expect(mark.className).toBe('sk-prodnav__mark');
-    expect(mark.getAttribute('title')).toBe('9,427 Fragments');
     expect(mark.querySelector('svg')!.getAttribute('aria-hidden')).toBe('true');
     fireEvent.click(mark);
     expect(bal).toHaveBeenCalledTimes(1);
     expect(container.querySelector('[href="#"]')).toBeNull();
+  });
+
+  it('collapsed, each control of the rail shows its name in a Hint beside the rail on hover', () => {
+    vi.useFakeTimers();
+    render(<ProductionNav collapsed views={views} back={{ label: 'Episodes' }} tools={[{ icon: 'effect-sparks', label: 'Effects', short: 'FX' }]} balance="9,427" onBalance={() => {}} />);
+    const shown = (name: string) => {
+      const control = screen.getByRole('button', { name });
+      const wrap = control.closest('.sk-hintwrap')!;
+      fireEvent.pointerEnter(wrap);
+      act(() => { vi.advanceTimersByTime(1000); });
+      return [wrap.classList.contains('is-end'), wrap.querySelector('.sk-hint')?.textContent];
+    };
+    expect(shown('Back to Episodes')).toEqual([true, 'Back to Episodes']);
+    expect(shown('Make · 3 to review')).toEqual([true, 'Make · 3 to review']);
+    expect(shown('Effects')).toEqual([true, 'Effects']);
+    expect(shown('Fragments balance: 9,427')).toEqual([true, '9,427 Fragments']);
+    vi.useRealTimers();
   });
 
   it('collapsed without tools draws no separator', () => {

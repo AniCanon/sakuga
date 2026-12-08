@@ -1,5 +1,5 @@
-import { Fragment, useLayoutEffect, useRef, useState, type MouseEventHandler } from 'react';
-import { Icon, type IconName } from '@anicanon/sakuga/ui';
+import { Fragment, useLayoutEffect, useRef, useState, type MouseEventHandler, type ReactElement } from 'react';
+import { Hint, Icon, type IconName } from '@anicanon/sakuga/ui';
 import { cx } from '../../internal/cx';
 import { GoLink } from '../../internal/link';
 import { MoreWrap, type CardMenu } from '../../ui/MoreWrap/MoreWrap';
@@ -89,12 +89,13 @@ function tallRatio(r: string | undefined): boolean {
  * Accessibility: A complementary region named by `label` (default "Production"): Tab moves through Back, the links of a
  * navigation named "Views" (the current one "current page", with its note), the scene links ("current" on the selected one)
  * and the balance link, while the production's title is a level-2 heading, the scenes' title a level-3 one, and each fact
- * reads its value and percent. Collapsed, the rail's links are named by their titles ("Cast · 3 waiting"), the tools sit in a
+ * reads its value and percent. Collapsed, the rail's links are named by their label and note ("Cast · 3 waiting"), and each
+ * one's name shows in a Hint on hover and keyboard focus, hidden from screen readers since the link says it; the tools sit in a
  * navigation named "Tools" and are named by their `label` (not the short word under them), and the balance is the mark alone,
  * still a link named "Fragments balance: 1,240"; pictures, icons and the attention dot are hidden. With `production.menu`, the ⋯
  * is a button after the production's heading, named "More for" and the title, with a menu popup.
  *
- * @version 1.9
+ * @version 1.10
  * @see README.md for when to use it, its states and its accessibility in full.
  */
 export function ProductionNav({ back, production, views: given, current: cur, sections: sec, facts, balance, balanceHref, onBalance, collapsed, tools, currentTool, label, className }: ProductionNavProps) {
@@ -116,42 +117,49 @@ export function ProductionNav({ back, production, views: given, current: cur, se
     return () => { el.removeEventListener('scroll', mark); if (ro) ro.disconnect(); else window.removeEventListener('resize', mark); };
   }, [collapsed, toolsLen]);
   if (collapsed) {
+    /* Every control of the rail is an icon: its name shows in a Hint beside the rail, the one tooltip style of the set */
+    const tip = (name: string, control: ReactElement, key?: string) => <Hint key={key} label={name} side="end" className="sk-prodnav__tip">{control}</Hint>;
+    const backName = tx('backTo', { name: bk.label || tx('productions') });
     return (
       <aside className={cx('sk-prodnav', 'is-collapsed', className)} aria-label={label || tx('production')}>
-        <GoLink href={bk.href} onClick={bk.onClick} className="sk-prodnav__railhead" title={tx('backTo', { name: bk.label || tx('productions') })}>
-          <Pic src={p.image} fallback={<Icon name="back" size="var(--prodnav-railhead-icon-size)" />} />
-        </GoLink>
+        {tip(backName, (
+          <GoLink href={bk.href} onClick={bk.onClick} className="sk-prodnav__railhead" aria-label={backName}>
+            <Pic src={p.image} fallback={<Icon name="back" size="var(--prodnav-railhead-icon-size)" />} />
+          </GoLink>
+        ))}
         <nav className="sk-prodnav__rail" aria-label={tx('views')}>
           {views.map((v) => {
             const name = v.label + (v.note ? ' · ' + v.note : '');
             /* A view that is not open yet is no action: a disabled link, out of the tab order, named with the note that says when it opens */
-            if (v.disabled) return (
-              <span key={v.label} role="link" aria-disabled="true" aria-label={name} title={name} className="sk-prodnav__ricon is-waiting">
+            if (v.disabled) return tip(name, (
+              <span role="link" aria-disabled="true" aria-label={name} className="sk-prodnav__ricon is-waiting">
                 <Icon name={v.icon} size="var(--prodnav-ricon-icon-size)" />
               </span>
-            );
-            return (
-              <GoLink key={v.label} href={v.href} onClick={v.onClick} title={name} className="sk-prodnav__ricon" aria-current={v.label === cur ? 'page' : undefined}>
+            ), v.label);
+            return tip(name, (
+              <GoLink href={v.href} onClick={v.onClick} aria-label={name} className="sk-prodnav__ricon" aria-current={v.label === cur ? 'page' : undefined}>
                 <Icon name={v.icon} size="var(--prodnav-ricon-icon-size)" />{v.state === 'attention' && <i aria-hidden="true" />}
               </GoLink>
-            );
+            ), v.label);
           })}
         </nav>
         {(tools || []).length > 0 && <span className="sk-prodnav__sep" aria-hidden="true" />}
         {(tools || []).length > 0 && (
           <nav ref={toolsRef} className={cx('sk-prodnav__rail', 'sk-prodnav__tools', ends)} aria-label={tx('tools')}>
-            {tools!.map((t) => (
-              <GoLink key={t.label} href={t.href} onClick={t.onClick} title={t.label} aria-label={t.label} className="sk-prodnav__ricon is-tool" aria-current={t.label === currentTool ? 'true' : undefined}>
+            {tools!.map((t) => tip(t.label, (
+              <GoLink href={t.href} onClick={t.onClick} aria-label={t.label} className="sk-prodnav__ricon is-tool" aria-current={t.label === currentTool ? 'true' : undefined}>
                 <Icon name={t.icon} size="var(--prodnav-ricon-icon-size)" /><small>{t.short || t.label}</small>
               </GoLink>
-            ))}
+            ), t.label))}
           </nav>
         )}
         <span className="sk-prodnav__fill" />
         {balance && (
-          <GoLink href={balanceHref} onClick={onBalance} className="sk-prodnav__mark" title={tx('fragmentsAmount', { amount: balance })} aria-label={tx('fragmentsBalance', { amount: balance })}>
-            <FragmentSoul size="var(--prodnav-fill-mark-size)" />
-          </GoLink>
+          tip(tx('fragmentsAmount', { amount: balance }), (
+            <GoLink href={balanceHref} onClick={onBalance} className="sk-prodnav__mark" aria-label={tx('fragmentsBalance', { amount: balance })}>
+              <FragmentSoul size="var(--prodnav-fill-mark-size)" />
+            </GoLink>
+          ))
         )}
       </aside>
     );
