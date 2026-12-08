@@ -112,4 +112,19 @@ describe('Menu', () => {
     expect(cost.querySelector('svg')!.getAttribute('aria-hidden')).toBe('true');
     expect(css).toContain('.sk-menu__cost{flex:none;');
   });
+  it('a row with no icon, among rows with one, keeps its label in line with theirs; with no icons at all, none is kept', () => {
+    const { container } = render(<Menu open label="Page 3" items={[
+      { label: 'Rename', icon: 'type' },
+      { label: 'Move after…' },
+      { label: 'Delete page', icon: 'trash', tone: 'danger' },
+    ]} />);
+    const [, move] = screen.getAllByRole('menuitem');
+    expect(move.firstElementChild!.className).toBe('sk-menu__icon-space');
+    expect(move.firstElementChild!.getAttribute('aria-hidden')).toBe('true');
+    expect(container.querySelectorAll('.sk-menu__icon-space')).toHaveLength(1);
+    expect(css).toContain('.sk-menu__icon-space{flex:none;width:var(--menu-item-icon-size)');
+    cleanup();
+    render(<Menu open label="Sort" items={[{ label: 'By name' }, { label: 'By date' }]} />);
+    expect(document.querySelector('.sk-menu__icon-space')).toBeNull();
+  });
 });

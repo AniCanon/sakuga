@@ -210,3 +210,115 @@ describe('Popover in the window', () => {
     expect(document.activeElement).toBe(screen.getByRole('button', { name: 'One page' }));
   });
 });
+
+describe('Popover in the top layer', () => {
+  const shown = vi.fn();
+  beforeEach(() => {
+    vi.spyOn(Element.prototype, 'getClientRects').mockReturnValue([{}] as unknown as DOMRectList);
+    Object.defineProperty(document.documentElement, 'clientWidth', { value: 1000, configurable: true });
+    Object.defineProperty(document.documentElement, 'clientHeight', { value: 600, configurable: true });
+    /* jsdom has no popover API: showing one is only recorded */
+    shown.mockReset();
+    Object.defineProperty(HTMLElement.prototype, 'showPopover', { value: shown, configurable: true });
+    Object.defineProperty(HTMLElement.prototype, 'hidePopover', { value: vi.fn(), configurable: true });
+  });
+  afterEach(() => {
+    delete (HTMLElement.prototype as Partial<HTMLElement>).showPopover;
+    delete (HTMLElement.prototype as Partial<HTMLElement>).hidePopover;
+  });
+  /* jsdom lays nothing out: the box it hangs from and its own size are given */
+  let anchor = { left: 100, top: 50, width: 200, height: 32 };
+  function place(box: typeof anchor, size: { width: number; height: number }) {
+    anchor = box;
+    const own = (el: HTMLElement) => el.classList.contains('sk-popover');
+    const wrap = (el: Element) => el instanceof HTMLElement && el.dataset.wrap !== undefined;
+    vi.spyOn(HTMLElement.prototype, 'offsetWidth', 'get').mockImplementation(function (this: HTMLElement) { return own(this) ? size.width : 0; });
+    vi.spyOn(HTMLElement.prototype, 'offsetHeight', 'get').mockImplementation(function (this: HTMLElement) { return own(this) ? size.height : 0; });
+    vi.spyOn(HTMLElement.prototype, 'clientWidth', 'get').mockImplementation(function (this: HTMLElement) { return wrap(this) ? anchor.width : 0; });
+    vi.spyOn(HTMLElement.prototype, 'clientHeight', 'get').mockImplementation(function (this: HTMLElement) { return wrap(this) ? anchor.height : 0; });
+    vi.spyOn(HTMLElement.prototype, 'getBoundingClientRect').mockImplementation(function (this: HTMLElement) {
+      const r = wrap(this) ? anchor : { left: 0, top: 0, width: 0, height: 0 };
+      return { ...r, x: r.left, y: r.top, right: r.left + r.width, bottom: r.top + r.height, toJSON: () => ({}) };
+    });
+  }
+  function Anchored({ align, onClose }: { align?: 'start' | 'end'; onClose?: () => void }) {
+    return (
+      <div className="rail" style={{ overflow: 'auto' }}>
+        <div data-wrap="" style={{ position: 'relative' }}>
+          <button type="button">More</button>
+          <Popover label="Options" align={align} onClose={onClose}><button type="button">Rename</button></Popover>
+        </div>
+      </div>
+    );
+  }
+  const pop = () => screen.getByRole('dialog', { name: 'Options' });
+
+  it('is drawn in the top layer, under the box it hangs from and as wide, so a scroll box it sits in never cuts it off', () => {
+    place({ left: 100, top: 50, width: 200, height: 32 }, { width: 200, height: 120 });
+    render(<Anchored />);
+    expect(shown).toHaveBeenCalledTimes(1);
+    expect(pop().getAttribute('popover')).toBe('manual');
+    expect(pop().hasAttribute('data-lifted')).toBe(true);
+    expect([pop().style.left, pop().style.top, pop().style.width]).toEqual(['100px', '82px', '200px']);
+  });
+
+  it('lined up with an edge, moves left off the window’s right edge, keeping the margin', () => {
+    place({ left: 900, top: 50, width: 32, height: 32 }, { width: 240, height: 120 });
+    render(<Anchored align="start" />);
+    expect(pop().style.width).toBe('');
+    expect(pop().style.left).toBe('752px');
+  });
+
+  it('opens above when there is more room there, and scrolls where neither side holds it', () => {
+    place({ left: 10, top: 520, width: 32, height: 32 }, { width: 200, height: 200 });
+    render(<Anchored align="end" />);
+    expect(pop().getAttribute('data-side')).toBe('above');
+    expect([pop().style.left, pop().style.top]).toEqual(['8px', '320px']);
+    cleanup();
+    place({ left: 10, top: 250, width: 32, height: 32 }, { width: 200, height: 700 });
+    render(<Anchored align="start" />);
+    expect(pop().hasAttribute('data-side')).toBe(false);
+    expect(pop().style.maxHeight).toBe('310px');
+  });
+
+  it('stays with its box while the page or a rail scrolls, but not when its own list scrolls', () => {
+    place({ left: 100, top: 50, width: 200, height: 32 }, { width: 200, height: 120 });
+    const { container } = render(<Anchored />);
+    anchor = { ...anchor, top: 10 };
+    fireEvent.scroll(pop());
+    expect(pop().style.top).toBe('82px');
+    fireEvent.scroll(container.querySelector('.rail')!);
+    expect(pop().style.top).toBe('42px');
+    anchor = { ...anchor, top: 0 };
+    fireEvent(window, new Event('resize'));
+    expect(pop().style.top).toBe('32px');
+  });
+
+  it('keeps taking focus, and Escape still closes it back to what opened it', () => {
+    function Open() {
+      const [open, set] = useState(false);
+      return (
+        <div data-wrap="" style={{ position: 'relative' }}>
+          <button type="button" onClick={() => set(true)}>More</button>
+          <Popover open={open} label="Options" onClose={() => set(false)}><button type="button">Rename</button></Popover>
+        </div>
+      );
+    }
+    place({ left: 100, top: 50, width: 200, height: 32 }, { width: 200, height: 120 });
+    render(<Open />);
+    const opener = screen.getByRole('button', { name: 'More' });
+    opener.focus();
+    fireEvent.click(opener);
+    expect(document.activeElement).toBe(screen.getByRole('button', { name: 'Rename' }));
+    fireEvent.keyDown(screen.getByRole('button', { name: 'Rename' }), { key: 'Escape' });
+    expect(document.activeElement).toBe(opener);
+  });
+
+  it('stays in the page on a browser with no top layer', () => {
+    delete (HTMLElement.prototype as Partial<HTMLElement>).showPopover;
+    place({ left: 100, top: 50, width: 200, height: 32 }, { width: 200, height: 120 });
+    render(<Anchored />);
+    expect(pop().hasAttribute('popover')).toBe(false);
+    expect(pop().style.left).toBe('');
+  });
+});

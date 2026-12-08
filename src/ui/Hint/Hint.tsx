@@ -1,5 +1,7 @@
-import { useEffect, useRef, useState, type ReactNode } from 'react';
+import { useEffect, useLayoutEffect, useRef, useState, type ReactNode } from 'react';
 import { cx } from '../../internal/cx';
+import { cssLength } from '../../internal/cssLength';
+import { follow, lift } from '../../internal/lift';
 import { motionMs } from '../../internal/motion';
 import '../../base.css';
 import './Hint.css';
@@ -30,7 +32,7 @@ export interface HintProps {
  * `IconButton`. It shows on keyboard focus as on hover, and Escape hides it without moving focus. It holds still under reduced
  * motion. In forced colours it has a border.
  *
- * @version 1.0
+ * @version 1.1
  * @see README.md for when to use it, its states and its accessibility in full.
  */
 export function Hint({ label, keys, side, open: shown, children, className }: HintProps) {
@@ -47,6 +49,14 @@ export function Hint({ label, keys, side, open: shown, children, className }: Hi
     setOn(false);
   }
   useEffect(() => () => clearTimeout(timer.current), []);
+  const tip = useRef<HTMLSpanElement>(null);
+  useLayoutEffect(() => {
+    const el = tip.current;
+    if (!open || !el || !el.parentElement || !lift(el)) return undefined;
+    const wrap = el.parentElement, place = () => placeHint(el, wrap, side || 'top');
+    place();
+    return follow(el, place);
+  }, [open, side]);
   return (
     <span
       className={cx('sk-hintwrap', 'is-' + (side || 'top'), className)}
@@ -65,11 +75,29 @@ export function Hint({ label, keys, side, open: shown, children, className }: Hi
     >
       {children}
       {open && (
-        <span className="sk-hint" aria-hidden="true">
+        <span ref={tip} className="sk-hint" aria-hidden="true">
           <b>{label}</b>
           {keys && <kbd>{keys}</kbd>}
         </span>
       )}
     </span>
   );
+}
+
+/* In the top layer, against the window: on its side of the control, turned to the other side where that runs off the window,
+   and kept inside it along the control */
+function placeHint(el: HTMLElement, wrap: HTMLElement, side: NonNullable<HintProps['side']>) {
+  const a = wrap.getBoundingClientRect(), gap = cssLength(el, '--hint-offset'), m = cssLength(el, '--hint-edge-margin');
+  const vw = document.documentElement.clientWidth, vh = document.documentElement.clientHeight, w = el.offsetWidth, h = el.offsetHeight;
+  const rtl = getComputedStyle(wrap).direction === 'rtl';
+  let to = side === 'start' ? (rtl ? 'right' : 'left') : side === 'end' ? (rtl ? 'left' : 'right') : side;
+  if (to === 'top' && a.top - gap - h < m) to = 'bottom';
+  else if (to === 'bottom' && a.bottom + gap + h > vh - m) to = 'top';
+  else if (to === 'left' && a.left - gap - w < m) to = 'right';
+  else if (to === 'right' && a.right + gap + w > vw - m) to = 'left';
+  const clamp = (v: number, size: number, max: number) => Math.max(m, Math.min(v, max - m - size));
+  const left = to === 'left' ? a.left - gap - w : to === 'right' ? a.right + gap : clamp(a.left + (a.width - w) / 2, w, vw);
+  const top = to === 'top' ? a.top - gap - h : to === 'bottom' ? a.bottom + gap : clamp(a.top + (a.height - h) / 2, h, vh);
+  el.style.left = Math.round(left) + 'px';
+  el.style.top = Math.round(top) + 'px';
 }

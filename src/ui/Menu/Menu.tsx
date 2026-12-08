@@ -54,12 +54,14 @@ export interface MenuProps {
  * unavailable; the rule is a separator. A row's `trailing` value is read after its label, its mark hidden. In forced colours the focused row keeps its ring and the check is drawn, both in
  * Highlight.
  *
- * @version 1.3
+ * @version 1.4
  * @see README.md for when to use it, its states and its accessibility in full.
  */
 export function Menu({ label, items, open, onClose, anchored, align, className }: MenuProps) {
   const box = useRef<HTMLDivElement>(null);
   const keys = useRoving(box, { selector: '[role^="menuitem"]', axis: 'y', active: '[data-first]' });
+  /* A row without an icon keeps its label in line with the rows that have one */
+  const icons = items.some((it) => it.icon);
   return (
     <Popover open={open} onClose={onClose} role="menu" label={label} align={align} anchored={anchored} className={cx('sk-menu', className)} onKeyDown={keys}>
       <div ref={box} className="sk-menu__items" role="none">
@@ -75,7 +77,7 @@ export function Menu({ label, items, open, onClose, anchored, align, className }
               <GoLink href={it.href} onClick={run} role={it.checked === undefined ? 'menuitem' : 'menuitemradio'}
                 aria-checked={it.checked === undefined ? undefined : it.checked ? 'true' : 'false'} className={cx('sk-menu__item', it.tone === 'danger' && 'is-danger')}
                 aria-disabled={it.disabled ? 'true' : undefined} tabIndex={it.disabled ? -1 : undefined} data-first={i === 0 ? '' : undefined}>
-                {it.icon && <Icon name={it.icon} size="var(--menu-item-icon-size)" />}
+                {it.icon ? <Icon name={it.icon} size="var(--menu-item-icon-size)" /> : icons && <span className="sk-menu__icon-space" aria-hidden="true" />}
                 <span className="sk-menu__label">{it.label}</span>
                 {it.trailing && (
                   <span className="sk-menu__cost">

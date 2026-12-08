@@ -14,6 +14,7 @@ Use it for a raised surface anchored to what opened it: a menu, a hover card on 
 
 - `anchored` (default) pins it under its field: wrap the field in a relative container and put the Popover inside. Pass `anchored={false}` and a `style` with a position to place it yourself, as for a hover card on a mention.
 - Content is yours. For a list of choices use `Picker`, which is a Popover with search and options.
+- **Nothing it sits in cuts it off.** An anchored Popover is drawn in the browser's top layer, placed against the window under the box it hangs from: a scroll box or a clipped panel around it (a page rail, an inspector) never cuts it off, and it stays with that box while the page or the rail scrolls. It stays where it is in the page, so its theme, focus, Escape and a press outside work as before. A browser without a top layer keeps it in place, as before.
 - **It stays inside the window.** Once open, an anchored Popover measures itself: past a side it slides back in, keeping `popover-edge-margin` (8 px) from the edge; past the bottom it opens upward when there is more room above, else it keeps the room below and scrolls. It refits when the window changes size and when fonts arrive. The control that opened it never moves. Phones keep their own placement.
 - **A Popover of choices opens on the current choice**, as Picker does: focus lands on the pressed or checked control, not the first one, so two options never read as two choices. A selected option in a list inside it (`aria-selected`) doesn’t count: the list keeps its own selection, and a search field first in the Popover keeps focus, as Picker needs.
 - One Popover open at a time. Escape, a click outside and Tab out of it close it.
@@ -57,4 +58,4 @@ export function PopoverExample() {
 A dialog named by `label` (`role` changes the role). With `onClose` it takes focus while open (its first control, else itself), and a press on its words keeps focus inside; Escape, a press outside or Tab out of it runs `onClose`, and after Escape focus goes back to what opened it; without `onClose` it never moves focus.
 
 Used on: Web
-Version: 1.3
+Version: 1.4

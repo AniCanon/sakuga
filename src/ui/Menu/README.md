@@ -18,6 +18,7 @@ Use it for the actions behind a ⋯: go somewhere (Face sheet and variants), or 
 - The control that opens it says so: `aria-haspopup="menu"` and `aria-expanded`.
 - A choice among several (how two scenes are told) gives each of its rows `checked`: the one that holds now draws a check at its end, in the accent, and the rest draw nothing. Rows without `checked` stay actions, so a choice and an action can share a menu (Not at the same time, after a rule).
 - `trailing` puts a value at a row's end, as on Button: `{ value, mark, label }`, the mark hidden and the label read after the value. A row that spends fragments takes AniCanon's price through AniCanonKit (PageWall's `cost`); the core knows no unit.
+- When some rows have an icon, a row without one keeps its label in line with theirs: an empty space the icon's size stands where its icon would be.
 - Never a Popover of ghost Buttons: a Button centres its label, and its keys are a Tab stop each.
 
 ## Props
@@ -73,7 +74,7 @@ export function CharacterMore({ onDelete }: { onDelete: () => void }) {
 
 ## Accessibility
 
-A menu named by `label`, its rows menu items (a link or a button) and one Tab stop: Up and Down move and wrap, Home and End go to the first and last, Enter or Space chooses, Escape closes it and focus goes back to the control that opened it. A row with `checked` is a menu item radio, read as checked or not checked. A disabled row is skipped and said as unavailable; the rule is a separator. In forced colours the focused row keeps its ring and the check is drawn, both in Highlight.
+A menu named by `label`, its rows menu items (a link or a button) and one Tab stop: Up and Down move and wrap, Home and End go to the first and last, Enter or Space chooses, Escape closes it and focus goes back to the control that opened it. A row with `checked` is a menu item radio, read as checked or not checked. A disabled row is skipped and said as unavailable; the rule is a separator. A row's `trailing` value is read after its label, its mark hidden. In forced colours the focused row keeps its ring and the check is drawn, both in Highlight.
 
 Used on: Web
-Version: 1.3
+Version: 1.4
