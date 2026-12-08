@@ -167,7 +167,7 @@ export function MangaPage(props: MangaPageProps) {
       {mask && <span className="sk-mpage__mask" style={pct(mask)} />}
       {/* Markers say something about one spot: drawn over the art, said with the page's name, never a Tab stop of their own */}
       {(props.markers || []).map((m, i) => {
-        const tone = m.tone || 'warning', icon = m.icon || (tone === 'motion' ? 'play' : tone === 'moment' ? 'clock' : 'warning');
+        const tone = m.tone || 'warning', icon = m.icon || (tone === 'motion' ? 'motion' : tone === 'moment' ? 'clock' : 'warning');
         return (
           <span key={'m' + i} className={cx('sk-mpage__marker', 'is-' + tone)} style={{ left: m.x + '%', top: m.y + '%' }} aria-hidden="true">
             <Icon name={icon} size="var(--mpage-marker-icon-size)" />{w >= 96 && m.label && <span>{m.short || m.label}</span>}

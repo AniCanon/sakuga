@@ -24,6 +24,10 @@ Use it for one page of an issue: its art once drawn, its layout's frames before,
 - `mask` (percent) marks the area an edit redraws, on a page or a single panel's picture (`ratio` to its shape); `maskLabel` names it. The mask is `accent-on-media` in both themes, because it sits on the picture.
 - In `slot="action"` a caption takes its menu button (Rename, Move, Delete).
 
+### Differs from the design
+
+- A `motion` marker draws the `motion` icon, as the Icon set says a motion mark does; the design drew `play`.
+
 ## Props
 
 | Prop | Type | Default | What it does |

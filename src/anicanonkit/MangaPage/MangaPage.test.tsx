@@ -89,6 +89,14 @@ describe('MangaPage', () => {
     expect(marker.textContent).toBe('Moves · 5 s');
   });
 
+  it('a marker takes its tone’s icon unless it names one: motion, clock for a moment, else warning', () => {
+    const { container } = render(
+      <MangaPage width={240} markers={[{ x: 1, y: 1, tone: 'motion', label: 'a' }, { x: 2, y: 2, tone: 'moment', label: 'b' }, { x: 3, y: 3, label: 'c' }, { x: 4, y: 4, tone: 'motion', icon: 'bolt', label: 'd' }]} />,
+    );
+    const icons = [...container.querySelectorAll('.sk-mpage__marker use')].map((u) => u.getAttribute('href')!.split('#')[1]);
+    expect(icons).toEqual(['motion', 'clock', 'warning', 'bolt']);
+  });
+
   it('lays a shaped frame out in its own box, outlined and its picture clipped to its corners', () => {
     const { container } = render(
       <MangaPage width={240} frames={[{ points: [{ x: 10, y: 10 }, { x: 60, y: 10 }, { x: 50, y: 40 }, { x: 10, y: 40 }], image: 'p.png', inset: true }]} />,
