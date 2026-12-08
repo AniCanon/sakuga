@@ -21,6 +21,8 @@ export interface TileOption {
   href?: string;
   /** With ways in: runs on a press, for a tile with no `href`. */
   onClick?: MouseEventHandler<HTMLElement>;
+  /** Small tiles: a picture that is the choice (a balloon's shape, a pose), drawn where the icon goes. */
+  art?: ReactNode;
   /** The AniCanon icon over its name. */
   icon?: IconName;
   /** Large tiles: a line on what it is or does. */
@@ -49,6 +51,10 @@ export interface OptionTilesProps {
   id?: string;
   /** The tiles, in order. */
   options: TileOption[];
+  /** A tool's menu: one row of tiles, a menu of radios; choosing one closes it. */
+  menu?: boolean;
+  /** With `menu`: called on Escape and after a choice, so the menu closes and focus goes back to its button. */
+  onClose?: () => void;
   /** Not needed when the tiles are ways in (options with href). */
   value?: string | string[];
   /** Several can be chosen; `value` is then a list. */
@@ -82,6 +88,51 @@ function price(v: string | ButtonTrailing, className: string) {
   return <span className={className}>{t.mark}{t.value}{t.label && <span className="sk-sr">{' ' + t.label}</span>}</span>;
 }
 
+/* A small tile's picture: its own art, else its icon */
+function glyph(o: TileOption, iconSize?: number) {
+  if (o.art) return <span className="sk-tile__pic" aria-hidden="true">{o.art}</span>;
+  return o.icon && <Icon name={o.icon} size={iconSize || 'var(--option-tile-icon-size)'} />;
+}
+
+/* OptionTiles as a tool's menu (balloon kinds over the Dialogue tool): one row of picture tiles, menuitemradio, roving arrows */
+function TileMenu(props: OptionTilesProps) {
+  const box = useRef<HTMLDivElement>(null);
+  const keys = useRoving(box, { selector: '[role="menuitemradio"]', axis: 'x', active: '[aria-checked="true"]' });
+  return (
+    <div
+      ref={box}
+      role="menu"
+      aria-label={props.label}
+      className={cx('sk-tilemenu', props.className)}
+      onKeyDown={(e) => {
+        if (e.key === 'Escape' && props.onClose) {
+          e.stopPropagation();
+          props.onClose();
+          return;
+        }
+        keys(e);
+      }}
+    >
+      {(props.options || []).map((o) => (
+        <button
+          key={o.value}
+          type="button"
+          role="menuitemradio"
+          aria-checked={props.value === o.value ? 'true' : 'false'}
+          className="sk-tile"
+          disabled={o.disabled}
+          onClick={() => {
+            if (props.onChange) props.onChange(o.value);
+            if (props.onClose) props.onClose();
+          }}
+        >
+          {glyph(o, props.iconSize)}{o.label}
+        </button>
+      ))}
+    </div>
+  );
+}
+
 /**
  * OptionTiles is the Studio's picker: a grid of tiles, each an AniCanon icon over a short name, for shot type, angle, depth,
  * movement, mood, lighting, weather, effects and frame format.
@@ -89,7 +140,8 @@ function price(v: string | ButtonTrailing, className: string) {
  * Not for a short list of plain words (`Select`); two to four views of the same thing (`SegmentedControl`); one setting on or
  * off (`Switch`); one thing among many, with pictures and search (`Picker`).
  *
- * Accessibility: Ways in (options with `href`) are a group named by `label`, each tile a link (a button with `onClick` alone)
+ * Accessibility: With `menu` the tiles are a menu named by `label`, each a menu item radio ("checked" when chosen); the arrows
+ * move along it and choose, Home and End go to the ends, and Escape closes it. Ways in (options with `href`) are a group named by `label`, each tile a link (a button with `onClick` alone)
  * read as its name and description. With one choice the tiles are a radio group: one Tab stop, on the chosen tile (the first
  * when none is), so a Dialog opens on the chosen tile; the arrows move to a tile and choose it, Home and End go to the first
  * and last, and an option's `disabled` is skipped. With `multiple` each tile is a toggle button: Tab focuses each one, and
@@ -97,10 +149,14 @@ function price(v: string | ButtonTrailing, className: string) {
  * its name, as a radio ("checked" when chosen) or with `multiple` a toggle button ("pressed"), large tiles adding the badge,
  * the amount or cost with its label ("24,990 fragments"), the description and the footnote, with icons and art hidden.
  *
- * @version 1.3
+ * @version 1.4
  * @see README.md for when to use it, its states and its accessibility in full.
  */
 export function OptionTiles(props: OptionTilesProps) {
+  return props.menu ? <TileMenu {...props} /> : <Tiles {...props} />;
+}
+
+function Tiles(props: OptionTilesProps) {
   const multi = !!props.multiple;
   const values = multi ? ((props.value as string[]) || []) : [props.value as string];
   const isOn = (v: string) => values.indexOf(v) >= 0;
@@ -144,7 +200,7 @@ export function OptionTiles(props: OptionTilesProps) {
           }
           return (
             <button key={o.value} type="button" className="sk-tile" disabled={o.disabled} onClick={click} {...state(o)}>
-              {o.icon && <Icon name={o.icon} size={props.iconSize || 'var(--option-tile-icon-size)'} />}{o.label}
+              {glyph(o, props.iconSize)}{o.label}
             </button>
           );
         })}

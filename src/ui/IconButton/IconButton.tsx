@@ -1,5 +1,6 @@
 import { forwardRef, useState, type AnchorHTMLAttributes, type ButtonHTMLAttributes, type ReactNode } from 'react';
 import { cx } from '../../internal/cx';
+import { Hint } from '../Hint/Hint';
 import { Icon, type IconName } from '../Icon/Icon';
 import '../../base.css';
 import './IconButton.css';
@@ -23,6 +24,14 @@ export interface IconButtonProps extends Native {
   attention?: boolean;
   /** Renders a link instead of a button, for an icon that goes somewhere (Back, Open in Cut). With disabled it stays a button. */
   href?: string;
+  /** Shows its name over it on hover and keyboard focus (Hint). */
+  hint?: boolean;
+  /** The key that does the same ("T", "⌘Z"): shown in its Hint, and set as aria-keyshortcuts. */
+  keys?: string;
+  /** Where its Hint shows: top (default), bottom, start or end. */
+  hintSide?: 'top' | 'bottom' | 'start' | 'end';
+  /** The hint shown now (a board). */
+  hintOpen?: boolean;
   /** Drawn in place of the icon (the CC box). */
   children?: ReactNode;
   /** Extra class on the root element. */
@@ -37,14 +46,15 @@ export interface IconButtonProps extends Native {
  * Accessibility: A button (a link with `href`): Tab reaches it, Enter activates it, and Space does too on a button; the icon is
  * hidden. Name it with `label`; without one it has no name, and with `pressed` set it is a toggle announced "pressed" or "not
  * pressed". A link is never a toggle: a pressed link is said to be the current one (`aria-current`) and keeps the pressed look.
- * With `href` and `disabled` it is a disabled button. In forced colours it keeps an edge, and pressed takes Highlight. A `ref` reaches
+ * With `href` and `disabled` it is a disabled button. With `keys` it reports the shortcut (`aria-keyshortcuts`); the hint itself
+ * is hidden from screen readers, since the name already says it. In forced colours it keeps an edge, and pressed takes Highlight. A `ref` reaches
  * the button (or link), so a part can hand focus back to it.
  *
  * @version 1.6
  * @see README.md for when to use it, its states and its accessibility in full.
  */
 export const IconButton = forwardRef<HTMLButtonElement & HTMLAnchorElement, IconButtonProps>(function IconButton(
-  { icon, label, variant, size, className, iconSize, pressed, attention, children, ...rest },
+  { icon, label, variant, size, className, iconSize, pressed, attention, children, hint, keys, hintSide, hintOpen, ...rest },
   ref,
 ) {
   /* The glyph settles in once each time it is turned on: a new key mounts a new icon with is-flip */
@@ -52,12 +62,13 @@ export const IconButton = forwardRef<HTMLButtonElement & HTMLAnchorElement, Icon
   if (!!pressed !== flip.on) setFlip({ on: !!pressed, n: flip.n + (pressed ? 1 : 0) });
   /* A disabled link is drawn as a disabled button; a link is never pressed, so a pressed link says it is the current one */
   const link = !!rest.href && !rest.disabled;
+  if (keys) rest['aria-keyshortcuts'] = keys;
   if (!link) delete rest.href;
   if (!link && rest.type === undefined) rest.type = 'button';
   if (pressed !== undefined && !link) rest['aria-pressed'] = pressed ? 'true' : 'false';
   if (link && pressed) rest['aria-current'] = 'true';
   const Tag = link ? 'a' : 'button';
-  return (
+  const button = (
     <Tag
       ref={ref}
       className={cx('sk-ib', 'sk-ib--' + (variant || 'solid'), size === 'lg' && 'sk-ib--lg', attention && 'is-attention', link && pressed && 'is-pressed', className)}
@@ -67,4 +78,5 @@ export const IconButton = forwardRef<HTMLButtonElement & HTMLAnchorElement, Icon
       {children || <Icon key={flip.n} className={flip.n ? 'is-flip' : undefined} name={icon!} size={iconSize || 'var(--icon-button-icon-size)'} />}
     </Tag>
   );
+  return hint || keys || hintOpen ? <Hint label={label} keys={keys} side={hintSide} open={hintOpen || undefined}>{button}</Hint> : button;
 });

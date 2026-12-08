@@ -19,6 +19,13 @@ export const Card: Story = () => (
   </div>
 );
 
+export const Rows: Story = () => (
+  <div style={{ maxWidth: 320, display: 'grid', gap: 8 }}>
+    <FragmentBalance variant="row" title="Draw page 5" amount="~12" />
+    <FragmentBalance variant="row" title="Your balance" amount="8" short />
+  </div>
+);
+
 export const Playground: Story<FragmentBalanceProps> = (args) => <div style={col}><FragmentBalance {...args} /></div>;
 Playground.args = { amount: '9,427', caption: '', title: 'Creator', text: 'for 2 jobs in progress', held: '520' };
 Playground.argTypes = { variant: { options: ['pill', 'block', 'held', 'inline', 'card'], control: { type: 'select' }, defaultValue: 'pill' } };

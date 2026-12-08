@@ -21,6 +21,10 @@ Use it for a choice that is clearer seen than read: Studio's direction pickers (
 - Pass `note` with the chosen option's one-line description, so the creator learns what it does.
 - 4 columns for long lists, 3 for short ones.
 
+**Pictures.** An option's `art` replaces its icon with a picture drawn for the choice (a balloon's shape, a sound effect's lettering, a line style), so the choice is seen, not read. Keep the art in ink and the tile's own colours.
+
+**A tool's kinds.** `menu` draws the tiles on a raised strip, a menu of pictures that opens from a toolbar button (the kinds of balloon under Dialogue): the arrows move and choose, Escape calls `onClose` and focus goes back to the button. Put it in a `Popover` anchored to the button.
+
 ### Large: choice cards
 
 - `size="lg"` turns each option into a card with `icon`, `label`, `description`, `footnote` and an optional `badge`. An option that sets a price passes `cost` ("~10 a second"), shown under the description. `amount` and `cost` are neutral: a string, or `{ value, mark, label }` with a mark before the value and words read after it. The core knows no unit: AniCanon's fragments are AniCanonKit's `SpendTiles`, which takes the same options with `amount` and `cost` as strings and draws the fragment mark. Use it for the first choice of a flow (how to make something), three to four cards, with the chosen option's form directly below on the same screen.
@@ -46,6 +50,7 @@ Use it for a choice that is clearer seen than read: Studio's direction pickers (
 | `options[].label` | `string` | required | Its name, under its icon or on its card. |
 | `options[].href` | `string` |  | Large tiles: where it goes. With `href` or `onClick` on the options the tiles are ways in (links to pages), not a choice: no chosen state, and `value` on the tiles is not needed. |
 | `options[].onClick` | `MouseEventHandler<HTMLElement>` |  | With ways in: runs on a press, for a tile with no `href`. |
+| `options[].art` | `ReactNode` |  | Small tiles: a picture that is the choice (a balloon's shape, a pose), drawn where the icon goes. |
 | `options[].icon` | `IconName` |  | The AniCanon icon over its name. |
 | `options[].description` | `string` |  | Large tiles: a line on what it is or does. |
 | `options[].image` | `string` |  | Large tiles: the thing's own art on a stage above its name (a Fragments pack or plan). |
@@ -55,6 +60,8 @@ Use it for a choice that is clearer seen than read: Studio's direction pickers (
 | `options[].disabled` | `boolean` |  | Shown dimmed and cannot be chosen (a plan not open yet). |
 | `options[].badge` | `string` |  | Large tiles: a short label in the card's corner ("Most chosen"). |
 | `options[].footnote` | `string` |  | Large tiles: a quiet line at the card's foot. |
+| `menu` | `boolean` |  | A tool's menu: one row of tiles, a menu of radios; choosing one closes it. |
+| `onClose` | `() => void` |  | With `menu`: called on Escape and after a choice, so the menu closes and focus goes back to its button. |
 | `value` | `string \| string[]` |  | Not needed when the tiles are ways in (options with href). |
 | `multiple` | `boolean` |  | Several can be chosen; `value` is then a list. |
 | `size` | `'lg'` |  | lg: choice cards with description, footnote and badge. |
@@ -97,7 +104,7 @@ export function ShotType() {
 
 ## Accessibility
 
-Ways in (options with `href`) are a group named by `label`, each tile a link (a button with `onClick` alone) read as its name and description. With one choice the tiles are a radio group: one Tab stop, on the chosen tile (the first when none is), so a Dialog opens on the chosen tile; the arrows move to a tile and choose it, Home and End go to the first and last, and an option's `disabled` is skipped. With `multiple` each tile is a toggle button: Tab focuses each one, and Enter or Space picks it. A screen reader hears the group, named by the words of `label` (or `ariaLabel`), then each tile with its name, as a radio ("checked" when chosen) or with `multiple` a toggle button ("pressed"), large tiles adding the badge, the amount or cost with its label ("24,990 fragments"), the description and the footnote, with icons and art hidden.
+With `menu` the tiles are a menu named by `label`, each a menu item radio ("checked" when chosen); the arrows move along it and choose, Home and End go to the ends, and Escape closes it. Ways in (options with `href`) are a group named by `label`, each tile a link (a button with `onClick` alone) read as its name and description. With one choice the tiles are a radio group: one Tab stop, on the chosen tile (the first when none is), so a Dialog opens on the chosen tile; the arrows move to a tile and choose it, Home and End go to the first and last, and an option's `disabled` is skipped. With `multiple` each tile is a toggle button: Tab focuses each one, and Enter or Space picks it. A screen reader hears the group, named by the words of `label` (or `ariaLabel`), then each tile with its name, as a radio ("checked" when chosen) or with `multiple` a toggle button ("pressed"), large tiles adding the badge, the amount or cost with its label ("24,990 fragments"), the description and the footnote, with icons and art hidden.
 
 Used on: Web, iOS, Android
-Version: 1.3
+Version: 1.4

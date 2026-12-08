@@ -73,6 +73,12 @@ export { ProductionNav, type ProductionNavProps } from './ProductionNav/Producti
 export { CanvasStage, type CanvasStageProps } from './CanvasStage/CanvasStage';
 export { MangaPage, type MangaPageProps, type MangaFrame } from './MangaPage/MangaPage';
 export { IssueStrip, type IssueStripProps } from './IssueStrip/IssueStrip';
-export { PageWall, type PageWallProps } from './PageWall/PageWall';
+export { PageWall, type PageWallProps, type WallPage } from './PageWall/PageWall';
+export { Presence, type PresenceProps, type PresencePerson } from './Presence/Presence';
+export { CommentPin, type CommentPinProps } from './CommentPin/CommentPin';
+export { ToolPreview, type ToolPreviewProps } from './ToolPreview/ToolPreview';
+export { MangaFigure, type MangaFigureProps } from './MangaFigure/MangaFigure';
+export { TemplatePicture, type TemplatePictureProps } from './TemplatePicture/TemplatePicture';
+export { TemplateTiles, type TemplateTilesProps, type PageTemplate } from './TemplateTiles/TemplateTiles';
 export { LayerStrip, type LayerStripProps, type LayerStripTrack } from './LayerStrip/LayerStrip';
 export { messages } from './messages';

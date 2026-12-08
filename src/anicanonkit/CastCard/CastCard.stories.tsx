@@ -41,5 +41,11 @@ export const Menu: Story = () => (
   </div>
 );
 
+export const WithActions: Story = () => (
+  <div style={grid}>
+    <CastCard name="Kaito" initial="K" role="Support" state={{ label: 'Sheet drawn', tone: 'attention' }} actions={[{ label: 'Approve' }, { label: 'Draw again', cost: '~8' }]} />
+  </div>
+);
+
 export const Playground: Story<CastCardProps> = (args) => <div style={grid}><CastCard {...args} /></div>;
 Playground.args = { name: 'Kiko', image: kiko, role: 'Leads the E.R.A.', meta: '2 looks', href: '#' };

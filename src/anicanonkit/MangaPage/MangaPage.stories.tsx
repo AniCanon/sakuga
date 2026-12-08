@@ -35,5 +35,29 @@ export const Spread: Story = () => (
   </div>
 );
 
+export const Failed: Story = () => (
+  <MangaPage width={200} numbers label="Page 6" frames={[{ x: 4, y: 4, w: 92, h: 44, number: '6.1' }, { x: 4, y: 52, w: 44, h: 44, number: '6.2', state: 'failed' }, { x: 52, y: 52, w: 44, h: 44, number: '6.3', state: 'drawing' }]} />
+);
+
+export const Markers: Story = () => (
+  <MangaPage image={page4} width={200} label="Page 4" markers={[
+    { x: 12, y: 18, tone: 'warning', label: 'Panel 4.1: the scarf changed colour', short: '4.1' },
+    { x: 60, y: 46, tone: 'motion', label: 'Panel 4.3 moves for 5 seconds', short: 'Moves · 5 s' },
+    { x: 20, y: 80, tone: 'moment', label: 'Panel 4.4 has its own story moment', short: '4.4' },
+  ]} />
+);
+
+export const Proposal: Story = () => (
+  <MangaPage width={200} label="Page 7" frames={[{ x: 4, y: 4, w: 92, h: 92 }]} proposal={[{ x: 4, y: 4, w: 92, h: 30, number: '1' }, { x: 4, y: 38, w: 44, h: 58, number: '2' }, { x: 52, y: 38, w: 44, h: 58, number: '3' }]} />
+);
+
+export const Shapes: Story = () => (
+  <MangaPage width={200} numbers label="Page 8" frames={[
+    { points: [{ x: 4, y: 4 }, { x: 96, y: 4 }, { x: 96, y: 36 }, { x: 4, y: 48 }], number: '8.1' },
+    { points: [{ x: 4, y: 52 }, { x: 96, y: 40 }, { x: 96, y: 96 }, { x: 4, y: 96 }], number: '8.2' },
+    { x: 60, y: 60, w: 30, h: 24, inset: true, number: '8.3' },
+  ]} />
+);
+
 export const Playground: Story<MangaPageProps> = (args) => <MangaPage {...args} />;
 Playground.args = { width: 120, frames, numbers: true, label: 'Page 6', title: '6', meta: 'Drawing · 1 of 4', selected: false, blank: false };

@@ -464,6 +464,19 @@ export interface SakugaMessages {
   /** "Move {name}, {n} of {total}" · List onReorder, a row's grip */ moveRow?: SakugaMessage;
   /** "{name} moved to {n} of {total}" · List onReorder */ rowMoved?: SakugaMessage;
   /** "Up and Down, or Alt with Up and Down, move it a place; drag the handle to move it further" · List onReorder */ rowMoveHelp?: SakugaMessage;
+  /** one: "{count} proposed panel" · other: "{count} proposed panels" · MangaPage, a proposal */ proposedFrames?: SakugaMessage;
+  /** "{name} moved to place {place} of {count}" · PageWall, after a move */ pageMovedTo?: SakugaMessage;
+  /** "Alt and an arrow key move it" · PageWall, a movable page */ pageMoveHint?: SakugaMessage;
+  /** "Templates" · TemplateTiles */ pageTemplates?: SakugaMessage;
+  /** "Who’s here" · Presence, the list’s name */ whoIsHere?: SakugaMessage;
+  /** "{name} is here" · Presence, each person */ isHere?: SakugaMessage;
+  /** "{count} more here" · Presence, past the ones shown */ moreHere?: SakugaMessage;
+  /** "Comment from {name}" · CommentPin, the pin’s name */ commentFrom?: SakugaMessage;
+  /** one: "{count} reply" · other: "{count} replies" · CommentPin, with the name when a thread has replies */ commentReplies?: SakugaMessage;
+  /** "Comments" · CommentPin, the open thread’s name */ commentThread?: SakugaMessage;
+  /** "Resolve" · CommentPin, closes the thread for good */ resolve?: SakugaMessage;
+  /** "Couldn’t draw" · MangaPage, a failed frame */ notDrawn?: SakugaMessage;
+  /** one: "{count} frame couldn’t be drawn" · other: "{count} frames couldn’t be drawn" · MangaPage, read with the page */ framesFailed?: SakugaMessage;
 }
 
 export type WordKey = keyof SakugaMessages;

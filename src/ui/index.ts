@@ -25,6 +25,7 @@ export { FocusPoint, type FocusPointProps } from './FocusPoint/FocusPoint';
 export type { SubjectPoint } from '../internal/subject';
 export { Button, buttonIconSize, type ButtonProps, type ButtonTrailing } from './Button/Button';
 export { ProviderButton, type ProviderButtonProps } from './ProviderButton/ProviderButton';
+export { Hint, type HintProps } from './Hint/Hint';
 export { IconButton, type IconButtonProps } from './IconButton/IconButton';
 export { Chip, type ChipProps, type ChipGroupProps } from './Chip/Chip';
 export { TextField, type TextFieldProps } from './TextField/TextField';
