@@ -4,16 +4,18 @@ What a character is ready with, at a glance on their page: looks, voice, face, p
 
 ## When to use
 
-Use it for what a character is ready with, at a glance on their page: looks, voice, face and props, each ticked or marked when it waits on the creator.
+Use it for what a character is ready with, at a glance on their page (looks, voice, face and props), or for what an issue has done and what still stands before Publish, each ticked or marked when it waits on the creator.
 
 - Not for a job's stages in order, with their times: use `Stages`.
 - Not for where a person is in a flow they step through: use `Stepper`.
+- Not for every page with its stage: use `PageWall`.
 - Not for who a character is: use `CharacterStats`.
 - Not for wardrobe across the whole cast: use `CoverageTable`.
 
 ## How it works
 
 - Each part is ticked, or marked when it waits on the creator, with a quiet line under it ("1 waiting on you", "Optional").
+- For a manga issue it is the issue's state in the Publish inspector: each stage with how many pages are done ("5 of 13"), and the cover. What still waits is what stands before Publish.
 
 ## Props
 
@@ -50,4 +52,4 @@ export function KikoReadiness() {
 Not focusable; a list named by `label` (default "Ready"), each item read as its label, then "ready" or "waiting for you", then its detail.
 
 Used on: Web, iOS, Android
-Version: 1.0
+Version: 1.1

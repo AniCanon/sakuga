@@ -39,6 +39,11 @@ Use it for a faction's cast on the cast page: its `CastCard`s six across on desk
 | `items[].action.label` | `string` | required |  |
 | `items[].action.tone` | `'attention' \| 'draft' \| 'busy'` |  |  |
 | `items[].action.time` | `string` |  |  |
+| `items[].actions` | `object[]` |  | The next steps as buttons under the card, outside its link: the first is primary unless it has a variant; one with `cost` is a SpendButton (Draw again ~8). |
+| `items[].actions[].label` | `string` | required |  |
+| `items[].actions[].onClick` | `MouseEventHandler` |  |  |
+| `items[].actions[].cost` | `string` |  |  |
+| `items[].actions[].variant` | `'primary' \| 'secondary' \| 'ghost'` |  |  |
 | `columns` | `number` |  | Cards to a row (default 6). |
 | `label` | `string` |  | Names the grid for screen readers, e.g. the faction. |
 | `className` | `string` |  | Extra class on the root element. |

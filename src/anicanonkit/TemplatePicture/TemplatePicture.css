@@ -1,0 +1,9 @@
+/* TemplatePicture: split from Sakuga Version 221's bundle.css by scripts/css-split.mjs. */
+/* Paper and ink stay the page's own in both themes, as a printed page is */
+:root{--tpltile-ink:var(--neutral-925);--tpltile-paper:var(--neutral-0)}
+.sk-tplpic{width:100%;height:100%;display:block}
+.sk-tplpic__paper{fill:var(--tpltile-paper)}
+.sk-tplpic__dot{fill:var(--tpltile-ink)}
+.sk-tplpic__frame{fill:var(--tpltile-paper);stroke:var(--tpltile-ink);stroke-width:.9;stroke-linejoin:round}
+.sk-tplpic__frame.is-focus{stroke-width:1.4}
+.sk-tplpic__keyline{fill:none;stroke:var(--tpltile-paper);stroke-width:3}

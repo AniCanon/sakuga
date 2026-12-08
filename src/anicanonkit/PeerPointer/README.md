@@ -6,7 +6,7 @@ PeerPointer is someone else working on the same page: an arrow in their ink, the
 
 Use it for the people on the same page as you, live: their pointers, and the short notes they send with / that last a few seconds and aren't saved.
 
-- Not for who is on the issue at all: use `CastStack` in the header.
+- Not for who is on the issue at all: use `Presence` in the header.
 - Not for a note that stays on a page or a take: use `Comment`, or `Slip` for a check.
 - Not for a page someone else is changing: say it in the tool panel and a `Slip`, as Lettering does.
 
@@ -45,7 +45,7 @@ export function PeerPointerExample() {
 
 ## Accessibility
 
-The arrow and the tag are hidden from screen readers; who is here is said by CastStack. A note is a status, read once as "Note from Ana" and its words. The field you write in is a normal TextField and takes focus when / opens it; Escape closes it. In forced colours the arrow and tag are CanvasText and the note has a border.
+The arrow and the tag are hidden from screen readers; who is here is said by `Presence`. A note is a status, read once as "Note from Ana" and its words. The field you write in is a normal TextField and takes focus when / opens it; Escape closes it. In forced colours the arrow and tag are CanvasText and the note has a border.
 
 Used on: Web
-Version: 1.0
+Version: 1.1

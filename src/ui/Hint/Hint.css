@@ -1,0 +1,12 @@
+/* Hint: split from Sakuga Version 221's bundle.css by scripts/css-split.mjs. */
+:root{--hint-gap:var(--gap-sm);--hint-padding:6px 8px 6px 10px;--hint-radius:var(--radius-sm);--hint-bg:var(--text-primary);--hint-fg:var(--bg-canvas);--hint-font:var(--text-small-strong);--hint-kbd-font:var(--text-micro);--hint-kbd-padding:1px 5px;--hint-kbd-radius:var(--radius-xs);--hint-offset:8px;--hint-z:30;--hint-delay:400ms}
+.sk-hintwrap{position:relative;display:inline-flex}
+.sk-hint{position:absolute;z-index:var(--hint-z);display:flex;align-items:center;gap:var(--hint-gap);padding:var(--hint-padding);border-radius:var(--hint-radius);background:var(--hint-bg);color:var(--hint-fg);font:var(--hint-font);white-space:nowrap;box-shadow:var(--shadow-overlay);pointer-events:none;animation:sk-fade-in var(--duration-state) var(--ease-move)}
+.sk-hint b{font:inherit}
+.sk-hint kbd{font:var(--hint-kbd-font);font-family:var(--font-sans);padding:var(--hint-kbd-padding);border-radius:var(--hint-kbd-radius);box-shadow:inset 0 0 0 1px color-mix(in srgb, var(--hint-fg) 45%, transparent)}
+.sk-hintwrap.is-top>.sk-hint{bottom:calc(100% + var(--hint-offset));left:50%;transform:translateX(-50%)}
+.sk-hintwrap.is-bottom>.sk-hint{top:calc(100% + var(--hint-offset));left:50%;transform:translateX(-50%)}
+.sk-hintwrap.is-end>.sk-hint{inset-inline-start:calc(100% + var(--hint-offset));top:50%;transform:translateY(-50%)}
+.sk-hintwrap.is-start>.sk-hint{inset-inline-end:calc(100% + var(--hint-offset));top:50%;transform:translateY(-50%)}
+@media (forced-colors:active){.sk-hint{border:1px solid CanvasText}}
+@media (prefers-reduced-motion:reduce){.sk-hint{animation:none}}

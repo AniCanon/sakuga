@@ -49,11 +49,11 @@ expect(css.includes('@font-face'), 'fonts.css is missing');
    with a button, the hairline before a price (SpendButton's, drawn by Button) and its token, the slideshow's slow drift (SlideStage's keyframes), the full-words tip, and the fields' shared roles
    (16 px type on touch, the disabled dim, the error ring and its words) with the swatch radius Select's colour chips share; tokens.css carries the
    pressed media fill (bg-media-pressed and IconButton's two), the four peer inks and their names' inks in both themes, the tint behind
-   a revision's new words, the peer note's colours, a pressed primary's ring, the provider marks' two sizes, the warning's faint wash and the accent and chosen row on media. The icons carry the sprite, the traced trait icons and the flag (Report) among them, and two more traced icons (Playful, Curvy), and the four balloon shapes and the hypothesis mark
-   kept in their own path commands so they draw as the design does. */
+   a revision's new words, the peer note's colours, a pressed primary's ring, the provider marks' two sizes, the warning's faint wash and the accent and chosen row on media. The icons carry the sprite, the traced trait icons and the flag (Report) among them, and two more traced icons (Playful, Curvy), and the four balloon shapes and the hypothesis mark,
+   the manga editor's tools, frame shapes, poses, alignments and balloon kinds, in their own path commands so they draw as the design does. */
 const sprite = files.filter((f) => f.endsWith('.svg')).map(read).join('');
 const gz = (s) => gzipSync(s, { level: 9 }).length;
-const limits = { script: [gz(js), 63_700], css: [gz(css), 24_200], icons: [gz(sprite), 97_000] };
+const limits = { script: [gz(js), 63_700], css: [gz(css), 24_200], icons: [gz(sprite), 98_500] };
 for (const [what, [size, limit]] of Object.entries(limits)) expect(size <= limit, `the page's ${what} is ${size} bytes compressed, over its ${limit}`);
 
 /* The same for a page that uses one AniCanonKit component: SpendButton reaches the core through its public entry, so the page

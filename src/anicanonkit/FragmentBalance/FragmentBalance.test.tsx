@@ -89,4 +89,14 @@ describe('FragmentBalance', () => {
     act(() => { vi.advanceTimersByTime(2000); });
     expect(live()?.textContent ?? '').toBe(before);
   });
+
+  it('as a row reads its title then the amount in fragments, and marks the line that falls short', () => {
+    const { container } = render(<><FragmentBalance variant="row" title="Draw page 5" amount="~12" /><FragmentBalance variant="row" title="Your balance" amount="8" short /></>);
+    const [price, balance] = Array.from(container.querySelectorAll('.sk-frag--row'));
+    expect(price.className).toBe('sk-frag sk-frag--row');
+    expect(price.textContent).toBe('Draw page 5~12 Fragments');
+    expect(balance.className).toBe('sk-frag sk-frag--row is-short');
+    expect(balance.querySelector('svg')!.getAttribute('aria-hidden')).toBe('true');
+  });
 });
+

@@ -68,4 +68,44 @@ describe('MangaPage', () => {
     expect(screen.getByRole('figure')).toBe(fig);
     expect(screen.getByRole('button', { name: 'Page menu' }).closest('figcaption')).toBe(cap);
   });
+
+  it('says a failed frame couldn\'t be drawn, inside it and with the page, and reads proposals and markers with its name', () => {
+    const { getByRole, container } = render(
+      <MangaPage
+        width={240}
+        label="Page 5"
+        frames={[{ x: 0, y: 0, w: 100, h: 50, state: 'failed' }, { x: 0, y: 50, w: 100, h: 50 }]}
+        proposal={[{ x: 0, y: 0, w: 50, h: 50, number: '1' }, { x: 50, y: 0, w: 50, h: 50, number: '2' }]}
+        markers={[{ x: 20, y: 30, tone: 'motion', label: 'Panel 5.1 moves for 5 seconds', short: 'Moves · 5 s' }]}
+      />,
+    );
+    const page = getByRole('img');
+    expect(page.getAttribute('aria-label')).toBe('Page 5, 1 frame couldn’t be drawn, 2 proposed panels, Panel 5.1 moves for 5 seconds');
+    const failed = container.querySelector('.sk-mpage__frame.is-failed')!;
+    expect(failed.querySelector('small')!.textContent).toBe('Couldn’t draw');
+    expect(container.querySelectorAll('.sk-mpage__prop b')).toHaveLength(2);
+    const marker = container.querySelector('.sk-mpage__marker.is-motion')!;
+    expect(marker.getAttribute('aria-hidden')).toBe('true');
+    expect(marker.textContent).toBe('Moves · 5 s');
+  });
+
+  it('a marker takes its tone’s icon unless it names one: motion, clock for a moment, else warning', () => {
+    const { container } = render(
+      <MangaPage width={240} markers={[{ x: 1, y: 1, tone: 'motion', label: 'a' }, { x: 2, y: 2, tone: 'moment', label: 'b' }, { x: 3, y: 3, label: 'c' }, { x: 4, y: 4, tone: 'motion', icon: 'bolt', label: 'd' }]} />,
+    );
+    const icons = [...container.querySelectorAll('.sk-mpage__marker use')].map((u) => u.getAttribute('href')!.split('#')[1]);
+    expect(icons).toEqual(['motion', 'clock', 'warning', 'bolt']);
+  });
+
+  it('lays a shaped frame out in its own box, outlined and its picture clipped to its corners', () => {
+    const { container } = render(
+      <MangaPage width={240} frames={[{ points: [{ x: 10, y: 10 }, { x: 60, y: 10 }, { x: 50, y: 40 }, { x: 10, y: 40 }], image: 'p.png', inset: true }]} />,
+    );
+    const frame = container.querySelector('.sk-mpage__frame') as HTMLElement;
+    expect(frame.className).toBe('sk-mpage__frame is-poly is-inset has-image');
+    expect([frame.style.left, frame.style.top, frame.style.width, frame.style.height]).toEqual(['10%', '10%', '50%', '30%']);
+    expect(frame.querySelector('polygon')!.getAttribute('points')).toBe('0.00,0.00 100.00,0.00 80.00,100.00 0.00,100.00');
+    expect((frame.querySelector('.sk-mpage__fpic') as HTMLElement).style.clipPath).toContain('polygon(');
+  });
 });
+

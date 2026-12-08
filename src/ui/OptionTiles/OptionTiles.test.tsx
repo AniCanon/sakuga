@@ -126,4 +126,31 @@ describe('OptionTiles', () => {
     const tile = screen.getByRole('radio', { name: /^Creator\s*, Popular$/ });
     expect(tile.querySelector('.sk-tile__top [aria-hidden="true"]')!.textContent).toBe('Popular');
   });
+
+  it('draws an option\'s art in place of its icon, hidden, so the picture is the choice', () => {
+    render(<OptionTiles label="Balloon" value="speech" options={[{ value: 'speech', label: 'Speech', icon: 'balloon-speech', art: <svg data-testid="art" /> }]} />);
+    const tile = screen.getByRole('radio', { name: 'Speech' });
+    expect(tile.querySelector('.sk-tile__pic')!.getAttribute('aria-hidden')).toBe('true');
+    expect(tile.querySelector('.sk-tile__pic [data-testid="art"]')).not.toBeNull();
+    expect(tile.querySelector('svg.sk-icon, use')).toBeNull();
+  });
+
+  it('as a tool\'s menu is a menu of radios: the arrows move along it, a choice closes it, and Escape closes it', () => {
+    const onChange = vi.fn(), onClose = vi.fn();
+    const kinds: TileOption[] = [{ value: 'speech', label: 'Speech', icon: 'balloon-speech' }, { value: 'shout', label: 'Shout', icon: 'balloon-shout' }, { value: 'thought', label: 'Thought', icon: 'balloon-thought' }];
+    render(<OptionTiles menu label="Balloon kind" value="shout" options={kinds} onChange={onChange} onClose={onClose} />);
+    const menu = screen.getByRole('menu', { name: 'Balloon kind' });
+    const items = within(menu).getAllByRole('menuitemradio');
+    expect(items.map((i) => i.getAttribute('aria-checked'))).toEqual(['false', 'true', 'false']);
+    expect(items.map((i) => i.tabIndex)).toEqual([-1, 0, -1]);
+    items[1].focus();
+    fireEvent.keyDown(items[1], { key: 'ArrowRight' });
+    expect(document.activeElement).toBe(items[2]);
+    fireEvent.click(items[2]);
+    expect(onChange).toHaveBeenCalledWith('thought');
+    expect(onClose).toHaveBeenCalledTimes(1);
+    fireEvent.keyDown(items[2], { key: 'Escape' });
+    expect(onClose).toHaveBeenCalledTimes(2);
+  });
 });
+

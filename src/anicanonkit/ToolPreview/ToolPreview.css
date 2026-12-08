@@ -1,0 +1,16 @@
+/* ToolPreview: split from Sakuga Version 221's bundle.css by scripts/css-split.mjs. */
+:root{--toolpv-line:var(--line-strong);--toolpv-handle:8px;--toolpv-tag-font:var(--text-micro);--toolpv-tag-padding:3px 8px;--toolpv-tag-radius:var(--radius-sm);--toolpv-fill:color-mix(in srgb, var(--accent) 8%, transparent);--toolpv-end:10px}
+.sk-toolpv{--accent:var(--brand-600)}
+.sk-toolpv{position:absolute;inset:0;pointer-events:none;z-index:3}
+.sk-toolpv__box{position:absolute;box-shadow:inset 0 0 0 var(--toolpv-line) var(--accent);background:var(--toolpv-fill)}
+.sk-toolpv__box i{position:absolute;width:var(--toolpv-handle);height:var(--toolpv-handle);background:var(--neutral-0);box-shadow:inset 0 0 0 var(--toolpv-line) var(--accent);border-radius:1px}
+.sk-toolpv__box i.is-nw{left:calc(var(--toolpv-handle) / -2);top:calc(var(--toolpv-handle) / -2)}
+.sk-toolpv__box i.is-ne{right:calc(var(--toolpv-handle) / -2);top:calc(var(--toolpv-handle) / -2)}
+.sk-toolpv__box i.is-sw{left:calc(var(--toolpv-handle) / -2);bottom:calc(var(--toolpv-handle) / -2)}
+.sk-toolpv__box i.is-se{right:calc(var(--toolpv-handle) / -2);bottom:calc(var(--toolpv-handle) / -2)}
+.sk-toolpv__tag{position:absolute;left:0;top:calc(100% + 8px);padding:var(--toolpv-tag-padding);border-radius:var(--toolpv-tag-radius);background:var(--accent);color:var(--neutral-0);font:var(--toolpv-tag-font);font-weight:700;white-space:nowrap}
+.sk-toolpv__tag.is-free{transform:translate(-50%, 12px)}
+.sk-toolpv__line{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.sk-toolpv__line line{stroke:var(--accent);stroke-width:var(--toolpv-line);stroke-dasharray:4 3;vector-effect:non-scaling-stroke}
+.sk-toolpv__end{position:absolute;width:var(--toolpv-end);height:var(--toolpv-end);margin:calc(var(--toolpv-end) / -2) 0 0 calc(var(--toolpv-end) / -2);border-radius:50%;background:var(--neutral-0);box-shadow:0 0 0 var(--toolpv-line) var(--accent)}
+@media (forced-colors:active){.sk-toolpv__box{outline:2px dashed Highlight}}

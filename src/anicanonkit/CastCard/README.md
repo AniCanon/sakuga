@@ -20,6 +20,7 @@ Use it for one cast member on the cast page: the portrait, role and name, what t
 - Group by faction only when the series has factions: then cast without one comes last, under "No faction". A series with no factions shows one `CastGrid` with no headings.
 - `placeholderIcon` draws the character's age figure on the canvas colour until there is a face; once a face is approved its avatar shows, look or no look.
 - `menu` (`{ label, items }`) gives the card its own ⋯ in its corner, beside the card's link, never inside it, opening a `Menu`. An unfinished character carries one with its next step and, last after a rule, `Delete {name}` in the danger tone, which opens the delete `Dialog`.
+- `actions` are the next steps as buttons under the card, outside its link: `{ label, onClick, cost, variant }`. One with `cost` is a `SpendButton` with its price; the first without is primary, the rest secondary. Two at most: Approve, and Draw again with its price.
 
 ## Props
 
@@ -51,6 +52,11 @@ Use it for one cast member on the cast page: the portrait, role and name, what t
 | `action.label` | `string` | required |  |
 | `action.tone` | `'attention' \| 'draft' \| 'busy'` |  |  |
 | `action.time` | `string` |  |  |
+| `actions` | `object[]` |  | The next steps as buttons under the card, outside its link: the first is primary unless it has a variant; one with `cost` is a SpendButton (Draw again ~8). |
+| `actions[].label` | `string` | required |  |
+| `actions[].onClick` | `MouseEventHandler` |  |  |
+| `actions[].cost` | `string` |  |  |
+| `actions[].variant` | `'primary' \| 'secondary' \| 'ghost'` |  |  |
 
 ## Example
 
@@ -64,7 +70,7 @@ export function KikoCard({ kikoFace }: { kikoFace: string }) {
 
 ## Accessibility
 
-With `href` it is a link that Tab reaches and Enter follows, named by `name` and described by its role, meta, state and action; without `href` all of these read as text. With `menu`, its ⋯ is its own Tab stop after the card, a button named "More for {name}" that says it opens a menu and whether it is open. The portrait and the state dot are hidden, and a busy action's loader stays quiet inside the card.
+With `href` it is a link that Tab reaches and Enter follows, named by `name` and described by its role, meta, state and action; without `href` all of these read as text. Each of `actions` is its own button after the card, named by its label, a price read with it. With `menu`, its ⋯ is its own Tab stop after the card, a button named "More for {name}" that says it opens a menu and whether it is open. The portrait and the state dot are hidden, and a busy action's loader stays quiet inside the card.
 
 Used on: Web, iOS, Android
-Version: 1.2
+Version: 1.3

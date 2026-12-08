@@ -1,4 +1,4 @@
-/* PageWall: split from Sakuga Version 215's bundle.css by scripts/css-split.mjs. */
+/* PageWall: split from Sakuga Version 221's bundle.css by scripts/css-split.mjs. */
 :root{--wall-row-gap:var(--gap-2xl);--wall-column-gap:var(--gap-lg);--wall-cell-gap:var(--gap-md);--wall-spread-gap:var(--gap-2xs);--wall-page-gap:var(--gap-sm);--wall-cap-gap:var(--gap-2xs);--wall-cap-font:var(--text-small-strong);--wall-cap-span-font-weight:var(--weight-medium);--wall-stage-gap:var(--gap-2xs);--wall-stage-margin-top:var(--gap-xs);--wall-stage-i-height:calc(var(--space-base) * 1);--wall-stage-i-radius:var(--radius-mark);--wall-istrip-turn-margin-top:var(--gap-sm);--wall-istrip-turn-margin-bottom:var(--gap-3xl)}
 .sk-wall{display:grid;gap:var(--wall-row-gap) var(--wall-column-gap);align-items:start}
 .sk-wall__cell{display:flex;align-items:flex-start;gap:var(--wall-cell-gap)}
@@ -12,3 +12,15 @@
 .sk-wall .sk-istrip__turn{margin:var(--wall-istrip-turn-margin-top) 0 var(--wall-istrip-turn-margin-bottom)}
 @media (forced-colors:active){.sk-wall__stage i{forced-color-adjust:none;background:GrayText}}
 @media (forced-colors:active){.sk-wall__stage i.is-on{background:Highlight}}
+:root{--wall-drop-line:var(--line-strong);--wall-more-size:24px;--wall-lifted-opacity:.4;--wall-pick-radius:var(--radius-mark)}
+.sk-wall__pick{display:block;padding:0;border:0;background:none;border-radius:var(--wall-pick-radius);cursor:pointer;touch-action:none}
+.sk-wall__pick:focus-visible{outline:var(--focus-ring-width) solid var(--focus-ring);outline-offset:var(--focus-ring-offset)}
+.sk-wall__page{position:relative}
+.sk-wall__page.is-lifted{opacity:var(--wall-lifted-opacity)}
+.sk-wall__page.is-drop-before::before,.sk-wall__page.is-drop-after::after{content:"";position:absolute;top:0;bottom:0;width:var(--wall-drop-line);background:var(--accent);border-radius:var(--radius-full)}
+.sk-wall__page.is-drop-before::before{inset-inline-start:calc(var(--wall-spread-gap) / -2 - 1px)}
+.sk-wall__page.is-drop-after::after{inset-inline-end:calc(var(--wall-spread-gap) / -2 - 1px)}
+.sk-wall__head{display:flex;align-items:center;justify-content:space-between;gap:var(--wall-cap-gap)}
+.sk-wall__more .sk-more-wrap__button{position:static;display:flex}
+.sk-wall__more .sk-ib{width:var(--wall-more-size);height:var(--wall-more-size);margin-block:calc((var(--wall-more-size) - 1lh) / -2)}
+@media (forced-colors:active){.sk-wall__page.is-drop-before::before,.sk-wall__page.is-drop-after::after{background:Highlight}}

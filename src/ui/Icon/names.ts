@@ -5,6 +5,12 @@ export type IconName =
   | 'age-child'
   | 'age-elder'
   | 'age-teen'
+  | 'align-bottom'
+  | 'align-center'
+  | 'align-left'
+  | 'align-middle'
+  | 'align-right'
+  | 'align-top'
   | 'angle-birds-eye'
   | 'angle-dutch'
   | 'angle-eye-level'
@@ -33,8 +39,11 @@ export type IconName =
   | 'backdrops'
   | 'balloon-narration'
   | 'balloon-no-tail'
+  | 'balloon-radio'
   | 'balloon-shout'
   | 'balloon-speech'
+  | 'balloon-thought'
+  | 'balloon-whisper'
   | 'bell'
   | 'body-athletic'
   | 'body-average'
@@ -54,6 +63,7 @@ export type IconName =
   | 'bond-strangers'
   | 'bond-together'
   | 'bookmark'
+  | 'border'
   | 'calendar'
   | 'camera'
   | 'captions'
@@ -74,6 +84,7 @@ export type IconName =
   | 'composition-leading-lines'
   | 'composition-negative-space'
   | 'composition-thirds'
+  | 'corner'
   | 'creature-age-adult'
   | 'creature-age-elder'
   | 'creature-age-young'
@@ -101,6 +112,7 @@ export type IconName =
   | 'effect-particles'
   | 'effect-rain'
   | 'effect-sparks'
+  | 'eraser'
   | 'eye'
   | 'fabric'
   | 'faction-hero'
@@ -113,6 +125,7 @@ export type IconName =
   | 'figure-medium'
   | 'figure-small'
   | 'film'
+  | 'fit'
   | 'flag'
   | 'folder'
   | 'forward'
@@ -124,6 +137,8 @@ export type IconName =
   | 'gender-female'
   | 'gender-male'
   | 'gender-non-binary'
+  | 'grid'
+  | 'hand'
   | 'heart'
   | 'heart-filled'
   | 'height-average'
@@ -149,6 +164,9 @@ export type IconName =
   | 'lighting-neon'
   | 'lighting-rim'
   | 'lighting-soft'
+  | 'line-dashed'
+  | 'line-dotted'
+  | 'line-solid'
   | 'link'
   | 'lock'
   | 'manga'
@@ -163,6 +181,7 @@ export type IconName =
   | 'mood-romantic'
   | 'mood-tense'
   | 'more'
+  | 'motion'
   | 'movement-arc-around'
   | 'movement-crane-up'
   | 'movement-dolly-in'
@@ -182,14 +201,24 @@ export type IconName =
   | 'occasion-swimwear'
   | 'occasion-uniform'
   | 'occasion-winter'
+  | 'opacity'
   | 'palette'
+  | 'panel'
   | 'pause'
   | 'pet'
   | 'place'
   | 'play'
   | 'plus'
+  | 'pose-sit'
+  | 'pose-stand'
+  | 'pose-walk'
+  | 'redo'
   | 'search'
+  | 'select'
   | 'settings'
+  | 'shape-circle'
+  | 'shape-free'
+  | 'shape-rect'
   | 'share'
   | 'shorts'
   | 'shot-closeup'
@@ -207,8 +236,10 @@ export type IconName =
   | 'skip-forward'
   | 'sliders'
   | 'sound'
+  | 'spread'
   | 'suit'
   | 'sun'
+  | 'tail'
   | 'template'
   | 'thing'
   | 'trait-anxious'
@@ -238,6 +269,8 @@ export type IconName =
   | 'trait-wise'
   | 'trait-witty'
   | 'trash'
+  | 'type'
+  | 'undo'
   | 'uniform'
   | 'upload'
   | 'users'
@@ -312,7 +345,37 @@ export const iconNames: readonly IconName[] = [
   'link',
   'users',
   'lock',
+  'eraser',
+  'motion',
+  'border',
+  'line-solid',
+  'line-dashed',
+  'line-dotted',
+  'align-left',
+  'align-center',
+  'align-right',
+  'align-top',
+  'align-middle',
+  'align-bottom',
+  'type',
+  'opacity',
+  'corner',
+  'tail',
   'heart-filled',
+  'select',
+  'hand',
+  'panel',
+  'spread',
+  'fit',
+  'grid',
+  'undo',
+  'redo',
+  'shape-rect',
+  'shape-free',
+  'shape-circle',
+  'balloon-thought',
+  'balloon-whisper',
+  'balloon-radio',
   'bond-strangers',
   'bond-friends',
   'bond-dating',
@@ -422,6 +485,9 @@ export const iconNames: readonly IconName[] = [
   'weather-storm',
   'sound',
   'weather-wind',
+  'pose-stand',
+  'pose-sit',
+  'pose-walk',
   'age-adult',
   'age-baby',
   'age-child',
@@ -521,6 +587,9 @@ export const iconNames: readonly IconName[] = [
 
 /** The drawn icons far from square (standing figures), by their shape as a CSS aspect-ratio. */
 export const iconRatios: Partial<Record<IconName, string>> = {
+  'pose-stand': '40 / 100',
+  'pose-sit': '40 / 100',
+  'pose-walk': '40 / 100',
   'age-adult': '59 / 174',
   'age-baby': '78 / 102',
   'age-child': '57 / 147',

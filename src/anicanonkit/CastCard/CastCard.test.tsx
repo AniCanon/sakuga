@@ -90,4 +90,23 @@ describe('CastCard', () => {
     rerender(<CastCard name="Genzo" initial="G" />);
     expect(container.querySelector('.sk-cast__initial')!.textContent).toBe('G');
   });
+
+  it('puts its next steps under the card as its own buttons, outside its link: the first primary, one with a cost priced', () => {
+    const approve = vi.fn(), again = vi.fn();
+    const { container } = render(
+      <CastCard name="Kaito" href="#kaito" actions={[{ label: 'Approve', onClick: approve }, { label: 'Draw again', cost: '~8', onClick: again }]} />,
+    );
+    const link = screen.getByRole('link', { name: 'Kaito' });
+    expect(link.querySelector('button')).toBeNull();
+    expect(container.firstElementChild!.className).toBe('sk-castcard-acted');
+    const ok = screen.getByRole('button', { name: 'Approve' });
+    expect(ok.className).toContain('sk-btn--primary');
+    fireEvent.click(ok);
+    expect(approve).toHaveBeenCalled();
+    const priced = screen.getByRole('button', { name: /Draw again/ });
+    expect(priced.textContent).toContain('~8');
+    fireEvent.click(priced);
+    expect(again).toHaveBeenCalled();
+  });
 });
+

@@ -56,5 +56,28 @@ const create: TileOption[] = [
 
 export const WaysIn: Story = () => <div style={{ maxWidth: 1112 }}><OptionTiles label="Create in EBA" size="lg" columns={5} options={create} /></div>;
 
+const balloon = (d: string) => <svg viewBox="0 0 32 24" width="32" height="24" fill="none" stroke="currentColor" strokeWidth="1.6"><path d={d} /></svg>;
+const kinds: TileOption[] = [
+  { value: 'speech', label: 'Speech', icon: 'balloon-speech' },
+  { value: 'thought', label: 'Thought', icon: 'balloon-thought' },
+  { value: 'shout', label: 'Shout', icon: 'balloon-shout' },
+  { value: 'whisper', label: 'Whisper', icon: 'balloon-whisper' },
+];
+
+export const Pictures: Story = () => (
+  <div style={{ maxWidth: 360 }}>
+    <One label="Line" start="solid" options={[
+      { value: 'solid', label: 'Solid', art: balloon('M2 12h28') },
+      { value: 'dashed', label: 'Dashed', art: <svg viewBox="0 0 32 24" width="32" height="24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeDasharray="4 3"><path d="M2 12h28" /></svg> },
+      { value: 'dotted', label: 'Dotted', art: <svg viewBox="0 0 32 24" width="32" height="24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeDasharray="1 3" strokeLinecap="round"><path d="M2 12h28" /></svg> },
+    ]} columns={3} />
+  </div>
+);
+
+export const Menu: Story = () => {
+  const [value, setValue] = useState('speech');
+  return <OptionTiles menu label="Balloon kind" value={value} options={kinds} onChange={setValue} />;
+};
+
 export const Playground: Story<OptionTilesProps> = (args) => <div style={{ maxWidth: 360 }}><OptionTiles {...args} options={shots} /></div>;
 Playground.args = { label: 'Shot type', value: 'Medium', columns: 4, note: 'A waist-up shot: for dialogue.' };

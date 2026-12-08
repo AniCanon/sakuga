@@ -13,5 +13,14 @@ export const words = Object.freeze({
   },
   "redrawMarked": "the area to redraw marked",
   "itemSelected": "an item selected",
-  "drawingNow": "Drawing…"
+  "drawingNow": "Drawing…",
+  "notDrawn": "Couldn’t draw",
+  "framesFailed": {
+    "one": "{count} frame couldn’t be drawn",
+    "other": "{count} frames couldn’t be drawn"
+  },
+  "proposedFrames": {
+    "one": "{count} proposed panel",
+    "other": "{count} proposed panels"
+  }
 } satisfies SakugaMessages);

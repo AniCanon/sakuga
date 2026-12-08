@@ -1,7 +1,9 @@
-import { CastAvatar, Icon, type IconName } from '@anicanon/sakuga/ui';
+import type { MouseEventHandler } from 'react';
+import { Button, CastAvatar, Icon, type IconName } from '@anicanon/sakuga/ui';
 import { cx } from '../../internal/cx';
 import { useUid } from '../../internal/uid';
 import { AniCanonLoader } from '../AniCanonLoader/AniCanonLoader';
+import { SpendButton } from '../SpendButton/SpendButton';
 import { MoreWrap, type CardMenu } from '../../ui/MoreWrap/MoreWrap';
 import '../../base.css';
 import './CastCard.css';
@@ -31,6 +33,8 @@ export interface CastCardProps {
    * `time`. One at most.
    */
   action?: { label: string; tone?: 'attention' | 'draft' | 'busy'; time?: string };
+  /** The next steps as buttons under the card, outside its link: the first is primary unless it has a variant; one with `cost` is a SpendButton (Draw again ~8). */
+  actions?: { label: string; onClick?: MouseEventHandler; cost?: string; variant?: 'primary' | 'secondary' | 'ghost' }[];
 }
 
 /* Characters: a cast member on the cast page. The portrait (an initial until there is one), the role, the name, what they have, and what is happening to them now. */
@@ -43,14 +47,15 @@ export interface CastCardProps {
  * face and name in a row or on a series page (`CastAvatar`); a cast member a panel or a prompt holds (`MentionChip`).
  *
  * Accessibility: With `href` it is a link that Tab reaches and Enter follows, named by `name` and described by its role, meta,
- * state and action; without `href` all of these read as text. With `menu`, its ⋯ is its own Tab stop after the card, a button
+ * state and action; without `href` all of these read as text. Each of `actions` is its own button after the card, named by its
+ * label, a price read with it. With `menu`, its ⋯ is its own Tab stop after the card, a button
  * named "More for {name}" that says it opens a menu and whether it is open. The portrait and the state dot are hidden, and a
  * busy action's loader stays quiet inside the card.
  *
- * @version 1.2
+ * @version 1.3
  * @see README.md for when to use it, its states and its accessibility in full.
  */
-export function CastCard({ name, image, initial, menu, placeholderIcon, role, meta, href, state: st, action: act }: CastCardProps) {
+export function CastCard({ name, image, initial, menu, placeholderIcon, role, meta, href, state: st, action: act, actions }: CastCardProps) {
   const id = useUid('sk-castcard');
   const about = [role && id + '-r', meta && id + '-m', st && st.label && id + '-s', act && act.label && id + '-a'].filter(Boolean).join(' ');
   const Tag = href ? 'a' : 'div';
@@ -74,5 +79,17 @@ export function CastCard({ name, image, initial, menu, placeholderIcon, role, me
       {!(act && act.label) && <span className="sk-castcard__action is-quiet" id={id + '-m'}>{meta || ''}</span>}
     </Tag>
   );
-  return menu ? <MoreWrap menu={menu} name={name} className="sk-castcard-wrap">{card}</MoreWrap> : card;
+  const acts = actions && actions.length ? (
+    <div className="sk-castcard__acts">
+      {actions.map((a, i) =>
+        a.cost ? (
+          <SpendButton key={i} variant={a.variant || 'secondary'} size="sm" cost={a.cost} onClick={a.onClick}>{a.label}</SpendButton>
+        ) : (
+          <Button key={i} variant={a.variant || (i === 0 ? 'primary' : 'secondary')} size="sm" onClick={a.onClick}>{a.label}</Button>
+        ),
+      )}
+    </div>
+  ) : null;
+  const shown = menu ? <MoreWrap menu={menu} name={name} className="sk-castcard-wrap">{card}</MoreWrap> : card;
+  return acts ? <div className="sk-castcard-acted">{shown}{acts}</div> : shown;
 }

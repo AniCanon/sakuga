@@ -28,12 +28,12 @@ export interface PeerPointerProps {
  * PeerPointer is someone else working on the same page: an arrow in their ink, their first name on a tag, and their note under it
  * while it lasts. It sits inside a positioned page (MangaPage, a Monitor) at `x` and `y`, in percent; left out, it flows in place.
  *
- * Not for who is on the issue at all (`CastStack`); a note that stays on a page or a take (`Comment`, or `Slip` for a check).
+ * Not for who is on the issue at all (`Presence`); a note that stays on a page or a take (`Comment`, or `Slip` for a check).
  *
- * Accessibility: The arrow and the tag are hidden from screen readers; who is here is said by CastStack. A note is a status, read
+ * Accessibility: The arrow and the tag are hidden from screen readers; who is here is said by Presence. A note is a status, read
  * once as "Note from Ana" and its words. In forced colours the arrow and tag are CanvasText and the note has a border.
  *
- * @version 1.0
+ * @version 1.1
  * @see README.md for when to use it, its states and its accessibility in full.
  */
 export function PeerPointer({ name, x, y, ink, note, time, children, className }: PeerPointerProps) {

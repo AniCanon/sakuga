@@ -6,5 +6,7 @@ export const words = Object.freeze({
   "wallDrawn": "Drawn",
   "wallLettered": "Lettered",
   "wallProofed": "Proofed",
-  "wholeIssue": "The whole issue"
+  "wholeIssue": "The whole issue",
+  "pageMovedTo": "{name} moved to place {place} of {count}",
+  "pageMoveHint": "Alt and an arrow key move it"
 } satisfies SakugaMessages);

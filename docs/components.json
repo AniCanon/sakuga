@@ -1,6 +1,6 @@
 {
  "system": "Sakuga",
- "version": "317",
+ "version": "318",
  "site": "https://sakuga.design",
  "components": [
   {
@@ -130,7 +130,7 @@
     "reviewed": []
    },
    "accessibility_declared": {
-    "design": "A button (a link with `href`): Tab reaches it, Enter activates it, and Space does too on a button; the icon is hidden. Name it with `label`; without one it has no name, and with `pressed` set it is a toggle announced \"pressed\" or \"not pressed\". A link is never a toggle: a pressed link is said to be the current one (`aria-current`) and keeps the pressed look. With `href` and `disabled` it is a disabled button. In forced colours it keeps an edge, and pressed takes Highlight.",
+    "design": "A button (a link with `href`): Tab reaches it, Enter activates it, and Space does too on a button; the icon is hidden. Name it with `label`; without one it has no name, and with `pressed` set it is a toggle announced \"pressed\" or \"not pressed\". A link is never a toggle: a pressed link is said to be the current one (`aria-current`) and keeps the pressed look. With `href` and `disabled` it is a disabled button. With `keys` it reports the shortcut (`aria-keyshortcuts`); the hint itself is hidden from screen readers, since the name already says it. In forced colours it keeps an edge, and pressed takes Highlight.",
     "gap": ""
    }
   },
@@ -260,7 +260,7 @@
     "iOS",
     "Android"
    ],
-   "version": "1.3",
+   "version": "1.4",
    "url": "https://sakuga.design/components#OptionTiles",
    "accessibility": {
     "standard": "WCAG 2.2 A and AA",
@@ -270,7 +270,7 @@
     "reviewed": []
    },
    "accessibility_declared": {
-    "design": "Ways in (options with `href`) are a group named by `label`, each tile a link (a button with `onClick` alone) read as its name and description. With one choice the tiles are a radio group: one Tab stop, on the chosen tile (the first when none is), so a Dialog opens on the chosen tile; the arrows move to a tile and choose it, Home and End go to the first and last, and an option's `disabled` is skipped. With `multiple` each tile is a toggle button: Tab focuses each one, and Enter or Space picks it. A screen reader hears the group, named by the words of `label` (or `ariaLabel`), then each tile with its name, as a radio (\"checked\" when chosen) or with `multiple` a toggle button (\"pressed\"), large tiles adding the badge, the amount or cost with its label (\"24,990 fragments\"), the description and the footnote, with icons and art hidden.",
+    "design": "With `menu` the tiles are a menu named by `label`, each a menu item radio (\"checked\" when chosen); the arrows move along it and choose, Home and End go to the ends, and Escape closes it. Ways in (options with `href`) are a group named by `label`, each tile a link (a button with `onClick` alone) read as its name and description. With one choice the tiles are a radio group: one Tab stop, on the chosen tile (the first when none is), so a Dialog opens on the chosen tile; the arrows move to a tile and choose it, Home and End go to the first and last, and an option's `disabled` is skipped. With `multiple` each tile is a toggle button: Tab focuses each one, and Enter or Space picks it. A screen reader hears the group, named by the words of `label` (or `ariaLabel`), then each tile with its name, as a radio (\"checked\" when chosen) or with `multiple` a toggle button (\"pressed\"), large tiles adding the badge, the amount or cost with its label (\"24,990 fragments\"), the description and the footnote, with icons and art hidden.",
     "gap": ""
    }
   },
@@ -2502,7 +2502,7 @@
     "iOS",
     "Android"
    ],
-   "version": "1.8",
+   "version": "1.9",
    "url": "https://sakuga.design/components#Icon",
    "accessibility": {
     "standard": "WCAG 2.2 A and AA",
@@ -2633,7 +2633,7 @@
     "iOS",
     "Android"
    ],
-   "version": "1.2",
+   "version": "1.3",
    "url": "https://sakuga.design/components#FragmentBalance",
    "accessibility": {
     "standard": "WCAG 2.2 A and AA",
@@ -2643,7 +2643,7 @@
     "reviewed": []
    },
    "accessibility_declared": {
-    "design": "The `variant` decides: block is a link named \"Fragments balance: 1,240\" (a button running `onClick` without `href`), card a group of that name, and pill, card and inline read their amount as \"1,240 fragments\"; held is said once through the page's live region when it appears (\"120 reserved\"), then reads as its text. The mark is hidden in every variant.",
+    "design": "The `variant` decides: block is a link named \"Fragments balance: 1,240\" (a button running `onClick` without `href`), card a group of that name, and pill, card, inline and row read their amount as \"1,240 fragments\" (a row after its title); held is said once through the page's live region when it appears (\"120 reserved\"), then reads as its text. The mark is hidden in every variant.",
     "gap": ""
    }
   },
@@ -3016,7 +3016,7 @@
     "iOS",
     "Android"
    ],
-   "version": "1.2",
+   "version": "1.3",
    "url": "https://sakuga.design/components#CastCard",
    "accessibility": {
     "standard": "WCAG 2.2 A and AA",
@@ -3026,7 +3026,7 @@
     "reviewed": []
    },
    "accessibility_declared": {
-    "design": "With `href` it is a link that Tab reaches and Enter follows, named by `name` and described by its role, meta, state and action; without `href` all of these read as text. With `menu`, its ⋯ is its own Tab stop after the card, a button named \"More for {name}\" that says it opens a menu and whether it is open. The portrait and the state dot are hidden, and a busy action's loader stays quiet inside the card.",
+    "design": "With `href` it is a link that Tab reaches and Enter follows, named by `name` and described by its role, meta, state and action; without `href` all of these read as text. Each of `actions` is its own button after the card, named by its label, a price read with it. With `menu`, its ⋯ is its own Tab stop after the card, a button named \"More for {name}\" that says it opens a menu and whether it is open. The portrait and the state dot are hidden, and a busy action's loader stays quiet inside the card.",
     "gap": ""
    }
   },
@@ -3123,7 +3123,7 @@
    "group": "Characters",
    "package": "@anicanon/sakuga/anicanonkit",
    "summary": "What a character is ready with, at a glance on their page: looks, voice, face, props.",
-   "use": "what a character is ready with, at a glance on their page: looks, voice, face and props, each ticked or marked when it waits on the creator.",
+   "use": "what a character is ready with, at a glance on their page (looks, voice, face and props), or for what an issue has done and what still stands before Publish, each ticked or marked when it waits on the creator.",
    "instead": [
     {
      "when": "a job's stages in order, with their times",
@@ -3132,6 +3132,10 @@
     {
      "when": "where a person is in a flow they step through",
      "use": "Stepper"
+    },
+    {
+     "when": "every page with its stage",
+     "use": "PageWall"
     },
     {
      "when": "who a character is",
@@ -3147,7 +3151,7 @@
     "iOS",
     "Android"
    ],
-   "version": "1.0",
+   "version": "1.1",
    "url": "https://sakuga.design/components#Readiness",
    "accessibility": {
     "standard": "WCAG 2.2 A and AA",
@@ -4642,8 +4646,8 @@
    "library": "Kit",
    "group": "Manga",
    "package": "@anicanon/sakuga/anicanonkit",
-   "summary": "MangaPage draws one page of an issue at its trim (1448 × 2048): its art once drawn, or its layout's frames before.",
-   "use": "one page of an issue at its trim: its art once drawn, its layout's frames before, or blank when it is not made yet, with a selection only on the editor's canvas.",
+   "summary": "MangaPage draws one page of an issue at its size (1448 × 2048): its art once drawn, or its layout's frames before.",
+   "use": "one page of an issue: its art once drawn, its layout's frames before, or blank when it is not made yet, with a selection only on the editor's canvas.",
    "instead": [
     {
      "when": "the issue's pages as the reader turns them",
@@ -4661,7 +4665,7 @@
    "used_on": [
     "Web"
    ],
-   "version": "1.0",
+   "version": "1.2",
    "url": "https://sakuga.design/components#MangaPage",
    "accessibility": {
     "standard": "WCAG 2.2 A and AA",
@@ -4671,7 +4675,7 @@
     "reviewed": []
    },
    "accessibility_declared": {
-    "design": "Not focusable; read as one image named by `label`, `alt` or `title` (else \"Page\"), followed by \"selected\", how many frames are drawing or waiting, the area to redraw (`maskLabel`) and the item selected (`selectionLabel`), and with `title` or `meta` it sits in a figure captioned by them, where the `action` slot takes focus.",
+    "design": "Not focusable; read as one image named by `label`, `alt` or `title` (else \\\"Page\\\"), followed by \\\"selected\\\", how many frames are drawing, waiting or couldn’t be drawn, how many are proposed, each marker's label, the area to redraw (`maskLabel`) and the item selected (`selectionLabel`), and with `title` or `meta` it sits in a figure captioned by them, where the `action` slot takes focus.",
     "gap": ""
    }
   },
@@ -4724,8 +4728,8 @@
    "library": "Kit",
    "group": "Manga",
    "package": "@anicanon/sakuga/anicanonkit",
-   "summary": "PageWall is Proof: every page of the issue at once, in spreads, each with its caption and how far it has come.",
-   "use": "the Proof view: every page of the issue at once in spreads, each with its caption and how far it has come (Laid out, Drawn, Lettered, Proofed).",
+   "summary": "PageWall is every page of the issue at once, in spreads, each with its caption and how far it has come: zoomed out past Fit in the manga editor, and as its page rail.",
+   "use": "the whole issue at once: to see how far each page has come, open one, or put them in order.",
    "instead": [
     {
      "when": "placing a page in its issue while editing",
@@ -4736,6 +4740,10 @@
      "use": "EditorShell"
     },
     {
+     "when": "what still stands before Publish",
+     "use": "Readiness"
+    },
+    {
      "when": "one page on its own",
      "use": "MangaPage"
     }
@@ -4743,7 +4751,7 @@
    "used_on": [
     "Web"
    ],
-   "version": "1.0",
+   "version": "1.1",
    "url": "https://sakuga.design/components#PageWall",
    "accessibility": {
     "standard": "WCAG 2.2 A and AA",
@@ -4753,7 +4761,7 @@
     "reviewed": []
    },
    "accessibility_declared": {
-    "design": "Not focusable; a list named by `label` (default \"The whole issue\") with a spread per item: each page is an image named by its `label`, `alt` or `title`, then its title, meta and stage (an image named by its step) read as text, with a \"Page turn\" separator between spreads.",
+    "design": "Without `onSelect` or `onMove`, not focusable; a list named by `label` (default \"The whole issue\") with a spread per item: each page is an image named by its `label`, `alt` or `title`, then its title, meta and stage (an image named by its step) read as text, with a \"Page turn\" separator between spreads. With `onSelect` or `onMove` each page is a button named by its title, the current one `aria-current=\"page\"`; the arrows move between pages, Home and End to the ends. With `onMove`, Alt and an arrow moves the focused page (mirrored in right-to-left), focus stays on it, and \"{name} moved to place {place} of {count}\" is said aloud; each page tells how (\"Alt and an arrow key move it\"). Each ⋯ is its own Tab stop, named \"More for {name}\". In forced colours the drop line is Highlight.",
     "gap": ""
    }
   },
@@ -5592,7 +5600,7 @@
    "instead": [
     {
      "when": "who is on the issue at all",
-     "use": "CastStack"
+     "use": "Presence"
     },
     {
      "when": "a note that stays on a page or a take",
@@ -5601,10 +5609,10 @@
    ],
    "url": "https://sakuga.design/components#PeerPointer",
    "accessibility_declared": {
-    "design": "The arrow and the tag are hidden from screen readers; who is here is said by CastStack. A note is a status, read once as \"Note from Ana\" and its words. The field you write in is a normal TextField and takes focus when / opens it; Escape closes it. In forced colours the arrow and tag are CanvasText and the note has a border.",
+    "design": "The arrow and the tag are hidden from screen readers; who is here is said by `Presence`. A note is a status, read once as \"Note from Ana\" and its words. The field you write in is a normal TextField and takes focus when / opens it; Escape closes it. In forced colours the arrow and tag are CanvasText and the note has a border.",
     "gap": ""
    },
-   "version": "1.0",
+   "version": "1.1",
    "used_on": [
     "Web"
    ]
@@ -5652,6 +5660,199 @@
    "url": "https://sakuga.design/components#FocusPoint",
    "accessibility_declared": {
     "design": "A slider named by `label`, read as its point (\"31% across, 55% down\", `focusAt`) and described by its keys (\"Drag the point, or use the arrow keys; Shift moves it further.\", `focusKeys`). One Tab stop; the arrow keys move the point. In forced colours the ring is drawn in Highlight.",
+    "gap": ""
+   },
+   "version": "1.0",
+   "used_on": [
+    "Web"
+   ]
+  },
+  {
+   "name": "Hint",
+   "title": "Hint",
+   "library": "Core",
+   "package": "@anicanon/sakuga/ui",
+   "summary": "Hint is a control's name and the key that does the same, over it: shown on hover after `hint-delay` and at once on keyboard focus, gone when the pointer leaves, focus moves or Escape is pressed. It never takes focus.",
+   "use": "on a tool or icon whose glyph needs its name and shortcut once in a while: an editor's toolbar, a canvas's zoom controls.",
+   "instead": [
+    {
+     "when": "what a field controls, with examples",
+     "use": "FieldHelp"
+    },
+    {
+     "when": "anything to press or read at length",
+     "use": "Popover"
+    }
+   ],
+   "url": "https://sakuga.design/components#Hint",
+   "accessibility_declared": {
+    "design": "The hint is hidden from screen readers: the control's own name says it, and `keys` sets `aria-keyshortcuts` on an `IconButton`. It shows on keyboard focus as on hover, and Escape hides it without moving focus. It holds still under reduced motion. In forced colours it has a border.",
+    "gap": ""
+   },
+   "version": "1.0",
+   "used_on": [
+    "Web"
+   ]
+  },
+  {
+   "name": "CommentPin",
+   "title": "CommentPin",
+   "library": "Kit",
+   "package": "@anicanon/sakuga/anicanonkit",
+   "summary": "CommentPin is a comment left on one spot of a page or a frame: a pin in its writer's ink where it was left, with their initial or face, and the thread beside it while it is open. It sits inside a positioned page (`MangaPage`, a `Monitor`) at `x` and `y`, in percent.",
+   "use": "a note that stays on one spot of a page or a take until someone resolves it.",
+   "instead": [
+    {
+     "when": "a short live note that fades",
+     "use": "PeerPointer"
+    },
+    {
+     "when": "a note on a whole page or take, not one spot",
+     "use": "Comment"
+    },
+    {
+     "when": "a check to tick",
+     "use": "Slip"
+    }
+   ],
+   "url": "https://sakuga.design/components#CommentPin",
+   "accessibility_declared": {
+    "design": "The pin is a button named \"Comment from {name}\", with \"{count} replies\" when there are any, that says whether its thread is open. The thread is a dialog named \"Comments\" (or `title`); Escape closes it and gives focus back to the pin. The face and count on the pin are hidden; the pin keeps a 44px target. In forced colours the pin has a border.",
+    "gap": ""
+   },
+   "version": "1.0",
+   "used_on": [
+    "Web"
+   ]
+  },
+  {
+   "name": "MangaFigure",
+   "title": "MangaFigure",
+   "library": "Kit",
+   "package": "@anicanon/sakuga/anicanonkit",
+   "summary": "MangaFigure is a character drawn over the page's panels, not inside one: their figure stands across the frames, as a manga does for an entrance. It sits inside a positioned page, in percent of it.",
+   "use": "a character placed over the panels of a page in the manga editor.",
+   "instead": [
+    {
+     "when": "a cast member's picture in a list",
+     "use": "Thumb"
+    }
+   ],
+   "url": "https://sakuga.design/components#MangaFigure",
+   "accessibility_declared": {
+    "design": "Hidden from screen readers; the page's Layers list names it, and that is where it is reached by keyboard. In forced colours its selection is Highlight.",
+    "gap": ""
+   },
+   "version": "1.0",
+   "used_on": [
+    "Web"
+   ]
+  },
+  {
+   "name": "Presence",
+   "title": "Presence",
+   "library": "Kit",
+   "package": "@anicanon/sakuga/anicanonkit",
+   "summary": "Presence is who is working on the same issue right now: a dot for each person in their peer ink, with their initial or face, in the editor's header. Past `max` (default 3) the rest are a count, \"+2\".",
+   "use": "the people on the same issue as you, live, in the editor's header.",
+   "instead": [
+    {
+     "when": "where each of them is on the page",
+     "use": "PeerPointer"
+    },
+    {
+     "when": "a series' cast",
+     "use": "CastStack"
+    },
+    {
+     "when": "a comment someone left",
+     "use": "CommentPin"
+    }
+   ],
+   "url": "https://sakuga.design/components#Presence",
+   "accessibility_declared": {
+    "design": "A list named \"Who’s here\" (or `label`): each person reads \"{name} is here\", and the count \"2 more here\". The initials and faces are hidden; the dots are never focusable. In forced colours each dot has a border.",
+    "gap": ""
+   },
+   "version": "1.0",
+   "used_on": [
+    "Web"
+   ]
+  },
+  {
+   "name": "TemplatePicture",
+   "title": "TemplatePicture",
+   "library": "Kit",
+   "package": "@anicanon/sakuga/anicanonkit",
+   "summary": "TemplatePicture is a page template's picture alone: its frames on paper, the `focus` frame in screentone, an `inset` frame with its keyline. `TemplateTiles` draws one in each tile; use it alone where a template is shown elsewhere (the page's layout row in an inspector).",
+   "use": "to show a page template's layout as a small picture.",
+   "instead": [
+    {
+     "when": "choosing a template",
+     "use": "TemplateTiles"
+    },
+    {
+     "when": "the page itself",
+     "use": "MangaPage"
+    }
+   ],
+   "url": "https://sakuga.design/components#TemplatePicture",
+   "accessibility_declared": {
+    "design": "Hidden from screen readers; name the template in the words beside it.",
+    "gap": ""
+   },
+   "version": "1.0",
+   "used_on": [
+    "Web"
+   ]
+  },
+  {
+   "name": "TemplateTiles",
+   "title": "TemplateTiles",
+   "library": "Kit",
+   "package": "@anicanon/sakuga/anicanonkit",
+   "summary": "TemplateTiles is page templates to choose from: each a picture of the page's frames with its name under it. The page itself shows the choice with its own pictures before anything changes.",
+   "use": "choosing a page's layout from templates, in the manga editor's left panel so the page stays in view.",
+   "instead": [
+    {
+     "when": "choices that are clearer as icons",
+     "use": "OptionTiles"
+    },
+    {
+     "when": "a layout offered by the Director",
+     "use": "MangaPage"
+    }
+   ],
+   "url": "https://sakuga.design/components#TemplateTiles",
+   "accessibility_declared": {
+    "design": "A radio group named by `label` (else \"Templates\"): one Tab stop, on the chosen tile; the arrows move and choose, Home and End go to the ends. Each tile is read by its name; the pictures are hidden. `save` is a button before the group. In forced colours the chosen picture has a Highlight outline.",
+    "gap": ""
+   },
+   "version": "1.0",
+   "used_on": [
+    "Web"
+   ]
+  },
+  {
+   "name": "ToolPreview",
+   "title": "ToolPreview",
+   "library": "Kit",
+   "package": "@anicanon/sakuga/anicanonkit",
+   "summary": "ToolPreview is what a tool is making, drawn on the page while it works and gone when it lets go: the box of a new panel with its size, or the line of a balloon's tail being dragged. It sits inside a positioned page, in percent of it.",
+   "use": "while a tool is drawing on a manga page: a panel, a balloon's tail, a sound effect's box.",
+   "instead": [
+    {
+     "when": "an item already made and selected",
+     "use": "MangaPage"
+    },
+    {
+     "when": "a layout offered to accept or decline",
+     "use": "MangaPage"
+    }
+   ],
+   "url": "https://sakuga.design/components#ToolPreview",
+   "accessibility_declared": {
+    "design": "Hidden from screen readers, since it follows the pointer; the tool says what it made when it lets go. In forced colours the outline is Highlight.",
     "gap": ""
    },
    "version": "1.0",

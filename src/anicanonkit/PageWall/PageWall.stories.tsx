@@ -3,7 +3,8 @@ import cover from '@design/blobs/a6c677d20d5362900fb4fc56f7761a27.jpg';
 import page3 from '@design/blobs/58712152b2bba652710113a4960adac9.jpg';
 import page4 from '@design/blobs/944d9f8fbc4c3282ba308bf4409eae96.jpg';
 import page5 from '@design/blobs/a924b4bf4b743d882e42a4c72699080d.jpg';
-import { PageWall, type PageWallProps } from './PageWall';
+import { useState } from 'react';
+import { PageWall, type PageWallProps, type WallPage } from './PageWall';
 
 export default { title: 'AniCanonKit / Manga / PageWall' } satisfies StoryDefault;
 
@@ -18,6 +19,24 @@ const spreads: PageWallProps['spreads'] = [
 export const Proof: Story = () => <PageWall spreads={spreads} size={64} columns={3} />;
 
 export const Large: Story = () => <PageWall spreads={spreads.slice(0, 3)} columns={2} />;
+
+/* The editor's page rail: a page opens on click, moves by drag or Alt and an arrow, and has its own ⋯ */
+export const Rail: Story = () => {
+  const [pages, setPages] = useState<WallPage[]>(spreads.flat());
+  const [open, setOpen] = useState(1);
+  const paired: WallPage[][] = [[pages[0]]];
+  for (let i = 1; i < pages.length; i += 2) paired.push(pages.slice(i, i + 2));
+  return (
+    <PageWall
+      spreads={paired.map((sp, i) => sp.map((p, j) => ({ ...p, selected: (i === 0 ? 0 : i * 2 - 1 + j) === open })))}
+      size={64}
+      columns={1}
+      onSelect={setOpen}
+      onMove={(from, to) => setPages((all) => { const next = all.slice(); const [p] = next.splice(from, 1); next.splice(to, 0, p); return next; })}
+      menu={() => ({ items: [{ label: 'Add a page after', icon: 'plus' }, { label: 'Rename', icon: 'edit' }, { label: 'Delete page', icon: 'trash', danger: true }] })}
+    />
+  );
+};
 
 export const Playground: Story<PageWallProps> = (args) => <PageWall {...args} />;
 Playground.args = { spreads, size: 64, columns: 3, label: 'The whole issue' };

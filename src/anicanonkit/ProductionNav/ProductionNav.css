@@ -95,3 +95,5 @@
 [data-theme]{--prodnav-hover-bg:var(--bg-fill-subtle);--prodnav-hover-fg:var(--text-primary);--prodnav-tools-edge:var(--prodnav-border);--prodnav-waiting:var(--prodnav-muted)}
 /* A short's cover is tall: as high as the cap allows, at its own ratio, from the start edge */
 .sk-prodnav__head img.is-tall{width:auto;height:var(--prodnav-head-img-tall-height);max-width:100%;align-self:flex-start}
+/* The collapsed rail's tool icons ring inside their own box, so the rail's edge never cuts the ring */
+.sk-prodnav.is-collapsed>.sk-prodnav__tools .sk-prodnav__ricon:focus-visible{outline-offset:calc(-1 * var(--focus-ring-width))}
