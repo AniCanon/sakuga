@@ -33,6 +33,8 @@ export type IconName =
   | 'anthro-height-very-short'
   | 'anthro-height-very-tall'
   | 'armour'
+  | 'arrow-down'
+  | 'arrow-up'
   | 'aspect'
   | 'auto'
   | 'back'
@@ -105,6 +107,7 @@ export type IconName =
   | 'director'
   | 'document'
   | 'download'
+  | 'duplicate'
   | 'edit'
   | 'effect-fog'
   | 'effect-lens-flare'
@@ -182,6 +185,7 @@ export type IconName =
   | 'mood-tense'
   | 'more'
   | 'motion'
+  | 'move-page'
   | 'movement-arc-around'
   | 'movement-crane-up'
   | 'movement-dolly-in'
@@ -370,6 +374,10 @@ export const iconNames: readonly IconName[] = [
   'fit',
   'grid',
   'whole-issue',
+  'duplicate',
+  'move-page',
+  'arrow-up',
+  'arrow-down',
   'undo',
   'redo',
   'shape-rect',

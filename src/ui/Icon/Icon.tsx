@@ -31,7 +31,7 @@ export interface IconProps {
  * Accessibility: Decorative by default: hidden from screen readers and never focusable. With `title` it is an image named by
  * that title. In right-to-left the five listed icons point the other way, so a back arrow still points back.
  *
- * @version 1.10
+ * @version 1.11
  * @see README.md for when to use it, its states and its accessibility in full.
  */
 export function Icon({ name, size = 20, title, strokeWidth, className }: IconProps) {
