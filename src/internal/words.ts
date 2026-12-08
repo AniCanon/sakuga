@@ -350,6 +350,7 @@ export interface SakugaMessages {
   /** "Drawn" · PageWall steps */ wallDrawn?: SakugaMessage;
   /** "Lettered" · PageWall steps */ wallLettered?: SakugaMessage;
   /** "Proofed" · PageWall steps */ wallProofed?: SakugaMessage;
+  /** "Not laid out" · PageWall, a page that has passed no step */ wallNotStarted?: SakugaMessage;
   /** "The whole issue" · PageWall */ wholeIssue?: SakugaMessage;
   /** "drawn into the art" · LayerStrip */ drawnIntoArt?: SakugaMessage;
   /** "None yet" · LayerStrip */ noneYet?: SakugaMessage;

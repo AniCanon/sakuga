@@ -4,6 +4,9 @@ import { PageWall, type PageWallProps } from './PageWall';
 
 afterEach(cleanup);
 
+/* The live region is the page's one region with aria-live */
+const live = () => document.querySelector('[aria-live="polite"]');
+
 const spreads: PageWallProps['spreads'] = [
   [{ image: 'c.jpg', label: 'Front cover', title: 'Cover', meta: 'Drawn', stage: 2 }],
   [{ image: '3.jpg', title: '3 · Bruce', meta: 'Lettered', stage: 3 }, { image: '4.jpg', alt: 'Page 4', title: '4', meta: 'Proofed', stage: 4 }],
@@ -30,7 +33,7 @@ describe('PageWall', () => {
     expect(caps[1].textContent).toBe('3 · BruceLettered');
     const stage = within(caps[1] as HTMLElement).getByRole('img', { name: 'Lettered' });
     expect([...stage.children].map((i) => i.className)).toEqual(['is-on', 'is-on', 'is-on', '']);
-    expect(within(caps[3] as HTMLElement).getByRole('img', { name: 'Laid out' })).toBeTruthy();
+    expect(within(caps[3] as HTMLElement).getByRole('img', { name: 'Not laid out' })).toBeTruthy();
     expect(caps[4].querySelector('.sk-wall__stage')).toBeNull();
     expect((container.querySelector('.sk-wall__page') as HTMLElement).style.width).toBe('64px');
   });
@@ -57,18 +60,42 @@ describe('PageWall', () => {
 
   it('with onMove Alt and an arrow moves the focused page, says where it went and tells each page how', () => {
     vi.useFakeTimers();
-    const onMove = vi.fn();
+    const onMove = vi.fn(() => true);
     const pages: PageWallProps['spreads'] = [[{ image: 'c.jpg', label: 'Cover' }], [{ image: '1.jpg', label: 'Page 1' }, { image: '2.jpg', label: 'Page 2' }]];
     render(<PageWall spreads={pages} onMove={onMove} />);
     const page1 = screen.getByRole('button', { name: 'Page 1' });
     const hint = document.getElementById(page1.getAttribute('aria-describedby') as string);
     expect(hint?.textContent).toBe('Alt and an arrow key move it');
+    page1.focus();
     fireEvent.keyDown(page1, { key: 'ArrowRight', altKey: true });
     expect(onMove).toHaveBeenCalledWith(1, 2);
+    act(() => { vi.advanceTimersByTime(100); });
+    expect(live()?.textContent).toBe('Page 1 moved to place 3 of 3');
+    expect(document.activeElement?.getAttribute('data-n')).toBe('2');
     fireEvent.keyDown(screen.getByRole('button', { name: 'Cover' }), { key: 'ArrowLeft', altKey: true });
     expect(onMove).toHaveBeenCalledTimes(1);
     act(() => { vi.runAllTimers(); });
     vi.useRealTimers();
+  });
+
+  it('a move the app refuses is neither said aloud nor followed by focus', () => {
+    vi.useFakeTimers();
+    const onMove = vi.fn(() => false);
+    const pages: PageWallProps['spreads'] = [[{ image: 'c.jpg', label: 'Cover' }], [{ image: '1.jpg', label: 'Page 1' }, { image: '2.jpg', label: 'Page 2' }]];
+    render(<PageWall spreads={pages} onMove={onMove} />);
+    const page1 = screen.getByRole('button', { name: 'Page 1' });
+    page1.focus();
+    fireEvent.keyDown(page1, { key: 'ArrowLeft', altKey: true });
+    expect(onMove).toHaveBeenCalledWith(1, 0);
+    act(() => { vi.advanceTimersByTime(100); });
+    expect(live()?.textContent ?? '').toBe('');
+    expect(document.activeElement).toBe(page1);
+    vi.useRealTimers();
+  });
+
+  it('names its own words for a page that has passed no step', () => {
+    render(<PageWall spreads={[[{ image: '1.jpg', label: 'Page 1', stage: 0 }]]} notStarted="Sem layout" />);
+    expect(screen.getByRole('img', { name: 'Sem layout' })).toBeTruthy();
   });
 
   it('a page’s ⋯ sits on its number row, named More for the page, and opens its menu', () => {

@@ -25,8 +25,11 @@ export interface PageWallProps {
   spreads: WallPage[][];
   /** Makes each page a button; called with its place in the issue's page order. The open page is `selected`. */
   onSelect?: (page: number) => void;
-  /** Makes pages movable: dragged, or Alt and an arrow. Called with places in the issue's page order; the app re-pairs the spreads. */
-  onMove?: (from: number, to: number) => void;
+  /**
+   * Makes pages movable: dragged, or Alt and an arrow. Called with places in the issue's page order; the app re-pairs the
+   * spreads. Returns whether the page moves: only a move the app takes is said aloud and keeps focus on the page.
+   */
+  onMove?: (from: number, to: number) => boolean;
   /** A ⋯ for every page, from the page and its place. */
   menu?: (page: MangaPageProps, index: number) => CardMenu | undefined;
   /** Each page's width in px. */
@@ -35,6 +38,8 @@ export interface PageWallProps {
   columns?: number;
   /** Default: Laid out, Drawn, Lettered, Proofed. */
   steps?: string[];
+  /** Names the stage of a page that has passed none of `steps`. Default: Not laid out. */
+  notStarted?: string;
   /** Names the wall for screen readers. */
   label?: string;
   /** Extra class on the root element. */
@@ -52,16 +57,16 @@ type Drop = { k: number; after: boolean };
  *
  * Accessibility: Without `onSelect` or `onMove`, not focusable; a list named by `label` (default "The whole issue") with a spread
  * per item: each page is an image named by its `label`, `alt` or `title`, then its title, meta and stage (an image named by its
- * step) read as text, with a "Page turn" separator between spreads. With `onSelect` or `onMove` each page is a button named by
+ * step) read as text, with a "Page turn" separator between spreads; a page that has passed no step is "Not laid out". With `onSelect` or `onMove` each page is a button named by
  * its title, the current one `aria-current="page"`; the arrows move between pages, Home and End to the ends. With `onMove`, Alt
- * and an arrow moves the focused page (mirrored in right-to-left), focus stays on it, and "{name} moved to place {place} of
- * {count}" is said aloud; each page tells how ("Alt and an arrow key move it"). Each ⋯ is its own Tab stop, named "More for
+ * and an arrow moves the focused page (mirrored in right-to-left); when `onMove` takes the move, focus stays on it and "{name}
+ * moved to place {place} of {count}" is said aloud; each page tells how ("Alt and an arrow key move it"). Each ⋯ is its own Tab stop, named "More for
  * {name}". In forced colours the drop line is Highlight.
  *
- * @version 1.1
+ * @version 1.2
  * @see README.md for when to use it, its states and its accessibility in full.
  */
-export function PageWall({ spreads: given, onSelect, onMove, menu: menuOf, size, columns, steps: names, label, className }: PageWallProps) {
+export function PageWall({ spreads: given, onSelect, onMove, menu: menuOf, size, columns, steps: names, notStarted, label, className }: PageWallProps) {
   const tx = useWords(ownWords);
   const w = size || 104, cols = columns || 3, steps = names || [tx('wallLaidOut'), tx('wallDrawn'), tx('wallLettered'), tx('wallProofed')], spreads = given || [];
   const live = !!(onSelect || onMove);
@@ -72,9 +77,9 @@ export function PageWall({ spreads: given, onSelect, onMove, menu: menuOf, size,
   const rove = useRoving(box, { selector: '.sk-wall__pick', axis: 'both', active: '[aria-current="page"]' });
   const nameOf = (p: MangaPageProps) => p.label || p.alt || p.title || tx('pageTitle');
   function move(from: number, to: number) {
-    if (!onMove || to < 0 || to >= flat.length || to === from) return;
-    onMove(from, to);
+    if (!onMove || to < 0 || to >= flat.length || to === from || !onMove(from, to)) return false;
     announce(tx('pageMovedTo', { name: nameOf(flat[from]), place: to + 1, count: flat.length }));
+    return true;
   }
   function keys(e: KeyboardEvent<HTMLDivElement>) {
     const n = +((e.target as HTMLElement).getAttribute('data-n') ?? NaN);
@@ -82,7 +87,7 @@ export function PageWall({ spreads: given, onSelect, onMove, menu: menuOf, size,
       e.preventDefault();
       let by = e.key === 'ArrowUp' || e.key === 'ArrowLeft' ? -1 : 1;
       if (document.dir === 'rtl' && /Left|Right/.test(e.key)) by = -by;
-      move(n, n + by);
+      if (!move(n, n + by)) return;
       const el = box.current;
       setTimeout(() => {
         const t = el && el.querySelector<HTMLElement>('.sk-wall__pick[data-n="' + (n + by) + '"]');
@@ -167,7 +172,7 @@ export function PageWall({ spreads: given, onSelect, onMove, menu: menuOf, size,
                       {more ? <div className="sk-wall__head"><b>{p.title}</b>{more}</div> : p.title && <b>{p.title}</b>}
                       {p.meta && <span>{p.meta}</span>}
                       {stage !== undefined && (
-                        <span className="sk-wall__stage" role="img" aria-label={steps[Math.max(0, stage - 1)]}>
+                        <span className="sk-wall__stage" role="img" aria-label={stage > 0 ? steps[Math.min(stage, steps.length) - 1] : notStarted || tx('wallNotStarted')}>
                           {steps.map((_, k) => <i key={k} className={k < stage ? 'is-on' : undefined} />)}
                         </span>
                       )}

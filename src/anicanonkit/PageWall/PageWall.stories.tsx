@@ -32,7 +32,7 @@ export const Rail: Story = () => {
       size={64}
       columns={1}
       onSelect={setOpen}
-      onMove={(from, to) => setPages((all) => { const next = all.slice(); const [p] = next.splice(from, 1); next.splice(to, 0, p); return next; })}
+      onMove={(from, to) => { setPages((all) => { const next = all.slice(); const [p] = next.splice(from, 1); next.splice(to, 0, p); return next; }); return true; }}
       menu={() => ({ items: [{ label: 'Add a page after', icon: 'plus' }, { label: 'Rename', icon: 'edit' }, { label: 'Delete page', icon: 'trash', danger: true }] })}
     />
   );
