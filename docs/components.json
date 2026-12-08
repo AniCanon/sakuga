@@ -1,6 +1,6 @@
 {
  "system": "Sakuga",
- "version": "319",
+ "version": "320",
  "site": "https://sakuga.design",
  "components": [
   {
@@ -2502,7 +2502,7 @@
     "iOS",
     "Android"
    ],
-   "version": "1.10",
+   "version": "1.11",
    "url": "https://sakuga.design/components#Icon",
    "accessibility": {
     "standard": "WCAG 2.2 A and AA",
