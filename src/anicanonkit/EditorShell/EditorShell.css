@@ -33,10 +33,11 @@
 .sk-editor__status{display:inline-flex;align-items:center;gap:var(--editor-status-gap);height:var(--editor-status-height);padding:0 var(--editor-status-padding-x);border-radius:var(--editor-status-radius);background:var(--editor-bg-fill-subtle);font:var(--editor-status-font);color:var(--editor-text-secondary);white-space:nowrap}
 .sk-editor__fill{flex:1}
 .sk-editor__body{flex:1;min-height:0;display:flex}
-.sk-editor__tool{flex:none;width:var(--editor-tool-width);box-sizing:border-box;display:flex;flex-direction:column;gap:var(--editor-tool-gap);padding:var(--editor-tool-padding);box-shadow:inset calc(-1 * var(--editor-tool-border-right-width)) 0 0 var(--editor-border-hairline);overflow:hidden}
+.sk-editor__tool{flex:none;width:var(--editor-tool-width);box-sizing:border-box;display:flex;flex-direction:column;gap:var(--editor-tool-gap);padding:var(--editor-tool-padding);box-shadow:inset calc(-1 * var(--editor-tool-border-right-width)) 0 0 var(--editor-border-hairline);overflow:hidden auto;min-height:0}
 .sk-editor__center{flex:1;min-width:0;display:flex;flex-direction:column;gap:var(--editor-center-gap);padding:var(--editor-center-padding-y) var(--editor-center-padding-x)}
-.sk-editor__inspector{flex:none;width:var(--editor-inspector-width);box-sizing:border-box;display:flex;flex-direction:column;gap:var(--editor-inspector-gap);padding:var(--editor-inspector-padding);box-shadow:inset var(--editor-inspector-border-left-width) 0 0 var(--editor-border-hairline);overflow:hidden}
-.sk-editor:has(>.sk-editor__col>.sk-editor__timeline) :is(.sk-editor__tool,.sk-editor__center,.sk-editor__inspector){overflow-y:auto;min-height:0}
+.sk-editor__inspector{flex:none;width:var(--editor-inspector-width);box-sizing:border-box;display:flex;flex-direction:column;gap:var(--editor-inspector-gap);padding:var(--editor-inspector-padding);box-shadow:inset var(--editor-inspector-border-left-width) 0 0 var(--editor-border-hairline);overflow:hidden auto;min-height:0}
+/* The tool panel and the inspector scroll on their own, with a timeline or without; the centre scrolls above a timeline */
+.sk-editor:has(>.sk-editor__col>.sk-editor__timeline) .sk-editor__center{overflow-y:auto;min-height:0}
 .sk-editor__timeline{flex:none;max-height:var(--editor-timeline-max-height);overflow-y:auto;display:flex;flex-direction:column;gap:var(--editor-timeline-gap);padding:var(--editor-timeline-padding-y) var(--editor-timeline-padding-x);box-shadow:inset 0 var(--editor-timeline-border-top-width) 0 var(--editor-border-hairline)}
 @media (prefers-reduced-motion:reduce){.sk-editor *{transition:none!important;animation:none!important}}
 :root{--editor-float-duration:var(--duration-move);--editor-float-easing:var(--ease-move)}
