@@ -1689,7 +1689,7 @@
     "iOS",
     "Android"
    ],
-   "version": "1.0",
+   "version": "1.1",
    "url": "https://sakuga.design/components#TagList",
    "accessibility": {
     "standard": "WCAG 2.2 A and AA",
@@ -1699,7 +1699,7 @@
     "reviewed": []
    },
    "accessibility_declared": {
-    "design": "A group named by `label`: Tab reaches each tag's button (\"Remove Gentle\", or \"Add back Gentle\" once it is out; `removeLabel` and `restoreLabel` change the verb), which runs `onRemove` or `onRestore`, and focus moves to the tag that takes its place; the change is said (\"Gentle removed\", \"Gentle added back\"). With `placeholder`, a text input named by `inputLabel` or the placeholder shows a focus ring and hands its words to `onAdd` on Enter.",
+    "design": "A group named by `label`: Tab reaches each tag's button (\"Remove Gentle\", or \"Add back Gentle\" once it is out; `removeLabel` and `restoreLabel` change the verb), which runs `onRemove` or `onRestore`, and focus moves to the tag that takes its place; the change is said (\"Gentle removed\", \"Gentle added back\"). With `placeholder`, a text input named by `inputLabel` or the placeholder shows a focus ring and hands its words to `onAdd` on Enter, and on leaving the box or the page.",
     "gap": ""
    }
   },

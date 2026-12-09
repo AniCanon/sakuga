@@ -14,8 +14,8 @@ export interface IconButtonProps extends Native {
   label: string;
   /** solid on desktop, media over video or pages, plain inside a bar, primary for the one action as an icon alone, outline for the ringed circle beside a Button outline. */
   variant?: 'solid' | 'media' | 'plain' | 'primary' | 'outline';
-  /** `md` (44 px, default) or `lg` (52 px) for the desktop action rail. */
-  size?: 'md' | 'lg';
+  /** `md` (44 px, default), `sm` (36 px) for a stepper or tool inside a dense row, or `lg` (52 px) for the desktop action rail. */
+  size?: 'sm' | 'md' | 'lg';
   /** Pixels, or a size token: SearchField's clear passes var(--search-clear-icon-size), where index.d.ts still says number. */
   iconSize?: number | string;
   /** Makes it a toggle (aria-pressed). A link is never a toggle: a pressed link is the current one (aria-current). */
@@ -71,7 +71,7 @@ export const IconButton = forwardRef<HTMLButtonElement & HTMLAnchorElement, Icon
   const button = (
     <Tag
       ref={ref}
-      className={cx('sk-ib', 'sk-ib--' + (variant || 'solid'), size === 'lg' && 'sk-ib--lg', attention && 'is-attention', link && pressed && 'is-pressed', className)}
+      className={cx('sk-ib', 'sk-ib--' + (variant || 'solid'), size === 'sm' && 'sk-ib--sm', size === 'lg' && 'sk-ib--lg', attention && 'is-attention', link && pressed && 'is-pressed', className)}
       aria-label={label}
       {...rest}
     >

@@ -93,6 +93,29 @@ describe('TagList', () => {
     expect(screen.getByRole('textbox', { name: 'New vibe' })).toBeTruthy();
   });
 
+  it('words left in the box are added on blur, on pagehide and on beforeunload, and are reported pending until then', () => {
+    const add = vi.fn(), pending = vi.fn();
+    render(<TagList label="Vibe" items={[]} placeholder="Add a vibe…" onAdd={add} onPendingChange={pending} />);
+    const box = screen.getByRole('textbox', { name: 'Add a vibe…' }) as HTMLInputElement;
+    fireEvent.input(box, { target: { value: '  rain-soaked neon ' } });
+    expect(pending).toHaveBeenLastCalledWith(true);
+    fireEvent.blur(box);
+    expect(add).toHaveBeenLastCalledWith('rain-soaked neon');
+    expect(box.value).toBe('');
+    expect(pending).toHaveBeenLastCalledWith(false);
+    fireEvent.blur(box);
+    expect(add).toHaveBeenCalledTimes(1);
+
+    fireEvent.input(box, { target: { value: 'quiet' } });
+    window.dispatchEvent(new Event('pagehide'));
+    expect(add).toHaveBeenLastCalledWith('quiet');
+    fireEvent.input(box, { target: { value: 'loud' } });
+    window.dispatchEvent(new Event('beforeunload'));
+    expect(add).toHaveBeenLastCalledWith('loud');
+    expect(add).toHaveBeenCalledTimes(3);
+    expect(pending.mock.calls.map(([p]) => p)).toEqual([true, false, true, false, true, false]);
+  });
+
   it('a removed tag leaves before it unmounts, inert and hidden, and focus goes to the tag now in its place', () => {
     vi.useFakeTimers();
     const { container } = render(<Vibes />);

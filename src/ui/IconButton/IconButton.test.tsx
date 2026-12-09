@@ -45,6 +45,8 @@ describe('IconButton', () => {
   it('draws the attention dot, the count said in the label, and its sizes and variants', () => {
     render(<IconButton icon="bell" label="Notifications, 3 new" variant="plain" size="lg" attention />);
     expect(screen.getByRole('button', { name: 'Notifications, 3 new' }).className).toBe('sk-ib sk-ib--plain sk-ib--lg is-attention');
+    render(<IconButton icon="chevron-right" label="Next line" size="sm" />);
+    expect(screen.getByRole('button', { name: 'Next line' }).className).toBe('sk-ib sk-ib--solid sk-ib--sm');
   });
 
   it('takes custom children in place of the icon, and native attributes', () => {
