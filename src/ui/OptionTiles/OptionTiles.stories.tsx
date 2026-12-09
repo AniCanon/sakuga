@@ -76,7 +76,12 @@ export const Pictures: Story = () => (
 
 export const Menu: Story = () => {
   const [value, setValue] = useState('speech');
-  return <OptionTiles menu label="Balloon kind" value={value} options={kinds} onChange={setValue} />;
+  /* Its own anchored surface: it drops under the relative box that holds its button */
+  return (
+    <div style={{ position: 'relative', width: 40, height: 40, marginBottom: 120 }}>
+      <OptionTiles menu label="Balloon kind" value={value} options={kinds} onChange={setValue} />
+    </div>
+  );
 };
 
 export const Playground: Story<OptionTilesProps> = (args) => <div style={{ maxWidth: 360 }}><OptionTiles {...args} options={shots} /></div>;

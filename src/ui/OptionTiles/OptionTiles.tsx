@@ -8,6 +8,7 @@ import { Badge } from '../Badge/Badge';
 import type { ButtonTrailing } from '../Button/Button';
 import { FieldHelp } from '../FieldHelp/FieldHelp';
 import { Icon, type IconName } from '../Icon/Icon';
+import { Popover } from '../Popover/Popover';
 import '../../base.css';
 import './OptionTiles.css';
 import { pictureNet } from '../../internal/picture';
@@ -51,10 +52,14 @@ export interface OptionTilesProps {
   id?: string;
   /** The tiles, in order. */
   options: TileOption[];
-  /** A tool's menu: one row of tiles, a menu of radios; choosing one closes it. */
+  /** A tool's menu: one row of tiles, a menu of radios, its own anchored surface (never inside a Popover); choosing one closes it. */
   menu?: boolean;
-  /** With `menu`: called on Escape and after a choice, so the menu closes and focus goes back to its button. */
+  /** With `menu`: false plays its exit, then it unmounts. Default true. */
+  open?: boolean;
+  /** With `menu`: Escape, a press outside or a choice runs it, and focus goes back. */
   onClose?: () => void;
+  /** With `menu`: lined up with the button's start (default) or end edge. */
+  align?: 'start' | 'end';
   /** Not needed when the tiles are ways in (options with href). */
   value?: string | string[];
   /** Several can be chosen; `value` is then a list. */
@@ -94,42 +99,40 @@ function glyph(o: TileOption, iconSize?: number) {
   return o.icon && <Icon name={o.icon} size={iconSize || 'var(--option-tile-icon-size)'} />;
 }
 
-/* OptionTiles as a tool's menu (balloon kinds over the Dialogue tool): one row of picture tiles, menuitemradio, roving arrows */
+/* OptionTiles as a tool's menu (balloon kinds over the Dialogue tool): one row of picture tiles, menuitemradio, roving arrows. It is
+   its own anchored surface: Popover draws the one box, places it, holds focus, and closes on Escape or a press outside */
 function TileMenu(props: OptionTilesProps) {
   const box = useRef<HTMLDivElement>(null);
   const keys = useRoving(box, { selector: '[role="menuitemradio"]', axis: 'x', active: '[aria-checked="true"]' });
   return (
-    <div
-      ref={box}
+    <Popover
+      open={props.open}
+      onClose={props.onClose}
+      align={props.align || 'start'}
       role="menu"
-      aria-label={props.label}
+      label={props.label}
       className={cx('sk-tilemenu', props.className)}
-      onKeyDown={(e) => {
-        if (e.key === 'Escape' && props.onClose) {
-          e.stopPropagation();
-          props.onClose();
-          return;
-        }
-        keys(e);
-      }}
+      onKeyDown={keys}
     >
-      {(props.options || []).map((o) => (
-        <button
-          key={o.value}
-          type="button"
-          role="menuitemradio"
-          aria-checked={props.value === o.value ? 'true' : 'false'}
-          className="sk-tile"
-          disabled={o.disabled}
-          onClick={() => {
-            if (props.onChange) props.onChange(o.value);
-            if (props.onClose) props.onClose();
-          }}
-        >
-          {glyph(o, props.iconSize)}{o.label}
-        </button>
-      ))}
-    </div>
+      <div ref={box} className="sk-tilemenu__row">
+        {(props.options || []).map((o) => (
+          <button
+            key={o.value}
+            type="button"
+            role="menuitemradio"
+            aria-checked={props.value === o.value ? 'true' : 'false'}
+            className="sk-tile"
+            disabled={o.disabled}
+            onClick={() => {
+              if (props.onChange) props.onChange(o.value);
+              if (props.onClose) props.onClose();
+            }}
+          >
+            {glyph(o, props.iconSize)}{o.label}
+          </button>
+        ))}
+      </div>
+    </Popover>
   );
 }
 
@@ -149,7 +152,7 @@ function TileMenu(props: OptionTilesProps) {
  * its name, as a radio ("checked" when chosen) or with `multiple` a toggle button ("pressed"), large tiles adding the badge,
  * the amount or cost with its label ("24,990 fragments"), the description and the footnote, with icons and art hidden.
  *
- * @version 1.4
+ * @version 1.5
  * @see README.md for when to use it, its states and its accessibility in full.
  */
 export function OptionTiles(props: OptionTilesProps) {

@@ -152,5 +152,15 @@ describe('OptionTiles', () => {
     fireEvent.keyDown(items[2], { key: 'Escape' });
     expect(onClose).toHaveBeenCalledTimes(2);
   });
+
+  it('as a tool\'s menu is one surface of its own: the popover is the menu, and a press outside closes it', () => {
+    const onClose = vi.fn();
+    render(<OptionTiles menu label="Balloon kind" value="speech" options={[{ value: 'speech', label: 'Speech', icon: 'balloon-speech' }]} onClose={onClose} />);
+    const menu = screen.getByRole('menu', { name: 'Balloon kind' });
+    expect(menu.classList.contains('sk-popover')).toBe(true);
+    expect(menu.querySelectorAll('.sk-popover, [role="menu"]').length).toBe(0);
+    fireEvent.pointerDown(document.body);
+    expect(onClose).toHaveBeenCalled();
+  });
 });
 

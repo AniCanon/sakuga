@@ -23,7 +23,17 @@ Use it for a choice that is clearer seen than read: Studio's direction pickers (
 
 **Pictures.** An option's `art` replaces its icon with a picture drawn for the choice (a balloon's shape, a sound effect's lettering, a line style), so the choice is seen, not read. Keep the art in ink and the tile's own colours.
 
-**A tool's kinds.** `menu` draws the tiles on a raised strip, a menu of pictures that opens from a toolbar button (the kinds of balloon under Dialogue): the arrows move and choose, Escape calls `onClose` and focus goes back to the button. Put it in a `Popover` anchored to the button.
+**A tool's kinds.** `menu` draws the tiles as a menu of pictures that opens from a toolbar button (the kinds of balloon under Dialogue). It is its own anchored surface, so never put it in a `Popover`: place it beside the button, in the same wrapper with `position: relative`, as with any anchored Popover. Pass `open` and `onClose`, and `align` for the edge it lines up with (start by default). The arrows move, Enter or a click chooses and closes, and Escape or a press outside calls `onClose`, with focus going back to the button. When there's no room below, it opens above.
+
+```jsx
+<span className="tool">
+  <IconButton icon="balloon-speech" label="Dialogue" aria-expanded={open} onClick={() => setOpen((o) => !o)} />
+  <OptionTiles menu open={open} onClose={() => setOpen(false)} label="Kind of balloon"
+    value={kind} onChange={setKind}
+    options={[{ value: 'speech', icon: 'balloon-speech', label: 'Speech' }, { value: 'thought', icon: 'balloon-thought', label: 'Thought' },
+              { value: 'whisper', icon: 'balloon-whisper', label: 'Whisper' }, { value: 'radio', icon: 'balloon-radio', label: 'Radio' }]} />
+</span>
+```
 
 ### Large: choice cards
 
@@ -60,8 +70,10 @@ Use it for a choice that is clearer seen than read: Studio's direction pickers (
 | `options[].disabled` | `boolean` |  | Shown dimmed and cannot be chosen (a plan not open yet). |
 | `options[].badge` | `string` |  | Large tiles: a short label in the card's corner ("Most chosen"). |
 | `options[].footnote` | `string` |  | Large tiles: a quiet line at the card's foot. |
-| `menu` | `boolean` |  | A tool's menu: one row of tiles, a menu of radios; choosing one closes it. |
-| `onClose` | `() => void` |  | With `menu`: called on Escape and after a choice, so the menu closes and focus goes back to its button. |
+| `menu` | `boolean` |  | A tool's menu: one row of tiles, a menu of radios, its own anchored surface (never inside a Popover); choosing one closes it. |
+| `open` | `boolean` |  | With `menu`: false plays its exit, then it unmounts. Default true. |
+| `onClose` | `() => void` |  | With `menu`: Escape, a press outside or a choice runs it, and focus goes back. |
+| `align` | `'start' \| 'end'` |  | With `menu`: lined up with the button's start (default) or end edge. |
 | `value` | `string \| string[]` |  | Not needed when the tiles are ways in (options with href). |
 | `multiple` | `boolean` |  | Several can be chosen; `value` is then a list. |
 | `size` | `'lg'` |  | lg: choice cards with description, footnote and badge. |
@@ -107,4 +119,4 @@ export function ShotType() {
 With `menu` the tiles are a menu named by `label`, each a menu item radio ("checked" when chosen); the arrows move along it and choose, Home and End go to the ends, and Escape closes it. Ways in (options with `href`) are a group named by `label`, each tile a link (a button with `onClick` alone) read as its name and description. With one choice the tiles are a radio group: one Tab stop, on the chosen tile (the first when none is), so a Dialog opens on the chosen tile; the arrows move to a tile and choose it, Home and End go to the first and last, and an option's `disabled` is skipped. With `multiple` each tile is a toggle button: Tab focuses each one, and Enter or Space picks it. A screen reader hears the group, named by the words of `label` (or `ariaLabel`), then each tile with its name, as a radio ("checked" when chosen) or with `multiple` a toggle button ("pressed"), large tiles adding the badge, the amount or cost with its label ("24,990 fragments"), the description and the footnote, with icons and art hidden.
 
 Used on: Web, iOS, Android
-Version: 1.4
+Version: 1.5
