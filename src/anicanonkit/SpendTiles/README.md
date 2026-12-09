@@ -21,7 +21,7 @@ Use it for a choice whose cards carry fragments: the Fragments packs and plans, 
 |---|---|---|---|
 | `options` | `(Omit<TileOption, 'amount' \| 'cost'> & { amount?: string; cost?: string; })[]` | required | As OptionTiles' options, with `amount` and `cost` in fragments. |
 | `className` | `string` |  | Extra class on the root element. |
-| `menu` | `boolean` |  | A tool's menu: one row of tiles, a menu of radios; choosing one closes it. |
+| `menu` | `boolean` |  | A tool's menu: one row of tiles, a menu of radios, its own anchored surface (never inside a Popover); choosing one closes it. |
 | `note` | `string` |  | The chosen option's one-line description, under the tiles, so the creator learns what it does. |
 | `value` | `string \| string[]` |  | Not needed when the tiles are ways in (options with href). |
 | `id` | `string` |  | The label's id, which names the tiles. |
@@ -31,7 +31,9 @@ Use it for a choice whose cards carry fragments: the Fragments packs and plans, 
 | `size` | `'lg'` |  | lg: choice cards with description, footnote and badge. |
 | `iconSize` | `number` |  | Each tile's icon size in px. |
 | `multiple` | `boolean` |  | Several can be chosen; `value` is then a list. |
-| `onClose` | `() => void` |  | With `menu`: called on Escape and after a choice, so the menu closes and focus goes back to its button. |
+| `open` | `boolean` |  | With `menu`: false plays its exit, then it unmounts. Default true. |
+| `onClose` | `() => void` |  | With `menu`: Escape, a press outside or a choice runs it, and focus goes back. |
+| `align` | `'start' \| 'end'` |  | With `menu`: lined up with the button's start (default) or end edge. |
 | `art` | `'stage' \| 'fill'` |  | Large tiles with `image`: "fill" lays each option's picture across the top of its tile, edge to edge, cropped to 3:2 (a scene, such as who lives in a series); left out, the image is art on a stage (a Fragments pack). |
 | `help` | `object` |  | An ⓘ beside the label that explains the choice (a FieldHelp). |
 | `help.title` | `string` | required |  |

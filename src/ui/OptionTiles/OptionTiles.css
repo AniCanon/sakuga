@@ -51,6 +51,8 @@ a.sk-tile{text-decoration:none;color:inherit;cursor:pointer}
 :root{--tile-pic-height:32px;--tilemenu-gap:4px;--tilemenu-padding:6px;--tilemenu-radius:var(--radius-lg);--tilemenu-tile-min-width:64px}
 .sk-tile__pic{display:flex;align-items:center;justify-content:center;height:var(--tile-pic-height)}
 .sk-tile__pic>svg{height:100%;width:auto;max-width:100%}
-.sk-tilemenu{display:flex;gap:var(--tilemenu-gap);padding:var(--tilemenu-padding);border-radius:var(--tilemenu-radius);background:var(--bg-surface-raised);box-shadow:var(--shadow-overlay)}
+.sk-popover.sk-tilemenu{padding:var(--tilemenu-padding);border-radius:var(--tilemenu-radius)}
+.sk-popover.sk-tilemenu.is-anchored{width:max-content;max-width:none}
+.sk-tilemenu__row{display:flex;gap:var(--tilemenu-gap)}
 .sk-tilemenu .sk-tile{min-width:var(--tilemenu-tile-min-width);white-space:nowrap}
 .sk-tilemenu .sk-tile[aria-checked="true"]{background:var(--option-tile-selected-bg);color:var(--option-tile-selected-fg);box-shadow:inset 0 0 0 var(--option-tile-pressed-inset-ring-width) var(--option-tile-selected-border)}
