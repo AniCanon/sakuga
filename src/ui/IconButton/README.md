@@ -19,7 +19,7 @@ Use it for an action that one glyph says better than a word: back, share, like, 
 - A pressed **primary** keeps its own ink on its own fill and gains a ring, `line-strong` in `icon-button-primary-pressed-ring` (brand-600 in both themes), hugging its edge (1.6; it took the pink glyph, 2.6:1 in dark, and ink alone left sighted people unable to tell it was on). The ring holds 3.5:1 or more against the fill and the page in both themes; the focus ring still sits outside it.
 - Pressing sinks it to 90% on `motion-instant`; it settles back on `motion-fast`.
 - With sound on, a press plays the press sound (README · Sound).
-- 44px by default, `size="lg"` 52px for the desktop action rail.
+- 44px by default, `size="lg"` 52px for the desktop action rail, `size="sm"` 36px (28px under a fine pointer) with the small glyph, for a stepper or tool inside a dense row such as a list row's ‹ ›. Its hit area is still the row's, so keep it out of a bar a thumb must find on its own.
 - The label names the object: "Share EBA", "Next page", "Remind me about episode 2".
 - With `href` it renders a link, for an icon that goes somewhere (Back, Open in Cut); without it, a button.
 - **primary**: the one action as an icon alone, filled (a phone's floating New). One per screen.
@@ -35,7 +35,7 @@ Use it for an action that one glyph says better than a word: back, share, like, 
 | `icon` | `IconName` |  | Leave out when passing custom children (the CC box). |
 | `label` | `string` | required | Required accessible name, e.g. "Share EBA". |
 | `variant` | `'solid' \| 'media' \| 'plain' \| 'primary' \| 'outline'` |  | solid on desktop, media over video or pages, plain inside a bar, primary for the one action as an icon alone, outline for the ringed circle beside a Button outline. |
-| `size` | `'md' \| 'lg'` |  | `md` (44 px, default) or `lg` (52 px) for the desktop action rail. |
+| `size` | `'sm' \| 'md' \| 'lg'` |  | `md` (44 px, default), `sm` (36 px) for a stepper or tool inside a dense row, or `lg` (52 px) for the desktop action rail. |
 | `iconSize` | `number \| string` |  | Pixels, or a size token: SearchField's clear passes var(--search-clear-icon-size), where index.d.ts still says number. |
 | `pressed` | `boolean` |  | Makes it a toggle (aria-pressed). A link is never a toggle: a pressed link is the current one (aria-current). |
 | `attention` | `boolean` |  | Something waits behind it, e.g. unread notifications on the bell: the state dot on the glyph's corner. Say how many in the label. |
