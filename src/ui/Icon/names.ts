@@ -167,8 +167,11 @@ export type IconName =
   | 'lighting-neon'
   | 'lighting-rim'
   | 'lighting-soft'
+  | 'line-brush'
   | 'line-dashed'
   | 'line-dotted'
+  | 'line-none'
+  | 'line-pen'
   | 'line-solid'
   | 'link'
   | 'lock'
@@ -378,6 +381,9 @@ export const iconNames: readonly IconName[] = [
   'move-page',
   'arrow-up',
   'arrow-down',
+  'line-pen',
+  'line-brush',
+  'line-none',
   'undo',
   'redo',
   'shape-rect',
