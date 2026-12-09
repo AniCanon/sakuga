@@ -1,4 +1,4 @@
-import { cloneElement, useLayoutEffect, useRef, type HTMLAttributes, type KeyboardEvent, type ReactElement } from 'react';
+import { cloneElement, useEffect, useLayoutEffect, useRef, type HTMLAttributes, type KeyboardEvent, type ReactElement } from 'react';
 import { useComings } from '../../internal/comings';
 import { cx } from '../../internal/cx';
 import { announce } from '../../internal/live';
@@ -27,8 +27,10 @@ export interface TagListProps {
   onRemove?: (label: string, index: number) => void;
   /** Called with a tag's words and index when it is put back. */
   onRestore?: (label: string, index: number) => void;
-  /** Enter in the box hands its words over and empties it. */
+  /** Enter in the box hands its words over and empties it; so does leaving the box, or the page, with words in it. */
   onAdd?: (words: string) => void;
+  /** Called with true once the box holds words not yet added, and false once they are added or cleared: count them as a change. */
+  onPendingChange?: (pending: boolean) => void;
 }
 
 /* Words kept as tags. Each comes out with its own button and, once out, can be put back. With a placeholder the tags sit in a box you type more into. */
@@ -43,12 +45,12 @@ export interface TagListProps {
  * Accessibility: A group named by `label`: Tab reaches each tag's button ("Remove Gentle", or "Add back Gentle" once it is out;
  * `removeLabel` and `restoreLabel` change the verb), which runs `onRemove` or `onRestore`, and focus moves to the tag that
  * takes its place; the change is said ("Gentle removed", "Gentle added back"). With `placeholder`, a text input named by
- * `inputLabel` or the placeholder shows a focus ring and hands its words to `onAdd` on Enter.
+ * `inputLabel` or the placeholder shows a focus ring and hands its words to `onAdd` on Enter, and on leaving the box or the page.
  *
- * @version 1.0
+ * @version 1.1
  * @see README.md for when to use it, its states and its accessibility in full.
  */
-export function TagList({ items, placeholder, label, inputLabel, removeLabel, restoreLabel, className, onRemove, onRestore, onAdd }: TagListProps) {
+export function TagList({ items, placeholder, label, inputLabel, removeLabel, restoreLabel, className, onRemove, onRestore, onAdd, onPendingChange }: TagListProps) {
   const tx = useWords(ownWords);
   const box = useRef<HTMLDivElement>(null), gone = useRef(-1);
   useLayoutEffect(() => {
@@ -72,14 +74,33 @@ export function TagList({ items, placeholder, label, inputLabel, removeLabel, re
       </span>
     );
   });
-  function add(e: KeyboardEvent<HTMLInputElement>) {
-    const field = e.currentTarget, words = field.value.trim();
-    if (e.key !== 'Enter' || !words || !onAdd) return;
-    e.preventDefault();
-    onAdd(words);
-    field.value = '';
+  /* Words typed are never lost: Enter adds them, and so does leaving the box, the page or the tab with them still in it */
+  const field = useRef<HTMLInputElement>(null), pending = useRef(false), latest = useRef({ onAdd, onPendingChange });
+  latest.current = { onAdd, onPendingChange };
+  function report(has: boolean) {
+    if (pending.current === has) return;
+    pending.current = has;
+    latest.current.onPendingChange?.(has);
   }
-  const input = placeholder !== undefined && <input className="sk-tags__input" placeholder={placeholder} aria-label={inputLabel || placeholder} onKeyDown={add} />;
+  function commit() {
+    const box = field.current, words = box?.value.trim();
+    if (!box || !words || !latest.current.onAdd) return false;
+    latest.current.onAdd(words);
+    box.value = '';
+    report(false);
+    return true;
+  }
+  useEffect(() => {
+    if (placeholder === undefined) return;
+    const leave = () => { commit(); };
+    window.addEventListener('pagehide', leave);
+    window.addEventListener('beforeunload', leave);
+    return () => { window.removeEventListener('pagehide', leave); window.removeEventListener('beforeunload', leave); };
+  }, [placeholder]);
+  function add(e: KeyboardEvent<HTMLInputElement>) {
+    if (e.key === 'Enter' && commit()) e.preventDefault();
+  }
+  const input = placeholder !== undefined && <input ref={field} className="sk-tags__input" placeholder={placeholder} aria-label={inputLabel || placeholder} onKeyDown={add} onInput={(e) => report(!!e.currentTarget.value.trim())} onBlur={commit} />;
   /* A removed tag leaves before it unmounts: inert and hidden while it fades, so focus and a screen reader pass it by */
   const shown = useComings(tags as ReactElement<HTMLAttributes<HTMLSpanElement>>[], '--tag-leave-animation').map((m) => {
     if (!m.state) return m.item;

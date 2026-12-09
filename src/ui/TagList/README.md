@@ -17,7 +17,8 @@ Use it for words kept as tags, each one removable and restorable: a character's 
 - Each tag carries its own button: `removeLabel` names what it does ("Leave out Silver chain"). A tag that is `off` reads struck through and its button puts it back (`restoreLabel`).
 - With a `placeholder` the tags sit in a field you type more into.
 - Short words, lower case unless a name.
-- `onRemove(label, index)` and `onRestore(label, index)` make the tag buttons work; `onAdd(words)` takes what is typed in the box when Enter is pressed.
+- `onRemove(label, index)` and `onRestore(label, index)` make the tag buttons work; `onAdd(words)` takes what is typed in the box when Enter is pressed, and when the box is left with words in it: focus moving away, or the page going (`pagehide`, `beforeunload`). Typed words are never dropped without a word.
+- `onPendingChange(pending)` says when the box holds words not yet added (true) and when they are added or cleared (false), so a page can count them as a change and ask before it is left.
 - Touch: on a touch screen (`pointer: coarse`) the text you type is 16 px, from `--field-touch-font-size`, so Safari on iPhone doesn't zoom the page when the field takes focus. Desk sizes don't change.
 
 ## Props
@@ -33,7 +34,8 @@ Use it for words kept as tags, each one removable and restorable: a character's 
 | `className` | `string` |  | Extra class on the root element. |
 | `onRemove` | `(label: string, index: number) => void` |  | Called with a tag's words and index when it is removed. |
 | `onRestore` | `(label: string, index: number) => void` |  | Called with a tag's words and index when it is put back. |
-| `onAdd` | `(words: string) => void` |  | Enter in the box hands its words over and empties it. |
+| `onAdd` | `(words: string) => void` |  | Enter in the box hands its words over and empties it; so does leaving the box, or the page, with words in it. |
+| `onPendingChange` | `(pending: boolean) => void` |  | Called with true once the box holds words not yet added, and false once they are added or cleared: count them as a change. |
 
 ## Example
 
@@ -57,7 +59,7 @@ export function VisualVibe() {
 
 ## Accessibility
 
-A group named by `label`: Tab reaches each tag's button ("Remove Gentle", or "Add back Gentle" once it is out; `removeLabel` and `restoreLabel` change the verb), which runs `onRemove` or `onRestore`, and focus moves to the tag that takes its place; the change is said ("Gentle removed", "Gentle added back"). With `placeholder`, a text input named by `inputLabel` or the placeholder shows a focus ring and hands its words to `onAdd` on Enter.
+A group named by `label`: Tab reaches each tag's button ("Remove Gentle", or "Add back Gentle" once it is out; `removeLabel` and `restoreLabel` change the verb), which runs `onRemove` or `onRestore`, and focus moves to the tag that takes its place; the change is said ("Gentle removed", "Gentle added back"). With `placeholder`, a text input named by `inputLabel` or the placeholder shows a focus ring and hands its words to `onAdd` on Enter, and on leaving the box or the page.
 
 Used on: Web, iOS, Android
-Version: 1.0
+Version: 1.1
