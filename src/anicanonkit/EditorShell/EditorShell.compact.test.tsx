@@ -15,6 +15,17 @@ const compact = () => {
   return s.slice(at);
 };
 
+describe('EditorShell, wide', () => {
+  it('scrolls the tool panel and the inspector on their own, with no timeline under them', () => {
+    const wide = css();
+    for (const pane of ['tool', 'inspector']) {
+      const rule = wide.match(new RegExp(`\\.sk-editor__${pane}\\{flex:none;[^}]*\\}`))?.[0] ?? '';
+      expect(rule).toMatch(/overflow:hidden auto/);
+      expect(rule).toMatch(/min-height:0/);
+    }
+  });
+});
+
 describe('EditorShell 1.7, compact', () => {
   it('is a size container, so a narrow shell inside a wide page collapses too', () => {
     expect(css()).toMatch(/\.sk-editor\{[^}]*container:sk-editor \/ inline-size/);
