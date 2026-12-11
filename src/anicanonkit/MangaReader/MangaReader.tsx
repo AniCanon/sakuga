@@ -46,6 +46,12 @@ export interface ReaderPanel {
   clip?: [number, number][];
   /** It has sound: it plays silent, and the viewer can turn the sound on. Full screen it plays with sound. */
   sound?: boolean;
+  /** false: with `sound`, it starts with its sound on (silent still if the browser won't allow it). */
+  muted?: boolean;
+  /** false: with `sound`, it plays silent in place with no sound button, whatever `muted` says; full screen it has its sound. */
+  unmute?: boolean;
+  /** false: plays once and stays on its last frame. */
+  loop?: boolean;
   /** inline: plays in place (the default). both: in place, and full screen on a press. fullscreen: the still, and plays full screen only. */
   mode?: 'inline' | 'both' | 'fullscreen';
   /** false: waits for a press to play. Reduced motion waits too. */
@@ -139,20 +145,30 @@ const stillNow = () => typeof window !== 'undefined' && !!(window.matchMedia && 
 
 /* A moving panel on its page, played the way it was published: in place, silent and looping (the viewer can turn on its sound), in
    place with a full-screen play, or full screen only. One that doesn't autoplay, or any under reduced motion, waits for a press. The
-   video is clipped to the panel's shape; its buttons stay inside the panel's box, so a slant never cuts one off. */
+   video is clipped to the panel's shape; its buttons stay inside the panel's box, so a slant never cuts one off. A panel set to
+   start with its sound on plays silent if the browser refuses that, and its button offers the sound; one whose sound is never
+   offered in place stays silent there, since sound with no button to stop it is never right. */
 function ReaderPanelView({ panel, paused, onOpen }: { panel: ReaderPanel; paused: boolean; onOpen: (panel: ReaderPanel) => void }) {
   const tx = useWords(ownWords);
   const v = useRef<HTMLVideoElement>(null);
   const mode = panel.mode || 'inline';
   const [still] = useState(stillNow);
   const waits = still || panel.autoplay === false;
-  const [on, setOn] = useState(!waits), [quiet, setQuiet] = useState(true);
+  const audible = !!panel.sound && panel.unmute !== false;
+  const [on, setOn] = useState(!waits), [quiet, setQuiet] = useState(!audible || panel.muted !== false);
+  // Its sound is set before it plays, so a browser that won't play it with sound says so to the play
+  useEffect(() => { if (v.current) v.current.muted = quiet; }, [quiet]);
   useEffect(() => {
     const el = v.current;
     if (!el) return;
-    if (on && !paused) el.play()?.catch(() => {}); else el.pause();
+    if (!on || paused) { el.pause(); return; }
+    el.play()?.catch(() => {
+      if (el.muted) return;
+      el.muted = true;
+      setQuiet(true);
+      el.play()?.catch(() => {});
+    });
   }, [on, paused]);
-  useEffect(() => { if (v.current) v.current.muted = quiet; }, [quiet]);
   const shape: CSSProperties | undefined = panel.clip && panel.clip.length > 2 ? { clipPath: 'polygon(' + panel.clip.map((c) => c[0] + '% ' + c[1] + '%').join(', ') + ')' } : undefined;
   const stop = (fn: () => void) => (e: MouseEvent) => { e.stopPropagation(); fn(); };
   const open = () => onOpen(panel);
@@ -169,16 +185,16 @@ function ReaderPanelView({ panel, paused, onOpen }: { panel: ReaderPanel; paused
   }
   return (
     <span className="sk-reader__panel" style={box}>
-      <video ref={v} src={panel.src} poster={panel.poster} muted loop playsInline preload="metadata" aria-label={panel.alt} style={shape} />
+      <video ref={v} src={panel.src} poster={panel.poster} muted loop={panel.loop !== false} playsInline preload="metadata" aria-label={panel.alt} style={shape} />
       {waits && !on && (
         <span className="sk-reader__panelmid">
           <IconButton variant="media" size="lg" icon="play" label={tx('playPanel')} onClick={stop(() => setOn(true))} />
         </span>
       )}
-      {((waits && on) || panel.sound || mode === 'both') && (
+      {((waits && on) || audible || mode === 'both') && (
         <span className="sk-reader__panelctl">
           {waits && on && <IconButton variant="media" icon="pause" label={tx('pausePanel')} onClick={stop(() => setOn(false))} />}
-          {panel.sound && (
+          {audible && (
             <IconButton variant="media" icon={quiet ? 'volume-off' : 'volume'} pressed={!quiet} label={tx(quiet ? 'soundOn' : 'soundOff')} onClick={stop(() => setQuiet(!quiet))} />
           )}
           {mode === 'both' && <IconButton variant="media" icon="fullscreen" label={tx('playPanelFull')} onClick={stop(open)} />}
@@ -239,7 +255,7 @@ interface ReaderState {
  * and Reading options is a dialog. Video panels start silent, the viewer can turn a panel's sound on, and full screen is a dialog that
  * takes focus and gives it back on close; under reduced motion no panel plays until asked.
  *
- * @version 1.6
+ * @version 1.7
  * @see README.md for when to use it, its states and its accessibility in full.
  */
 export function MangaReader(props: MangaReaderProps) {

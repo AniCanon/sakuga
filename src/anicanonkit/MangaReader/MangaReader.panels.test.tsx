@@ -63,4 +63,36 @@ describe('MangaReader moving panels', () => {
     expect(screen.getByRole('dialog', { name: 'Page 1, panel 1, full screen' })).toBeTruthy();
     expect(HTMLMediaElement.prototype.pause).toHaveBeenCalled();
   });
+
+  it('loops by default; loop false plays it once and leaves it on its last frame', () => {
+    const { container, unmount } = withPanel({});
+    expect((container.querySelector('.sk-reader__panel video') as HTMLVideoElement).loop).toBe(true);
+    unmount();
+    const once = withPanel({ loop: false });
+    expect((once.container.querySelector('.sk-reader__panel video') as HTMLVideoElement).loop).toBe(false);
+  });
+
+  it('muted false starts it with its sound on, the toggle saying so', () => {
+    const { container } = withPanel({ sound: true, muted: false });
+    expect((container.querySelector('.sk-reader__panel video') as HTMLVideoElement).muted).toBe(false);
+    expect(screen.getByRole('button', { name: 'Turn the sound off' }).getAttribute('aria-pressed')).toBe('true');
+  });
+
+  it('when the browser won\'t start it with sound, it plays silent and the toggle offers the sound', async () => {
+    vi.spyOn(HTMLMediaElement.prototype, 'play').mockImplementation(function (this: HTMLMediaElement) {
+      return this.muted ? Promise.resolve() : Promise.reject(new DOMException('blocked', 'NotAllowedError'));
+    });
+    const { container } = withPanel({ sound: true, muted: false });
+    await act(async () => {});
+    expect((container.querySelector('.sk-reader__panel video') as HTMLVideoElement).muted).toBe(true);
+    expect(screen.getByRole('button', { name: 'Turn the sound on' })).toBeTruthy();
+  });
+
+  it('unmute false plays it silent in place with no sound button, whatever muted says; full screen it has its sound', () => {
+    const { container } = withPanel({ sound: true, muted: false, unmute: false, mode: 'both' });
+    expect((container.querySelector('.sk-reader__panel video') as HTMLVideoElement).muted).toBe(true);
+    expect(screen.queryByRole('button', { name: /Turn the sound/ })).toBeNull();
+    fireEvent.click(screen.getByRole('button', { name: 'Play this panel full screen' }));
+    expect((screen.getByRole('dialog', { name: 'Page 1, panel 1, full screen' }).querySelector('video') as HTMLVideoElement).muted).toBe(false);
+  });
 });
