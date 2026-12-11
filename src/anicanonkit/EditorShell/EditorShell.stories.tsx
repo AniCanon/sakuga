@@ -21,6 +21,14 @@ export const Editor: Story = () => (
   </EditorShell>
 );
 
+/* With no inspector there is no column for it: the centre runs to the shell's edge */
+export const WithoutInspector: Story = () => (
+  <EditorShell height={360}>
+    <span slot="tool"><div style={label}>Media</div></span>
+    <Monitor image={art} labels={['2C · take 3', '2:41 + 04f']} height={200} />
+  </EditorShell>
+);
+
 /* The panes resized from their handles: toolWidth and inspectorWidth start them, onResize keeps them */
 export const Resized: Story = () => (
   <EditorShell height={360} toolWidth={400} inspectorWidth={260}>
