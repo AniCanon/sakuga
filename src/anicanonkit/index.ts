@@ -80,5 +80,6 @@ export { ToolPreview, type ToolPreviewProps } from './ToolPreview/ToolPreview';
 export { MangaFigure, type MangaFigureProps } from './MangaFigure/MangaFigure';
 export { TemplatePicture, type TemplatePictureProps } from './TemplatePicture/TemplatePicture';
 export { TemplateTiles, type TemplateTilesProps, type PageTemplate } from './TemplateTiles/TemplateTiles';
+export { PagePicker, type PagePickerProps, type PageOption } from './PagePicker/PagePicker';
 export { LayerStrip, type LayerStripProps, type LayerStripTrack } from './LayerStrip/LayerStrip';
 export { messages } from './messages';
