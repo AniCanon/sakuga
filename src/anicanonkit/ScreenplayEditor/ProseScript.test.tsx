@@ -102,6 +102,22 @@ describe('ScreenplayEditor prose', () => {
     expect(onChange).toHaveBeenLastCalledWith('Look: @[Old town:district:d-old]', expect.objectContaining({ plain: 'Look: Old town' }));
   });
 
+  it('a ref puts the token in as a word of its own: a space before it after a word, none after a space or at a line start', () => {
+    const put = (value: string, at: number) => {
+      const onChange = vi.fn(), ref = createRef<ScreenplayEditorHandle>();
+      const { unmount } = render(<ScreenplayEditor prose ref={ref} value={value} onChange={onChange} />);
+      act(() => ref.current!.setSelection({ storedStart: at, storedEnd: at }));
+      act(() => ref.current!.insert({ label: 'Night Porter', category: 'character', id: 'c-np' }));
+      unmount();
+      return onChange.mock.lastCall![0];
+    };
+    expect(put('the rule of the river.', 22)).toBe('the rule of the river. @[Night Porter:character:c-np]');
+    expect(put('He waits at @[The tower:location:l-tower]', 41)).toBe('He waits at @[The tower:location:l-tower] @[Night Porter:character:c-np]');
+    expect(put('Look: ', 6)).toBe('Look: @[Night Porter:character:c-np]');
+    expect(put('First line\nSecond', 11)).toBe('First line\n@[Night Porter:character:c-np]Second');
+    expect(put('Rain.', 0)).toBe('@[Night Porter:character:c-np]Rain.');
+  });
+
   it('gives the selection out in stored and plain offsets, widened to whole tokens', () => {
     const onSelect = vi.fn(), ref = createRef<ScreenplayEditorHandle>();
     render(<ScreenplayEditor prose ref={ref} value="Hi @[Ken:character:c-ken]!" onSelect={onSelect} />);

@@ -93,16 +93,18 @@ export function ProseScript(props: ScreenplayEditorProps & { handle?: Ref<Screen
     stored.current = st.text;
     emit(); draw(st.a, st.b); report(st.a, st.b);
   };
-  const insertToken = (t: ScreenplayProseToken, a: number, b: number, space?: boolean) => {
+  /* space: a space after the token unless a space or a mark follows; before: a space ahead of it after anything but a space or a line start */
+  const insertToken = (t: ScreenplayProseToken, a: number, b: number, space?: boolean, before?: boolean) => {
     let s = '@[' + t.label + ':' + (t.category || 'character') + ':' + t.id + ']';
     if (space) { const after = stored.current.charAt(b); if (!after || !/[\s.,;:!?)’”]/.test(after)) s += ' '; }
+    if (before && a > 0 && !/\s/.test(stored.current.charAt(a - 1))) s = ' ' + s;
     change(a, b, s);
   };
 
   useImperativeHandle(props.handle, () => ({
     insert(t) {
       const c = (document.activeElement === page.current && caret()) || sel.current;
-      if (page.current && !live.current.props.readOnly) { page.current.focus(); insertToken(t, c.a, c.b); }
+      if (page.current && !live.current.props.readOnly) { page.current.focus(); insertToken(t, c.a, c.b, false, true); }
     },
     setSelection(r) {
       const n = stored.current.length, clamp = (x: number) => Math.max(0, Math.min(x, n));
