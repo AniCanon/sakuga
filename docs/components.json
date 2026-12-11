@@ -5859,6 +5859,41 @@
    "used_on": [
     "Web"
    ]
+  },
+  {
+   "name": "PagePicker",
+   "title": "PagePicker",
+   "library": "Kit",
+   "package": "@anicanon/sakuga/anicanonkit",
+   "summary": "PagePicker chooses one of an issue's drawn pages by its picture: each page its MangaPage, the chosen one ringed. The cover on Publish.",
+   "use": "choosing one drawn page by sight, as the issue's cover on Publish.",
+   "instead": [
+    {
+     "when": "page layouts from templates",
+     "use": "TemplateTiles"
+    },
+    {
+     "when": "a colour",
+     "use": "SwatchPicker"
+    },
+    {
+     "when": "every page with its stage, to open one",
+     "use": "PageWall"
+    },
+    {
+     "when": "a page on its own",
+     "use": "MangaPage"
+    }
+   ],
+   "url": "https://sakuga.design/components#PagePicker",
+   "accessibility_declared": {
+    "design": "A radio group named by `label` and one Tab stop, on the chosen page (the first when none is): the arrows move to a page and choose it, Home and End go to the first and last. Each page is a radio named by its label and \"checked\" when chosen; its picture is hidden. With `disabled` the pages take no press and leave the tab order. Each page is reached 44 px wide however narrow it is drawn. In forced colours the chosen page keeps MangaPage's Highlight outline.",
+    "gap": ""
+   },
+   "version": "1.0",
+   "used_on": [
+    "Web"
+   ]
   }
  ]
 }

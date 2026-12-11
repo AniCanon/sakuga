@@ -1,0 +1,7 @@
+/* PagePicker: drawn pages, one chosen; the ring and its forced-colours outline are MangaPage's own. */
+:root{--pagepick-gap:var(--gap-sm);--pagepick-reach:var(--inset-2xs)}
+.sk-pagepick{display:flex;flex-wrap:wrap;align-items:flex-start;gap:var(--pagepick-gap)}
+.sk-pagepick__page{position:relative;display:block;flex:none;padding:0;border:0;background:none;cursor:pointer}
+.sk-pagepick__page::before{content:"";position:absolute;inset:0 calc(-1 * var(--pagepick-reach))}
+.sk-pagepick__page:disabled{cursor:default}
+.sk-pagepick__page:focus-visible{outline:var(--focus-ring-width) solid var(--focus-ring);outline-offset:var(--focus-ring-offset)}
