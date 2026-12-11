@@ -45,7 +45,7 @@ function lengthPx(el: HTMLElement, name: string): number {
 /* The production editor: the rail, the tool panel, the monitor over the whole cut and the working timeline, the inspector */
 /**
  * EditorShell is the full-screen editor (Cut). Slots: `nav` (the `ProductionNav` rail), `header` (`EditorHeader`), `tool` (the
- * open tool’s panel, 312 px), `inspector` (the selected item, 300 px), `overlay` (a dialog over the editor). Its main content
+ * open tool’s panel, 312 px), `inspector` (the selected item, 300 px; none given, no column, and the centre takes its width), `overlay` (a dialog over the editor). Its main content
  * is the centre column: `Monitor`, `MonitorBar`, the `ProgramBar` and the `Timeline`. Below 768 px wide, measured on the shell
  * itself, it is one column: a collapsed rail lies flat over the header's ends, the resize handles go, and the panes stack tool,
  * centre, inspector, scrolling as one.
@@ -60,7 +60,7 @@ function lengthPx(el: HTMLElement, name: string): number {
  * and size; with `onBox` it is an application (a "movable item") and one Tab stop where arrows move it and Shift with an arrow
  * resizes it, each change said aloud, and its handles are hidden.
  *
- * @version 1.8
+ * @version 1.9
  * @see README.md for when to use it, its states and its accessibility in full.
  */
 export function EditorShell({ height, focus, inspectorLabel, toolWidth, inspectorWidth, onResize, children, className }: EditorShellProps) {
@@ -158,8 +158,8 @@ export function EditorShell({ height, focus, inspectorLabel, toolWidth, inspecto
           {sl.get('tool') && !focus && grip('tool', toolRef, 1)}
           <div className="sk-editor__center">{sl.body}</div>
           {sl.get('inspector') && !focus && grip('inspector', inspRef, -1)}
-          <aside ref={inspRef} className={cx('sk-editor__inspector', inspEnds)} style={widths.inspector ? { width: widths.inspector } : undefined}
-            aria-label={inspectorLabel || tx('inspector')}>{sl.get('inspector')}</aside>
+          {sl.get('inspector') && <aside ref={inspRef} className={cx('sk-editor__inspector', inspEnds)} style={widths.inspector ? { width: widths.inspector } : undefined}
+            aria-label={inspectorLabel || tx('inspector')}>{sl.get('inspector')}</aside>}
         </div>
         {/* The timeline runs the editor's whole width under the panels, which scroll above it */}
         {sl.get('timeline') && <div className="sk-editor__timeline">{sl.get('timeline')}</div>}

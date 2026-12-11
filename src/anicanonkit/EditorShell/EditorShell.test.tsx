@@ -33,9 +33,9 @@ describe('EditorShell', () => {
   });
 
   it('the inspector is a complementary region named Inspector by default, or by inspectorLabel', () => {
-    const { rerender } = render(<EditorShell />);
+    const { rerender } = render(<EditorShell><span slot="inspector">Cut</span></EditorShell>);
     expect(screen.getByRole('complementary', { name: 'Inspector' }).className).toBe('sk-editor__inspector');
-    rerender(<EditorShell inspectorLabel="Cut 2C" />);
+    rerender(<EditorShell inspectorLabel="Cut 2C"><span slot="inspector">Cut</span></EditorShell>);
     expect(screen.getByRole('complementary', { name: 'Cut 2C' })).toBeTruthy();
   });
 
@@ -128,12 +128,12 @@ describe('EditorShell focus bars', () => {
   });
 
   it('takes a pane width as px or a CSS length and follows a new one until the person drags', () => {
-    const { container, rerender } = render(<EditorShell toolWidth="32rem" inspectorWidth={280}><span slot="tool">Tool</span><span>Centre</span></EditorShell>);
+    const { container, rerender } = render(<EditorShell toolWidth="32rem" inspectorWidth={280}><span slot="tool">Tool</span><span>Centre</span><span slot="inspector">Cut</span></EditorShell>);
     const tool = () => container.querySelector('.sk-editor__tool') as HTMLElement;
     const insp = () => container.querySelector('.sk-editor__inspector') as HTMLElement;
     expect(tool().style.width).toBe('32rem');
     expect(insp().style.width).toBe('280px');
-    rerender(<EditorShell toolWidth="460px" inspectorWidth={300}><span slot="tool">Tool</span><span>Centre</span></EditorShell>);
+    rerender(<EditorShell toolWidth="460px" inspectorWidth={300}><span slot="tool">Tool</span><span>Centre</span><span slot="inspector">Cut</span></EditorShell>);
     expect(tool().style.width).toBe('460px');
     expect(insp().style.width).toBe('300px');
   });
@@ -142,5 +142,13 @@ describe('EditorShell focus bars', () => {
     const { container } = render(<EditorShell><span>Centre</span></EditorShell>);
     expect(container.querySelector('.sk-editor__tool')).toBeNull();
     expect(screen.queryByRole('separator', { name: 'Resize the tool panel' })).toBeNull();
+  });
+
+  it('without an inspector slot has no inspector column, region or handle, and the centre is the last pane', () => {
+    const { container } = render(<EditorShell inspectorWidth={300}><span slot="tool">Tool</span><span>Centre</span></EditorShell>);
+    expect(container.querySelector('.sk-editor__inspector')).toBeNull();
+    expect(screen.queryByRole('complementary')).toBeNull();
+    expect(screen.queryByRole('separator', { name: 'Resize the inspector' })).toBeNull();
+    expect(container.querySelector('.sk-editor__body')!.lastElementChild!.className).toBe('sk-editor__center');
   });
 });
