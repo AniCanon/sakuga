@@ -99,10 +99,10 @@ describe('ScreenplayEditor prose', () => {
     render(<ScreenplayEditor prose ref={ref} value="Look: " onChange={onChange} />);
     act(() => ref.current!.setSelection({ storedStart: 6, storedEnd: 6 }));
     act(() => ref.current!.insert({ label: 'Old town', category: 'district', id: 'd-old' }));
-    expect(onChange).toHaveBeenLastCalledWith('Look: @[Old town:district:d-old]', expect.objectContaining({ plain: 'Look: Old town' }));
+    expect(onChange).toHaveBeenLastCalledWith('Look: @[Old town:district:d-old] ', expect.objectContaining({ plain: 'Look: Old town ' }));
   });
 
-  it('a ref puts the token in as a word of its own: a space before it after a word, none after a space or at a line start', () => {
+  it('a ref puts the token in as a word of its own: a space before it unless a space or a line start is, and after it unless a space or a mark is', () => {
     const put = (value: string, at: number) => {
       const onChange = vi.fn(), ref = createRef<ScreenplayEditorHandle>();
       const { unmount } = render(<ScreenplayEditor prose ref={ref} value={value} onChange={onChange} />);
@@ -111,11 +111,12 @@ describe('ScreenplayEditor prose', () => {
       unmount();
       return onChange.mock.lastCall![0];
     };
-    expect(put('the rule of the river.', 22)).toBe('the rule of the river. @[Night Porter:character:c-np]');
-    expect(put('He waits at @[The tower:location:l-tower]', 41)).toBe('He waits at @[The tower:location:l-tower] @[Night Porter:character:c-np]');
-    expect(put('Look: ', 6)).toBe('Look: @[Night Porter:character:c-np]');
-    expect(put('First line\nSecond', 11)).toBe('First line\n@[Night Porter:character:c-np]Second');
-    expect(put('Rain.', 0)).toBe('@[Night Porter:character:c-np]Rain.');
+    expect(put('the rule of the river.', 22)).toBe('the rule of the river. @[Night Porter:character:c-np] ');
+    expect(put('He waits at @[The tower:location:l-tower]', 41)).toBe('He waits at @[The tower:location:l-tower] @[Night Porter:character:c-np] ');
+    expect(put('Look: ', 6)).toBe('Look: @[Night Porter:character:c-np] ');
+    expect(put('First line\nSecond', 11)).toBe('First line\n@[Night Porter:character:c-np] Second');
+    expect(put('Kiko waits.', 10)).toBe('Kiko waits @[Night Porter:character:c-np].');
+    expect(put('Rain.', 0)).toBe('@[Night Porter:character:c-np] Rain.');
   });
 
   it('gives the selection out in stored and plain offsets, widened to whole tokens', () => {

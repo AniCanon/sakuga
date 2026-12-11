@@ -104,7 +104,7 @@ export function ProseScript(props: ScreenplayEditorProps & { handle?: Ref<Screen
   useImperativeHandle(props.handle, () => ({
     insert(t) {
       const c = (document.activeElement === page.current && caret()) || sel.current;
-      if (page.current && !live.current.props.readOnly) { page.current.focus(); insertToken(t, c.a, c.b, false, true); }
+      if (page.current && !live.current.props.readOnly) { page.current.focus(); insertToken(t, c.a, c.b, true, true); }
     },
     setSelection(r) {
       const n = stored.current.length, clamp = (x: number) => Math.max(0, Math.min(x, n));
