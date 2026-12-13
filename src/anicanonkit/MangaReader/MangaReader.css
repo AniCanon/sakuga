@@ -74,8 +74,10 @@
 @media (forced-colors:active){.sk-reader__page{outline:var(--line-hairline) solid CanvasText}}
 /* The pages beside the open one on a phone are dimmed by the reader, never marked muted (a rejected take) */
 .sk-reader.is-compact:not(.is-spread) .sk-reader__thumb:not(.is-current) .sk-clip>img{filter:var(--thumb-img-muted-filter)}
+/* The page is light paper in both themes, so its words are ink */
+:root{--reader-failed-fg:var(--neutral-925)}
 .sk-reader__failedpage{position:relative;flex:none;display:flex}
-.sk-reader__failed{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:var(--gap-sm);padding:var(--inset-md);text-align:center;font:var(--text-body);color:var(--text-on-media)}
+.sk-reader__failed{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:var(--gap-sm);padding:var(--inset-md);text-align:center;font:var(--text-body);color:var(--reader-failed-fg)}
 .sk-reader__end{align-self:stretch;width:min(var(--reader-end-width),100%);min-height:0;overflow-y:auto;overscroll-behavior:contain;display:flex;flex-direction:column;gap:var(--reader-end-gap);color:var(--text-primary);scrollbar-width:thin}
 .sk-reader.is-compact .sk-reader__end{width:100%;box-sizing:border-box;padding:calc(env(safe-area-inset-top, 0px) + var(--space-base) * 16) var(--inset-lg) calc(env(safe-area-inset-bottom, 0px) + var(--space-base) * 16)}
 /* A reader never crops a page: a cover drawn at another shape sits whole on the page's paper */
