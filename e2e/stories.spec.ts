@@ -19,8 +19,9 @@ for (const id of stories) {
       await page.evaluate(() => document.fonts.ready);
       /* Icons come from the sprite: wait until every <use> has drawn */
       await page.waitForFunction(() => [...document.querySelectorAll('svg.sk-icon use')].filter((u) => u.closest('svg')!.checkVisibility()).every((u) => (u as SVGGraphicsElement).getBBox().width > 0));
-      /* An entrance (a Notice rising in) must have landed before axe reads its contrast; a loop never ends, so it is not waited for */
-      await page.evaluate(() => Promise.all(document.getAnimations().filter((a) => a.effect?.getTiming().iterations !== Infinity).map((a) => a.finished.catch(() => undefined))));
+      /* An entrance (a Notice rising in) must have landed before axe reads its contrast; a loop never ends, and one
+         driven by scrolling (Inspector's fade) ends only at the end of the scroll, so neither is waited for */
+      await page.evaluate(() => Promise.all(document.getAnimations().filter((a) => a.timeline === document.timeline && a.effect?.getTiming().iterations !== Infinity).map((a) => a.finished.catch(() => undefined))));
 
       const axe = await new AxeBuilder({ page }).include('#ladle-root').withTags(['wcag2a', 'wcag2aa', 'wcag21aa']).analyze();
       expect(axe.violations.map((v) => `${v.id}: ${v.help} (${v.nodes.map((n) => n.target.join(' ')).join(', ')})`)).toEqual([]);

@@ -4359,7 +4359,7 @@
    "used_on": [
     "Web"
    ],
-   "version": "1.9",
+   "version": "1.10",
    "url": "https://sakuga.design/components#EditorShell",
    "accessibility": {
     "standard": "WCAG 2.2 A and AA",
@@ -5892,6 +5892,41 @@
    "url": "https://sakuga.design/components#PagePicker",
    "accessibility_declared": {
     "design": "A radio group named by `label` and one Tab stop, on the chosen page (the first when none is): the arrows move to a page and choose it, Home and End go to the first and last. Each page is a radio named by its label and \"checked\" when chosen; its picture is hidden. With `disabled` the pages take no press and leave the tab order. Each page is reached 44 px wide however narrow it is drawn. In forced colours the chosen page keeps MangaPage's Highlight outline.",
+    "gap": ""
+   },
+   "version": "1.0",
+   "used_on": [
+    "Web"
+   ]
+  },
+  {
+   "name": "Inspector",
+   "title": "Inspector",
+   "library": "Core",
+   "package": "@anicanon/sakuga/ui",
+   "summary": "Inspector is the side panel of an editor: what is selected at the top, then its controls in sections, every row the same height and only what is typed in a field.",
+   "use": "the side panel beside a canvas that edits one selected thing: a panel, a page, a balloon, a sound effect.",
+   "instead": [
+    {
+     "when": "a panel about a story or a character",
+     "use": "PanelHeader"
+    },
+    {
+     "when": "facts that aren't edited here",
+     "use": "PropertyList"
+    },
+    {
+     "when": "a form that is saved as one",
+     "use": "Field"
+    },
+    {
+     "when": "a message about the whole page",
+     "use": "Notice"
+    }
+   ],
+   "url": "https://sakuga.design/components#Inspector",
+   "accessibility_declared": {
+    "design": "A group named by `label`; each section is a region named by its title, under a heading. A choice is a button read as its name and its value, expanded while its picker is open. A number is a spin button with its unit, its least and its most: Up and Down step it, with Shift ten at a time, Enter keeps what was typed, Escape puts it back, and the result of a drag is said once. Shapes are radio buttons, one Tab stop with the arrow keys between them. The picker is a dialog named by `title`: focus goes to the choice in force, Escape or a press outside closes it and focus goes back to its row. A control that is off can still be reached, and its reason is read. `InspectorNote` is a status, read as it arrives.",
     "gap": ""
    },
    "version": "1.0",

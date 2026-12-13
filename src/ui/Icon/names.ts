@@ -67,6 +67,7 @@ export type IconName =
   | 'bookmark'
   | 'border'
   | 'bring-to-front'
+  | 'brush'
   | 'calendar'
   | 'camera'
   | 'captions'
@@ -101,6 +102,7 @@ export type IconName =
   | 'creature-size-small'
   | 'creature-size-tiny'
   | 'creature-size-towering'
+  | 'crop'
   | 'depth-balanced'
   | 'depth-deep'
   | 'depth-shallow'
@@ -380,6 +382,8 @@ export const iconNames: readonly IconName[] = [
   'tail',
   'heart-filled',
   'pages',
+  'crop',
+  'brush',
   'two-pages',
   'one-page',
   'whole-page',

@@ -1,5 +1,5 @@
 import { useEffect, useRef, type FocusEvent, type MouseEvent, type PointerEvent, type ReactNode } from 'react';
-import { useTip, useTipPlace } from './tip';
+import { useTip, useTipPlace, type TipSide } from './tip';
 import { useUid } from './uid';
 import '../ui/Hint/Hint.css';
 
@@ -19,11 +19,11 @@ interface Explained {
  *  tab order. The reason shows over it as a Hint does, at once on a press, and is read after its name. `name` is written above the
  *  reason where the control shows no words of its own. Everything it adds sits inside the control, so a control that goes off while
  *  it has focus keeps it, and no layout around it changes. */
-export function useReason(props: Explained, name?: string): { off: boolean; attrs: Record<string, unknown>; words: ReactNode } {
+export function useReason(props: Explained, name?: string, side?: TipSide): { off: boolean; attrs: Record<string, unknown>; words: ReactNode } {
   const why = props.disabled && props.reason ? props.reason : '';
   const id = useUid('sk-why'), t = useTip(!!why), tip = useRef<HTMLSpanElement>(null);
   const open = !!why && (t.on || !!props.reasonOpen);
-  useTipPlace(tip, open);
+  useTipPlace(tip, open, side);
   useEffect(() => {
     if (!t.on) return undefined;
     const away = (e: Event) => { const by = tip.current?.parentElement; if (by && !by.contains(e.target as Node)) t.hide(); };

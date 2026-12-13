@@ -69,3 +69,5 @@
 /* A focused grip rings its own handle, inset from the column's ends */
 .sk-editor__grip:focus-visible::before{content:"";position:absolute;inset:var(--editor-grip-ring-inset) 0;border-radius:var(--radius-full);box-shadow:inset 0 0 0 var(--focus-ring-width) var(--focus-ring);pointer-events:none}
 :root{--editor-grip-ring-inset:var(--space-200)}
+/* A pane that holds an Inspector is its frame only: the Inspector pads and scrolls itself */
+.sk-editor__inspector:has(.sk-insp){padding:0;gap:0;overflow:hidden}
