@@ -1,5 +1,6 @@
 import { useEffect, useRef, type KeyboardEvent, type ReactNode } from 'react';
 import { cx } from '../../internal/cx';
+import { useChangeEnd } from '../../internal/changeEnd';
 import { decimalComma } from '../../internal/decimal';
 import { useDrag } from '../../internal/drag';
 import { announce } from '../../internal/live';
@@ -12,6 +13,10 @@ import '../SliderRow/SliderRow.css';
 import './Inspector.css';
 import './InspectorSlider.css';
 
+/* A number as the field writes it: the locale's decimals, a true minus, its unit */
+const written = (n: number, unit: string, locale: string) =>
+  new Intl.NumberFormat(locale, { useGrouping: false, maximumFractionDigits: 2 }).format(n).replace(/^-/, '−') + unit;
+
 /** Takes a number or words; `onChange` hands back the same kind. */
 export interface InspectorFieldProps<V extends number | string = number | string> {
   /** Names the field. */
@@ -20,6 +25,8 @@ export interface InspectorFieldProps<V extends number | string = number | string
   value: V;
   /** Called with a number all along a drag, on an arrow key and when a typed one is kept; with words on Enter or leaving the field. */
   onChange?: (value: V extends number ? number : string) => void;
+  /** A whole change is over, to save and undo as one: a drag let go, an arrow released, what was typed kept. Not when Escape put it back. */
+  onChangeEnd?: (value: V extends number ? number : string) => void;
   /** The letter or word before the value. On a number it is also the grip that drags it. */
   prefix?: string;
   /** Written after a number: "%", " px". */
@@ -45,24 +52,23 @@ export interface InspectorFieldProps<V extends number | string = number | string
  *
  * @version 1.0
  */
-export function InspectorField<V extends number | string>({ label, value, onChange, prefix, unit = '', min, max, step = 1, placeholder, disabled, className, board }: InspectorFieldProps<V>) {
+export function InspectorField<V extends number | string>({ label, value, onChange, onChangeEnd, prefix, unit = '', min, max, step = 1, placeholder, disabled, className, board }: InspectorFieldProps<V>) {
   const tx = useWords(), input = useRef<HTMLInputElement>(null), from = useRef(0), dropped = useRef(false);
   const num = typeof value === 'number' ? value : null, live = !!onChange && !disabled;
-  const shown = num === null
-    ? String(value ?? '')
-    : new Intl.NumberFormat(tx.locale, { useGrouping: false, maximumFractionDigits: 2 }).format(num).replace(/^-/, '−') + unit;
-  const set = (v: number | string) => (onChange as ((value: number | string) => void) | undefined)?.(v);
+  const shown = num === null ? String(value ?? '') : written(num, unit, tx.locale);
+  const change = useChangeEnd(onChangeEnd as ((value: number | string) => void) | undefined);
+  const set = (v: number | string) => { change.step(value, v); (onChange as ((value: number | string) => void) | undefined)?.(v); };
   const fit = (n: number) => +Math.min(max ?? Infinity, Math.max(min ?? -Infinity, n)).toFixed(4);
   useEffect(() => { if (input.current && input.current.value !== shown) input.current.value = shown; }, [shown]);
 
   function commit() {
     const el = input.current;
     if (!el || el.value === shown) return;
-    if (num === null) { set(el.value); return; }
+    if (num === null) { set(el.value); change.finish(); return; }
     let typed = el.value.replace('−', '-');
     if (decimalComma(tx.locale)) typed = typed.replace(/\./g, '').replace(',', '.');
     const n = parseFloat(typed.replace(/[^0-9.+-]/g, ''));
-    if (live && isFinite(n) && fit(n) !== num) set(fit(n));
+    if (live && isFinite(n) && fit(n) !== num) { set(fit(n)); change.finish(); }
     else el.value = shown;
   }
 
@@ -74,12 +80,12 @@ export function InspectorField<V extends number | string>({ label, value, onChan
       const n = fit(from.current + Math.round(e.clientX - s.x) * step * (e.shiftKey ? 10 : 1));
       if (n !== num) set(n);
     },
-    end: () => announce(label + ' ' + (input.current?.value ?? shown)),
-    cancel: () => set(from.current),
+    end: () => { change.finish(); announce(label + ' ' + (input.current?.value ?? shown)); },
+    cancel: () => { set(from.current); change.finish(); },
   });
   /* Escape while dragging puts the number back; the rest of that drag does nothing */
   const back = useRef(() => {});
-  back.current = () => { dropped.current = true; set(from.current); };
+  back.current = () => { dropped.current = true; set(from.current); change.finish(); };
   useEffect(() => {
     if (!drag.dragging) return undefined;
     const key = (e: globalThis.KeyboardEvent) => {
@@ -109,7 +115,7 @@ export function InspectorField<V extends number | string>({ label, value, onChan
       <input
         ref={input} aria-label={label} defaultValue={shown} placeholder={placeholder} disabled={disabled} readOnly={!onChange}
         {...(num === null ? null : { inputMode: 'decimal' as const, role: 'spinbutton', 'aria-valuenow': num, 'aria-valuetext': shown, 'aria-valuemin': min, 'aria-valuemax': max })}
-        onFocus={(e) => { if (num !== null) e.currentTarget.select(); }} onBlur={commit} onKeyDown={keys}
+        onFocus={(e) => { if (num !== null) e.currentTarget.select(); }} onBlur={() => { commit(); change.finish(); }} onKeyDown={keys} onKeyUp={change.finish}
       />
     </label>
   );
@@ -138,6 +144,8 @@ export interface InspectorTextProps {
   value: string;
   /** Called with the words as they are typed. */
   onChange?: (value: string) => void;
+  /** Called with the words as the box is left, if they changed: to save and undo as one. */
+  onChangeEnd?: (value: string) => void;
   /** Lines it starts with (default 1); it grows with its words. */
   rows?: number;
   /** Shown while it is empty. */
@@ -149,11 +157,13 @@ export interface InspectorTextProps {
 }
 
 /** A text box in the side panel. */
-export function InspectorText({ label, value, onChange, rows = 1, placeholder, disabled, board }: InspectorTextProps) {
+export function InspectorText({ label, value, onChange, onChangeEnd, rows = 1, placeholder, disabled, board }: InspectorTextProps) {
+  const change = useChangeEnd(onChangeEnd);
   return (
     <textarea
       className={cx('sk-insp__text', boardClass(board))} aria-label={label} rows={rows} style={{ '--inspector-text-rows': rows } as object}
-      value={value} placeholder={placeholder} disabled={disabled} readOnly={!onChange} onChange={(e) => onChange?.(e.target.value)}
+      value={value} placeholder={placeholder} disabled={disabled} readOnly={!onChange}
+      onChange={(e) => { change.step(value, e.target.value); onChange?.(e.target.value); }} onBlur={change.finish}
     />
   );
 }
@@ -165,6 +175,8 @@ export interface InspectorSliderProps {
   value: number;
   /** Called with each new number, all along a drag. */
   onChange?: (value: number) => void;
+  /** A whole change is over, to save and undo as one: a drag let go, an arrow released, a typed number kept. */
+  onChangeEnd?: (value: number) => void;
   /** The least (default 0). */
   min?: number;
   /** The most (default 100). */
@@ -180,15 +192,21 @@ export interface InspectorSliderProps {
 }
 
 /** A slider and its number, one value: a drag on one moves the other. */
-export function InspectorSlider({ label, value, onChange, min = 0, max = 100, step = 1, unit = '', disabled, board }: InspectorSliderProps) {
-  const at = (value - min) / (max - min);
-  const move = (percent: number) => onChange?.(+(Math.round((min + (max - min) * percent / 100) / step) * step).toFixed(4));
+export function InspectorSlider({ label, value, onChange, onChangeEnd, min = 0, max = 100, step = 1, unit = '', disabled, board }: InspectorSliderProps) {
+  const tx = useWords(), change = useChangeEnd(onChangeEnd);
+  const move = (n: number) => { change.step(value, n); onChange?.(n); };
   return (
     <InspectorRow label={label}>
-      <div className={cx('sk-insp__slide', disabled && 'is-off', boardClass(board))}>
-        <span className="sk-insp__filled" aria-hidden="true" style={{ '--inspector-filled': at } as object} />
-        <SliderTrack label={label} value={at * 100} readout={value + unit} onChange={onChange && !disabled ? move : undefined} disabled={disabled} />
-        <InspectorField label={label} value={value} unit={unit} min={min} max={max} step={step} onChange={onChange} disabled={disabled} />
+      <div
+        className={cx('sk-insp__slide', disabled && 'is-off', boardClass(board))}
+        onPointerUp={change.finish} onPointerCancel={change.finish} onKeyUp={change.finish} onBlur={change.finish}
+      >
+        <span className="sk-insp__filled" aria-hidden="true" style={{ '--inspector-filled': (value - min) / (max - min) } as object} />
+        <SliderTrack
+          label={label} value={value} readout={written(value, unit, tx.locale)} min={min} max={max} step={step}
+          onChange={onChange && !disabled ? move : undefined} disabled={disabled}
+        />
+        <InspectorField label={label} value={value} unit={unit} min={min} max={max} step={step} onChange={onChange} onChangeEnd={onChangeEnd} disabled={disabled} />
       </div>
     </InspectorRow>
   );

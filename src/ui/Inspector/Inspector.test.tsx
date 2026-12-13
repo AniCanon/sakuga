@@ -4,7 +4,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { Sakuga } from '../Sakuga';
 import { Inspector } from './Inspector';
 import { InspectorActions, InspectorAlign, InspectorChoice } from './InspectorChoice';
-import { InspectorField, InspectorSlider } from './InspectorField';
+import { InspectorField, InspectorSlider, InspectorText } from './InspectorField';
 import { InspectorItem, InspectorNote } from './InspectorItem';
 import { InspectorPicker } from './InspectorPicker';
 import { InspectorLink, InspectorRow, InspectorSection } from './InspectorSection';
@@ -15,7 +15,7 @@ beforeEach(() => vi.stubGlobal('PointerEvent', class extends MouseEvent {
 }));
 afterEach(() => { cleanup(); vi.unstubAllGlobals(); });
 
-function Number({ start = 10, log, ...rest }: { start?: number; log?: (n: number) => void; step?: number; unit?: string }) {
+function Number({ start = 10, log, ...rest }: { start?: number; log?: (n: number) => void; onChangeEnd?: (n: number) => void; step?: number; unit?: string }) {
   const [x, setX] = useState(start);
   return <InspectorField label="X position" prefix="X" unit="%" min={0} max={100} value={x} onChange={(n) => { setX(n); log?.(n); }} {...rest} />;
 }
@@ -138,6 +138,92 @@ describe('a number in the side panel', () => {
     expect(log).toHaveBeenLastCalledWith(24);
     fireEvent.keyDown(screen.getByRole('spinbutton', { name: 'Border' }), { key: 'ArrowUp' });
     expect(log).toHaveBeenLastCalledWith(7);
+  });
+
+  it('the slider steps in its own units from the keyboard, however short its range', () => {
+    const log = vi.fn();
+    render(<InspectorSlider label="Border" value={6} unit=" px" min={0} max={24} onChange={log} />);
+    const slider = screen.getByRole('slider', { name: 'Border' });
+    fireEvent.keyDown(slider, { key: 'ArrowRight' });
+    expect(log).toHaveBeenLastCalledWith(7);
+    fireEvent.keyDown(slider, { key: 'ArrowLeft' });
+    expect(log).toHaveBeenLastCalledWith(5);
+    expect([slider.getAttribute('aria-valuenow'), slider.getAttribute('aria-valuemax')]).toEqual(['6', '24']);
+  });
+});
+
+describe('the end of a change, to save it once', () => {
+  it('a drag ends once, with its last number', () => {
+    const end = vi.fn();
+    const { container } = render(<Number onChangeEnd={end} />);
+    fireEvent.pointerDown(letter(container), { clientX: 100, pointerId: 1 });
+    moveTo(110);
+    moveTo(125);
+    expect(end).not.toHaveBeenCalled();
+    letGo(125);
+    expect(end.mock.calls).toEqual([[35]]);
+  });
+
+  it('a drag put back with Escape ends with nothing to save', () => {
+    const end = vi.fn();
+    const { container } = render(<Number onChangeEnd={end} />);
+    fireEvent.pointerDown(letter(container), { clientX: 100, pointerId: 1 });
+    moveTo(125);
+    fireEvent.keyDown(input(), { key: 'Escape' });
+    letGo(125);
+    expect(end).not.toHaveBeenCalled();
+  });
+
+  it('a held arrow ends when it is released, and a typed number when it is kept', () => {
+    const end = vi.fn();
+    render(<Number onChangeEnd={end} />);
+    fireEvent.keyDown(input(), { key: 'ArrowUp' });
+    fireEvent.keyDown(input(), { key: 'ArrowUp' });
+    expect(end).not.toHaveBeenCalled();
+    fireEvent.keyUp(input(), { key: 'ArrowUp' });
+    expect(end.mock.calls).toEqual([[12]]);
+    type(input(), '44');
+    fireEvent.keyDown(input(), { key: 'Enter' });
+    expect(end).toHaveBeenLastCalledWith(44);
+    expect(end).toHaveBeenCalledTimes(2);
+  });
+
+  it('a slider ends as its number does, by key and by drag', () => {
+    const end = vi.fn();
+    function Border() {
+      const [v, set] = useState(6);
+      return <InspectorSlider label="Border" value={v} max={24} onChange={set} onChangeEnd={end} />;
+    }
+    render(<Border />);
+    const slider = screen.getByRole('slider', { name: 'Border' });
+    fireEvent.keyDown(slider, { key: 'ArrowRight' });
+    fireEvent.keyDown(slider, { key: 'ArrowRight' });
+    fireEvent.keyUp(slider, { key: 'ArrowRight' });
+    expect(end.mock.calls).toEqual([[8]]);
+    slider.getBoundingClientRect = () => ({ left: 0, width: 240, right: 240, top: 0, bottom: 4, height: 4, x: 0, y: 0, toJSON: () => null });
+    fireEvent.pointerDown(slider, { clientX: 80, pointerId: 1 });
+    fireEvent.pointerMove(slider, { clientX: 100, pointerId: 1 });
+    fireEvent.pointerMove(slider, { clientX: 120, pointerId: 1 });
+    fireEvent.pointerUp(slider, { clientX: 120, pointerId: 1 });
+    expect(end).toHaveBeenLastCalledWith(12);
+    expect(end).toHaveBeenCalledTimes(2);
+  });
+
+  it('a text box ends when it is left, if its words changed', () => {
+    const end = vi.fn();
+    function Words() {
+      const [v, set] = useState('Why');
+      return <InspectorText label="Text" value={v} onChange={set} onChangeEnd={end} />;
+    }
+    render(<Words />);
+    const box = screen.getByRole('textbox', { name: 'Text' });
+    fireEvent.focus(box);
+    fireEvent.blur(box);
+    expect(end).not.toHaveBeenCalled();
+    fireEvent.focus(box);
+    fireEvent.change(box, { target: { value: 'Why not' } });
+    fireEvent.blur(box);
+    expect(end.mock.calls).toEqual([['Why not']]);
   });
 });
 
