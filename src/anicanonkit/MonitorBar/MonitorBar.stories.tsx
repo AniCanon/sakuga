@@ -26,3 +26,10 @@ export const EditButtons: Story = () => (
 
 export const Playground: Story<MonitorBarProps> = (args) => <div style={box}><MonitorBar {...args}><Button variant="ghost" size="sm">Split</Button></MonitorBar></div>;
 Playground.args = { timecode: '2:41 + 04f' };
+
+/** A page's title the bar has no room for: cut with an ellipsis, whole in a Hint over it. */
+export const CutTimecode: Story = () => (
+  <div style={{ width: 280, paddingTop: 40 }}>
+    <MonitorBar timecode="Page 1 of 5 · The dawn crosses the harbour" timecodeHint="Page 1 of 5 · The dawn crosses the harbour"><IconButton variant="plain" icon="grid" label="Grid" /></MonitorBar>
+  </div>
+);

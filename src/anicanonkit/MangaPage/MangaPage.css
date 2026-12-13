@@ -2,7 +2,12 @@
 :root{--mpage-img-develop-animation:var(--motion-develop);--mpage-inset-ring-width:var(--line-hairline);--mpage-selected-ring-width:var(--line-strong);--mpage-frame-border-width:var(--line-hairline);--mpage-frame-radius:var(--radius-mark);--mpage-frame-b-left:var(--inset-xs);--mpage-frame-b-top:var(--inset-2xs);--mpage-frame-b-font:var(--text-micro);--mpage-frame-small-font:var(--text-small-strong);--mpage-frame-b-line-height:var(--text-micro-line-height);--mpage-frame-small-margin-top:calc(var(--mpage-frame-b-top) + var(--mpage-frame-b-line-height));--mpage-sel-outline-width:var(--line-strong);--mpage-sel-sel-in-animation:var(--motion-select);--mpage-h-size:calc(var(--space-base) * 2);--mpage-h-radius:var(--radius-mark);--mpage-h-ring-width:var(--line-strong);--mpage-fig-gap:var(--gap-md);--mpage-cap-gap:var(--gap-sm);--mpage-cap-font:var(--text-small-strong);--mpage-captext-gap:var(--gap-2xs);--mpage-captext-span-font-weight:var(--weight-medium);--mpage-mask-ring-width:var(--line-strong)}
 @media (prefers-reduced-motion:reduce){.sk-mpage__img{animation:var(--motion-reduced-in) both}}
 .sk-mpage{position:relative;display:block;flex:none;overflow:hidden;background:var(--mpage-paper);box-shadow:inset 0 0 0 var(--mpage-inset-ring-width) var(--mpage-edge)}
-.sk-mpage.is-blank{background:var(--mpage-blank)}
+.sk-mpage.is-blank{background:var(--mpage-blank);box-shadow:none}
+.sk-mpage.is-blank.is-selected{box-shadow:0 0 0 var(--mpage-selected-ring-width) var(--mpage-selected)}
+/* The edge is drawn over the picture: a page render that is still white would hide it, and the page with it */
+:is(.sk-wall,.sk-istrip) .sk-mpage:not(.is-selected){box-shadow:none}
+:is(.sk-wall,.sk-istrip) .sk-mpage::after{content:"";position:absolute;inset:0;pointer-events:none;border:var(--mpage-inset-ring-width) solid var(--mpage-edge)}
+.sk-mpage.sk-mpage.is-blank::after{content:"";position:absolute;inset:0;pointer-events:none;border:var(--mpage-inset-ring-width) dashed var(--mpage-blank-edge)}
 .sk-mpage.is-selected{box-shadow:0 0 0 var(--mpage-selected-ring-width) var(--mpage-selected)}
 .sk-mpage__img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;animation:var(--mpage-img-develop-animation) backwards}
 .sk-mpage__frame{position:absolute;box-sizing:border-box;border:var(--mpage-frame-border-width) solid var(--mpage-frame);border-radius:var(--mpage-frame-radius);display:flex;align-items:center;justify-content:center}
@@ -29,6 +34,8 @@
 .sk-mpage__mask{position:absolute;border-radius:40%;background:color-mix(in srgb,var(--mpage-mask) 45%,transparent);box-shadow:0 0 0 var(--mpage-mask-ring-width) var(--mpage-mask)}
 :root{--mpage-forced-edge-width:var(--line-hairline);--mpage-forced-mask-width:var(--line-strong)}
 @media (forced-colors:active){.sk-mpage{outline:var(--mpage-forced-edge-width) solid CanvasText;outline-offset:calc(-1 * var(--mpage-forced-edge-width))}}
+/* Its own dashed edge says a page is not made yet; the solid outline would cover it */
+@media (forced-colors:active){.sk-mpage.is-blank:not(.is-selected){outline:none}}
 @media (forced-colors:active){.sk-mpage__h{forced-color-adjust:none;background:Canvas;box-shadow:0 0 0 var(--stage-forced-handle-ring-width) Highlight}}
 @media (forced-colors:active){.sk-mpage__sel{outline-color:Highlight}}
 @media (forced-colors:active){.sk-mpage.is-selected{outline:var(--mpage-forced-selected-width) solid Highlight;outline-offset:var(--ring-gap)}}
@@ -44,7 +51,7 @@
 @media (forced-colors:active){.sk-mpage__frame.is-failed{border-style:dashed}}
 :root{--mpage-prop-fill:color-mix(in srgb, var(--accent) 6%, transparent);--mpage-prop-b-font:700 10px/12px var(--font-sans);--mpage-inset-keyline:3px}
 .sk-mpage{--accent:var(--brand-600)}
-.sk-mpage{--mpage-paper:var(--bg-paper);--mpage-blank:color-mix(in srgb, var(--neutral-925) 5%, var(--bg-paper));--mpage-edge:color-mix(in srgb, var(--neutral-925) 12%, transparent);--mpage-frame:color-mix(in srgb, var(--neutral-925) 40%, transparent);--mpage-busy:color-mix(in srgb, var(--neutral-925) 6%, transparent);--mpage-text:var(--neutral-600);--mpage-failed-bg:color-mix(in srgb, var(--amber-400) 12%, var(--bg-paper));--mpage-failed-fg:var(--amber-600);color-scheme:light}
+.sk-mpage{--mpage-paper:var(--bg-paper);--mpage-blank:color-mix(in srgb, var(--neutral-925) 5%, var(--bg-paper));--mpage-edge:color-mix(in srgb, var(--neutral-925) 12%, transparent);--mpage-blank-edge:color-mix(in srgb, var(--neutral-925) 48%, transparent);--mpage-frame:color-mix(in srgb, var(--neutral-925) 40%, transparent);--mpage-busy:color-mix(in srgb, var(--neutral-925) 6%, transparent);--mpage-text:var(--neutral-600);--mpage-failed-bg:color-mix(in srgb, var(--amber-400) 12%, var(--bg-paper));--mpage-failed-fg:var(--amber-600);color-scheme:light}
 .sk-mpage__frame.has-image{overflow:visible}
 .sk-mpage__fpic{position:absolute;inset:0;overflow:hidden;background:var(--mpage-paper)}
 .sk-mpage__fpic img{width:100%;height:100%;object-fit:cover;display:block}

@@ -90,6 +90,8 @@ export interface SakugaMessages {
   /** "Step {n} of {total}: {name}" · Stepper bar, said */ stepOf?: SakugaMessage;
   /** "Step {n} of {total} · {name}" · Stepper bar, shown */ stepShown?: SakugaMessage;
   /** "Done:" · Stepper, before a done step’s name */ stepDone?: SakugaMessage;
+  /** "Read" · MediaCard progress, a manga */ read?: SakugaMessage;
+  /** "read {percent}%" · MediaCard progress said, a manga */ readPercent?: SakugaMessage;
   /** "Watched" · MediaCard progress */ watched?: SakugaMessage;
   /** "watched {percent}%" · MediaCard progress, said */ watchedPercent?: SakugaMessage;
   /** "No cover yet" · MediaCard with no image, in its well */ noCoverYet?: SakugaMessage;
@@ -455,6 +457,7 @@ export interface SakugaMessages {
   /** "Cut between them" · ManuscriptSection told menu */ toldBetween?: SakugaMessage;
   /** "One after the other" · ManuscriptSection told menu */ toldAfter?: SakugaMessage;
   /** "Not at the same time" · ManuscriptSection told menu, set apart */ notSameTime?: SakugaMessage;
+  /** "Section title" · ManuscriptSection rename, the field's name */ sectionTitle?: SakugaMessage;
   /** "How the two are told: {told}" · ManuscriptSection told button and menu */ toldHow?: SakugaMessage;
   /** "+{count}" · StoryScrubber, more marks than fit on a node */ andMore?: SakugaMessage;
   /** "Scenes" · Manuscript, its body while it scrolls */ manuscriptScenes?: SakugaMessage;

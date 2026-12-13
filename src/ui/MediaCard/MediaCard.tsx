@@ -52,7 +52,7 @@ export interface MediaCardProps {
   logoAlt?: string;
   /** Its picture is on the way: the well holds the app's loader, no words, and the card is busy. */
   loading?: boolean;
-  /** 0–1 watched. */
+  /** 0–1 watched, or read for a manga. */
   progress?: number;
   /** The meta line says this one waits for you (takes to review, a plan to approve, ready to publish): it reads in the text colour with the accent dot. */
   attention?: boolean;
@@ -90,14 +90,14 @@ export interface MediaCardProps {
  *
  * Accessibility: With `href` it is a link that Tab reaches and Enter follows, named by `label` if given, else by its content
  * in order (any artwork and logo alt text, badge, duration, count, title, meta) ending with "waiting for you" when `attention`
- * is set and "watched 40%" from `progress`; without `href` the same reads as text. The artwork's alt is `alt` and the logo's
+ * is set and "watched 40%" from `progress` ("read 40%" for a manga); without `href` the same reads as text. The artwork's alt is `alt` and the logo's
  * `logoAlt` (both empty by default), and the spine, scrim, light and progress bar are hidden. With no `image`, the well's words,
  * or the logo's `logoAlt`, are read with the card; the mark is hidden. With `loading` the card is `aria-busy` and the loader in
  * the well is hidden; the page says once that it is loading. With `preview`, the surface is a group named "Preview of" and the
  * title, after the card in the Tab order; it opens on focus as on hover, and Escape closes it. With `summary`, its text is read after
  * the meta, all of it. With `layout="row"`, `action` is its own Tab stop after the card. With `menu`, its ⋯ is a button after the link, named "More for" and the title, with a menu popup: Tab reaches it after the card.
  *
- * @version 1.12
+ * @version 1.13
  * @see README.md for when to use it, its states and its accessibility in full.
  */
 export function MediaCard(props: MediaCardProps) {
@@ -114,7 +114,7 @@ export function MediaCard(props: MediaCardProps) {
       {props.title && <span className="sk-card__title">{props.title}</span>}
       {props.meta && <span className={cx('sk-card__meta', props.attention && 'is-attention')}>{props.meta}</span>}
       {props.attention && <span className="sk-sr">{', ' + tx('waitingForYou')}</span>}
-      {props.progress !== undefined && <span className="sk-sr">{', ' + tx('watchedPercent', { percent: Math.round(props.progress * 100) })}</span>}
+      {props.progress !== undefined && <span className="sk-sr">{', ' + tx(kind === 'manga' ? 'readPercent' : 'watchedPercent', { percent: Math.round(props.progress * 100) })}</span>}
     </>
   );
   const card = (
@@ -136,7 +136,7 @@ export function MediaCard(props: MediaCardProps) {
           {props.badge && <span className="sk-card__tl">{props.badge}</span>}
           {props.duration && <span className={kind === 'short' && !props.menu ? 'sk-card__tl' : 'sk-card__br'}><Badge>{props.duration}</Badge></span>}
           {props.count && <span className="sk-card__bl"><Badge>{props.count}</Badge></span>}
-          {props.progress !== undefined && <span className="sk-card__progress" aria-hidden="true"><Progress value={Math.round(props.progress * 100)} tone="media" label={tx('watched')} /></span>}
+          {props.progress !== undefined && <span className="sk-card__progress" aria-hidden="true"><Progress value={Math.round(props.progress * 100)} tone="media" label={tx(kind === 'manga' ? 'read' : 'watched')} /></span>}
         </span>
       </div>
       {row ? <span className="sk-card__words">{words}</span> : words}

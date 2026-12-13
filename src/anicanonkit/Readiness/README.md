@@ -15,6 +15,7 @@ Use it for what a character is ready with, at a glance on their page (looks, voi
 ## How it works
 
 - Each part is ticked, or marked when it waits on the creator, with a quiet line under it ("1 waiting on you", "Optional").
+- At the start of proofing the whole issue it reads "Proofed 0 of 13". The screen places the action that starts it, a `Button`, beside it.
 - For a manga issue it is the issue's state in the Publish inspector: each stage with how many pages are done ("5 of 13"), and the cover. What still waits is what stands before Publish.
 
 ## Props
@@ -52,4 +53,4 @@ export function KikoReadiness() {
 Not focusable; a list named by `label` (default "Ready"), each item read as its label, then "ready" or "waiting for you", then its detail.
 
 Used on: Web, iOS, Android
-Version: 1.1
+Version: 1.2

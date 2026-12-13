@@ -1,5 +1,5 @@
-import { cleanup, fireEvent, render, screen } from '@testing-library/react';
-import { afterEach, describe, expect, it, vi } from 'vitest';
+import { act, cleanup, fireEvent, render, screen } from '@testing-library/react';
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { ManuscriptSection } from './ManuscriptSection';
 
 afterEach(cleanup);
@@ -83,5 +83,85 @@ describe('ManuscriptSection', () => {
     rerender(<ManuscriptSection number={5} title="Sé station" with={{ number: 4, title: "Toddy's bedroom" }} onTold={() => {}}>Kiko.</ManuscriptSection>);
     expect(screen.queryByRole('button')).toBeNull();
     expect(document.querySelector('.sk-msec__with')!.textContent).toBe("At the same time as #4 · Toddy's bedroom");
+  });
+
+  describe('renamed in place', () => {
+    const field = () => screen.queryByRole('textbox', { name: 'Section title' }) as HTMLInputElement | null;
+    const open = () => {
+      fireEvent.doubleClick(screen.getByRole('heading', { level: 3 }));
+      act(() => { vi.runAllTimers(); });
+      return field()!;
+    };
+    beforeEach(() => { vi.useFakeTimers(); });
+    afterEach(() => { vi.useRealTimers(); });
+
+    it('without onRename a double-click opens nothing', () => {
+      render(<ManuscriptSection number={1} title="The roof">Words</ManuscriptSection>);
+      fireEvent.doubleClick(screen.getByRole('heading', { level: 3 }));
+      expect(field()).toBeNull();
+    });
+
+    it('a double-click makes the heading its own field, focused with its words selected', () => {
+      render(<ManuscriptSection number={1} title="The roof" onRename={() => {}}>Words</ManuscriptSection>);
+      const f = open();
+      expect(screen.queryByRole('heading')).toBeNull();
+      expect(document.activeElement).toBe(f);
+      expect([f.selectionStart, f.selectionEnd]).toEqual([0, 8]);
+    });
+
+    it('Enter saves the trimmed name once, and leaving the field saves too', () => {
+      const onRename = vi.fn();
+      render(<ManuscriptSection number={1} title="The roof" onRename={onRename}>Words</ManuscriptSection>);
+      let f = open();
+      fireEvent.change(f, { target: { value: '  The harbour ' } });
+      fireEvent.keyDown(f, { key: 'Enter' });
+      fireEvent.blur(f);
+      expect(onRename.mock.calls).toEqual([['The harbour']]);
+      expect(field()).toBeNull();
+      f = open();
+      fireEvent.change(f, { target: { value: 'The quay' } });
+      fireEvent.blur(f);
+      expect(onRename.mock.calls).toEqual([['The harbour'], ['The quay']]);
+    });
+
+    it('Escape leaves the name, and neither a blank nor the same name is saved', () => {
+      const onRename = vi.fn();
+      render(<ManuscriptSection number={1} title="The roof" onRename={onRename}>Words</ManuscriptSection>);
+      let f = open();
+      fireEvent.change(f, { target: { value: 'Gone' } });
+      fireEvent.keyDown(f, { key: 'Escape' });
+      f = open();
+      expect(f.value).toBe('The roof');
+      fireEvent.change(f, { target: { value: '   ' } });
+      fireEvent.keyDown(f, { key: 'Enter' });
+      fireEvent.keyDown(open(), { key: 'Enter' });
+      expect(onRename).not.toHaveBeenCalled();
+    });
+
+    it('renaming opens it from elsewhere, onRenaming says when it closes, and focus goes back to what had it', () => {
+      const onRenaming = vi.fn();
+      const page = (renaming: boolean) => <><button>More</button><ManuscriptSection number={1} title="The roof" onRename={() => {}} renaming={renaming} onRenaming={onRenaming}>Words</ManuscriptSection></>;
+      const { rerender } = render(page(false));
+      const more = screen.getByRole('button', { name: 'More' });
+      more.focus();
+      rerender(page(true));
+      act(() => { vi.runAllTimers(); });
+      expect(document.activeElement).toBe(field());
+      fireEvent.keyDown(field()!, { key: 'Escape' });
+      expect(onRenaming.mock.calls).toEqual([[false]]);
+      rerender(page(false));
+      act(() => { vi.runAllTimers(); });
+      expect(document.activeElement).toBe(more);
+    });
+
+    it('a name still being composed is not saved by the Enter that ends the composition', () => {
+      const onRename = vi.fn();
+      render(<ManuscriptSection number={1} title="The roof" onRename={onRename}>Words</ManuscriptSection>);
+      const f = open();
+      fireEvent.change(f, { target: { value: '屋上' } });
+      fireEvent.keyDown(f, { key: 'Enter', isComposing: true });
+      expect(onRename).not.toHaveBeenCalled();
+      expect(field()).toBe(f);
+    });
   });
 });

@@ -1,5 +1,5 @@
-import { cleanup, render, screen } from '@testing-library/react';
-import { afterEach, describe, expect, it } from 'vitest';
+import { act, cleanup, fireEvent, render, screen } from '@testing-library/react';
+import { afterEach, describe, expect, it, vi } from 'vitest';
 import { MonitorBar } from './MonitorBar';
 
 afterEach(cleanup);
@@ -26,5 +26,19 @@ describe('MonitorBar', () => {
   it('without a timecode it shows none', () => {
     const { container } = render(<MonitorBar />);
     expect(container.querySelector('.sk-monitorbar__tc')).toBeNull();
+  });
+
+  it('a cut timecode is read whole from timecodeHint, and a Hint over it shows the rest', () => {
+    const { container } = render(<MonitorBar timecode="Page 1 of 5 · The dawn…" timecodeHint="Page 1 of 5 · The dawn crosses the harbour" />);
+    const cut = container.querySelector('.sk-monitorbar__tc')!;
+    expect(cut.getAttribute('aria-hidden')).toBe('true');
+    expect(cut.hasAttribute('aria-label')).toBe(false);
+    expect(container.querySelector('.sk-sr')!.textContent).toBe('Page 1 of 5 · The dawn crosses the harbour');
+    expect(container.querySelector('.sk-hint')).toBeNull();
+    vi.useFakeTimers();
+    fireEvent.pointerEnter(cut.parentElement!);
+    act(() => { vi.advanceTimersByTime(1000); });
+    expect(container.querySelector('.sk-hint')!.textContent).toBe('Page 1 of 5 · The dawn crosses the harbour');
+    vi.useRealTimers();
   });
 });

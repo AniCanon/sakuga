@@ -27,7 +27,7 @@ export interface ReadinessProps {
  * Accessibility: Not focusable; a list named by `label` (default "Ready"), each item read as its label, then "ready" or
  * "waiting for you", then its detail.
  *
- * @version 1.1
+ * @version 1.2
  * @see README.md for when to use it, its states and its accessibility in full.
  */
 export function Readiness({ items, label, className }: ReadinessProps) {

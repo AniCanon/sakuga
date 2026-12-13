@@ -46,3 +46,12 @@ export const Narrow: Story = () => (
     <Notice title="Build changed." text="New looks use it." />
   </div>
 );
+
+/** A title with text takes its own line; either one alone stays one line. */
+export const TitleAndText: Story = () => (
+  <div style={{ display: 'grid', gap: 12, width: 280 }}>
+    <Notice tone="attention" title="Couldn’t draw this panel" text="Nothing was charged." />
+    <Notice title="Couldn’t draw this panel" />
+    <Notice text="Nothing was charged." />
+  </div>
+);

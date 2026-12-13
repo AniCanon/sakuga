@@ -12,12 +12,14 @@ Use it under `Monitor` or `CanvasStage` in `EditorShell`.
 ## How it works
 
 - `slot="transport"` holds play and the frame steps; `timecode` follows it; the edit buttons go in as children; `slot="end"` holds what sits at the right (zoom, fit).
+- `timecodeHint` is the whole of a timecode the bar has no room for, such as a page's full title: the timecode is cut with an ellipsis and a `Hint` over it shows the rest.
 
 ## Props
 
 | Prop | Type | Default | What it does |
 |---|---|---|---|
 | `timecode` | `string` |  | Where the playhead is, after the transport. |
+| `timecodeHint` | `string` |  | The whole of a timecode the bar has cut (a page's full title): a Hint over it, and what is read in its place. |
 | `children` | `ReactNode` |  | Slots: transport, end. Children are the edit buttons. |
 
 ## Example
@@ -40,7 +42,7 @@ export function MonitorBarExample() {
 
 ## Accessibility
 
-A row with no role of its own: its buttons are in order (transport, edit buttons, end), the timecode is read as text and the separator is hidden.
+A row with no role of its own: its buttons are in order (transport, edit buttons, end), the timecode is read as text (the whole `timecodeHint` when given) and the separator is hidden. Gap: the hint shows under a pointer, not on keyboard focus, as the timecode takes none; the page's name also stands in the header.
 
 Used on: Web
-Version: 1.0
+Version: 1.1

@@ -54,7 +54,7 @@ const mirror = (f: MangaFrame): MangaFrame =>
  * choose, Home and End go to the ends. Each tile is read by its name; the pictures are hidden. `save` is a button before the
  * group. In forced colours the chosen picture has a Highlight outline.
  *
- * @version 1.0
+ * @version 1.1
  * @see README.md for when to use it, its states and its accessibility in full.
  */
 export function TemplateTiles({ templates, value, onChange, columns, dir, save, label, className }: TemplateTilesProps) {

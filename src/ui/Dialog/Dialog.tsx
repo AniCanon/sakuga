@@ -63,7 +63,7 @@ function useKeyboardRoom(ref: { current: HTMLElement | null }, on: boolean) {
  * scrim run `onClose`. When it closes, focus goes back to what opened it. With the keyboard up, the field being typed in stays
  * in view.
  *
- * @version 1.9
+ * @version 1.10
  * @see README.md for when to use it, its states and its accessibility in full.
  */
 export function Dialog({ open, title, description, footer, width, onClose, children, className }: DialogProps) {

@@ -109,4 +109,12 @@ describe('Hint in the top layer', () => {
     expect(container.querySelector('.sk-hint')!.hasAttribute('popover')).toBe(false);
     expect(at(container)).toEqual(['', '']);
   });
+
+  it('starts where its control starts when a part sets --hint-align: start, in either direction', () => {
+    place({ left: 500, top: 100, width: 40, height: 40 });
+    const { container } = render(<><style>{'.sk-hintwrap.from-start{--hint-align:start}.sk-hintwrap.rtl{direction:rtl}'}</style><Hint label="Page 1 of 5" className="from-start" open><button type="button">P</button></Hint></>);
+    expect(at(container)).toEqual(['500px', '70px']);
+    const { container: rtl } = render(<Hint label="Page 1 of 5" className="from-start rtl" open><button type="button">P</button></Hint>);
+    expect(at(rtl)).toEqual(['440px', '70px']);
+  });
 });

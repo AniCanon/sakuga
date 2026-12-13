@@ -14,6 +14,7 @@ Use it for choosing a page's layout from templates, in the manga editor's left p
 - `templates` are `{ value, label, frames, focus }`: `frames` as on `MangaPage` (with `points` and `inset`), `focus` the frame the template is built round, drawn in screentone.
 - `value` and `onChange` choose one; `columns` sets the grid.
 - `dir="rtl"` mirrors every picture for a right-to-left issue, as its pages will be.
+- Under the pointer a picture takes a hairline ring in `border-control`.
 - `save` adds a first tile that keeps the page's own layout as a template ("Save this page").
 - `TemplatePicture` is the picture alone, for a template shown elsewhere.
 
@@ -74,4 +75,4 @@ export function Layouts({ keep }: { keep: () => void }) {
 A radio group named by `label` (else "Templates"): one Tab stop, on the chosen tile; the arrows move and choose, Home and End go to the ends. Each tile is read by its name; the pictures are hidden. `save` is a button before the group. In forced colours the chosen picture has a Highlight outline.
 
 Used on: Web
-Version: 1.0
+Version: 1.1

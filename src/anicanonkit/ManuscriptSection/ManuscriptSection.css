@@ -6,6 +6,10 @@
 .sk-msec__body{position:relative;flex:1;min-width:0;padding-left:var(--manuscript-section-body-padding-left);box-shadow:inset var(--manuscript-section-body-border-left-width) 0 0 var(--manuscript-rule)}
 .sk-msec__body h3{margin:0 0 var(--manuscript-section-body-h3-margin-bottom);font:var(--manuscript-section-body-h3-font);color:var(--manuscript-text)}
 .sk-msec__body h3.is-slug{font:var(--manuscript-section-body-h3-slug-font);letter-spacing:var(--manuscript-section-body-h3-slug-letter-spacing)}
+.sk-msec__name{display:block;box-sizing:border-box;width:calc(100% + 2 * var(--space-100));margin:0 calc(-1 * var(--space-100)) var(--manuscript-section-body-h3-margin-bottom);padding:0 var(--space-100);border:0;border-radius:var(--radius-xs);background:var(--bg-surface);box-shadow:0 0 0 var(--line-strong) var(--accent);font:var(--manuscript-section-body-h3-font);color:var(--manuscript-text);caret-color:var(--accent);outline:none}
+.sk-msec__name.is-slug{font:var(--manuscript-section-body-h3-slug-font);letter-spacing:var(--manuscript-section-body-h3-slug-letter-spacing)}
+@media (pointer:coarse){.sk-msec__name.sk-msec__name{font-size:max(1em,var(--field-touch-font-size))}}
+@media (forced-colors:active){.sk-msec__name{outline:2px solid Highlight}}
 .sk-msec__prose{font:var(--manuscript-section-prose-font);color:var(--manuscript-text)}
 .sk-msec__words{display:block;margin-top:var(--manuscript-section-words-margin-top);font:var(--manuscript-section-words-font);color:var(--manuscript-meta)}
 .sk-msec__margin{flex:none;width:var(--manuscript-section-margin-width);display:flex;flex-direction:column;gap:var(--manuscript-section-margin-gap)}

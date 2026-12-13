@@ -10,5 +10,6 @@ export const words = Object.freeze({
   "toldBetween": "Cut between them",
   "toldAfter": "One after the other",
   "notSameTime": "Not at the same time",
-  "toldHow": "How the two are told: {told}"
+  "toldHow": "How the two are told: {told}",
+  "sectionTitle": "Section title"
 } satisfies SakugaMessages);

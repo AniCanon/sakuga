@@ -20,13 +20,13 @@ Use it for one page of an issue: its art once drawn, its layout's frames before,
 - The page is paper in both themes: `bg-paper`, with its frames, numbers and empty frames in ink on it, so a page reads as a page at night too.
 - `selected` rings the page; `selection` puts one item (a panel, a balloon) under handles, in percent. Only the editor's canvas shows a selection.
 - `title` and `meta` caption it under the page; on a spread the right page's caption takes `align="end"`.
-- `blank` is a page not made yet, such as the back cover. Never fake art for a page that is not drawn.
+- `blank` is a page not made yet, such as the back cover: a dashed edge, so it never reads as an empty page. Never fake art for a page that is not drawn.
 - `mask` (percent) marks the area an edit redraws, on a page or a single panel's picture (`ratio` to its shape); `maskLabel` names it. The mask is `accent-on-media` in both themes, because it sits on the picture.
 - In `slot="action"` a caption takes its menu button (Rename, Move, Delete).
 
 ### Differs from the design
 
-- A `motion` marker draws the `motion` icon, as the Icon set says a motion mark does; the design drew `play`.
+- In forced colours a `blank` page keeps its dashed edge; the design draws a solid outline over it there.
 
 ## Props
 
@@ -108,4 +108,4 @@ export function MangaPageExample() {
 Not focusable; read as one image named by `label`, `alt` or `title` (else \"Page\"), followed by \"selected\", how many frames are drawing, waiting or couldn’t be drawn, how many are proposed, each marker's label, the area to redraw (`maskLabel`) and the item selected (`selectionLabel`), and with `title` or `meta` it sits in a figure captioned by them, where the `action` slot takes focus.
 
 Used on: Web
-Version: 1.2
+Version: 1.3

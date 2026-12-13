@@ -38,3 +38,7 @@ export const ToldMenu: Story = () => (
 
 export const Playground: Story<ManuscriptSectionProps> = (args) => <div style={wide}><ManuscriptSection {...args} /></div>;
 Playground.args = { number: 1, title: 'The roof', words: 34, slug: false, current: false, children: 'After the fire, Toddy wires a second watch for Lisa.' };
+
+export const Renaming: Story = () => <div style={col}><ManuscriptSection number={1} title="The roof" words={34} onRename={() => {}} renaming>After the fire, Toddy wires a second watch for Lisa.</ManuscriptSection></div>;
+
+export const RenamingSlugline: Story = () => <div style={col}><ManuscriptSection number={2} title="INT. TODDY’S BEDROOM — NIGHT" slug words={18} onRename={() => {}} renaming>Toddy at the desk, the second watch open in his hands.</ManuscriptSection></div>;

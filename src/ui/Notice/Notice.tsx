@@ -14,7 +14,7 @@ export interface NoticeProps {
   icon?: IconName;
   /** Drawn in place of the icon, e.g. a Loader. */
   media?: ReactNode;
-  /** The bold lead-in. */
+  /** Bold, on its own line above the text; alone, it is the one line. Titles take no full stop. */
   title?: string;
   /** The line of context. */
   text?: string;
@@ -32,11 +32,11 @@ export interface NoticeProps {
  * pinned to work on a sheet (`Slip`).
  *
  * Accessibility: Not focusable itself; the title and text read in place, the icon is hidden, and any action in it takes focus.
- * With `tone` "attention" it says its title and text once, through the page’s one live region, when it appears: a status role
- * on words there from the start is rarely read. A loader passed as `media` keeps its name. A `floating` notice is a region
+ * With `tone` "attention" it says its title and text once, through the page’s one live region, when it appears, with a full stop
+ * between them when the title has none: a status role on words there from the start is rarely read. A loader passed as `media` keeps its name. A `floating` notice is a region
  * named by its title.
  *
- * @version 1.2
+ * @version 1.3
  * @see README.md for when to use it, its states and its accessibility in full.
  */
 export function Notice({ tone = 'info', floating, icon, media, title, text, children, className }: NoticeProps) {
@@ -55,7 +55,7 @@ export function Notice({ tone = 'info', floating, icon, media, title, text, chil
           and drops under them, in line with the words, when the Notice is narrower */}
       <span className="sk-notice__main">
         <span className="sk-notice__body">
-          {title && <b>{title}</b>}
+          {title && <b className={text ? 'sk-notice__title' : undefined}>{title}</b>}
           {title && text ? ' ' : null}
           {text && <span className="sk-notice__text">{text}</span>}
         </span>

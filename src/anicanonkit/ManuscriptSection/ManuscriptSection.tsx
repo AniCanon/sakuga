@@ -3,6 +3,7 @@ import { cx } from '../../internal/cx';
 import { slots } from '../../internal/slots';
 import { useWords } from '../../internal/words';
 import { words as ownWords } from './words';
+import { SectionName } from './SectionName';
 import { Icon, Menu } from '@anicanon/sakuga/ui';
 import '../../base.css';
 // The told button takes TextLink's focus ring (its radius and offset)
@@ -15,6 +16,15 @@ export interface ManuscriptSectionProps {
   number: number;
   /** Its heading. */
   title?: string;
+  /**
+   * Makes the heading its own field on a double-click: Enter or leaving it saves, Escape leaves the name as it was. Called with the
+   * new name only, trimmed, never blank.
+   */
+  onRename?: (title: string) => void;
+  /** Opens the field from elsewhere (a row menu's Rename); left out, the section keeps its own. */
+  renaming?: boolean;
+  /** The field opened or closed. */
+  onRenaming?: (open: boolean) => void;
   /** Sets the title as a screenplay slugline (INT. SÉ STATION · NIGHT). */
   slug?: boolean;
   /** How many words it holds, shown beside the heading. */
@@ -59,16 +69,25 @@ export interface ManuscriptSectionProps {
  * Accessibility: Not focusable; read as "#" and its number, the title as a level-3 heading, the prose and its word count ("240
  * words"), the section being written (`current`) is marked "current", and `with` reads as its line ("At the same time as #4 ·
  * Toddy's bedroom"). With `onTold` the told words are a button Tab reaches, named "How the two are told: Cut between them", with a
- * menu popup; Up and Down move through it, Enter chooses, Escape closes it and focus goes back to the words. The margin's proposals
- * follow in reading order.
+ * menu popup; Up and Down move through it, Enter chooses, Escape closes it and focus goes back to the words. While
+ * it is renamed the heading is a text field named "Section title", with its words selected; Enter or Escape gives focus back to
+ * what had it. A double-click isn't reachable from the keyboard, so always offer Rename in the section's menu too. The margin's
+ * proposals follow in reading order.
  *
- * @version 1.4
+ * @version 1.5
  * @see README.md for when to use it, its states and its accessibility in full.
  */
-export function ManuscriptSection({ number, title, slug, words, current, with: w, onTold, toldOpen, margin, overlay, children, className }: ManuscriptSectionProps) {
+export function ManuscriptSection({ number, title, onRename, renaming, onRenaming, slug, words, current, with: w, onTold, toldOpen, margin, overlay, children, className }: ManuscriptSectionProps) {
   const tx = useWords(ownWords);
   const [told, setTold] = useState(!!toldOpen);
   useEffect(() => { if (toldOpen) setTold(true); }, [toldOpen]);
+  /* The heading is its own field: opened by a double-click, or by the page (`renaming`, the row menu's Rename) */
+  const [ownRenaming, setOwnRenaming] = useState(false);
+  const inField = !!onRename && (renaming ?? ownRenaming);
+  const setInField = (open: boolean) => {
+    if (renaming === undefined) setOwnRenaming(open);
+    onRenaming?.(open);
+  };
   const pick = (how: 'between' | 'after' | 'apart') => () => onTold?.(how);
   const toldWords = w?.told && (onTold
     ? <span className="sk-msec__told">
@@ -86,7 +105,10 @@ export function ManuscriptSection({ number, title, slug, words, current, with: w
   return (
     <div className={cx('sk-msec', current && 'is-current', w && 'is-with', className)} aria-current={current ? 'true' : undefined}>
       <div className="sk-msec__text"><span className="sk-msec__no">{'#' + number}</span>
-        <div className="sk-msec__body">{title && <h3 className={slug ? 'is-slug' : undefined}>{title}</h3>}
+        <div className="sk-msec__body">
+          {inField
+            ? <SectionName title={title || ''} slug={slug} onDone={(name) => { setInField(false); if (name !== null) onRename(name); }} />
+            : title && <h3 className={slug ? 'is-slug' : undefined} onDoubleClick={onRename ? () => setInField(true) : undefined}>{title}</h3>}
           {w && <div className="sk-msec__with"><Icon name="link" size="var(--manuscript-with-icon-size)" /><span>{tx('sameTimeAs', { number: w.number, title: w.title })}{toldWords && ' · '}{toldWords}</span></div>}
           <div className="sk-msec__prose">{sl.body}</div>
           {words !== undefined && <span className="sk-msec__words">{tx('wordCount', { count: words })}</span>}{overlay || sl.get('overlay')}</div>

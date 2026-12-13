@@ -19,6 +19,7 @@ Use it for the whole issue at once: to see how far each page has come, open one,
 - `menu(page, n)`, or a page's own `menu`, puts a ⋯ on the page's number row with a `Menu` (Add a page after, Rename, Delete page). Never over the art.
 - A ⋯ row that spends fragments (Suggest a name) takes `cost` ("~68"): the fragment mark and the amount sit at the row's end, read as "~68 Fragments". Never write the price into the row's label.
 - `onMove(from, to)` makes pages movable: dragged, or Alt and an arrow key on a focused page. While dragging, the page fades where it was and an accent line shows where it lands. Places are in the issue's page order; the app pairs the spreads again, and returns whether it took the move: a move it refuses (a cover, a page not made) is neither said aloud nor followed by focus.
+- Every page keeps its edge over its picture, so a page still white reads as a page on a light rail. A page not made yet (`blank`, the back cover) has a dashed edge.
 - Without these it is a picture of the issue.
 
 ## Props
@@ -62,4 +63,4 @@ export function PageRail({ cover, page3, page4, open, move }: { cover: string; p
 Without `onSelect` or `onMove`, not focusable; a list named by `label` (default "The whole issue") with a spread per item: each page is an image named by its `label`, `alt` or `title`, then its title, meta and stage (an image named by its step) read as text, with a "Page turn" separator between spreads; a page that has passed no step is "Not laid out". With `onSelect` or `onMove` each page is a button named by its title, the current one `aria-current="page"`; the arrows move between pages, Home and End to the ends. With `onMove`, Alt and an arrow moves the focused page (mirrored in right-to-left); when `onMove` takes the move, focus stays on it and "{name} moved to place {place} of {count}" is said aloud; each page tells how ("Alt and an arrow key move it"). Each ⋯ is its own Tab stop, named "More for {name}". In forced colours the drop line is Highlight.
 
 Used on: Web
-Version: 1.3
+Version: 1.4

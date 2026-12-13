@@ -235,5 +235,10 @@ describe('MediaCard as a series, and its preview', () => {
     render(<MediaCard kind="episode" image="/e.jpg" title="E4" href="/w" previewOpen preview={{ title: 'Last orders' }} />);
     expect(screen.getByRole('group', { name: 'Preview of E4' }).className).toBe('sk-preview is-still');
   });
-});
 
+  it('a manga is read, not watched', () => {
+    render(<MediaCard kind="manga" title="The roof" href="#" progress={0.4} />);
+    expect(screen.getByRole('link').textContent).toContain(', read 40%');
+    expect(screen.getByRole('link').textContent).not.toContain('watched');
+  });
+});
