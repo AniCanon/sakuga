@@ -29,9 +29,9 @@ export const Spread: Story = () => <div style={desk}><MangaReader {...issue} com
 export const Pages: Story = () => <div style={desk}><MangaReader {...issue} compact={false} spread defaultPage={7} actions={actions} pagesOpen /></div>;
 
 /* Held between two pages: the slider and the row stand at one place, and no page opens on the way */
-export const PagesHeld: Story = () => <div style={desk}><MangaReader {...issue} compact={false} spread defaultPage={7} actions={actions} pagesForm={{ at: 5.35, from: 4, drag: true }} /></div>;
+export const PagesHeld: Story = () => <div style={desk}><MangaReader {...issue} compact={false} spread defaultPage={7} actions={actions} pagesOpen pagesForm={{ at: 5.35, from: 4, drag: true }} /></div>;
 
-export const PagesFocused: Story = () => <div style={desk}><MangaReader {...issue} compact={false} spread defaultPage={7} pagesForm={{ focus: 3 }} /></div>;
+export const PagesFocused: Story = () => <div style={desk}><MangaReader {...issue} compact={false} spread defaultPage={7} pagesOpen pagesForm={{ focus: 3 }} /></div>;
 
 export const PagesRightToLeft: Story = () => <div style={desk}><MangaReader {...issue} compact={false} spread defaultPage={7} defaultDirection="rtl" pagesOpen /></div>;
 
