@@ -20,6 +20,8 @@ export interface ReaderPage {
   image?: string;
   /** A smaller picture for the pages strip; the art otherwise. */
   thumb?: string;
+  /** Its height over its width; the manga page's (2048 over 1448) otherwise. The reader draws it at this shape everywhere. */
+  ratio?: number;
   /** Describes the page; "Page {n}" otherwise. */
   alt?: string;
   /** Moving panels over the art, in percent of the page, each played the way it was published. */
@@ -144,12 +146,15 @@ const READER_COMPACT_W = 900, READER_COMPACT_H = 600, PAGE_W = 1448, PAGE_H = 20
 const READER_FILL_MAX = 1100, READER_ZOOMS = [1, 1.5, 2, 3], READER_ZOOM_MAX = 4, READER_IDLE_MS = 2500;
 const NO_ZOOM: ReaderZoom = { scale: 1, x: 0.5, y: 0.5 };
 
-/** A page's width over its height, as the strip draws it (1 / 1.414). */
+/** A manga page's width over its height, as the strip draws it (1 / 1.414). */
 const READER_PAGE = 1 / 1.414;
+
+/* A page's own height over width; undefined for none given, or one no page can have */
+const shapeOf = (pg: ReaderPage | undefined) => (pg && pg.ratio && pg.ratio > 0 && Number.isFinite(pg.ratio) ? pg.ratio : undefined);
 
 /* A panel played full screen over the reader: its name and the issue's, Close (or Escape), and the clip in VideoPlayer with its own
    sound, time and pause. It starts playing, with sound when the panel has it; closing returns the press to where it was. */
-function ReaderFull({ panel, title, onClose }: { panel: ReaderPanel; title: string; onClose: () => void }) {
+function ReaderFull({ panel, page, title, onClose }: { panel: ReaderPanel; page: number; title: string; onClose: () => void }) {
   const tx = useWords(ownWords);
   const closeRef = useRef<HTMLButtonElement & HTMLAnchorElement>(null), back = useRef(typeof document !== 'undefined' ? (document.activeElement as HTMLElement | null) : null);
   useEffect(() => {
@@ -158,7 +163,7 @@ function ReaderFull({ panel, title, onClose }: { panel: ReaderPanel; title: stri
     return () => { b?.focus?.({ preventScroll: true }); };
   }, []);
   const keys = (e: KeyboardEvent) => { if (e.key === 'Escape') { e.preventDefault(); e.stopPropagation(); onClose(); } };
-  const ratio = panel.w > 0 && panel.h > 0 ? (panel.w / panel.h) * READER_PAGE : undefined;
+  const ratio = panel.w > 0 && panel.h > 0 ? (panel.w / panel.h) * page : undefined;
   return (
     <div className="sk-reader__full" role="dialog" aria-modal="true" aria-label={tx('panelFull', { name: panel.alt || '' })} onKeyDown={keys}>
       <div className="sk-reader__fullbar">
@@ -216,7 +221,7 @@ export function MangaReader(props: MangaReaderProps) {
   const wheelRef = useRef<((e: WheelEvent) => void) | null>(null);
   const set = (o: Partial<ReaderState>) => setS((p) => ({ ...p, ...o }));
   /* The panel playing full screen over the reader, if any; the panels on the page wait while it plays */
-  const [fullPanel, setFullPanel] = useState<ReaderPanel | null>(null);
+  const [fullPanel, setFullPanel] = useState<{ panel: ReaderPanel; page: number } | null>(null);
   useLayoutEffect(() => {
     const el = root.current, sg = stage.current;
     if (!el || !sg || typeof ResizeObserver === 'undefined') return undefined;
@@ -368,15 +373,21 @@ export function MangaReader(props: MangaReaderProps) {
   const label = onEnd ? tx('readerEnd') : shown.length === 2 ? tx('pagesOfTotal', { from: shown[0], to: shown[1], total }) : page === 0 ? tx('coverOfTotal', { count: total }) : tx('pageOf', { n: page, total });
   const short = onEnd ? tx('readerEnd') : shown.length === 2 ? shown[0] + '–' + shown[1] + ' / ' + total : page === 0 ? tx('coverPage') : page + ' / ' + total;
   const ordered = rtl ? shown.slice().reverse() : shown;
-  /* MangaPage at the largest width the room holds for this many pages, at the page's trim */
-  const pw = Math.max(1, Math.floor(fit === 'width' && !onEnd ? Math.min(READER_FILL_MAX, room.w / ordered.length) : Math.min(room.h * PAGE_W / PAGE_H, room.w / ordered.length)));
+  /* Pages side by side stand at one height, the largest the room holds, so each takes its own share of the width */
+  const narrow = ordered.map((k) => { const own = shapeOf(pages[k]); return own ? 1 / own : PAGE_W / PAGE_H; }), across = narrow.reduce((sum, n) => sum + n, 0);
+  const widthOf = (i: number) => {
+    const share = narrow[i] / across;
+    const w = fit === 'width' && !onEnd ? Math.min(READER_FILL_MAX * ordered.length, room.w) * share : Math.min(room.h * narrow[i], room.w * share);
+    /* A whole width read back through its ratio can land a hair under itself */
+    return Math.max(1, Math.floor(w + 1e-6));
+  };
   wheelRef.current = compact || onEnd ? null : (e: WheelEvent) => zoomAt(zoom.scale * Math.exp(-e.deltaY * 0.01), e.clientX, e.clientY);
   const leaves = ordered.map((k, i) => {
-    const pg = pages[k] || {};
+    const pg = pages[k] || {}, own = { width: widthOf(i), ratio: shapeOf(pg) };
     if (pg.failed) {
       return (
         <span key={k} className="sk-reader__failedpage">
-          <MangaPage className={cx('sk-reader__page is-failed', ordered.length === 2 && (i === 0 ? 'is-left' : 'is-right'))} blank label={name(k)} width={pw} />
+          <MangaPage className={cx('sk-reader__page is-failed', ordered.length === 2 && (i === 0 ? 'is-left' : 'is-right'))} blank label={name(k)} {...own} />
           <span className="sk-reader__failed" role="alert">
             <span>{tx('pageFailed')}</span>
             <Button variant="media-secondary" size="sm" onClick={pg.failed.onRetry}>{tx('tryAgain')}</Button>
@@ -385,8 +396,8 @@ export function MangaReader(props: MangaReaderProps) {
       );
     }
     return (
-      <MangaPage key={k} className={cx('sk-reader__page', ordered.length === 2 && (i === 0 ? 'is-left' : 'is-right'))} image={pg.image} label={pg.alt || name(k)} width={pw}>
-        {(pg.panels || []).filter((pn) => pn.src).map((pn, j) => <ReaderPanelView key={j} panel={pn} bars={!compact && !zoomed && fit !== 'width'} rest={compact && !chrome} paused={!!fullPanel} onOpen={setFullPanel} />)}
+      <MangaPage key={k} className={cx('sk-reader__page', ordered.length === 2 && (i === 0 ? 'is-left' : 'is-right'))} image={pg.image} label={pg.alt || name(k)} {...own}>
+        {(pg.panels || []).filter((pn) => pn.src).map((pn, j) => <ReaderPanelView key={j} panel={pn} bars={!compact && !zoomed && fit !== 'width'} rest={compact && !chrome} paused={!!fullPanel} onOpen={(panel) => setFullPanel({ panel, page: own.ratio ? 1 / own.ratio : READER_PAGE })} />)}
         {/* Only over a clip: the flat page already holds it. One that doesn't load leaves the page as it was */}
         {pg.over && (pg.panels || []).some((pn) => pn.src) && (
           <img key={pg.over} {...pictureNet} className="sk-reader__over" src={pg.over} alt="" aria-hidden="true" draggable={false} />
@@ -417,7 +428,7 @@ export function MangaReader(props: MangaReaderProps) {
         const cur = !onEnd && shown.indexOf(k) >= 0;
         return (
           <span key={k} className={cx('sk-reader__thumb', cur && 'is-current')}>
-            <Thumb image={pages[k].thumb || pages[k].image} placeholder={k === 0 ? tx('coverPage') : String(k)} ratio="1 / 1.414" selected={cur}
+            <Thumb image={pages[k].thumb || pages[k].image} placeholder={k === 0 ? tx('coverPage') : String(k)} ratio={shapeOf(pages[k]) ? `1 / ${shapeOf(pages[k])}` : '1 / 1.414'} selected={cur}
               label={tx('goToPage', { name: name(k).toLowerCase() })} aria-current={cur ? 'page' : undefined} onClick={() => go(k)} />
           </span>
         );
@@ -587,7 +598,7 @@ export function MangaReader(props: MangaReaderProps) {
       {foot}
       {opts}
       {zoomPill}
-      {fullPanel && <ReaderFull panel={fullPanel} title={props.title} onClose={() => setFullPanel(null)} />}
+      {fullPanel && <ReaderFull {...fullPanel} title={props.title} onClose={() => setFullPanel(null)} />}
     </div>
   );
 }

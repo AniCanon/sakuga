@@ -69,3 +69,12 @@ export const CompactInSafari: Story = () => (
     ))}
   </div>
 );
+
+/* Pages at their own shapes: a US comic's, a 4:5 post's and a square, each whole with nothing beside it */
+export const OwnShapes: Story = () => (
+  <div style={{ display: 'grid', gap: 24 }}>
+    {[2048 / 1332, 1350 / 1080, 1].map((ratio) => (
+      <div key={ratio} style={desk}><MangaReader {...issue} pages={pages.map((p) => ({ ...p, ratio }))} compact={false} spread defaultPage={3} /></div>
+    ))}
+  </div>
+);

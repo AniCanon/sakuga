@@ -43,6 +43,7 @@ Use it for a published issue on its reading page, on a desk and on a phone.
 | `pages` | `ReaderPage[]` | required | The pages; page 0 is the cover. |
 | `pages[].image` | `string` |  | The page's art. |
 | `pages[].thumb` | `string` |  | A smaller picture for the pages strip; the art otherwise. |
+| `pages[].ratio` | `number` |  | Its height over its width; the manga page's (2048 over 1448) otherwise. The reader draws it at this shape everywhere. |
 | `pages[].alt` | `string` |  | Describes the page; "Page {n}" otherwise. |
 | `pages[].panels` | `ReaderPanel[]` |  | Moving panels over the art, in percent of the page, each played the way it was published. |
 | `pages[].panels[].x` | `number` | required | Its left edge, in percent of the page. |
