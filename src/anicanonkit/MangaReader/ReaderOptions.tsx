@@ -6,10 +6,13 @@ import { words as ownWords } from './words';
 
 /** A row of Reading options on a phone, such as Like or My list. */
 export interface ReaderAction {
+  /** Its icon. */
   icon: IconName;
+  /** What it does, one or two words. */
   label: string;
   /** Makes it a toggle, which leaves the sheet open. */
   pressed?: boolean;
+  /** Runs on a press. */
   onClick?(e: MouseEvent<HTMLButtonElement>): void;
 }
 

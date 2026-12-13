@@ -16,7 +16,7 @@ const moved = (x: number, y: number) => (x || y ? `translate(${x}px,${y}px)` : u
    place with a full-screen play, or full screen only. One that doesn't autoplay, or any under reduced motion, waits for a press. The
    video is clipped to the panel's shape; its buttons stay inside the panel's box, so a slant never cuts one off. A panel set to
    start with its sound on plays silent if the browser refuses that, and its button offers the sound; one whose sound is never
-   offered in place stays silent there, since sound with no button to stop it is never right. `bars` when the reader's bars float over
+   offered in place stays silent there, since sound with no button to stop it is never right. `bars` when the reader's bars can lie over
    the page, `rest` when a phone's controls are away. */
 export function ReaderPanelView({ panel, bars, rest, paused, onOpen }: { panel: ReaderPanel; bars: boolean; rest: boolean; paused: boolean; onOpen: (panel: ReaderPanel) => void }) {
   const tx = useWords(ownWords);

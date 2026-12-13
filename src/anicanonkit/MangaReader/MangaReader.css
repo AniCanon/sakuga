@@ -71,7 +71,7 @@
 .sk-reader__rowroom{position:absolute;inset:0;background:var(--reader-bar-bg);cursor:grab}
 .sk-reader__rowroom:active{cursor:grabbing}
 .sk-reader__leaf{position:absolute;left:0;bottom:var(--reader-leaf-foot);margin:0;padding:0;border:0;background:none;color:inherit;cursor:pointer;outline:none;touch-action:none}
-.sk-reader__leafpic{position:relative;display:flex;width:100%;height:100%;overflow:hidden;border-radius:var(--reader-leaf-radius);filter:brightness(var(--leaf-dim));transition:transform var(--duration-press) var(--ease-move)}
+.sk-reader__leafpic{position:relative;display:flex;width:100%;height:100%;overflow:hidden;border-radius:var(--reader-leaf-radius);filter:brightness(var(--leaf-dim, 1));transition:transform var(--duration-press) var(--ease-move)}
 .sk-reader__leafpic::after{content:"";position:absolute;inset:0;border-radius:inherit;box-shadow:inset 0 0 0 var(--line-hairline) var(--reader-leaf-ring)}
 .sk-reader__leafpage{flex:1 1 0;min-width:0;height:100%;background:var(--reader-leaf-empty)}
 .sk-reader__leafpage+.sk-reader__leafpage{box-shadow:calc(-1 * var(--line-hairline)) 0 0 var(--reader-spine)}

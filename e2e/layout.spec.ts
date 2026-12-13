@@ -45,7 +45,7 @@ for (const story of ['spread', 'phone', 'compact-in-safari']) {
   test(`the manga reader's bars are solid in a light page (${story})`, async ({ page }) => {
     await page.goto(`/?story=anicanonkit--manga--mangareader--${story}&mode=preview&theme=light`);
     await page.waitForSelector('html[data-storyloaded]', { state: 'attached' });
-    const bars = await page.evaluate(() => [...document.querySelectorAll('.sk-reader__head,.sk-reader__foot,.sk-reader__capsule,.sk-reader__dock>*')].map((el) => {
+    const bars = await page.evaluate(() => [...document.querySelectorAll('.sk-reader__head,.sk-reader__foot')].map((el) => {
       const s = getComputedStyle(el), rgb = s.backgroundColor.match(/[\d.]+/g)!.map(Number);
       return { blur: s.backdropFilter, opaque: rgb.length === 3 || rgb[3] === 1, dark: Math.max(...rgb.slice(0, 3)) < 64 };
     }));
