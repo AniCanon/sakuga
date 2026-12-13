@@ -1,6 +1,6 @@
 {
  "system": "Sakuga",
- "version": "321",
+ "version": "322",
  "site": "https://sakuga.design",
  "components": [
   {
@@ -1321,7 +1321,7 @@
     "iOS",
     "Android"
    ],
-   "version": "1.12",
+   "version": "1.13",
    "url": "https://sakuga.design/components#MediaCard",
    "accessibility": {
     "standard": "WCAG 2.2 A and AA",
@@ -1331,7 +1331,7 @@
     "reviewed": []
    },
    "accessibility_declared": {
-    "design": "With `href` it is a link that Tab reaches and Enter follows, named by `label` if given, else by its content in order (any artwork and logo alt text, badge, duration, count, title, meta) ending with \"waiting for you\" when `attention` is set and \"watched 40%\" from `progress`; without `href` the same reads as text. The artwork's alt is `alt` and the logo's `logoAlt` (both empty by default), and the spine, scrim, light and progress bar are hidden. With no `image`, the well's words, or the logo's `logoAlt`, are read with the card; the mark is hidden. With `preview`, the surface is a group named \"Preview of\" and the title, after the card in the Tab order, its picture and clip hidden; it opens on focus as on hover, and Escape closes it. Gap: a screen reader user isn't told the preview opened. With `loading` the card is `aria-busy` and the loader in the well is hidden; the page says once that it is loading. With `summary`, its text is read after the meta, all of it. With `layout=\"row\"`, `action` is its own Tab stop after the card. With `menu`, its ⋯ is a button after the link, named \"More for\" and the title, with a menu popup: Tab reaches it after the card.",
+    "design": "With `href` it is a link that Tab reaches and Enter follows, named by `label` if given, else by its content in order (any artwork and logo alt text, badge, duration, count, title, meta) ending with \"waiting for you\" when `attention` is set and \"watched 40%\" from `progress` (\"read 40%\" for a manga); without `href` the same reads as text. The artwork's alt is `alt` and the logo's `logoAlt` (both empty by default), and the spine, scrim, light and progress bar are hidden. With no `image`, the well's words, or the logo's `logoAlt`, are read with the card; the mark is hidden. With `preview`, the surface is a group named \"Preview of\" and the title, after the card in the Tab order, its picture and clip hidden; it opens on focus as on hover, and Escape closes it. Gap: a screen reader user isn't told the preview opened. With `loading` the card is `aria-busy` and the loader in the well is hidden; the page says once that it is loading. With `summary`, its text is read after the meta, all of it. With `layout=\"row\"`, `action` is its own Tab stop after the card. With `menu`, its ⋯ is a button after the link, named \"More for\" and the title, with a menu popup: Tab reaches it after the card.",
     "gap": ""
    }
   },
@@ -1769,7 +1769,7 @@
     "iOS",
     "Android"
    ],
-   "version": "1.2",
+   "version": "1.3",
    "url": "https://sakuga.design/components#Notice",
    "accessibility": {
     "standard": "WCAG 2.2 A and AA",
@@ -1779,7 +1779,7 @@
     "reviewed": []
    },
    "accessibility_declared": {
-    "design": "Not focusable itself; the title and text read in place, the icon is hidden, and any action in it takes focus. With `tone` \"attention\" it says its title and text once, through the page’s one live region, when it appears: a status role on words there from the start is rarely read. A loader passed as `media` keeps its name.",
+    "design": "Not focusable itself; the title and text read in place, the icon is hidden, and any action in it takes focus. With `tone` \"attention\" it says its title and text once, through the page’s one live region, when it appears, with a full stop between them when the title has none: a status role on words there from the start is rarely read. A loader passed as `media` keeps its name.",
     "gap": ""
    }
   },
@@ -2266,7 +2266,7 @@
    "used_on": [
     "Web (desktop and phone)"
    ],
-   "version": "1.9",
+   "version": "1.10",
    "url": "https://sakuga.design/components#Dialog",
    "accessibility": {
     "standard": "WCAG 2.2 A and AA",
@@ -2379,7 +2379,7 @@
    "used_on": [
     "Web"
    ],
-   "version": "1.4",
+   "version": "1.5",
    "url": "https://sakuga.design/components#Picker",
    "accessibility": {
     "standard": "WCAG 2.2 A and AA",
@@ -2502,7 +2502,7 @@
     "iOS",
     "Android"
    ],
-   "version": "1.12",
+   "version": "1.13",
    "url": "https://sakuga.design/components#Icon",
    "accessibility": {
     "standard": "WCAG 2.2 A and AA",
@@ -3151,7 +3151,7 @@
     "iOS",
     "Android"
    ],
-   "version": "1.1",
+   "version": "1.2",
    "url": "https://sakuga.design/components#Readiness",
    "accessibility": {
     "standard": "WCAG 2.2 A and AA",
@@ -4464,7 +4464,7 @@
    "used_on": [
     "Web"
    ],
-   "version": "1.0",
+   "version": "1.1",
    "url": "https://sakuga.design/components#MonitorBar",
    "accessibility": {
     "standard": "WCAG 2.2 A and AA",
@@ -4474,7 +4474,7 @@
     "reviewed": []
    },
    "accessibility_declared": {
-    "design": "A row with no role of its own: its buttons are in order (transport, edit buttons, end), the timecode is read as text and the separator is hidden.",
+    "design": "A row with no role of its own: its buttons are in order (transport, edit buttons, end), the timecode is read as text (the whole `timecodeHint` when given) and the separator is hidden. Gap: the hint shows under a pointer, not on keyboard focus, as the timecode takes none; the page's name also stands in the header.",
     "gap": ""
    }
   },
@@ -4665,7 +4665,7 @@
    "used_on": [
     "Web"
    ],
-   "version": "1.2",
+   "version": "1.3",
    "url": "https://sakuga.design/components#MangaPage",
    "accessibility": {
     "standard": "WCAG 2.2 A and AA",
@@ -4751,7 +4751,7 @@
    "used_on": [
     "Web"
    ],
-   "version": "1.3",
+   "version": "1.4",
    "url": "https://sakuga.design/components#PageWall",
    "accessibility": {
     "standard": "WCAG 2.2 A and AA",
@@ -4835,7 +4835,7 @@
     "iOS",
     "Android"
    ],
-   "version": "1.4",
+   "version": "1.5",
    "url": "https://sakuga.design/components#MentionChip",
    "accessibility": {
     "standard": "WCAG 2.2 A and AA",
@@ -4845,7 +4845,7 @@
     "reviewed": []
    },
    "accessibility_declared": {
-    "design": "Read as text, its mark first (\"@Aiko\", \"#Harbour\") then the note; with `href` it is a link that Tab reaches and Enter follows, named the same way; with `onClick` it is a button, named by `label` when given, that says whether what it opens is expanded. The picture is hidden.",
+    "design": "Read as text, its mark first (\"@Aiko\", \"#Harbour\") then the note; with `href` it is a link that Tab reaches and Enter follows, named the same way; with `onClick` it is a button, named by `label` when given, that says whether what it opens is expanded. The picture is hidden. A panel's reference is named \"Continues from panel 5.2\" by `label`; the feelings are a radio group named \"Feeling for Bruce\".",
     "gap": ""
    }
   },
@@ -4921,7 +4921,7 @@
    "used_on": [
     "Web"
    ],
-   "version": "1.4",
+   "version": "1.5",
    "url": "https://sakuga.design/components#ManuscriptSection",
    "accessibility": {
     "standard": "WCAG 2.2 A and AA",
@@ -4931,7 +4931,7 @@
     "reviewed": []
    },
    "accessibility_declared": {
-    "design": "Not focusable; read as \"#\" and its number, the title as a level-3 heading, the prose and its word count (\"240 words\"), the section being written (`current`) is marked \"current\", and `with` reads as its line (\"At the same time as #4 · Toddy's bedroom\"). With `onTold` the told words are a button Tab reaches, named \"How the two are told: Cut between them\", with a menu popup whose choice in force is read as checked; Up and Down move through it, Enter chooses, Escape closes it and focus goes back to the words. The margin's proposals follow in reading order.",
+    "design": "Not focusable; read as \"#\" and its number, the title as a level-3 heading, the prose and its word count (\"240 words\"), the section being written (`current`) is marked \"current\", and `with` reads as its line (\"At the same time as #4 · Toddy's bedroom\"). With `onTold` the told words are a button Tab reaches, named \"How the two are told: Cut between them\", with a menu popup whose choice in force is read as checked; Up and Down move through it, Enter chooses, Escape closes it and focus goes back to the words. While it is renamed the heading is a text field named \"Section title\", with its words selected; Enter or Escape gives focus back to what had it. A double-click isn't reachable from the keyboard, so always offer Rename in the section's menu too. The margin's proposals follow in reading order.",
     "gap": ""
    }
   },
@@ -5609,10 +5609,10 @@
    ],
    "url": "https://sakuga.design/components#PeerPointer",
    "accessibility_declared": {
-    "design": "The arrow and the tag are hidden from screen readers; who is here is said by `Presence`. A note is a status, read once as \"Note from Ana\" and its words. The field you write in is a normal TextField and takes focus when / opens it; Escape closes it. In forced colours the arrow and tag are CanvasText and the note has a border.",
+    "design": "The arrow and the tag are hidden from screen readers; who is here is said by `Presence`. A note is a status, read once as \"Note from Ana\" and its words, politely. The field you write in is a normal TextField and takes focus when / opens it; Escape closes it. In forced colours the arrow and tag are CanvasText and the note has a border.",
     "gap": ""
    },
-   "version": "1.1",
+   "version": "1.2",
    "used_on": [
     "Web"
    ]
@@ -5828,7 +5828,7 @@
     "design": "A radio group named by `label` (else \"Templates\"): one Tab stop, on the chosen tile; the arrows move and choose, Home and End go to the ends. Each tile is read by its name; the pictures are hidden. `save` is a button before the group. In forced colours the chosen picture has a Highlight outline.",
     "gap": ""
    },
-   "version": "1.0",
+   "version": "1.1",
    "used_on": [
     "Web"
    ]

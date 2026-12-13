@@ -32,7 +32,7 @@ describe('EmptyState', () => {
     expect(s.hasAttribute('role')).toBe(false);
     expect(s.querySelector('.sk-empty__icon svg')!.getAttribute('aria-hidden')).toBe('true');
     vi.advanceTimersByTime(60);
-    expect(spoken()).toBe('Ponytail didn’t finish Your name and wording are kept.');
+    expect(spoken()).toBe('Ponytail didn’t finish. Your name and wording are kept.');
   });
 
   it('takes slot="media" in place of the icon, and its actions take focus in order', () => {

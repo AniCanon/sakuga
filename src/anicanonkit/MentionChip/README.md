@@ -14,6 +14,8 @@ Use it for who or what a panel or a prompt holds: a cast member (@), a place (#)
 ## How it works
 
 - `kind` sets the mark: `character` writes @Bruce, `place` writes #Bruce's apartment, `reference` writes $rain-look (a picture the creator added, with what it is for as the note), `object` writes &The red watch (its picture square on the canvas colour, or the thing glyph until it has one; `prop` is the old name and draws the same). `event` shows its type's glyph and the title in quotes; `faction` its faction glyph.
+- A `reference` also names a panel: Continue from in the @ list puts $panel-5.2 in the prompt, with the panel's art as its picture, removable like any reference.
+- A person's chip can open what they wear and feel: the outfits, the feelings as `Chip`s with one pressed, and a `SliderRow` named Strength that reads a word (Light, Strong), never a number. The chip then reads "Home clothes · tired". Someone the layout added but the words don't name can be removed; someone the words name can't.
 - `note` carries the labels the Story page gives it: role and faction ("E.R.A. · lead"). `status` is a live state as a `Badge` after it ("Dead", "Left", "Burning"; `variant: "alert"` for a turn for the worse).
 - A character with no portrait passes `figure` (`age-adult`, `age-child`, …) and shows its age figure on the canvas colour, as `CastCard` does. A chip is for a row of who and what (Maki's "named here", the context); inside a sentence use `Mention` with `image`, which keeps the line's height.
 - `missing` is one deleted since: its name in the danger text with a wavy rule, as `Mention` draws it, its picture faded.
@@ -66,7 +68,7 @@ export function MentionChipExample() {
 
 ## Accessibility
 
-Read as text, its mark first ("@Aiko", "#Harbour") then the note; with `href` it is a link that Tab reaches and Enter follows, named the same way; with `onClick` it is a button, named by `label` when given, that says whether what it opens is expanded. The picture is hidden.
+Read as text, its mark first ("@Aiko", "#Harbour") then the note; with `href` it is a link that Tab reaches and Enter follows, named the same way; with `onClick` it is a button, named by `label` when given, that says whether what it opens is expanded. The picture is hidden. A panel's reference is named "Continues from panel 5.2" by `label`; the feelings are a radio group named "Feeling for Bruce".
 
 Used on: Web, iOS, Android
-Version: 1.4
+Version: 1.5

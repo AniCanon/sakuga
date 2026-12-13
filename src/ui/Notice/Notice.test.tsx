@@ -58,4 +58,18 @@ describe('Notice', () => {
     render(<Notice title="Build changed." text="New looks use it." />);
     expect(screen.queryByRole('region')).toBeNull();
   });
+
+  it('the title takes its own line above the text; alone, it is the one line', () => {
+    const { container, rerender } = render(<Notice title="Couldn’t draw this panel" text="Nothing was charged." />);
+    expect(container.querySelector('b')!.className).toBe('sk-notice__title');
+    rerender(<Notice title="Couldn’t draw this panel" />);
+    expect(container.querySelector('b')!.className).toBe('');
+  });
+
+  it('with attention, a title with no full stop is said as its own sentence', () => {
+    vi.useFakeTimers();
+    render(<Notice tone="attention" title="Couldn’t draw this panel" text="Nothing was charged." />);
+    vi.advanceTimersByTime(60);
+    expect(spoken()).toBe('Couldn’t draw this panel. Nothing was charged.');
+  });
 });

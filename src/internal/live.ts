@@ -47,9 +47,13 @@ export function announce(text: string): void {
   liveTimers = [setTimeout(() => { box.textContent = text; }, 60), setTimeout(() => { box.textContent = ''; }, 60 + LIVE_SHOWN_MS)];
 }
 
-/* Words a status says, from its title and text when they are words */
+const CLOSED = /[.!?:;\u2026\u3002\uff01\uff1f]["\u201d\u2019)]?$/;
+
+/* Words a status says, from its title and text when they are words. Each part is its own sentence to the ear: a part with no closing
+   mark takes a full stop before the next. */
 export function statusWords(...parts: unknown[]): string {
-  return parts.filter((s): s is string => typeof s === 'string' && !!s).join(' ');
+  return parts.filter((s): s is string => typeof s === 'string' && !!s.trim())
+    .map((s, i, all) => { const said = s.trim(); return i < all.length - 1 && !CLOSED.test(said) ? said + '.' : said; }).join(' ');
 }
 
 /* A loader says what is loading once, when it appears; inside a control or a card it stays quiet, since what holds it says so */

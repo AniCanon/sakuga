@@ -17,6 +17,7 @@ Use it for one numbered section of a scene note or an imported script: its numbe
 - A hover card or selection toolbar goes in `slot="overlay"`.
 - `with` (`{ number, title, told, how }`) says the scene happens at the same time as another: "At the same time as #4 · Toddy's bedroom · Cut between them" under its heading, and the rule beside the numbers runs on, unbroken, from that scene into this one (no hairline between them). How the two are told (`told`: "Cut between them" or "One after the other") is the app's words.
 - `onTold` makes the told words a menu: Cut between them, One after the other, and, set apart, Not at the same time. It is called with `between`, `after` or `apart`. `with.how` (`between` or `after`) is how they are told now, and the menu checks it. On `apart` the app unlinks the two scenes and offers Undo in a `Toast`; the line goes when the link does.
+- `onRename` makes the heading its own field, in the heading's type: a double-click opens it, Enter or leaving it saves, and Escape leaves the name as it was. `renaming` opens it from elsewhere, for the row menu's Rename, with `onRenaming` saying when it closes. A blank name is never saved.
 - `current` marks the section being written: its number takes the accent. No fill and no inset: on a `Manuscript` page the sections stay flush, ruled apart by hairlines.
 
 ## Props
@@ -25,6 +26,9 @@ Use it for one numbered section of a scene note or an imported script: its numbe
 |---|---|---|---|
 | `number` | `number` | required | The section's number in the script. |
 | `title` | `string` |  | Its heading. |
+| `onRename` | `(title: string) => void` |  | Makes the heading its own field on a double-click: Enter or leaving it saves, Escape leaves the name as it was. Called with the new name only, trimmed, never blank. |
+| `renaming` | `boolean` |  | Opens the field from elsewhere (a row menu's Rename); left out, the section keeps its own. |
+| `onRenaming` | `(open: boolean) => void` |  | The field opened or closed. |
 | `slug` | `boolean` |  | Sets the title as a screenplay slugline (INT. SÉ STATION · NIGHT). |
 | `words` | `number` |  | How many words it holds, shown beside the heading. |
 | `current` | `boolean` |  | The section being written. |
@@ -54,7 +58,7 @@ export function ManuscriptSectionExample() {
 
 ## Accessibility
 
-Not focusable; read as "#" and its number, the title as a level-3 heading, the prose and its word count ("240 words"), the section being written (`current`) is marked "current", and `with` reads as its line ("At the same time as #4 · Toddy's bedroom"). With `onTold` the told words are a button Tab reaches, named "How the two are told: Cut between them", with a menu popup whose choice in force is read as checked; Up and Down move through it, Enter chooses, Escape closes it and focus goes back to the words. The margin's proposals follow in reading order.
+Not focusable; read as "#" and its number, the title as a level-3 heading, the prose and its word count ("240 words"), the section being written (`current`) is marked "current", and `with` reads as its line ("At the same time as #4 · Toddy's bedroom"). With `onTold` the told words are a button Tab reaches, named "How the two are told: Cut between them", with a menu popup whose choice in force is read as checked; Up and Down move through it, Enter chooses, Escape closes it and focus goes back to the words. While it is renamed the heading is a text field named "Section title", with its words selected; Enter or Escape gives focus back to what had it. A double-click isn't reachable from the keyboard, so always offer Rename in the section's menu too. The margin's proposals follow in reading order.
 
 Used on: Web
-Version: 1.4
+Version: 1.5

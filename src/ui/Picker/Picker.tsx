@@ -73,7 +73,7 @@ export interface PickerProps {
  * gets the choice; an option with `opens` opens with Right too, and in a level Back is a button named "Back to" its `to`, which
  * Left and Backspace in an empty search also press.
  *
- * @version 1.4
+ * @version 1.5
  * @see README.md for when to use it, its states and its accessibility in full.
  */
 export function Picker(props: PickerProps) {

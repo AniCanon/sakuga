@@ -59,9 +59,9 @@ export interface MentionChipProps {
  *
  * Accessibility: Read as text, its mark first ("@Aiko", "#Harbour") then the note; with `href` it is a link that Tab reaches
  * and Enter follows, named the same way; with `onClick` it is a button, named by `label` when given, that says whether what it
- * opens is expanded. The picture is hidden. Held as context, its remove button beside it is named "Remove {name}".
+ * opens is expanded. The picture is hidden. A panel's reference is named "Continues from panel 5.2" by `label`. Held as context, its remove button beside it is named "Remove {name}".
  *
- * @version 1.4
+ * @version 1.5
  * @see README.md for when to use it, its states and its accessibility in full.
  */
 export function MentionChip({ name, kind: given = 'character', type, icon, status, missing, figure, onRemove, removable, tone, image, imageStyle, note, href, onClick, expanded, controls, label, className }: MentionChipProps) {

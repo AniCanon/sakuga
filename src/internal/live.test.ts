@@ -1,6 +1,6 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { announce as publicAnnounce } from '../ui';
-import { announce, liveRegion } from './live';
+import { announce, liveRegion, statusWords } from './live';
 
 describe('the live region', () => {
   beforeEach(() => vi.useFakeTimers());
@@ -45,5 +45,20 @@ describe('the live region', () => {
 describe('announce in the public package', () => {
   it('is the same live region the components speak through', () => {
     expect(publicAnnounce).toBe(announce);
+  });
+});
+
+describe('the words a status says', () => {
+  it('gives a part with no closing mark a full stop before the next, and never after the last', () => {
+    expect(statusWords('Couldn’t draw this panel', 'Nothing was charged')).toBe('Couldn’t draw this panel. Nothing was charged');
+    expect(statusWords('Couldn’t draw this panel')).toBe('Couldn’t draw this panel');
+  });
+
+  it('keeps a closing mark the part already has, inside a quote or a bracket and in Japanese too', () => {
+    for (const part of ['Saved.', 'Draw it again?', 'Drawing…', 'She said “Wait!”', '(See the script.)', '描けませんでした。']) expect(statusWords(part, 'Next')).toBe(`${part} Next`);
+  });
+
+  it('drops a blank part and anything that is not words', () => {
+    expect(statusWords('  ', 'Nothing was charged.', undefined, 4)).toBe('Nothing was charged.');
   });
 });

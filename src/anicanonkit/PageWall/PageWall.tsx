@@ -70,7 +70,7 @@ type Drop = { k: number; after: boolean };
  * moved to place {place} of {count}" is said aloud; each page tells how ("Alt and an arrow key move it"). Each ⋯ is its own Tab stop, named "More for
  * {name}". In forced colours the drop line is Highlight.
  *
- * @version 1.3
+ * @version 1.4
  * @see README.md for when to use it, its states and its accessibility in full.
  */
 export function PageWall({ spreads: given, onSelect, onMove, menu: menuOf, size, columns, steps: names, notStarted, label, className }: PageWallProps) {

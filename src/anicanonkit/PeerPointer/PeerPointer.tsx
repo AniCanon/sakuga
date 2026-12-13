@@ -31,9 +31,9 @@ export interface PeerPointerProps {
  * Not for who is on the issue at all (`Presence`); a note that stays on a page or a take (`Comment`, or `Slip` for a check).
  *
  * Accessibility: The arrow and the tag are hidden from screen readers; who is here is said by Presence. A note is a status, read
- * once as "Note from Ana" and its words. In forced colours the arrow and tag are CanvasText and the note has a border.
+ * once as "Note from Ana" and its words, politely. In forced colours the arrow and tag are CanvasText and the note has a border.
  *
- * @version 1.1
+ * @version 1.2
  * @see README.md for when to use it, its states and its accessibility in full.
  */
 export function PeerPointer({ name, x, y, ink, note, time, children, className }: PeerPointerProps) {

@@ -89,14 +89,15 @@ export function Hint({ label, keys, side, open: shown, children, className }: Hi
 function placeHint(el: HTMLElement, wrap: HTMLElement, side: NonNullable<HintProps['side']>) {
   const a = wrap.getBoundingClientRect(), gap = cssLength(el, '--hint-offset'), m = cssLength(el, '--hint-edge-margin');
   const vw = document.documentElement.clientWidth, vh = document.documentElement.clientHeight, w = el.offsetWidth, h = el.offsetHeight;
-  const rtl = getComputedStyle(wrap).direction === 'rtl';
+  const css = getComputedStyle(wrap), rtl = css.direction === 'rtl';
+  const along = css.getPropertyValue('--hint-align').trim() === 'start' ? (rtl ? a.right - w : a.left) : a.left + (a.width - w) / 2;
   let to = side === 'start' ? (rtl ? 'right' : 'left') : side === 'end' ? (rtl ? 'left' : 'right') : side;
   if (to === 'top' && a.top - gap - h < m) to = 'bottom';
   else if (to === 'bottom' && a.bottom + gap + h > vh - m) to = 'top';
   else if (to === 'left' && a.left - gap - w < m) to = 'right';
   else if (to === 'right' && a.right + gap + w > vw - m) to = 'left';
   const clamp = (v: number, size: number, max: number) => Math.max(m, Math.min(v, max - m - size));
-  const left = to === 'left' ? a.left - gap - w : to === 'right' ? a.right + gap : clamp(a.left + (a.width - w) / 2, w, vw);
+  const left = to === 'left' ? a.left - gap - w : to === 'right' ? a.right + gap : clamp(along, w, vw);
   const top = to === 'top' ? a.top - gap - h : to === 'bottom' ? a.bottom + gap : clamp(a.top + (a.height - h) / 2, h, vh);
   el.style.left = Math.round(left) + 'px';
   el.style.top = Math.round(top) + 'px';

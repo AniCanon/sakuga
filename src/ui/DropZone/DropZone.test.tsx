@@ -48,7 +48,7 @@ describe('DropZone', () => {
     const b = screen.getByRole('button', { name: 'Extracting the audio hero-shout.mp4' });
     expect(b.getAttribute('aria-busy')).toBe('true');
     expect(b.querySelector('.sk-load')).toBeTruthy();
-    expect(live()!.textContent).toBe('Extracting the audio hero-shout.mp4');
+    expect(live()!.textContent).toBe('Extracting the audio. hero-shout.mp4');
   });
 
   it('with onFiles a press opens the file chooser after onClick, which can prevent it', () => {

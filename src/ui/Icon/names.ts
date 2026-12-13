@@ -66,6 +66,7 @@ export type IconName =
   | 'bond-together'
   | 'bookmark'
   | 'border'
+  | 'bring-to-front'
   | 'calendar'
   | 'camera'
   | 'captions'
@@ -222,6 +223,7 @@ export type IconName =
   | 'redo'
   | 'search'
   | 'select'
+  | 'send-to-back'
   | 'settings'
   | 'shape-circle'
   | 'shape-free'
@@ -386,6 +388,8 @@ export const iconNames: readonly IconName[] = [
   'line-none',
   'undo',
   'redo',
+  'bring-to-front',
+  'send-to-back',
   'shape-rect',
   'shape-free',
   'shape-circle',

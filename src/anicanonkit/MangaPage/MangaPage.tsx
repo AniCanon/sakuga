@@ -120,7 +120,7 @@ const outline = (poly: number[][]) => (
  * (`maskLabel`) and the item selected (`selectionLabel`), and with
  * `title` or `meta` it sits in a figure captioned by them, where the `action` slot takes focus.
  *
- * @version 1.2
+ * @version 1.3
  * @see README.md for when to use it, its states and its accessibility in full.
  */
 export function MangaPage(props: MangaPageProps) {
