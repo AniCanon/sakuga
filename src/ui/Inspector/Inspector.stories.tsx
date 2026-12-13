@@ -85,7 +85,7 @@ export const Items: Story = () => (
       <InspectorSection title="Panels" note="3">
         <InspectorItem number={1} title="Window" value="Drawn" onClick={() => {}} />
         <InspectorItem number={2} title="Phone" value="Drawn" selected onClick={() => {}} />
-        <InspectorItem number={3} title="Door" value="Not drawn" muted onClick={() => {}} />
+        <InspectorItem number={3} title="Door" value="Not drawn" muted />
       </InspectorSection>
       <InspectorSection title="Cast"><InspectorItem initial="B" round title="Bruce" sub="Coat, tired" onClick={() => {}} /></InspectorSection>
       <InspectorSection title="Video"><InspectorNote title="The video failed" text="Nothing was charged" /></InspectorSection>

@@ -303,6 +303,18 @@ describe('a choice in the side panel', () => {
   });
 });
 
+describe('a faded item', () => {
+  it("can't be pressed, says so, and keeps its words for a screen reader", () => {
+    const open = vi.fn();
+    render(<InspectorItem number={1} title="The alarm" value="Panel 5.1 draws it" muted onClick={open} />);
+    const row = screen.getByRole('group', { name: 'The alarm, Panel 5.1 draws it' });
+    expect(row.getAttribute('aria-disabled')).toBe('true');
+    expect(screen.queryByRole('button')).toBeNull();
+    fireEvent.click(row);
+    expect(open).not.toHaveBeenCalled();
+  });
+});
+
 describe('the side panel', () => {
   it('names its sections, and keeps the way out and the foot outside what scrolls', () => {
     const gone = vi.fn();

@@ -25,7 +25,7 @@ export interface InspectorItemProps {
   round?: boolean;
   /** The icon stands on no fill. */
   plain?: boolean;
-  /** Dimmed. */
+  /** Dimmed, and can't be pressed: it's held elsewhere, as a panel another panel draws. Still read out. */
   muted?: boolean;
   /** Makes it a toggle: this one is selected. */
   selected?: boolean;
@@ -47,10 +47,14 @@ export interface InspectorItemProps {
  * @version 1.0
  */
 export function InspectorItem({ title, sub, value, image, number, icon, initial, round, plain, muted, selected, onClick, disabled, children, className, board }: InspectorItemProps) {
-  const press = onClick && !disabled, end = slots(children).body;
+  const press = onClick && !disabled && !muted, end = slots(children).body;
+  const name = [title, sub, value].filter(Boolean).join(', ');
   return (
-    <div className={cx('sk-insp__item', sub && 'is-tall', selected && 'is-on', muted && 'is-muted', press && 'is-press', boardClass(board), className)}>
-      {press && <button type="button" className="sk-insp__itemhit" aria-label={[title, sub, value].filter(Boolean).join(', ')} aria-pressed={selected} onClick={onClick} />}
+    <div
+      className={cx('sk-insp__item', sub && 'is-tall', selected && 'is-on', muted && 'is-muted', press && 'is-press', boardClass(board), className)}
+      {...(muted ? { role: 'group', 'aria-label': name, 'aria-disabled': true } : null)}
+    >
+      {press && <button type="button" className="sk-insp__itemhit" aria-label={name} aria-pressed={selected} onClick={onClick} />}
       {image ? <img className={cx('sk-insp__lead', round && 'is-round')} src={image} alt="" />
         : number !== undefined ? <span className="sk-insp__lead is-number">{number}</span>
           : icon || initial ? <span className={cx('sk-insp__lead is-empty', round && 'is-round', plain && 'is-plain')}>{initial || <Icon name={icon!} size="var(--inspector-icon-size)" />}</span> : null}
