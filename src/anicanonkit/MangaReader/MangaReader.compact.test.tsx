@@ -1,58 +1,68 @@
-import { readFileSync } from 'node:fs';
 import { cleanup, fireEvent, render, screen, within } from '@testing-library/react';
-import { afterEach, beforeEach, describe, expect, it } from 'vitest';
+import { afterEach, describe, expect, it, vi } from 'vitest';
 import { IconButton } from '../../ui/IconButton/IconButton';
 import { ListRow } from '../../ui/ListRow/ListRow';
 import { MangaReader } from './MangaReader';
 
 afterEach(cleanup);
-/* jsdom has no Element.scrollTo: the strip keeps the open page in view with it */
-beforeEach(() => { Element.prototype.scrollTo = () => {}; });
 
-/* jsdom lays nothing out, so the rows that keep the controls off the art are checked as CSS. */
 const pages = [0, 1, 2, 3].map((k) => ({ alt: k === 0 ? 'Cover' : `Page ${k}` }));
-const actions = <><IconButton variant="media" icon="heart" label="Like" /><IconButton variant="media" icon="bookmark" label="Save to My list" /></>;
+const actions = <><IconButton variant="plain" icon="heart" label="Like" /><IconButton variant="plain" icon="bookmark" label="Save to My list" /></>;
+const buttons = (bar: string) => within(document.querySelector<HTMLElement>(bar)!).getAllByRole('button').map((b) => b.getAttribute('aria-label'));
+const options = () => { fireEvent.click(screen.getByRole('button', { name: 'Reading options' })); return screen.getByRole('dialog', { name: 'Reading options' }); };
 
-describe('MangaReader 1.4, compact', () => {
-  it('the bar holds close, the whole title with the page, and Reading options; no logo, no actions', () => {
+describe('MangaReader on a phone', () => {
+  it('upright, close, the title and Reading options are at the top; the slider, the place and Pages at the foot', () => {
     render(<MangaReader compact title="The Winter" logo="logo.png" series="Bad Memories" pages={pages} total={15} defaultPage={2} actions={actions} />);
-    const bar = document.querySelector('.sk-reader__bar') as HTMLElement;
-    expect(bar.querySelector('.sk-reader__logo')).toBeNull();
-    expect(within(bar).getByRole('heading', { level: 1 }).textContent).toBe('The Winter');
-    expect(bar.querySelector('.sk-reader__count')!.textContent).toContain('2 / 15');
-    expect(within(bar).queryByRole('button', { name: 'Like' })).toBeNull();
-    expect(within(bar).getAllByRole('button').map((b) => b.getAttribute('aria-label'))).toEqual(['Close reader', 'Reading options']);
+    expect(buttons('.sk-reader__head')).toEqual(['Close reader', 'Reading options']);
+    expect(document.querySelector('.sk-reader__head')!.textContent).toBe('The WinterBad Memories');
+    expect(buttons('.sk-reader__foot')).toEqual(['Pages']);
+    expect(document.querySelector('.sk-reader__foot .sk-reader__count')!.textContent).toBe('2 of 15');
+    expect(document.querySelector('.sk-reader__logo')).toBeNull();
+    expect(screen.queryByRole('button', { name: 'Like' })).toBeNull();
+    expect(screen.queryByRole('button', { name: 'Next page' })).toBeNull();
   });
 
-  it('puts the actions in Reading options under the direction, or compactActions in their place', () => {
-    const { rerender } = render(<MangaReader compact title="The Winter" pages={pages} actions={actions} />);
-    fireEvent.click(screen.getByRole('button', { name: 'Reading options' }));
-    const dlg = screen.getByRole('dialog', { name: 'Reading options' });
-    expect(within(dlg).getByRole('button', { name: 'Like' })).toBeTruthy();
-    rerender(<MangaReader compact title="The Winter" pages={pages} actions={actions} compactActions={<ListRow icon="heart" title="Like" sub="128 likes" />} />);
-    expect(within(screen.getByRole('dialog', { name: 'Reading options' })).getByText('128 likes')).toBeTruthy();
-    expect(within(screen.getByRole('dialog', { name: 'Reading options' })).queryByRole('button', { name: 'Like' })).toBeNull();
-  });
-
-  it('keeps the desk header as it was: logo and actions beside the title', () => {
-    render(<MangaReader compact={false} title="The Winter" logo="logo.png" series="Bad Memories" pages={pages} actions={actions} />);
-    const head = document.querySelector('.sk-reader__head') as HTMLElement;
-    expect(head.querySelector('.sk-reader__logo')).not.toBeNull();
-    expect(within(head).getByRole('button', { name: 'Like' })).toBeTruthy();
-  });
-
-  it('on its side the count moves to the pager, so the capsule holds the title alone', () => {
+  it('on its side one bar holds it all', () => {
     render(<MangaReader compact spread title="The Winter" pages={pages} total={15} defaultPage={1} />);
-    expect(document.querySelector('.sk-reader__capsule .sk-reader__count')).toBeNull();
-    expect(document.querySelector('.sk-reader__pager .sk-reader__count')).not.toBeNull();
+    expect(document.querySelector('.sk-reader__head')).toBeNull();
+    expect(buttons('.sk-reader__foot')).toEqual(['Close reader', 'Pages', 'Reading options']);
   });
 
-  it('the bar and the dock take rows of their own while shown, with a gutter or the safe area', () => {
-    const css = readFileSync('src/anicanonkit/MangaReader/MangaReader.css', 'utf8').replace(/\s+/g, ' ');
-    const F = '.sk-reader.is-compact:not(.is-bare):not(.is-end)';
-    expect(css).toContain(`${F}>.sk-reader__stage{position:relative;inset:auto;flex:1}`);
-    expect(css).toMatch(new RegExp(`${F.replace(/[.()]/g, '\\$&')}>\\.sk-reader__bar\\{position:relative`));
-    expect(css).toContain('max(var(--reader-compact-gutter), env(safe-area-inset-right, 0px))');
-    expect(css).not.toContain('.sk-reader.is-spread .sk-reader__capsule{display:none}');
+  it('on a desk the bar holds the logo, the actions and full screen too', () => {
+    render(<MangaReader compact={false} title="The Winter" logo="logo.png" series="Bad Memories" pages={pages} actions={actions} />);
+    expect(document.querySelector('.sk-reader__foot .sk-reader__logo')).not.toBeNull();
+    expect(buttons('.sk-reader__foot')).toEqual(['Close reader', 'Pages', 'Like', 'Save to My list', 'Reading options', 'Full screen']);
+  });
+
+  it('Reading options holds the direction, then the actions, or compactActions in their place', () => {
+    const { rerender } = render(<MangaReader compact title="The Winter" pages={pages} actions={actions} />);
+    const sheet = options();
+    expect(within(sheet).getAllByRole('radio').map((r) => r.textContent)).toEqual(['Left to right', 'Right to left']);
+    expect(within(sheet).getByRole('button', { name: 'Like' })).toBeTruthy();
+    rerender(<MangaReader compact title="The Winter" pages={pages} actions={actions} compactActions={<ListRow icon="heart" title="Like" sub="128 likes" />} />);
+    expect(within(sheet).getByText('128 likes')).toBeTruthy();
+    expect(within(sheet).queryByRole('button', { name: 'Like' })).toBeNull();
+  });
+
+  it('stands over both bars: the sheet is the reader’s own child, never inside one', () => {
+    render(<MangaReader compact title="The Winter" pages={pages} />);
+    expect(options().parentElement).toBe(screen.getByRole('region', { name: 'The Winter, reader' }));
+  });
+
+  it('a row that toggles leaves the sheet open, one that goes somewhere closes it; rows left out draw nothing', () => {
+    const like = vi.fn(), share = vi.fn(), signedIn = false;
+    render(<MangaReader compact title="The Winter" pages={pages}
+      compactActions={[{ icon: 'heart', label: 'Like', pressed: false, onClick: like }, signedIn && { icon: 'flag', label: 'Report' }, undefined, <p key="note">Ends on Friday</p>, { icon: 'share', label: 'Share', onClick: share }]} />);
+    const sheet = options();
+    expect(within(sheet).getAllByRole('button').map((b) => b.textContent)).toEqual(['Like', 'Share']);
+    expect(within(sheet).getByText('Ends on Friday')).toBeTruthy();
+    expect(within(sheet).getByRole('button', { name: 'Like' }).getAttribute('aria-pressed')).toBe('false');
+    fireEvent.click(within(sheet).getByRole('button', { name: 'Like' }));
+    expect(like).toHaveBeenCalledTimes(1);
+    expect(sheet.classList.contains('is-leaving')).toBe(false);
+    fireEvent.click(within(sheet).getByRole('button', { name: 'Share' }));
+    expect(share).toHaveBeenCalledTimes(1);
+    expect(screen.getByRole('button', { name: 'Reading options' }).getAttribute('aria-expanded')).toBe('false');
   });
 });

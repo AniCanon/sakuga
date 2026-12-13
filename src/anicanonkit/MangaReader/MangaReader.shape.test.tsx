@@ -1,11 +1,11 @@
-import { cleanup, fireEvent, render, screen } from '@testing-library/react';
+import { act, cleanup, fireEvent, render, screen } from '@testing-library/react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { MangaReader, type MangaReaderProps, type ReaderPage } from './MangaReader';
 
 /* jsdom lays nothing out: the stage's room is given, and the reader measures it as it mounts */
 let room = { w: 1000, h: 800 };
 beforeEach(() => {
-  Element.prototype.scrollTo = () => {};
+  room = { w: 1000, h: 800 };
   vi.stubGlobal('ResizeObserver', class { constructor(private run: () => void) {} observe() { this.run(); } disconnect() {} });
   vi.spyOn(Element.prototype, 'clientWidth', 'get').mockImplementation(() => room.w);
   vi.spyOn(Element.prototype, 'clientHeight', 'get').mockImplementation(() => room.h);
@@ -21,10 +21,27 @@ const read = (pages: ReaderPage[], props: Partial<MangaReaderProps> = {}) => {
 const issue = (...ratios: (number | undefined)[]): ReaderPage[] => [{ image: '/cover.jpg' }, ...ratios.map((ratio, k) => ({ image: `/p${k + 1}.jpg`, ratio }))];
 
 describe('a page at its own shape', () => {
-  it('without one is drawn at the manga page’s, as before', () => {
+  it('without one is drawn at the manga page’s until its picture has loaded', () => {
     expect(read(issue(undefined), { spread: false })).toEqual([[565, 799]]);
     cleanup();
     expect(read(issue(undefined, undefined), { spread: true })).toEqual([[500, 707], [500, 707]]);
+  });
+
+  it('a page with no shape given takes its picture’s once that has loaded', () => {
+    const asked: HTMLImageElement[] = [];
+    vi.stubGlobal('Image', class { onload: (() => void) | null = null; naturalWidth = 1080; naturalHeight = 1350; src = ''; constructor() { asked.push(this as unknown as HTMLImageElement); } });
+    read(issue(undefined), { spread: false });
+    expect(asked.map((i) => i.src)).toEqual(['/p1.jpg']);
+    act(() => { (asked[0].onload as () => void)(); });
+    const page = document.querySelector<HTMLElement>('.sk-reader__spread .sk-mpage')!;
+    expect([page.style.width, page.style.height]).toEqual(['640px', '800px']);
+    expect(asked).toHaveLength(1);
+  });
+
+  it('the issue’s own shape serves every page that gives none', () => {
+    expect(read(issue(undefined, 1), { spread: false, ratio: 1.25 })).toEqual([[640, 800]]);
+    cleanup();
+    expect(read(issue(1), { spread: false, ratio: 1.25 })).toEqual([[800, 800]]);
   });
 
   const shapes: [string, number, [number, number]][] = [
@@ -52,6 +69,15 @@ describe('a page at its own shape', () => {
 
   it('filling the width, each page takes its share of it', () => {
     expect(read(issue(1.25), { spread: false, fit: 'width' })).toEqual([[1000, 1250]]);
+    cleanup();
+    expect(read(issue(1.25, 1.25), { spread: true, fit: 'width' })).toEqual([[500, 625], [500, 625]]);
+  });
+
+  it('filling a very wide window, no page goes past 1100 px, the wider one first', () => {
+    room = { w: 3000, h: 800 };
+    expect(read(issue(1.25), { spread: false, fit: 'width' })).toEqual([[1100, 1375]]);
+    cleanup();
+    expect(read(issue(1, 2), { spread: true, fit: 'width' })).toEqual([[1100, 1100], [550, 1100]]);
   });
 
   it('a page that didn’t load keeps its own shape', () => {

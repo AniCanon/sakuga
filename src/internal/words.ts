@@ -400,7 +400,9 @@ export interface SakugaMessages {
   /** "Go to {name}" · MangaReader pages strip */ goToPage?: SakugaMessage;
   /** "Read next" · MangaReader next */ readNext?: SakugaMessage;
   /** "Reading options" · MangaReader */ readingOptions?: SakugaMessage;
-  /** "Turn your phone sideways to see two pages." · MangaReader on a phone */ turnSideways?: SakugaMessage;
+  /** "Page" · MangaReader, its slider */ readerPage?: SakugaMessage;
+  /** "{page} of {total}" ("23–24 of 60") · MangaReader, beside its slider */ pageOfShort?: SakugaMessage;
+  /** "Pages {from}–{to}" · MangaReader, two facing pages in the row of pages */ pagesRange?: SakugaMessage;
   /** "Pages" · MangaReader's Reading options, one page or two */ readerPages?: SakugaMessage;
   /** "Two pages" · MangaReader's Reading options */ twoPages?: SakugaMessage;
   /** "One page" · MangaReader's Reading options */ onePage?: SakugaMessage;

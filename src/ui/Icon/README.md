@@ -65,4 +65,4 @@ export function IconExample() {
 Decorative by default: hidden from screen readers and never focusable. With `title` it is an image named by that title. In right-to-left the five listed icons point the other way, so a back arrow still points back.
 
 Used on: Web, iOS, Android
-Version: 1.13
+Version: 1.14

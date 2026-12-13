@@ -11,8 +11,8 @@ beforeAll(() => {
   }
   if (!('PointerEvent' in window)) Object.assign(window, { PointerEvent: PointerEventLike });
 });
-/* jsdom has no Element.scrollTo or scrollBy: the strip keeps the open page in view, a filled width scrolls the stage */
-beforeEach(() => { Element.prototype.scrollTo = () => {}; Element.prototype.scrollBy = () => {}; vi.useFakeTimers(); });
+/* jsdom has no Element.scrollBy: a filled width scrolls the stage */
+beforeEach(() => { Element.prototype.scrollBy = () => {}; vi.useFakeTimers(); });
 afterEach(() => { cleanup(); vi.useRealTimers(); vi.restoreAllMocks(); });
 
 const pages = Array.from({ length: 6 }, (_, k) => ({ image: `/page-${k}.jpg`, alt: k === 0 ? 'The Winter, cover' : undefined }));
@@ -22,11 +22,13 @@ const spread = () => document.querySelector('.sk-reader__spread') as HTMLElement
 
 describe('MangaReader on a desk', () => {
   it('says the cover with a plural count', () => {
-    render(<MangaReader {...issue} total={1} compact={false} spread />);
-    expect(screen.getByText('Cover · 1 page')).toBeTruthy();
+    render(<MangaReader {...issue} total={1} compact={false} spread defaultPage={1} />);
+    fireEvent.keyDown(region(), { key: 'Home' });
+    act(() => { vi.advanceTimersByTime(500); });
+    expect(liveRegion()!.textContent).toBe('Cover · 1 page');
   });
 
-  it('opens Reading options from the header: direction, pages and page size, focus on the current choice', () => {
+  it('opens Reading options from the bar: pages, page size and direction, focus on the current choice', () => {
     render(<MangaReader {...issue} compact={false} defaultPage={1} />);
     const btn = screen.getByRole('button', { name: 'Reading options' });
     expect(btn.getAttribute('aria-expanded')).toBe('false');
@@ -34,31 +36,33 @@ describe('MangaReader on a desk', () => {
     fireEvent.click(btn);
     const dialog = screen.getByRole('dialog', { name: 'Reading options' });
     expect(btn.getAttribute('aria-expanded')).toBe('true');
-    expect(Array.from(dialog.querySelectorAll('[role="group"]')).map((g) => g.getAttribute('aria-label'))).toEqual(['Reading direction', 'Pages', 'Page size']);
-    expect(document.activeElement?.textContent).toBe('Left to right');
+    expect(Array.from(dialog.querySelectorAll('[role="radiogroup"]')).map((g) => g.getAttribute('aria-label'))).toEqual(['Pages', 'Page size', 'Reading direction']);
+    expect(document.activeElement?.textContent).toBe('Two pages');
     fireEvent.keyDown(dialog, { key: 'Escape' });
+    act(() => { vi.advanceTimersByTime(500); });
     expect(screen.queryByRole('dialog', { name: 'Reading options' })).toBeNull();
     expect(document.activeElement).toBe(btn);
   });
 
-  it('shows one page when picked, and hands it to onLayout', () => {
+  it('shows one page when picked, stays open, and hands it to onLayout', () => {
     const onLayout = vi.fn();
     render(<MangaReader {...issue} compact={false} defaultPage={1} onLayout={onLayout} />);
     expect(screen.getByRole('group', { name: 'Page 1, Page 2' })).toBeTruthy();
     fireEvent.click(screen.getByRole('button', { name: 'Reading options' }));
-    fireEvent.click(screen.getByRole('button', { name: 'One page' }));
+    fireEvent.click(screen.getByRole('radio', { name: 'One page' }));
+    expect(screen.getByRole('dialog', { name: 'Reading options' })).toBeTruthy();
     expect(onLayout).toHaveBeenCalledWith('one');
     expect(screen.getByRole('group', { name: 'Page 1' })).toBeTruthy();
   });
 
-  it('fills the width one page at a time; Space reads down and turns at the bottom', () => {
+  it('fills the width, two pages still two; Space reads down and turns at the bottom', () => {
     const onFit = vi.fn(), onPage = vi.fn();
     render(<MangaReader {...issue} compact={false} defaultPage={1} onFit={onFit} onPage={onPage} />);
     fireEvent.click(screen.getByRole('button', { name: 'Reading options' }));
-    fireEvent.click(screen.getByRole('button', { name: 'Fill the width' }));
+    fireEvent.click(screen.getByRole('radio', { name: 'Fill the width' }));
     expect(onFit).toHaveBeenCalledWith('width');
     expect(region().classList.contains('is-fill')).toBe(true);
-    expect(screen.getByRole('group', { name: 'Page 1' })).toBeTruthy();
+    expect(screen.getByRole('group', { name: 'Page 1, Page 2' })).toBeTruthy();
     const stage = document.querySelector('.sk-reader__stage') as HTMLElement;
     Object.defineProperties(stage, { clientHeight: { value: 500, configurable: true }, scrollHeight: { value: 1500, configurable: true } });
     const by = vi.spyOn(stage, 'scrollBy');
@@ -68,7 +72,7 @@ describe('MangaReader on a desk', () => {
     expect(by).toHaveBeenLastCalledWith({ top: -400 });
     stage.scrollTop = 1000;
     fireEvent.keyDown(region(), { key: ' ' });
-    expect(onPage).toHaveBeenLastCalledWith(2);
+    expect(onPage).toHaveBeenLastCalledWith(3);
   });
 
   it('looks closer with + and steps back with -, 0 and Escape; the level is said once it settles', () => {
@@ -141,6 +145,27 @@ describe('MangaReader on a desk', () => {
     expect(onZoom).toHaveBeenLastCalledWith({ scale: 2, x: 0.6, y: 0.6 });
     fireEvent.wheel(stage, { deltaY: -100, ctrlKey: true, clientX: 500, clientY: 350 });
     expect(onZoom.mock.lastCall![0].scale).toBe(4);
+  });
+
+  it('keeps its bar while a key’s focus is in it; focus a press left there lets it go', () => {
+    render(<MangaReader {...issue} compact={false} spread />);
+    const slider = screen.getByRole('slider', { name: 'Page' });
+    slider.focus();
+    const matches = vi.spyOn(slider, 'matches').mockImplementation((q) => q === ':focus-visible');
+    fireEvent.keyDown(slider, { key: 'Shift' });
+    act(() => { vi.advanceTimersByTime(3000); });
+    expect(region().classList.contains('is-bare')).toBe(false);
+    matches.mockImplementation(() => false);
+    fireEvent.pointerMove(region());
+    act(() => { vi.advanceTimersByTime(3000); });
+    expect(region().classList.contains('is-bare')).toBe(true);
+  });
+
+  it('Space on a button presses the button, never reads down', () => {
+    render(<MangaReader {...issue} compact={false} defaultPage={1} defaultFit="width" />);
+    const by = vi.spyOn(document.querySelector('.sk-reader__stage')!, 'scrollBy');
+    fireEvent.keyDown(screen.getByRole('button', { name: 'Pages' }), { key: ' ' });
+    expect(by).not.toHaveBeenCalled();
   });
 
   it('keeps its controls while Reading options is open', () => {

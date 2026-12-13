@@ -1,33 +1,33 @@
-import { cleanup, fireEvent, render, screen } from '@testing-library/react';
-import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+import { cleanup, fireEvent, render, screen, waitFor } from '@testing-library/react';
+import { afterEach, describe, expect, it, vi } from 'vitest';
+import { liveRegion } from '../../internal/live';
 import { MangaReader } from './MangaReader';
 
-/* jsdom has no Element.scrollTo: the strip keeps the open page in view with it */
-beforeEach(() => { Element.prototype.scrollTo = () => {}; });
 afterEach(() => { cleanup(); vi.restoreAllMocks(); });
 
 const pages = Array.from({ length: 6 }, (_, k) => ({ image: `/page-${k}.jpg`, alt: k === 0 ? 'The Winter, cover' : undefined }));
 const issue = { title: 'The Winter', meta: 'Issue 1 · Raul Menezes', series: 'Bad Memories', pages, total: 5 };
 
 describe('MangaReader', () => {
-  it('is a region named "{title}, reader" that opens on the cover alone, its strip a navigation of every page', () => {
+  it('is a region named "{title}, reader" that opens on the cover alone, with the series under its title', () => {
     render(<MangaReader {...issue} compact={false} spread />);
     const region = screen.getByRole('region', { name: 'The Winter, reader' });
     expect(region.getAttribute('data-theme')).toBe('dark');
     expect(screen.getByRole('group', { name: 'Cover' })).toBeTruthy();
-    expect(screen.getByText('Cover · 5 pages')).toBeTruthy();
-    const strip = screen.getByRole('navigation', { name: 'Pages' });
-    expect(strip.querySelectorAll('.sk-reader__thumb')).toHaveLength(6);
+    expect(screen.getByRole('slider', { name: 'Page' }).getAttribute('aria-valuetext')).toBe('Cover');
+    expect(screen.getByRole('heading', { level: 1 }).textContent).toBe('The Winter');
+    expect(screen.getByText('Bad Memories')).toBeTruthy();
+    expect(screen.queryByText('Issue 1 · Raul Menezes')).toBeNull();
   });
 
-  it('turns spread by spread: the cover, then pages 1–2, 3–4; Home and End go to either end', () => {
+  it('turns spread by spread: the cover, then pages 1–2, 3–4; Home and End go to either end', async () => {
     const onPage = vi.fn();
     render(<MangaReader {...issue} compact={false} spread onPage={onPage} />);
     const region = screen.getByRole('region', { name: 'The Winter, reader' });
     fireEvent.keyDown(region, { key: 'ArrowRight' });
     expect(onPage).toHaveBeenLastCalledWith(1);
     expect(screen.getByRole('group', { name: 'Page 1, Page 2' })).toBeTruthy();
-    expect(screen.getByText('Pages 1–2 of 5')).toBeTruthy();
+    await waitFor(() => expect(liveRegion()!.textContent).toBe('Pages 1–2 of 5'));
     fireEvent.keyDown(region, { key: 'ArrowRight' });
     expect(onPage).toHaveBeenLastCalledWith(3);
     fireEvent.keyDown(region, { key: 'Home' });
@@ -49,14 +49,16 @@ describe('MangaReader', () => {
     const onDirection = vi.fn();
     render(<MangaReader {...issue} compact={false} spread onDirection={onDirection} />);
     fireEvent.click(screen.getByRole('button', { name: 'Reading options' }));
-    fireEvent.click(screen.getByRole('button', { name: 'Right to left' }));
+    fireEvent.click(screen.getByRole('radio', { name: 'Right to left' }));
     expect(onDirection).toHaveBeenCalledWith('rtl');
   });
 
-  it('offers Read next, the next issue in the series, and Escape closes the reader', () => {
+  it('offers the next issue on an end page of its own, never over the pages, and Escape closes the reader', () => {
     const onClose = vi.fn();
-    render(<MangaReader {...issue} compact={false} spread next={{ title: 'The Winter — Issue 2', meta: 'Bad Memories · 12 pages', href: '/bad-memories/issues/issue-2' }} onClose={onClose} />);
-    expect(screen.getByText('Read next')).toBeTruthy();
+    render(<MangaReader {...issue} compact={false} spread defaultPage={5} next={{ title: 'The Winter — Issue 2', meta: 'Bad Memories · 12 pages', href: '/bad-memories/issues/issue-2' }} onClose={onClose} />);
+    expect(screen.queryByText('Read next')).toBeNull();
+    fireEvent.click(screen.getByRole('button', { name: 'Next page' }));
+    expect(screen.getByRole('group', { name: 'The end' }).textContent).toContain('Read next');
     expect(screen.getByRole('link', { name: /The Winter — Issue 2/ }).getAttribute('href')).toBe('/bad-memories/issues/issue-2');
     fireEvent.keyDown(screen.getByRole('region', { name: 'The Winter, reader' }), { key: 'Escape' });
     expect(onClose).toHaveBeenCalledTimes(1);
@@ -68,9 +70,9 @@ describe('MangaReader', () => {
     const toggle = screen.getByRole('button', { name: 'Hide reader controls' });
     fireEvent.click(toggle);
     expect(screen.getByRole('button', { name: 'Show reader controls' })).toBeTruthy();
-    expect(screen.queryByRole('button', { name: 'Close reader' })).toBeNull();
+    expect(document.querySelector('.sk-reader')!.classList.contains('is-bare')).toBe(true);
   });
-  it('turns from the last page onto the end, a group named "The end", and back returns to the last page', () => {
+  it('turns from the last page onto the end, a group named "The end", and back returns to the last page', async () => {
     const onPage = vi.fn();
     render(<MangaReader {...issue} compact={false} defaultPage={5} onPage={onPage} end={<button type="button">Like</button>} />);
     const region = screen.getByRole('region', { name: 'The Winter, reader' });
@@ -79,12 +81,29 @@ describe('MangaReader', () => {
     const end = screen.getByRole('group', { name: 'The end' });
     expect(end.querySelector('button')?.textContent).toBe('Like');
     expect(region.classList.contains('is-end')).toBe(true);
-    expect(screen.getAllByText('The end').length).toBeGreaterThan(0);
+    await waitFor(() => expect(liveRegion()!.textContent).toBe('The end'));
     fireEvent.keyDown(region, { key: 'ArrowRight' });
     expect(onPage).toHaveBeenCalledTimes(1);
     fireEvent.keyDown(region, { key: 'ArrowLeft' });
     expect(onPage).toHaveBeenLastCalledWith(5);
     expect(screen.queryByRole('group', { name: 'The end' })).toBeNull();
+  });
+
+  it('an end page of the issue’s own holds the next issue itself: the reader adds no second one', () => {
+    render(<MangaReader {...issue} compact={false} defaultPage={6} end={<p>Thanks for reading</p>} next={{ title: 'The Winter — Issue 2' }} />);
+    expect(screen.getByRole('group', { name: 'The end' }).textContent).toBe('Thanks for reading');
+  });
+
+  it('a layout picked on the end page keeps the end page', () => {
+    render(<MangaReader {...issue} compact={false} defaultPage={6} end={<p>Thanks for reading</p>} />);
+    fireEvent.click(screen.getByRole('button', { name: 'Reading options' }));
+    fireEvent.click(screen.getByRole('radio', { name: 'One page' }));
+    expect(screen.getByRole('group', { name: 'The end' })).toBeTruthy();
+  });
+
+  it('an issue with no pages yet draws no slider', () => {
+    render(<MangaReader {...issue} pages={[]} compact={false} />);
+    expect(screen.queryByRole('slider')).toBeNull();
   });
 
   it('without an end, the last page stays the last', () => {
