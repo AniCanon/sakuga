@@ -87,7 +87,7 @@ Use it for a published issue on its reading page, on a desk and on a phone.
 | `next.image` | `string` |  |  |
 | `next.href` | `string` |  |  |
 | `next.onClick` | `void` |  |  |
-| `actions` | `ReactNode` |  | The reader's own actions (Like, Save, Share): in the bar before Reading options on a desk; in Reading options on a phone, unless compactActions. |
+| `actions` | `ReactNode` |  | The reader's own actions (Like, Save, Share): in the bar before Reading options on a desk; in Reading options on a phone, unless compactActions. slot="actions" does the same. |
 | `compactActions` | `ReactNode \| (ReaderAction \| ReactNode)[]` |  | On a phone, what Reading options shows under the direction in place of `actions`: rows such as Like and My list, or your own. |
 | `onClose` | `void` |  | Runs on close and on Escape. |
 | `closeHref` | `string` |  | Where close goes: the issue's or the series' page. |

@@ -109,7 +109,7 @@ export interface MangaReaderProps {
   children?: ReactNode;
   /** The next issue in the series. An issue with no `end` gets an end page that offers it; an `end` offers it itself. */
   next?: NextIssue;
-  /** The reader's own actions (Like, Save, Share): in the bar before Reading options on a desk; in Reading options on a phone, unless compactActions. */
+  /** The reader's own actions (Like, Save, Share): in the bar before Reading options on a desk; in Reading options on a phone, unless compactActions. slot="actions" does the same. */
   actions?: ReactNode;
   /** On a phone, what Reading options shows under the direction in place of `actions`: rows such as Like and My list, or your own. */
   compactActions?: ReactNode | (ReaderAction | ReactNode)[];
@@ -195,7 +195,8 @@ export function MangaReader(props: MangaReaderProps) {
   const [room, setRoom] = useState({ w: 0, h: 0 });
   const pages = props.pages || [], last = pages.length - 1, total = props.total || last;
   /* The end page: the issue's own, or Read next alone where there is only a next issue */
-  const endNode = props.end || slots(props.children).get('end') || (props.next && <ReadNext next={props.next} />), hasEnd = !!endNode, endK = last + 1;
+  const sl = slots(props.children), actions = props.actions || sl.get('actions');
+  const endNode = props.end || sl.get('end') || (props.next && <ReadNext next={props.next} />), hasEnd = !!endNode, endK = last + 1;
   const [s, setS] = useState<ReaderState>({
     page: props.defaultPage || 0, dir: props.defaultDirection || 'ltr', chrome: true, opts: false, row: false, full: false, w: 0, h: 0,
     layout: props.defaultLayout || 'auto', fit: props.defaultFit || 'page', zoom: NO_ZOOM, idle: false,
@@ -479,14 +480,14 @@ export function MangaReader(props: MangaReaderProps) {
             <span className="sk-reader__lead">{close}{props.logo && <img {...pictureNet} className="sk-reader__logo" src={props.logo} alt="" />}{names}</span>
             {finder}
             <span className="sk-reader__actions">
-              {props.actions}
+              {actions}
               {options}
               <IconButton variant="plain" icon="fullscreen" pressed={s.full} label={tx('fullScreen')} hint onClick={full} />
             </span>
           </>
         )}
       </footer>
-      {compact && <ReaderSheet open={optsOpen} onClose={shutOptions} actions={props.actions} rows={props.compactActions} dir={dir} onDir={pickDir} />}
+      {compact && <ReaderSheet open={optsOpen} onClose={shutOptions} actions={actions} rows={props.compactActions} dir={dir} onDir={pickDir} />}
       {!compact && zoomed && !onEnd && (
         <div className="sk-reader__zoom">
           <span className="sk-reader__zoomlevel">{tx('zoomLevel', { n: Math.round(zoom.scale * 10) / 10 })}</span>

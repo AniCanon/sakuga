@@ -35,6 +35,15 @@ describe('MangaReader on a phone', () => {
     expect(buttons('.sk-reader__foot')).toEqual(['Close reader', 'Pages', 'Like', 'Save to My list', 'Reading options', 'Full screen']);
   });
 
+  it('takes its actions in their slot too, on a desk and in Reading options', () => {
+    const held = <span slot="actions">{actions}</span>;
+    const { rerender } = render(<MangaReader compact={false} title="The Winter" pages={pages}>{held}</MangaReader>);
+    expect(screen.getByRole('button', { name: 'Like' })).toBeTruthy();
+    rerender(<MangaReader compact title="The Winter" pages={pages}>{held}</MangaReader>);
+    fireEvent.click(screen.getByRole('button', { name: 'Reading options' }));
+    expect(screen.getByRole('button', { name: 'Like' })).toBeTruthy();
+  });
+
   it('Reading options holds the direction, then the actions, or compactActions in their place', () => {
     const { rerender } = render(<MangaReader compact title="The Winter" pages={pages} actions={actions} />);
     const sheet = options();
