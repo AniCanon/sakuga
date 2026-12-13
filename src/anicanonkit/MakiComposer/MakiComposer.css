@@ -2,7 +2,7 @@
 :root{--mk-composer-radius:var(--radius-surface);--mk-composer-padding:var(--inset-sm);--mk-composer-input-padding-x:var(--inset-sm);--mk-composer-input-max-height:calc(var(--space-base) * 36);--mk-composer-gap:var(--gap-xs);--mk-file-size:calc(var(--space-base) * 16);--mk-file-gap:var(--gap-sm);--mk-file-remove-size:calc(var(--space-base) * 5);--mk-file-remove-inset:var(--inset-2xs);--mk-composer-cost-font:var(--text-small);--mk-composer-hint-font:var(--text-small)}
 :root,[data-theme]{--mk-composer-bg:var(--bg-surface-raised);--mk-composer-ring:var(--border-divider)}
 .sk-mk-composer__bar .sk-ib--solid{background:var(--mk-tool-bg);color:var(--mk-text)}
-.sk-mk-composer__bar .sk-ib--solid:hover{background:var(--mk-tool-bg-hover)}
+.sk-mk-composer__bar .sk-ib--solid:where(:not(:disabled,[aria-disabled="true"])):hover{background:var(--mk-tool-bg-hover)}
 .sk-mk-composer__space{flex:1}
 .sk-mk-composer{display:flex;flex-direction:column;gap:var(--gap-xs)}
 .sk-mk-composer__box{display:flex;flex-direction:column;gap:var(--mk-composer-gap);padding:var(--mk-composer-padding);border-radius:var(--mk-composer-radius);background:var(--mk-composer-bg);box-shadow:inset 0 0 0 var(--line-hairline) var(--mk-composer-ring);cursor:text;transition:box-shadow var(--duration-state) var(--ease-move)}
@@ -27,3 +27,4 @@
 @media (forced-colors:active){.sk-mk-composer__box{outline:var(--line-hairline) solid ButtonText}}
 @media (pointer:coarse){.sk-mk-composer__input,.sk-mk-composer__prompt .sk-composer__prompt{font-size:var(--field-touch-font-size)}}
 .sk-mk-composer__blocked{color:var(--text-secondary)}
+.sk-mk-composer__bar .sk-ib--solid{--ib-off-bg:var(--mk-tool-bg)}

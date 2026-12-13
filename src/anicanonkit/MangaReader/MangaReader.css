@@ -40,7 +40,6 @@
 .sk-reader__fullroom{flex:1;min-height:0;display:flex;align-items:center;justify-content:center}
 .sk-reader__fullroom>*{width:100%;height:100%}
 .sk-reader__turn{flex:none}
-.sk-reader .sk-ib[aria-disabled="true"]{opacity:var(--opacity-disabled);cursor:default}
 .sk-reader__foot{flex:none;height:var(--reader-foot-height);padding:var(--reader-foot-padding);display:flex;align-items:center;gap:var(--reader-foot-gap);box-shadow:inset 0 var(--line-hairline) 0 var(--reader-rule);box-sizing:border-box}
 .sk-reader__strip{position:relative;flex:1;min-width:0;display:flex;align-items:flex-end;gap:var(--reader-strip-gap);overflow-x:auto;scrollbar-width:none;padding:var(--inset-2xs)}
 .sk-reader__thumb{flex:none;width:var(--reader-thumb-width)}
@@ -101,3 +100,22 @@
 .sk-reader:not(.is-bare)>.sk-reader__zoom{top:calc(var(--reader-bar-inset) * 2 + var(--reader-desk-head-height))}
 .sk-reader__zoomlevel{font:var(--reader-count-font);font-variant-numeric:tabular-nums}
 @media (prefers-reduced-motion: reduce){.sk-reader__spread,.sk-reader:not(.is-compact)>.sk-reader__head,.sk-reader:not(.is-compact)>.sk-reader__foot,.sk-reader:not(.is-compact) .sk-reader__turn{transition:none}}
+.sk-reader__pager .sk-ib--media{--ib-off-bg:transparent;--ib-off-edge:transparent}
+.sk-reader__panel .sk-ib--media{--ib-off-bg:var(--bg-glass-media-strong)}
+/* MangaReader: at rest the page is only the page, so a moving panel's corner buttons leave with the reader's controls and never sit over
+   its words. One in use (focused by keyboard, or under the pointer) stays. The play of a panel that waits stays too: without it the panel
+   reads as a still. It stands clear of the panel's words (ReaderPanel places it); only where no place is clear does it rest like the others. */
+.sk-reader__panelctl,.sk-reader__panelmid{transition:opacity var(--reader-fade-duration) var(--reader-fade-easing)}
+/* On a desk the reader's bars float over the page: a button they would cover steps clear of them. The clip keeps to its own box, so the panel needn't cut */
+.sk-reader__panel{overflow:visible}.sk-reader__panelctl,.sk-reader:not(.is-bare) .sk-reader__panelmid{transform:var(--reader-panel-move,none)}.sk-reader.is-bare .sk-reader__panelmid{transform:var(--reader-panel-rest,none)}
+/* Only the play takes the press: the still around it is page, where a press shows the controls or turns */
+.sk-reader__panelmid{pointer-events:none;padding:var(--space-200)}.sk-reader__panelmid>*{pointer-events:auto}
+.sk-reader__panelmid.is-top{align-items:flex-start}.sk-reader__panelmid.is-bottom{align-items:flex-end}.sk-reader__panelmid.is-left{justify-content:flex-start}.sk-reader__panelmid.is-right{justify-content:flex-end}
+.sk-reader.is-bare :is(.sk-reader__panelctl,.sk-reader__panelmid.is-crowded):not(:has(:focus-visible)){opacity:0}
+.sk-reader.is-bare :is(.sk-reader__panelctl,.sk-reader__panelmid.is-crowded):not(:has(:focus-visible))>*{pointer-events:none}
+@media (hover:hover){.sk-reader.is-bare :is(.sk-reader__panelctl,.sk-reader__panelmid.is-crowded):not(:has(:focus-visible)):has(>:hover){opacity:1}.sk-reader.is-bare :is(.sk-reader__panelctl,.sk-reader__panelmid.is-crowded):not(:has(:focus-visible))>:hover{pointer-events:auto}}
+@media (prefers-reduced-motion:reduce){.sk-reader__panelctl,.sk-reader__panelmid{transition:none}}
+/* A page's `over`: what the page draws above its moving panels, on clear paper. The page's own box and fit, so it scales, turns and zooms with
+   it. It stands over the clips and under their buttons; presses go through to the clip and the page */
+.sk-reader__page{isolation:isolate}.sk-reader__over{position:absolute;inset:0;z-index:1;width:100%;height:100%;object-fit:contain;pointer-events:none;-webkit-user-drag:none}
+.sk-reader__panelctl,.sk-reader__panelmid{z-index:2}

@@ -1,6 +1,7 @@
 import { useRef, type AnchorHTMLAttributes, type ButtonHTMLAttributes, type ChangeEvent, type ElementType, type MouseEvent, type ReactNode } from 'react';
 import { cx } from '../../internal/cx';
 import { useBusy } from '../../internal/busy';
+import { useReason } from '../../internal/reason';
 import { useWords } from '../../internal/words';
 import { Icon, type IconName } from '../Icon/Icon';
 import { useLoader } from '../../internal/loader';
@@ -34,6 +35,10 @@ export interface ButtonProps extends Native {
   iconEnd?: IconName;
   /** Takes its column's width; a label longer than the column wraps onto a second line, with the trailing value kept beside it. */
   fullWidth?: boolean;
+  /** With `disabled`: why, in one sentence. The control then keeps its place in the tab order, does nothing, and shows the reason over it on hover, focus and a press. */
+  reason?: string;
+  /** The reason shown now (a board). */
+  reasonOpen?: boolean;
   /** A value after the label, behind the hairline: what the action costs, in whatever unit the product counts. AniCanon's fragment price is AniCanonKit.SpendButton. */
   trailing?: ButtonTrailing;
   /** Waiting on the server: the fill and the tab stop stay, a second press does nothing, and after --button-busy-delay the loader takes the icon's place. */
@@ -76,25 +81,26 @@ const drop = (e: MouseEvent) => {
  * (`ProviderButton`); an action that spends fragments (AniCanonKit's `SpendButton`).
  *
  * Accessibility: A native button (a link with `href`): with `onFiles` it is still read as a button by its label, and the file input behind it is out of the tab order and hidden from screen readers; Tab reaches it, Enter activates it, and Space does too on a button;
- * `disabled` takes a button out of the tab order. A screen reader hears its text (or `aria-label`), with `trailing`'s value and
+ * `disabled` takes a button out of the tab order. With `disabled` and `reason` it keeps its place in the tab order and is `aria-disabled`: Enter, Space and a press run nothing, its ring is drawn whole, and its reason is read after its name. A screen reader hears its text (or `aria-label`), with `trailing`'s value and
  * its `label` read after it ("~100 fragments"); icons and the mark are hidden. With `href` and `disabled` it is drawn as a
  * disabled button, out of the tab order, since a link cannot be disabled. With `busy` it keeps focus and its place in the tab
  * order but is `aria-disabled`, so Enter, Space and a click do nothing; after the delay a screen reader hears `busyLabel` once
  * (or "Save, working" without it), and `doneLabel` when it ends; a wait shorter than the delay says nothing. In forced colours
  * it keeps an edge in ButtonText, and a disabled one turns GrayText.
  *
- * @version 1.3
+ * @version 1.4
  * @see README.md for when to use it, its states and its accessibility in full.
  */
-export function Button({ variant = 'primary', size = 'md', shape, icon, iconEnd, fullWidth, trailing, busy: busyProp, busyLabel, doneLabel, onFiles, accept, multiple, as, className, children, ...rest }: ButtonProps) {
+export function Button({ variant = 'primary', size = 'md', shape, icon, iconEnd, fullWidth, trailing, busy: busyProp, busyLabel, doneLabel, onFiles, accept, multiple, as, reason, reasonOpen, className, children, ...rest }: ButtonProps) {
   const AppLoader = useLoader();
   const tx = useWords();
   const ref = useRef<HTMLElement>(null);
   const picker = useRef<HTMLInputElement>(null);
   /* A disabled link is drawn as a disabled button: an anchor cannot be disabled, and would stay focusable and clickable */
+  const off = useReason({ ...rest, reason, reasonOpen });
   const link = !!rest.href && !rest.disabled;
   if (!link) delete rest.href;
-  const Tag: ElementType = as || (link ? 'a' : 'button');
+  const Tag: ElementType = off.off ? 'button' : as || (link ? 'a' : 'button');
   if (Tag === 'button' && rest.type === undefined) rest.type = 'button';
   const iconSize = buttonIconSize(size);
   const busy = !!busyProp && !rest.disabled;
@@ -120,6 +126,7 @@ export function Button({ variant = 'primary', size = 'md', shape, icon, iconEnd,
       ref={ref}
       className={cx('sk-btn', 'sk-btn--' + variant, 'sk-btn--' + size, shape === 'pill' && 'sk-btn--pill', fullWidth && 'sk-btn--full', busy && 'is-busy', className)}
       {...rest}
+      {...off.attrs}
       {...held}
     >
       {lead}
@@ -132,6 +139,7 @@ export function Button({ variant = 'primary', size = 'md', shape, icon, iconEnd,
           {trailing.label && <span className="sk-sr">{' ' + trailing.label}</span>}
         </span>
       )}
+      {off.words}
     </Tag>
   );
   if (!onFiles) return button;

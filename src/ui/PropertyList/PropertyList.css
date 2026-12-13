@@ -11,3 +11,6 @@
 .sk-props__chev{color:var(--props-value)}
 .sk-props__row:focus-visible{outline:var(--focus-ring-width) solid var(--focus-ring);outline-offset:var(--props-row-focus-outline-offset)}
 :root{--props-row-focus-outline-offset:calc(-1 * var(--focus-ring-width))}
+/* PropertyList: an open row turns its chevron, as PanelRow does */
+.sk-props__chev{transition:transform var(--panel-row-chev-duration) var(--panel-row-chev-easing)}.sk-props__row[aria-expanded="true"] .sk-props__chev{transform:rotate(180deg)}
+@media (prefers-reduced-motion:reduce){.sk-props__chev{transition:none}}

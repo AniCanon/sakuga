@@ -3,6 +3,7 @@ import { cx } from '../../internal/cx';
 import { slots } from '../../internal/slots';
 import { Icon, type IconName } from '../Icon/Icon';
 import '../../base.css';
+import '../PanelRow/PanelRow.css';
 import './PropertyList.css';
 
 export interface PropertyListProps {
@@ -35,7 +36,7 @@ export interface PropertyListProps {
  * value, expanded or collapsed when the item's `expanded` is set, and Enter runs its `onClick` (Space too on a button). Icons
  * and chevrons are hidden.
  *
- * @version 1.0
+ * @version 1.1
  * @see README.md for when to use it, its states and its accessibility in full.
  */
 export function PropertyList({ label, items, children, className }: PropertyListProps) {

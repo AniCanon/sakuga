@@ -7,9 +7,9 @@ a.sk-ib{text-decoration:none}
 .sk-ib--sm{width:var(--icon-button-size-sm);height:var(--icon-button-size-sm);--icon-button-icon-size:var(--icon-button-icon-size-sm)}
 .sk-ib--lg{width:var(--icon-button-size-lg);height:var(--icon-button-size-lg)}
 .sk-ib--solid{background:var(--icon-button-solid-bg)}
-@media (hover:hover){.sk-ib--solid:hover{background:var(--icon-button-solid-hover-bg)}}
-@media (hover:hover){.sk-ib--plain:hover{background:var(--icon-button-solid-bg)}}
-@media (hover:hover){.sk-ib--media:hover{background:var(--icon-button-media-hover-bg)}}
+@media (hover:hover){.sk-ib--solid:where(:not(:disabled,[aria-disabled="true"])):hover{background:var(--icon-button-solid-hover-bg)}}
+@media (hover:hover){.sk-ib--plain:where(:not(:disabled,[aria-disabled="true"])):hover{background:var(--icon-button-solid-bg)}}
+@media (hover:hover){.sk-ib--media:where(:not(:disabled,[aria-disabled="true"])):hover{background:var(--icon-button-media-hover-bg)}}
 .sk-ib--media{color:var(--icon-button-media-fg);background:var(--icon-button-media-bg);-webkit-backdrop-filter:var(--icon-button-media-blur);backdrop-filter:var(--icon-button-media-blur);box-shadow:inset 0 0 0 var(--icon-button-media-inset-ring-width) var(--icon-button-media-border),var(--ib-shadow-glass-media)}
 .sk-ib--media:focus-visible{outline-color:var(--icon-button-media-focus)}
 .sk-ib[aria-pressed="true"]{color:var(--icon-button-pressed-fg)}
@@ -21,7 +21,7 @@ a.sk-ib{text-decoration:none}
 @media (prefers-reduced-motion:reduce){.sk-ib:active:not(:disabled){transform:none}}
 @media (prefers-reduced-motion:reduce){.sk-ib .sk-icon.is-flip{animation:none}}
 .sk-ib--primary{background:var(--ib-primary-bg);color:var(--ib-text-inverse)}
-@media (hover:hover){.sk-ib--primary:hover{background:var(--ib-primary-bg);filter:var(--icon-button-primary-hover-filter)}}
+@media (hover:hover){.sk-ib--primary:where(:not(:disabled,[aria-disabled="true"])):hover{background:var(--ib-primary-bg);filter:var(--icon-button-primary-hover-filter)}}
 .sk-ib.is-attention::after{content:"";flex:none;width:var(--state-dot-size);height:var(--state-dot-size);border-radius:var(--state-dot-radius);background:var(--state-dot)}
 .sk-ib.is-attention{position:relative}
 .sk-ib.is-attention::after{position:absolute;top:var(--icon-button-after-attention-inset);right:var(--icon-button-after-attention-inset)}
@@ -35,4 +35,19 @@ a.sk-ib{text-decoration:none}
 @media (forced-colors:active){.sk-ib.is-attention::after{forced-color-adjust:none;background:CanvasText}}
 
 :root,[data-theme]{--icon-button-outline-fg:var(--text-primary);--icon-button-outline-border:var(--border-control);--icon-button-outline-hover-bg:var(--bg-surface-hover)}
-.sk-ib--outline{background:transparent;color:var(--icon-button-outline-fg);box-shadow:inset 0 0 0 var(--icon-button-outline-ring-width) var(--icon-button-outline-border)}.sk-ib--outline:hover{background:var(--icon-button-outline-hover-bg)}
+.sk-ib--outline{background:transparent;color:var(--icon-button-outline-fg);box-shadow:inset 0 0 0 var(--icon-button-outline-ring-width) var(--icon-button-outline-border)}.sk-ib--outline:where(:not(:disabled,[aria-disabled="true"])):hover{background:var(--icon-button-outline-hover-bg)}
+/* Off but still reached by Tab (aria-disabled): the disabled look, without the press or the hover */
+.sk-ib[aria-disabled="true"]{opacity:var(--icon-button-disabled-opacity);cursor:default}
+.sk-ib[aria-disabled="true"]:active{transform:none}
+/* Opacity would fade the focus ring with the control: focused, its parts fade and the ring stays whole */
+.sk-ib[aria-disabled="true"]:focus-visible{opacity:1;background:color-mix(in srgb,var(--ib-off-bg,transparent) var(--ib-off-mix),transparent);box-shadow:inset 0 0 0 var(--line-hairline) color-mix(in srgb,var(--ib-off-edge,transparent) var(--ib-off-mix),transparent)}
+.sk-ib[aria-disabled="true"]:focus-visible>:not(.sk-hint){opacity:var(--icon-button-disabled-opacity)}
+.sk-ib{--ib-off-mix:calc(var(--icon-button-disabled-opacity) * 100%)}
+.sk-ib--solid{--ib-off-bg:var(--icon-button-solid-bg)}
+.sk-ib--primary{--ib-off-bg:var(--ib-primary-bg)}
+.sk-ib--media{--ib-off-bg:var(--icon-button-media-bg);--ib-off-edge:var(--icon-button-media-border)}
+.sk-ib--outline{--ib-off-edge:var(--icon-button-outline-border)}
+/* Off over a picture: the glass stays whole, so the button still shows on light art, and only its symbol fades */
+.sk-ib.sk-ib--media:is(:disabled,[aria-disabled="true"]){opacity:1}.sk-ib.sk-ib--media:is(:disabled,[aria-disabled="true"])>:not(.sk-hint){opacity:var(--icon-button-disabled-opacity)}
+.sk-ib.sk-ib--media{--ib-off-mix:100%}
+@media (forced-colors:active){.sk-ib.sk-ib:is(:disabled,[aria-disabled="true"]){opacity:1;color:GrayText;border-color:GrayText}.sk-ib.sk-ib--media:is(:disabled,[aria-disabled="true"])>:not(.sk-hint){opacity:1}}

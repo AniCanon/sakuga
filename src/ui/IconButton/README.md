@@ -27,6 +27,8 @@ Use it for an action that one glyph says better than a word: back, share, like, 
 - `outline` is the ringed circle that sits beside a Button `outline` (Follow, then Share on a series page): the same ring and colour, transparent inside.
 - `attention`: something waits behind it, such as unread notifications on the bell. The state dot, the same one a current row and a waiting line use, sits on the glyph's upper corner. The label says how many: "Notifications, 3 new".
 - `hint` shows its `label` over it on hover and on keyboard focus (`Hint`); `keys` adds the key that does the same ("T", "⌘Z") and sets `aria-keyshortcuts`. Every tool in an editor's toolbar has one. `hintSide` moves it; `hintOpen` holds it open on a board.
+- **Off, and says why.** `disabled` with `reason`, as on `Button`. Its name is written above the reason, with or without `hint`.
+- **Off over a picture.** Off, `media` keeps its glass whole and only the symbol fades, so the button still shows on light art.
 
 ## Props
 
@@ -39,6 +41,8 @@ Use it for an action that one glyph says better than a word: back, share, like, 
 | `iconSize` | `number \| string` |  | Pixels, or a size token: SearchField's clear passes var(--search-clear-icon-size), where index.d.ts still says number. |
 | `pressed` | `boolean` |  | Makes it a toggle (aria-pressed). A link is never a toggle: a pressed link is the current one (aria-current). |
 | `attention` | `boolean` |  | Something waits behind it, e.g. unread notifications on the bell: the state dot on the glyph's corner. Say how many in the label. |
+| `reason` | `string` |  | With `disabled`: why, in one sentence. The control then keeps its place in the tab order, does nothing, and shows the reason over it on hover, focus and a press. |
+| `reasonOpen` | `boolean` |  | The reason shown now (a board). |
 | `href` | `string` |  | Renders a link instead of a button, for an icon that goes somewhere (Back, Open in Cut). With disabled it stays a button. |
 | `hint` | `boolean` |  | Shows its name over it on hover and keyboard focus (Hint). |
 | `keys` | `string` |  | The key that does the same ("T", "⌘Z"): shown in its Hint, and set as aria-keyshortcuts. |
@@ -63,7 +67,7 @@ export function IconButtonExample() {
 
 ## Accessibility
 
-A button (a link with `href`): Tab reaches it, Enter activates it, and Space does too on a button; the icon is hidden. Name it with `label`; without one it has no name, and with `pressed` set it is a toggle announced "pressed" or "not pressed". A link is never a toggle: a pressed link is said to be the current one (`aria-current`) and keeps the pressed look. With `href` and `disabled` it is a disabled button. With `keys` it reports the shortcut (`aria-keyshortcuts`); the hint itself is hidden from screen readers, since the name already says it. In forced colours it keeps an edge, and pressed takes Highlight.
+A button (a link with `href`): Tab reaches it, Enter activates it, and Space does too on a button; the icon is hidden. Name it with `label`; without one it has no name, and with `pressed` set it is a toggle announced "pressed" or "not pressed". A link is never a toggle: a pressed link is said to be the current one (`aria-current`) and keeps the pressed look. With `href` and `disabled` it is a disabled button. With `disabled` and `reason` it keeps its place in the tab order and is `aria-disabled`: Enter, Space and a press run nothing, its ring is drawn whole, and its reason is read after its name. With `keys` it reports the shortcut (`aria-keyshortcuts`); the hint itself is hidden from screen readers, since the name already says it. In forced colours it keeps an edge, and pressed takes Highlight.
 
 Used on: Web, iOS, Android
-Version: 1.6
+Version: 1.8

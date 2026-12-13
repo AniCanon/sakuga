@@ -35,6 +35,9 @@ Use it for an action with a word on it: the one main action of a view, the actio
 - `busyLabel` says what is happening: the label's own verb in -ing, with its object, and one ellipsis character. Plan the shoot → Planning the shoot…, Save → Saving…, Delete Sé station → Deleting…. Without it the words stay and only the loader comes. `doneLabel` ("Shoot planned") is said when it ends, for a screen that stays as it was; a screen that changes speaks for itself.
 - With reduced motion the loader stands still, and the words say it is working.
 - **Picking files.** `onFiles` makes the button open the system's file picker; the files chosen come back as a list, never empty. `accept` ("image/*") and `multiple` pass to the picker. The button stays the one control: no visible file input and no hidden one to style. Its label says what is added ("Add pictures", "Upload a cover").
+- **Off, and says why.** `disabled` with `reason` is for a control held off by something the screen already shows: while the inspector's New clip row says Making it, Draw it again gives "This panel’s picture can’t change while its clip is being made." It looks disabled and does nothing, but Tab still reaches it. The reason shows over it on hover, on keyboard focus and at once on a press. One sentence, with a full stop. When nothing on screen shows the cause, write the visible line instead. `reasonOpen` holds it open on a board.
+- Off, `media-secondary` keeps its glass whole and only its words and icon fade, so it still shows on light art.
+- `aria-disabled` alone gives the same off look and focus ring, for a button whose reason is a line you point to with `aria-describedby`. The button still calls `onClick`, so leave that out.
 
 ## Props
 
@@ -46,6 +49,8 @@ Use it for an action with a word on it: the one main action of a view, the actio
 | `icon` | `IconName` |  | An icon before the label. |
 | `iconEnd` | `IconName` |  | An icon after the label. |
 | `fullWidth` | `boolean` |  | Takes its column's width; a label longer than the column wraps onto a second line, with the trailing value kept beside it. |
+| `reason` | `string` |  | With `disabled`: why, in one sentence. The control then keeps its place in the tab order, does nothing, and shows the reason over it on hover, focus and a press. |
+| `reasonOpen` | `boolean` |  | The reason shown now (a board). |
 | `trailing` | `ButtonTrailing` |  | A value after the label, behind the hairline: what the action costs, in whatever unit the product counts. AniCanon's fragment price is AniCanonKit.SpendButton. |
 | `trailing.value` | `ReactNode` | required | What sits after the label, behind the hairline ("~100"). |
 | `trailing.mark` | `ReactNode` |  | Drawn before the value, at buttonIconSize(size). It must hide itself from a screen reader (aria-hidden); the label speaks for it. |
@@ -76,7 +81,7 @@ export function ButtonExample() {
 
 ## Accessibility
 
-A native button (a link with `href`): with `onFiles` it is still read as a button by its label, and the file input behind it is out of the tab order and hidden from screen readers; Tab reaches it, Enter activates it, and Space does too on a button; `disabled` takes a button out of the tab order. A screen reader hears its text (or `aria-label`), with `trailing`'s value and its `label` read after it ("~100 fragments"); icons and the mark are hidden. With `href` and `disabled` it is drawn as a disabled button, out of the tab order, since a link cannot be disabled. With `busy` it keeps focus and its place in the tab order but is `aria-disabled`, so Enter, Space and a click do nothing; after the delay a screen reader hears `busyLabel` once (or "Save, working" without it), and `doneLabel` when it ends; a wait shorter than the delay says nothing. In forced colours it keeps an edge in ButtonText, and a disabled one turns GrayText.
+A native button (a link with `href`): with `onFiles` it is still read as a button by its label, and the file input behind it is out of the tab order and hidden from screen readers; Tab reaches it, Enter activates it, and Space does too on a button; `disabled` takes a button out of the tab order. With `disabled` and `reason` it keeps its place in the tab order and is `aria-disabled`: Enter, Space and a press run nothing, its ring is drawn whole, and its reason is read after its name. A screen reader hears its text (or `aria-label`), with `trailing`'s value and its `label` read after it ("~100 fragments"); icons and the mark are hidden. With `href` and `disabled` it is drawn as a disabled button, out of the tab order, since a link cannot be disabled. With `busy` it keeps focus and its place in the tab order but is `aria-disabled`, so Enter, Space and a click do nothing; after the delay a screen reader hears `busyLabel` once (or "Save, working" without it), and `doneLabel` when it ends; a wait shorter than the delay says nothing. In forced colours it keeps an edge in ButtonText, and a disabled one turns GrayText.
 
 Used on: Web, iOS, Android
-Version: 1.3
+Version: 1.4

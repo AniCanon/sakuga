@@ -1,5 +1,5 @@
-import { cleanup, render, screen } from '@testing-library/react';
-import { afterEach, describe, expect, it } from 'vitest';
+import { cleanup, fireEvent, render, screen } from '@testing-library/react';
+import { afterEach, describe, expect, it, vi } from 'vitest';
 
 /* jsdom joins inline parts without a browser's spaces, so names here allow either; e2e/names.spec.ts pins them exactly */
 import { SpendButton } from './SpendButton';
@@ -35,5 +35,15 @@ describe('SpendButton', () => {
     const b = screen.getByRole('button');
     expect(b.getAttribute('aria-disabled')).toBe('true');
     expect(b.textContent).toContain('~100');
+  });
+
+  it('off with a reason it keeps its tab stop and its price, says why, and a press spends nothing', () => {
+    const spend = vi.fn(), why = 'This panel’s picture can’t change while its clip is being made.';
+    render(<SpendButton cost="~40" disabled reason={why} onClick={spend}>Draw it again</SpendButton>);
+    const b = screen.getByRole('button', { name: /^Draw it again ?~40 Fragments/ });
+    expect((b as HTMLButtonElement).disabled).toBe(false);
+    expect(document.getElementById(b.getAttribute('aria-describedby')!)!.textContent).toBe(why);
+    fireEvent.click(b);
+    expect(spend).not.toHaveBeenCalled();
   });
 });

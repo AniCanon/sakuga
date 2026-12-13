@@ -57,9 +57,11 @@ Use it for a published issue on its reading page, on a desk and on a phone.
 | `pages[].panels[].muted` | `boolean` |  | false: with `sound`, it starts with its sound on (silent still if the browser won't allow it). |
 | `pages[].panels[].unmute` | `boolean` |  | false: with `sound`, it plays silent in place with no sound button, whatever `muted` says; full screen it has its sound. |
 | `pages[].panels[].loop` | `boolean` |  | false: plays once and stays on its last frame. |
+| `pages[].panels[].words` | `{ x: number; y: number; w: number; h: number }[]` |  | Where the panel has words: boxes in percent of the panel, one per balloon, caption or sound effect, tails included. Its buttons stand clear of them. |
 | `pages[].panels[].mode` | `'inline' \| 'both' \| 'fullscreen'` |  | inline: plays in place (the default). both: in place, and full screen on a press. fullscreen: the still, and plays full screen only. |
 | `pages[].panels[].autoplay` | `boolean` |  | false: waits for a press to play. Reduced motion waits too. |
 | `pages[].panels[].fullSrc` | `string` |  | The full-screen video, when it differs from the inline one. |
+| `pages[].over` | `string` |  | A clear picture the page's size with what is drawn above its clips: balloons, captions, sound effects. |
 | `pages[].failed` | `object` |  | It didn't load: its frame keeps its place and says so, with Try again. |
 | `pages[].failed.onRetry` | `() => void` |  |  |
 | `total` | `number` |  | Pages in the issue, the number after the cover; the pages' count otherwise. |

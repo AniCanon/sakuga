@@ -17,6 +17,7 @@ Use it on a tool or icon whose glyph needs its name and shortcut once in a while
 - `open` shows it now, for a board.
 - Nothing it sits in cuts it off: it is drawn in the browser's top layer, against the window, so a panel's scroll box or its edge (an inspector) never cuts it. Where its side runs off the window it turns to the other side, and along the control it is kept `hint-edge-margin` inside the window. A browser without a top layer keeps it beside the control, as before.
 - An `IconButton` takes one through `hint` and `keys`; wrap anything else in `Hint`.
+- Not for why a control is off: use `disabled` with `reason` on `Button`, `IconButton` or `PanelRow`, which a screen reader hears too.
 
 ## Props
 
@@ -45,7 +46,7 @@ export function HintExample() {
 
 ## Accessibility
 
-The hint is hidden from screen readers: the control's own name says it, and `keys` sets `aria-keyshortcuts` on an `IconButton`. It shows on keyboard focus as on hover, and Escape hides it without moving focus. It holds still under reduced motion. In forced colours it has a border.
+The hint is hidden from screen readers: the control's own name says it, and `keys` sets `aria-keyshortcuts` on an `IconButton`. It shows on keyboard focus as on hover, and Escape hides it without moving focus. That Escape is the hint's alone, wherever focus is: the panel or dialog around it closes on the next one. It holds still under reduced motion. In forced colours it has a border.
 
 Used on: Web
 Version: 1.1

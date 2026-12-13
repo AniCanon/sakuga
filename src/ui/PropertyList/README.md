@@ -16,6 +16,7 @@ Use it for each kind of setting on a row with what it is set to, where a row ope
 - `label` names the group; slot="action" sits beside it ("All options").
 - Each item takes `label`, `value` and an optional `icon`; give `href` or `onClick` to open its choice.
 - An item's `expanded` says whether the choice it opens is open.
+- An item's `expanded` says whether the choice it opens is open; its chevron turns up while it is.
 
 ## Props
 
@@ -58,4 +59,4 @@ export function Direction() {
 A group named by `label`: Tab moves through each row, a button (a link with `href`) announced by its name and value, expanded or collapsed when the item's `expanded` is set, and Enter runs its `onClick` (Space too on a button). Icons and chevrons are hidden.
 
 Used on: Web
-Version: 1.0
+Version: 1.1
