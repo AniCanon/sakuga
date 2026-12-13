@@ -70,11 +70,16 @@ export const CompactInSafari: Story = () => (
   </div>
 );
 
-/* Pages at their own shapes: a US comic's, a 4:5 post's and a square, each whole with nothing beside it */
+/* Pages at their own shapes, each whole with nothing beside it: a US comic's, a 4:5 post's, 9:16 and a square. The art is drawn to the
+   shape, with a line along its very edge, so a crop or a strip of paper shows */
+const sheet = (w: number, h: number, n: number) => 'data:image/svg+xml,' + encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="${h}"><rect width="${w}" height="${h}" fill="#fff"/><rect x="6" y="6" width="${w - 12}" height="${h - 12}" fill="none" stroke="#d33" stroke-width="12"/><text x="50%" y="55%" font-size="${w / 3}" font-family="sans-serif" text-anchor="middle">${n}</text></svg>`);
+const shapes: [number, number][] = [[1332, 2048], [1080, 1350], [1080, 1920], [1080, 1080]];
+const shaped = ([w, h]: [number, number]) => Array.from({ length: 6 }, (_, k) => ({ image: sheet(w, h, k), ratio: h / w }));
+
 export const OwnShapes: Story = () => (
   <div style={{ display: 'grid', gap: 24 }}>
-    {[2048 / 1332, 1350 / 1080, 1].map((ratio) => (
-      <div key={ratio} style={desk}><MangaReader {...issue} pages={pages.map((p) => ({ ...p, ratio }))} compact={false} spread defaultPage={3} /></div>
+    {shapes.map((size) => (
+      <div key={size.join()} style={desk}><MangaReader title="Lap One" pages={shaped(size)} total={5} compact={false} spread defaultPage={3} chrome={false} /></div>
     ))}
   </div>
 );
