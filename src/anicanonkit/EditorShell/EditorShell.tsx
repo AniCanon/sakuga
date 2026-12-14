@@ -60,7 +60,7 @@ function lengthPx(el: HTMLElement, name: string): number {
  * and size; with `onBox` it is an application (a "movable item") and one Tab stop where arrows move it and Shift with an arrow
  * resizes it, each change said aloud, and its handles are hidden.
  *
- * @version 1.9
+ * @version 1.10
  * @see README.md for when to use it, its states and its accessibility in full.
  */
 export function EditorShell({ height, focus, inspectorLabel, toolWidth, inspectorWidth, onResize, children, className }: EditorShellProps) {

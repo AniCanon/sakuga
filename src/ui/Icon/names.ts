@@ -67,6 +67,7 @@ export type IconName =
   | 'bookmark'
   | 'border'
   | 'bring-to-front'
+  | 'brush'
   | 'calendar'
   | 'camera'
   | 'captions'
@@ -101,6 +102,7 @@ export type IconName =
   | 'creature-size-small'
   | 'creature-size-tiny'
   | 'creature-size-towering'
+  | 'crop'
   | 'depth-balanced'
   | 'depth-deep'
   | 'depth-shallow'
@@ -128,6 +130,7 @@ export type IconName =
   | 'figure-large'
   | 'figure-medium'
   | 'figure-small'
+  | 'fill-width'
   | 'film'
   | 'fit'
   | 'flag'
@@ -209,7 +212,9 @@ export type IconName =
   | 'occasion-swimwear'
   | 'occasion-uniform'
   | 'occasion-winter'
+  | 'one-page'
   | 'opacity'
+  | 'pages'
   | 'palette'
   | 'panel'
   | 'pause'
@@ -220,6 +225,8 @@ export type IconName =
   | 'pose-sit'
   | 'pose-stand'
   | 'pose-walk'
+  | 'read-ltr'
+  | 'read-rtl'
   | 'redo'
   | 'search'
   | 'select'
@@ -278,6 +285,7 @@ export type IconName =
   | 'trait-wise'
   | 'trait-witty'
   | 'trash'
+  | 'two-pages'
   | 'type'
   | 'undo'
   | 'uniform'
@@ -299,6 +307,7 @@ export type IconName =
   | 'weather-storm'
   | 'weather-wind'
   | 'whole-issue'
+  | 'whole-page'
   | 'you';
 
 /** Every icon, in the order Version 221 lists them (Sakuga.iconNames): the path icons, then the drawn ones. */
@@ -372,6 +381,15 @@ export const iconNames: readonly IconName[] = [
   'corner',
   'tail',
   'heart-filled',
+  'pages',
+  'crop',
+  'brush',
+  'two-pages',
+  'one-page',
+  'whole-page',
+  'fill-width',
+  'read-ltr',
+  'read-rtl',
   'select',
   'hand',
   'panel',

@@ -17,10 +17,11 @@ export interface SpendButtonProps extends Omit<ButtonProps, 'trailing'> {
  *
  * Accessibility: Button's own: a native button (a link with `href`), so Tab reaches it, Enter activates it, and Space does too
  * on a button. A screen reader hears its label, then the price as "~100 Fragments"; the mark and icons are hidden. With `href`
- * and `disabled` it is a disabled button, out of the tab order, so a price can't be spent through a disabled link. While `busy`
+ * and `disabled` it is a disabled button, out of the tab order, so a price can't be spent through a disabled link. With `disabled` and
+ * `reason` it stays focusable, spends nothing, and its reason is read after the price. While `busy`
  * it stays focusable and a second press can't spend twice; a screen reader hears `busyLabel` once.
  *
- * @version 1.3.1
+ * @version 1.4
  * @see README.md for when to use it, its states and its accessibility in full.
  */
 export function SpendButton({ cost, ...rest }: SpendButtonProps) {

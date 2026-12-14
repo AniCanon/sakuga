@@ -15,6 +15,7 @@ Use it for a folded Studio section: its icon, its name and what it is set to (Cl
 
 - `open` turns the chevron on `motion-fast`; `onClick` toggles it; `href` makes it a link to where the section is edited.
 - The value says what is set (Close-up · push in · low), not a description.
+- `disabled` is a section that can't be opened now: the row keeps its place and its edge, and its icon, name, value and chevron fade. Add `reason` so Tab still reaches it and it says why, as `Button` does.
 
 ## Props
 
@@ -25,6 +26,9 @@ Use it for a folded Studio section: its icon, its name and what it is set to (Cl
 | `value` | `string` |  | What the section is set to, e.g. "Close-up · push in · low". |
 | `open` | `boolean` |  | Set only when the row opens its choice in place: then it is said to be open or closed (never on a link). |
 | `href` | `string` |  | Makes the row a link to where the section opens. |
+| `disabled` | `boolean` |  | The section can't be opened now. |
+| `reason` | `string` |  | With `disabled`: why, in one sentence. The control then keeps its place in the tab order, does nothing, and shows the reason over it on hover, focus and a press. |
+| `reasonOpen` | `boolean` |  | The reason shown now (a board). |
 | `onClick` | `MouseEventHandler<HTMLElement>` |  | Opens the section, as the fold's closed state. |
 | `className` | `string` |  | Extra class on the root element. |
 
@@ -42,7 +46,7 @@ export function PanelRowExample() {
 
 ## Accessibility
 
-A button (a link with `href`) that Tab reaches; Enter runs `onClick`, and Space does too on a button. A screen reader hears its title and value, then, when `open` is given on a button, expanded or collapsed from it; the icon and chevron are hidden.
+A button (a link with `href`) that Tab reaches; Enter runs `onClick`, and Space does too on a button. A screen reader hears its title and value, then, when `open` is given on a button, expanded or collapsed from it; the icon and chevron are hidden. `disabled` takes it out of the tab order. With `disabled` and `reason` it keeps its place in the tab order and is `aria-disabled`: Enter, Space and a press run nothing, its ring is drawn whole, and its reason is read after its name. In forced colours it has an edge, and an off row turns GrayText.
 
 Used on: Web
-Version: 1.0
+Version: 1.1

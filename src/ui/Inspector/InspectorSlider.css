@@ -1,0 +1,7 @@
+/* The slider: SliderRow's track, with its number beside it. The filled part lies over the track and never takes the pointer */
+.sk-insp__slide{position:relative;flex:1;display:flex;align-items:center;gap:calc(var(--space-base) * 3.5);min-width:0}.sk-insp__slide>.sk-slidertrack{flex:1;--slidertrack-thumb-size:calc(var(--space-base) * 3.5);--slidertrack-thumb-top:calc(var(--space-base) * -1.25);--slidertrack-thumb-margin-left:calc(var(--space-base) * -1.75)}
+.sk-insp__slide:is(.is-hover,.is-drag) .sk-slidertrack__thumb{transform:scale(var(--slidertrack-thumb-live-scale))}.sk-insp__slide.is-drag .sk-slidertrack__thumb{transform:scale(var(--slidertrack-thumb-dragging-scale))}.sk-insp__slide.is-focus .sk-slidertrack{outline:var(--focus-ring-width) solid var(--focus-ring);outline-offset:var(--focus-ring-offset)}
+.sk-insp__filled{position:absolute;left:0;z-index:1;width:calc((100% - var(--inspector-number-width) - var(--space-base) * 3.5) * var(--inspector-filled));height:var(--slidertrack-height);border-radius:var(--slidertrack-radius);background:var(--slidertrack-text-primary);pointer-events:none}.sk-insp__slide .sk-slidertrack__thumb{z-index:2}
+/* The number beside it dims itself */
+.sk-insp__slide.is-off>:is(.sk-slidertrack,.sk-insp__filled){opacity:var(--opacity-disabled)}
+@media (forced-colors:active){.sk-insp__filled{forced-color-adjust:none;background:Highlight}.sk-insp__slide.is-off>:is(.sk-slidertrack,.sk-insp__filled){opacity:1;background:GrayText}}

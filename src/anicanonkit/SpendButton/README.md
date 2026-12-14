@@ -16,6 +16,7 @@ Use it for an action that spends Fragments: Generate, Draw it again, Make the cl
 - Keep the label a plain verb ("Generate", "Start", "Retake"); never write the price into the label.
 - The mark is drawn at the button's icon size, so it grows with `size="lg"`.
 - `busy` and `busyLabel` work as on `Button` (Draw the anchor → Drawing the anchor…). The price stays as it was while it works: it is what this press costs, and taking it away would read as the price changing.
+- `disabled` with `reason` works as on `Button`: the price and its mark fade with the label, and a press spends nothing.
 
 ## Props
 
@@ -28,6 +29,8 @@ Use it for an action that spends Fragments: Generate, Draw it again, Make the cl
 | `icon` | `IconName` |  | An icon before the label. |
 | `variant` | `'primary' \| 'secondary' \| 'outline' \| 'ghost' \| 'media' \| 'media-secondary' \| 'destructive'` |  | media and media-secondary sit over video or artwork and never change with the theme. destructive: the one action that confirms a deletion or takes access away, in the dialog that asks for it. |
 | `size` | `'sm' \| 'md' \| 'lg'` |  | `lg` for hero actions, `md` by default, `sm` for desktop-only secondary actions. |
+| `reason` | `string` |  | With `disabled`: why, in one sentence. The control then keeps its place in the tab order, does nothing, and shows the reason over it on hover, focus and a press. |
+| `reasonOpen` | `boolean` |  | The reason shown now (a board). |
 | `shape` | `'rounded' \| 'pill'` |  | pill on phones; rounded (radius-md) on desktop. |
 | `iconEnd` | `IconName` |  | An icon after the label. |
 | `fullWidth` | `boolean` |  | Takes its column's width; a label longer than the column wraps onto a second line, with the trailing value kept beside it. |
@@ -54,7 +57,7 @@ export function SpendButtonExample() {
 
 ## Accessibility
 
-Button's own: a native button (a link with `href`), so Tab reaches it, Enter activates it, and Space does too on a button. A screen reader hears its label, then the price as "~100 Fragments"; the mark and icons are hidden. With `href` and `disabled` it is a disabled button, out of the tab order, so a price can't be spent through a disabled link. While `busy` it stays focusable and a second press can't spend twice; a screen reader hears `busyLabel` once.
+Button's own: a native button (a link with `href`), so Tab reaches it, Enter activates it, and Space does too on a button. A screen reader hears its label, then the price as "~100 Fragments"; the mark and icons are hidden. With `href` and `disabled` it is a disabled button, out of the tab order, so a price can't be spent through a disabled link. With `disabled` and `reason` it stays focusable, spends nothing, and its reason is read after the price. While `busy` it stays focusable and a second press can't spend twice; a screen reader hears `busyLabel` once.
 
 Used on: Web, iOS, Android
-Version: 1.3.1
+Version: 1.4

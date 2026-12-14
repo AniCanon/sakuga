@@ -1,5 +1,6 @@
 import { useEffect, useRef, type KeyboardEvent } from 'react';
 import { cx } from '../../internal/cx';
+import { decimalComma } from '../../internal/decimal';
 import { announce } from '../../internal/live';
 import { useUid } from '../../internal/uid';
 import { IconButton } from '../IconButton/IconButton';
@@ -36,8 +37,6 @@ export interface NumberFieldProps {
 
 /* A number you type or step, never drag: its name, then a step down, the value with its unit, and a step up. The input is a spinbutton
    that Up and Down step as the buttons do; a step made with a button is said aloud, since focus stays on the button. */
-/* Whether the locale writes its decimals with a comma (pt-BR "1,5") */
-function decimalComma(locale: string) { try { return new Intl.NumberFormat(locale).format(1.5).indexOf(',') >= 0; } catch { return false; } }
 
 /**
  * NumberField is a number you type or step a unit at a time: its name, a step down, the value with its unit, a step up.

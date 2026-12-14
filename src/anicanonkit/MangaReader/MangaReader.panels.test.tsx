@@ -95,4 +95,14 @@ describe('MangaReader moving panels', () => {
     fireEvent.click(screen.getByRole('button', { name: 'Play this panel full screen' }));
     expect((screen.getByRole('dialog', { name: 'Page 1, panel 1, full screen' }).querySelector('video') as HTMLVideoElement).muted).toBe(false);
   });
+
+  it('lays what the page draws above its clips over them, unread and letting presses through; a page with no clip has it in its picture already', () => {
+    const page = (panels?: ReaderPanel[]) => [{ image: '/cover.jpg' }, { image: '/p1.jpg', over: '/p1-over.png', panels }];
+    const { container, rerender } = render(<MangaReader title="The Winter" pages={page([{ x: 0, y: 0, w: 50, h: 50, src: '/a.mp4' }])} defaultPage={1} compact={false} spread={false} />);
+    const over = container.querySelector('.sk-reader__over')!;
+    expect(over.getAttribute('src')).toBe('/p1-over.png');
+    expect(over.getAttribute('aria-hidden')).toBe('true');
+    rerender(<MangaReader title="The Winter" pages={page()} defaultPage={1} compact={false} spread={false} />);
+    expect(container.querySelector('.sk-reader__over')).toBeNull();
+  });
 });

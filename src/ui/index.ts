@@ -51,6 +51,20 @@ export { List, type ListProps } from './List/List';
 export { ListRow, type ListRowProps } from './ListRow/ListRow';
 export { FactList, type FactListProps } from './FactList/FactList';
 export { TagList, type TagListProps } from './TagList/TagList';
+export { Inspector, type InspectorProps } from './Inspector/Inspector';
+export { InspectorSection, InspectorLink, InspectorRow, type InspectorSectionProps, type InspectorLinkProps, type InspectorRowProps } from './Inspector/InspectorSection';
+export {
+  InspectorField, InspectorFields, InspectorText, InspectorSlider,
+  type InspectorFieldProps, type InspectorFieldsProps, type InspectorTextProps, type InspectorSliderProps,
+} from './Inspector/InspectorField';
+export {
+  InspectorChoice, InspectorActions, InspectorAlign,
+  type InspectorChoiceProps, type InspectorActionsProps, type InspectorAlignProps, type InspectorAlignTo,
+} from './Inspector/InspectorChoice';
+export type { InspectorAction } from './Inspector/InspectorTextButton';
+export { InspectorItem, InspectorNote, type InspectorItemProps, type InspectorNoteProps } from './Inspector/InspectorItem';
+export { InspectorPicker, type InspectorPickerProps } from './Inspector/InspectorPicker';
+export type { InspectorBoard } from './Inspector/board';
 export { PropertyList, type PropertyListProps } from './PropertyList/PropertyList';
 export { Panel, type PanelProps } from './Panel/Panel';
 export { SidePanel, type SidePanelProps } from './SidePanel/SidePanel';

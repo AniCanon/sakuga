@@ -19,7 +19,7 @@ export function useRoving(ref: RefObject<HTMLElement>, opts: RovingOptions): (e:
     const box = ref.current;
     return box
       ? Array.from(box.querySelectorAll<HTMLElement>(o.current.selector)).filter(
-          (el) => !(el as HTMLButtonElement).disabled && el.getAttribute('aria-disabled') !== 'true',
+          (el) => !(el as HTMLButtonElement).disabled && (el.getAttribute('aria-disabled') !== 'true' || el.hasAttribute('data-explained')),
         )
       : [];
   }

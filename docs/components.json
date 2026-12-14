@@ -1,6 +1,6 @@
 {
  "system": "Sakuga",
- "version": "322",
+ "version": "326",
  "site": "https://sakuga.design",
  "components": [
   {
@@ -42,7 +42,7 @@
     "iOS",
     "Android"
    ],
-   "version": "1.3",
+   "version": "1.4",
    "url": "https://sakuga.design/components#Button",
    "accessibility": {
     "standard": "WCAG 2.2 A and AA",
@@ -52,7 +52,7 @@
     "reviewed": []
    },
    "accessibility_declared": {
-    "design": "A native button (a link with `href`): with `onFiles` it is still read as a button by its label, and the file input behind it is out of the tab order and hidden from screen readers; Tab reaches it, Enter activates it, and Space does too on a button; `disabled` takes a button out of the tab order. A screen reader hears its text (or `aria-label`), with `trailing`'s value and its `label` read after it (\"~100 fragments\"); icons and the mark are hidden. With `href` and `disabled` it is drawn as a disabled button, out of the tab order, since a link cannot be disabled. With `busy` it keeps focus and its place in the tab order but is `aria-disabled`, so Enter, Space and a click do nothing; after the delay a screen reader hears `busyLabel` once (or \"Save, working\" without it), and `doneLabel` when it ends; a wait shorter than the delay says nothing. In forced colours it keeps an edge in ButtonText, and a disabled one turns GrayText.",
+    "design": "A native button (a link with `href`): with `onFiles` it is still read as a button by its label, and the file input behind it is out of the tab order and hidden from screen readers; Tab reaches it, Enter activates it, and Space does too on a button; `disabled` takes a button out of the tab order. With `disabled` and `reason` it keeps its place in the tab order and is `aria-disabled`: Enter, Space and a press run nothing, its ring is drawn whole, and its reason is read after its name. A screen reader hears its text (or `aria-label`), with `trailing`'s value and its `label` read after it (\"~100 fragments\"); icons and the mark are hidden. With `href` and `disabled` it is drawn as a disabled button, out of the tab order, since a link cannot be disabled. With `busy` it keeps focus and its place in the tab order but is `aria-disabled`, so Enter, Space and a click do nothing; after the delay a screen reader hears `busyLabel` once (or \"Save, working\" without it), and `doneLabel` when it ends; a wait shorter than the delay says nothing. In forced colours it keeps an edge in ButtonText, and a disabled one turns GrayText.",
     "gap": ""
    }
   },
@@ -120,7 +120,7 @@
     "iOS",
     "Android"
    ],
-   "version": "1.6",
+   "version": "1.8",
    "url": "https://sakuga.design/components#IconButton",
    "accessibility": {
     "standard": "WCAG 2.2 A and AA",
@@ -130,7 +130,7 @@
     "reviewed": []
    },
    "accessibility_declared": {
-    "design": "A button (a link with `href`): Tab reaches it, Enter activates it, and Space does too on a button; the icon is hidden. Name it with `label`; without one it has no name, and with `pressed` set it is a toggle announced \"pressed\" or \"not pressed\". A link is never a toggle: a pressed link is said to be the current one (`aria-current`) and keeps the pressed look. With `href` and `disabled` it is a disabled button. With `keys` it reports the shortcut (`aria-keyshortcuts`); the hint itself is hidden from screen readers, since the name already says it. In forced colours it keeps an edge, and pressed takes Highlight.",
+    "design": "A button (a link with `href`): Tab reaches it, Enter activates it, and Space does too on a button; the icon is hidden. Name it with `label`; without one it has no name, and with `pressed` set it is a toggle announced \"pressed\" or \"not pressed\". A link is never a toggle: a pressed link is said to be the current one (`aria-current`) and keeps the pressed look. With `href` and `disabled` it is a disabled button. With `disabled` and `reason` it keeps its place in the tab order and is `aria-disabled`: Enter, Space and a press run nothing, its ring is drawn whole, and its reason is read after its name. With `keys` it reports the shortcut (`aria-keyshortcuts`); the hint itself is hidden from screen readers, since the name already says it. In forced colours it keeps an edge, and pressed takes Highlight.",
     "gap": ""
    }
   },
@@ -344,7 +344,7 @@
    "used_on": [
     "Web"
    ],
-   "version": "1.0",
+   "version": "1.1",
    "url": "https://sakuga.design/components#PanelRow",
    "accessibility": {
     "standard": "WCAG 2.2 A and AA",
@@ -354,7 +354,7 @@
     "reviewed": []
    },
    "accessibility_declared": {
-    "design": "A button (a link with `href`) that Tab reaches; Enter runs `onClick`, and Space does too on a button. A screen reader hears its title and value, then, when `open` is given on a button, expanded or collapsed from it; the icon and chevron are hidden.",
+    "design": "A button (a link with `href`) that Tab reaches; Enter runs `onClick`, and Space does too on a button. A screen reader hears its title and value, then, when `open` is given on a button, expanded or collapsed from it; the icon and chevron are hidden. `disabled` takes it out of the tab order. With `disabled` and `reason` it keeps its place in the tab order and is `aria-disabled`: Enter, Space and a press run nothing, its ring is drawn whole, and its reason is read after its name. In forced colours it has an edge, and an off row turns GrayText.",
     "gap": ""
    }
   },
@@ -1728,7 +1728,7 @@
    "used_on": [
     "Web"
    ],
-   "version": "1.0",
+   "version": "1.1",
    "url": "https://sakuga.design/components#PropertyList",
    "accessibility": {
     "standard": "WCAG 2.2 A and AA",
@@ -2502,7 +2502,7 @@
     "iOS",
     "Android"
    ],
-   "version": "1.13",
+   "version": "1.14",
    "url": "https://sakuga.design/components#Icon",
    "accessibility": {
     "standard": "WCAG 2.2 A and AA",
@@ -4359,7 +4359,7 @@
    "used_on": [
     "Web"
    ],
-   "version": "1.9",
+   "version": "1.10",
    "url": "https://sakuga.design/components#EditorShell",
    "accessibility": {
     "standard": "WCAG 2.2 A and AA",
@@ -5039,10 +5039,10 @@
    ],
    "url": "https://sakuga.design/components#SpendButton",
    "accessibility_declared": {
-    "design": "Button's own: a native button (a link with `href`), so Tab reaches it, Enter activates it, and Space does too on a button. A screen reader hears its label, then the price as \"~100 Fragments\"; the mark and icons are hidden. With `href` and `disabled` it is a disabled button, out of the tab order, so a price can't be spent through a disabled link. While `busy` it stays focusable and a second press can't spend twice; a screen reader hears `busyLabel` once.",
+    "design": "Button's own: a native button (a link with `href`), so Tab reaches it, Enter activates it, and Space does too on a button. A screen reader hears its label, then the price as \"~100 Fragments\"; the mark and icons are hidden. With `href` and `disabled` it is a disabled button, out of the tab order, so a price can't be spent through a disabled link. With `disabled` and `reason` it stays focusable, spends nothing, and its reason is read after the price. While `busy` it stays focusable and a second press can't spend twice; a screen reader hears `busyLabel` once.",
     "gap": ""
    },
-   "version": "1.3.1",
+   "version": "1.4",
    "used_on": [
     "Web",
     "iOS",
@@ -5528,10 +5528,10 @@
    ],
    "url": "https://sakuga.design/components#MangaReader",
    "accessibility_declared": {
-    "design": "The end page is a group named \"The end\", reached and left like a page, its arrival said through the live region. A region named \"{title}, reader\", taking the keys while focus is in it. The open page or pages are a group named for them, each picture named by its `alt`; the count is said through Sakuga's live region as it changes. Close, the turns (\"Next page\", \"Previous page\", named for the direction they go; at the first or last page they say they are unavailable and keep focus), the direction (a group of two pressed buttons), full screen and each strip thumbnail (\"Go to page 3\", the open one pressed) are buttons; the strip keeps the open page in view. On a phone, the middle of the page is a button that shows or hides the controls, and Reading options is a dialog. Video panels start silent unless the creator set one to start with its sound on, and never play sound in place without their sound button; their buttons are named \"Turn the sound on\" / \"Turn the sound off\" (pressed), \"Play this panel\", \"Play this panel full screen\" and \"Play full screen\", each with a 44px press area. Full screen is a dialog that takes focus and gives it back on close. Under reduced motion no panel plays until asked. The zoom is said once it settles, rounded to one decimal (\"Zoomed in 2×\", \"Whole page\"); Reading options is a dialog with its three groups labelled, and it opens on the current choice.",
+    "design": "A region named \"{title}, reader\", taking the keys while focus is in it. The open page or pages are a group named for them, each picture named by its `alt`; the place is said through Sakuga's live region as it changes. The end page is a group named \"The end\", reached and left like a page, its arrival said the same way. Close, the turns (\"Next page\", \"Previous page\", named for the direction they go; at the first or last page they say they are unavailable and keep focus), Pages (pressed while the row is open), full screen and each page of the row (\"Go to pages 3–4\", the open one `aria-current`) are buttons. The slider is named \"Page\" and reads the place (\"23–24 of 60\"); a drag says nothing until it's let go. Opened by a key, the row puts focus on the open page, and gives it back to Pages when it closes; its pages take one stop in the tab order. On a phone, the middle of the page is a button that shows or hides the controls, Reading options is a sheet, and every control is at least 44px. Reading options is a dialog of labelled radio groups, and it opens on the current choice. Video panels start silent unless the creator set one to start with its sound on, and never play sound in place without their sound button; their buttons are named \"Turn the sound on\" / \"Turn the sound off\" (pressed), \"Play this panel\", \"Play this panel full screen\" and \"Play full screen\", each with a 44px press area. Full screen is a dialog that takes focus and gives it back on close. Under reduced motion no panel plays until asked, the row of pages fades in place of rising and goes page to page, and the bars only fade. The zoom is said once it settles, rounded to one decimal (\"Zoomed in 2×\", \"Whole page\").",
     "gap": ""
    },
-   "version": "1.7",
+   "version": "2.0",
    "used_on": [
     "Web"
    ]
@@ -5682,11 +5682,15 @@
     {
      "when": "anything to press or read at length",
      "use": "Popover"
+    },
+    {
+     "when": "why a control is off",
+     "use": "disabled"
     }
    ],
    "url": "https://sakuga.design/components#Hint",
    "accessibility_declared": {
-    "design": "The hint is hidden from screen readers: the control's own name says it, and `keys` sets `aria-keyshortcuts` on an `IconButton`. It shows on keyboard focus as on hover, and Escape hides it without moving focus. It holds still under reduced motion. In forced colours it has a border.",
+    "design": "The hint is hidden from screen readers: the control's own name says it, and `keys` sets `aria-keyshortcuts` on an `IconButton`. It shows on keyboard focus as on hover, and Escape hides it without moving focus. That Escape is the hint's alone, wherever focus is: the panel or dialog around it closes on the next one. It holds still under reduced motion. In forced colours it has a border.",
     "gap": ""
    },
    "version": "1.1",
@@ -5888,6 +5892,41 @@
    "url": "https://sakuga.design/components#PagePicker",
    "accessibility_declared": {
     "design": "A radio group named by `label` and one Tab stop, on the chosen page (the first when none is): the arrows move to a page and choose it, Home and End go to the first and last. Each page is a radio named by its label and \"checked\" when chosen; its picture is hidden. With `disabled` the pages take no press and leave the tab order. Each page is reached 44 px wide however narrow it is drawn. In forced colours the chosen page keeps MangaPage's Highlight outline.",
+    "gap": ""
+   },
+   "version": "1.0",
+   "used_on": [
+    "Web"
+   ]
+  },
+  {
+   "name": "Inspector",
+   "title": "Inspector",
+   "library": "Core",
+   "package": "@anicanon/sakuga/ui",
+   "summary": "Inspector is the side panel of an editor: what is selected at the top, then its controls in sections, every row the same height and only what is typed in a field.",
+   "use": "the side panel beside a canvas that edits one selected thing: a panel, a page, a balloon, a sound effect.",
+   "instead": [
+    {
+     "when": "a panel about a story or a character",
+     "use": "PanelHeader"
+    },
+    {
+     "when": "facts that aren't edited here",
+     "use": "PropertyList"
+    },
+    {
+     "when": "a form that is saved as one",
+     "use": "Field"
+    },
+    {
+     "when": "a message about the whole page",
+     "use": "Notice"
+    }
+   ],
+   "url": "https://sakuga.design/components#Inspector",
+   "accessibility_declared": {
+    "design": "A group named by `label`; each section is a region named by its title, under a heading. A choice is a button read as its name and its value, expanded while its picker is open. A number is a spin button with its unit, its least and its most: Up and Down step it, with Shift ten at a time, Enter keeps what was typed, Escape puts it back, and the result of a drag is said once. Shapes are radio buttons, one Tab stop with the arrow keys between them. The picker is a dialog named by `title`: focus goes to the choice in force, Escape or a press outside closes it and focus goes back to its row. A control that is off can still be reached, and its reason is read. `InspectorNote` is a status, read as it arrives.",
     "gap": ""
    },
    "version": "1.0",

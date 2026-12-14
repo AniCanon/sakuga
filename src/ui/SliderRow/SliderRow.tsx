@@ -20,17 +20,27 @@ export interface SliderRowProps {
   className?: string;
 }
 
-/* The track alone, for a control that draws its own label and readout (VolumeControl) */
-export function SliderTrack({ value, label, readout, onChange, disabled }: Omit<SliderRowProps, 'className'>) {
-  const v = Math.max(0, Math.min(100, value || 0)), live = !!onChange && !disabled, ref = useRef<HTMLSpanElement>(null);
-  const drag = usePointerSeek(ref, (f) => onChange!(Math.round(f * 100)));
+interface SliderTrackProps extends Omit<SliderRowProps, 'className'> {
+  min?: number;
+  max?: number;
+  step?: number;
+}
+
+/* The track alone, for a control that draws its own label and readout (VolumeControl): 0–100, or `min` to `max` by `step` */
+export function SliderTrack({ value, label, readout, onChange, disabled, min = 0, max = 100, step = 1 }: SliderTrackProps) {
+  const v = Math.max(min, Math.min(max, value || 0)), live = !!onChange && !disabled, ref = useRef<HTMLSpanElement>(null);
+  const span = max - min, tidy = (n: number) => +Math.min(max, n).toFixed(4);
+  const drag = usePointerSeek(ref, (f) => onChange!(tidy(min + Math.round((f * span) / step) * step)));
   return (
     <span
       ref={ref} className={cx('sk-slidertrack', live && 'is-live', drag.dragging && 'is-dragging')}
-      {...sliderProps({ label, value: v, max: 100, step: 1, shiftStep: 10, page: 10, text: readout, onChange, disabled })}
+      {...sliderProps({
+        label, value: v, min, max, step, shiftStep: step * 10, page: Math.max(step, Math.round(span / 10 / step) * step), text: readout, disabled,
+        onChange: onChange && ((n) => onChange(tidy(n))),
+      })}
       {...(live ? drag.handlers : null)}
     >
-      <span className="sk-slidertrack__thumb" style={{ left: v + '%' }} />
+      <span className="sk-slidertrack__thumb" style={{ left: (span ? ((v - min) / span) * 100 : 0) + '%' }} />
     </span>
   );
 }

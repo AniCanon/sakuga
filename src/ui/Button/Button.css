@@ -11,7 +11,7 @@
 .sk-btn--secondary{background:var(--button-secondary-bg);color:var(--button-secondary-fg);font-weight:var(--button-secondary-font-weight)}
 .sk-btn--outline{background:transparent;color:var(--button-outline-fg);box-shadow:inset 0 0 0 var(--button-outline-inset-ring-width) var(--button-outline-border);font-weight:var(--button-outline-font-weight)}
 .sk-btn--ghost{background:transparent;color:var(--button-ghost-fg);font-weight:var(--button-ghost-font-weight)}
-@media (hover:hover){.sk-btn--ghost:hover{background:var(--button-ghost-hover-bg)}}
+@media (hover:hover){.sk-btn--ghost:where(:not(:disabled,[aria-disabled="true"])):hover{background:var(--button-ghost-hover-bg)}}
 .sk-btn--media{background:var(--button-media-bg);color:var(--button-media-fg)}
 .sk-btn--media-secondary{background:var(--button-media-secondary-bg);color:var(--button-media-secondary-fg);font-weight:var(--button-media-secondary-font-weight);-webkit-backdrop-filter:var(--button-media-secondary-blur);backdrop-filter:var(--button-media-secondary-blur);box-shadow:inset 0 0 0 var(--button-media-secondary-inset-ring-width) var(--button-media-secondary-border)}
 .sk-btn--media:focus-visible,.sk-btn--media-secondary:focus-visible{outline-color:var(--icon-button-media-focus)}
@@ -44,3 +44,19 @@ a.sk-btn{text-decoration:none}
 .sk-btn--full.sk-btn--md{min-height:var(--button-height-md)}
 .sk-btn--full.sk-btn--lg{min-height:var(--button-height-lg)}
 .sk-btn__cost{flex:none;white-space:nowrap}
+/* Off but still reached by Tab (aria-disabled): the disabled look, without the press or the hover. Waiting (busy) keeps its own look */
+.sk-btn[aria-disabled="true"]:not(.is-busy){opacity:var(--button-disabled-opacity);cursor:default}
+.sk-btn:is(.sk-btn--primary,.sk-btn--media,.sk-btn--destructive)[aria-disabled="true"]:not(.is-busy){opacity:1;background:var(--button-disabled-bg);color:var(--button-disabled-fg)}
+.sk-btn[aria-disabled="true"]:not(.is-busy):active{transform:none}
+/* Opacity would fade the focus ring with the control: focused, its parts fade and the ring stays whole */
+.sk-btn[aria-disabled="true"]:not(.is-busy):not(.sk-btn--primary,.sk-btn--media,.sk-btn--destructive):focus-visible{opacity:1;color:color-mix(in srgb,var(--btn-off-fg) var(--btn-off-mix),transparent);background:color-mix(in srgb,var(--btn-off-bg,transparent) var(--btn-off-mix),transparent);box-shadow:inset 0 0 0 var(--line-hairline) color-mix(in srgb,var(--btn-off-edge,transparent) var(--btn-off-mix),transparent)}
+.sk-btn[aria-disabled="true"]:not(.is-busy):not(.sk-btn--primary,.sk-btn--media,.sk-btn--destructive):focus-visible .sk-btn__cost>svg{opacity:var(--button-disabled-opacity)}
+.sk-btn{--btn-off-mix:calc(var(--button-disabled-opacity) * 100%)}
+.sk-btn--secondary{--btn-off-fg:var(--button-secondary-fg);--btn-off-bg:var(--button-secondary-bg)}
+.sk-btn--outline{--btn-off-fg:var(--button-outline-fg);--btn-off-edge:var(--button-outline-border)}
+.sk-btn--ghost{--btn-off-fg:var(--button-ghost-fg)}
+.sk-btn--media-secondary{--btn-off-fg:var(--button-media-secondary-fg);--btn-off-bg:var(--button-media-secondary-bg);--btn-off-edge:var(--button-media-secondary-border)}
+/* Off over a picture: the glass stays whole, so the button still shows on light art, and only its words and icon fade */
+.sk-btn.sk-btn--media-secondary:is(:disabled,[aria-disabled="true"]:not(.is-busy)){opacity:1;color:color-mix(in srgb,var(--button-media-secondary-fg) calc(var(--button-disabled-opacity) * 100%),transparent)}
+.sk-btn.sk-btn--media-secondary[aria-disabled="true"]:not(.is-busy):focus-visible{background:var(--button-media-secondary-bg);box-shadow:inset 0 0 0 var(--line-hairline) var(--button-media-secondary-border)}
+@media (forced-colors:active){.sk-btn.sk-btn.sk-btn:is(:disabled,[aria-disabled="true"]:not(.is-busy)),.sk-btn.sk-btn--media-secondary.sk-btn--media-secondary:is(:disabled,[aria-disabled="true"]:not(.is-busy)){opacity:1;color:GrayText;border-color:GrayText}}

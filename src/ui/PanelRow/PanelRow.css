@@ -11,3 +11,9 @@
 @media (prefers-reduced-motion:reduce){.sk-panelrow:active{transform:none}}
 .sk-panelrow__title+.sk-panelrow__chev{margin-left:auto}
 :root,[data-theme]{--panelrow-text-primary:var(--text-primary);--panelrow-text-muted:var(--text-muted)}
+/* Off: the row keeps its place and its edge, and what it says fades */
+:root{--panel-row-disabled-opacity:var(--opacity-disabled)}
+.sk-panelrow:is(:disabled,[aria-disabled="true"]){cursor:default}
+.sk-panelrow:is(:disabled,[aria-disabled="true"])>:not(.sk-hint){opacity:var(--panel-row-disabled-opacity)}
+.sk-panelrow:is(:disabled,[aria-disabled="true"]):active{transform:none}
+@media (forced-colors:active){.sk-panelrow{border:var(--panel-row-inset-ring-width) solid ButtonText}.sk-panelrow:is(:disabled,[aria-disabled="true"]){color:GrayText;border-color:GrayText}.sk-panelrow:is(:disabled,[aria-disabled="true"])>:not(.sk-hint){opacity:1;color:GrayText}}
