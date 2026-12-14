@@ -19,7 +19,7 @@ const owners = walk(src).filter((f) => f.endsWith('/words.ts') && !f.endsWith('i
 const declared = [...readFileSync(join(src, 'internal/words.ts'), 'utf8').matchAll(/\*\/ (\w+)\?: SakugaMessage;/g)].map((m) => m[1]);
 
 /* A quoted name that is a value, not the word of the same name: MediaCard's kind="series" is not SideNav's word `series` */
-const NOT_A_WORD: Record<string, string[]> = { series: ['ui/MediaCard'] };
+const NOT_A_WORD: Record<string, string[]> = { series: ['ui/MediaCard'], crop: ['ui/Icon'] };
 
 describe('the words, split by owner', () => {
   it('says every declared word once: in the core or in exactly one component', () => {
