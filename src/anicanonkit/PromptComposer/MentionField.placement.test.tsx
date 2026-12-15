@@ -1,5 +1,5 @@
 import { act, cleanup, render, screen } from '@testing-library/react';
-import { afterEach, describe, expect, it } from 'vitest';
+import { afterEach, describe, expect, it, vi } from 'vitest';
 import { PromptComposer } from './PromptComposer';
 
 afterEach(cleanup);
@@ -24,10 +24,10 @@ async function withLayout(caret: { rect: DOMRect }, tall: number, run: () => Pro
 }
 
 /* A value given to a field being written in keeps the caret at its end, which opens the list */
-async function typeAt() {
-  const { rerender } = render(<PromptComposer onChange={() => undefined} promptLabel="Take prompt" mentions={mentions} value="" />);
+async function typeAt(variant?: 'plain') {
+  const { rerender } = render(<PromptComposer variant={variant} onChange={() => undefined} promptLabel="Take prompt" mentions={mentions} value="" />);
   act(() => screen.getByRole('textbox', { name: 'Take prompt' }).focus());
-  rerender(<PromptComposer onChange={() => undefined} promptLabel="Take prompt" mentions={mentions} value="Meet @" />);
+  rerender(<PromptComposer variant={variant} onChange={() => undefined} promptLabel="Take prompt" mentions={mentions} value="Meet @" />);
   await act(async () => undefined);
   return document.querySelector('.sk-composer__menu') as HTMLElement;
 }
@@ -64,5 +64,26 @@ describe('PromptComposer @ list placement', () => {
       expect(menu.style.bottom).not.toBe(first);
       expect(menu.style.bottom).toBe(window.innerHeight - 400 + 'px');
     });
+  });
+
+  it('variant="plain": opens under the field and as wide as it, and above it only when there is more room there', async () => {
+    const frame = (top: number) => vi.spyOn(HTMLElement.prototype, 'getBoundingClientRect').mockImplementation(function (this: HTMLElement) {
+      return (this.classList.contains('sk-composer') ? { ...at(top, 24), bottom: top + 80, right: 312, width: 288, height: 80 } : { ...at(0, 0), width: 0, height: 0 }) as DOMRect;
+    });
+    const h = window.innerHeight;
+    frame(300);
+    await withLayout({ rect: at(340, 200) }, 200, async () => {
+      const menu = await typeAt('plain');
+      expect(menu.classList.contains('is-below')).toBe(true);
+      expect([menu.style.left, menu.style.top, menu.style.width]).toEqual(['24px', '380px', '288px']);
+    });
+    cleanup();
+    frame(h - 120);
+    await withLayout({ rect: at(h - 100, 200) }, 200, async () => {
+      const menu = await typeAt('plain');
+      expect(menu.classList.contains('is-below')).toBe(false);
+      expect(menu.style.bottom).toBe('120px');
+    });
+    vi.restoreAllMocks();
   });
 });

@@ -8,8 +8,10 @@ import { words as ownWords } from './words';
 import '../../base.css';
 import '../../ui/Popover/Popover.css';
 import '../../ui/Picker/Picker.css';
+import '../../ui/Inspector/Inspector.css';
 import '../Revision/Revision.css';
 import './PromptComposer.css';
+import './PromptComposerPlain.css';
 
 export type { PromptCastMember, PromptMentions, PromptObject, PromptPlace, PromptPlaceView, PromptReference } from './MentionField';
 
@@ -27,8 +29,8 @@ export interface PromptComposerProps {
   value?: string;
   /** With onChange: who @, # and $ can tag. A character with outfits asks which one it wears. */
   mentions?: PromptMentions;
-  /** 'web': the phone browser's dock, solid across the width on the tab bar. ('media', the phone app's glass dock, stays native: docs/PORTING.md · Not ported.) */
-  variant?: 'web';
+  /** 'web': the phone browser's dock, solid across the width on the tab bar. 'plain': the words in an `Inspector` section, with no box at rest, pictures in the mentions and the list under the words. ('media', the phone app's glass dock, stays native: docs/PORTING.md · Not ported.) */
+  variant?: 'web' | 'plain';
   /** The lines of room the words have before they grow (one by default). */
   rows?: number;
   /** Takes the column's free height, the words growing in it (three lines at least); with onChange a press on its empty parts puts the caret at the end of the words. */
@@ -61,10 +63,10 @@ export interface PromptComposerProps {
  * move its active option (announced as the field's active descendant), Enter or Tab chooses it and Escape closes it; Right opens a
  * place's views, the list then named by the place, and Left or Backspace after the # goes back, as does the head's Back button
  * ("Back to Places"), which a press leaves focus in the words. While the
- * words have focus the composer’s frame shows the focus ring, in every form, and the words draw none of their own; without
+ * words have focus the composer’s frame shows the focus ring, in every form (the panel's own ring with `variant="plain"`), and the words draw none of their own; without
  * `onChange` the words are text and take no focus.
  *
- * @version 1.7
+ * @version 1.8
  * @see README.md for when to use it, its states and its accessibility in full.
  */
 export function PromptComposer({ label, promptLabel, placeholder, onChange, value, mentions, variant, rows, fill, revisions, children, className }: PromptComposerProps) {
@@ -85,10 +87,10 @@ export function PromptComposer({ label, promptLabel, placeholder, onChange, valu
     sel?.addRange(r);
   } : undefined;
   const prompt = onChange
-    ? <MentionField value={value || ''} onChange={onChange} mentions={mentions || {}} label={promptLabel || tx('prompt')} placeholder={placeholder} describedBy={sl.get('hint') ? hint : undefined} frame={frame} />
+    ? <MentionField value={value || ''} onChange={onChange} mentions={mentions || {}} label={promptLabel || tx('prompt')} placeholder={placeholder} describedBy={sl.get('hint') ? hint : undefined} frame={frame} plain={variant === 'plain'} />
     : <div className={cx('sk-composer__prompt', empty && 'is-empty')}>{empty ? placeholder : sl.body}</div>;
   return (
-    <section ref={frame} onMouseDown={toWords} className={cx('sk-composer', variant === 'web' && 'sk-composer--web', fill && 'is-fill', className)}
+    <section ref={frame} onMouseDown={toWords} className={cx('sk-composer', variant === 'web' && 'sk-composer--web', variant === 'plain' && 'sk-composer--plain', fill && 'is-fill', className)}
       style={rows ? ({ '--composer-rows': rows } as CSSProperties) : undefined} aria-label={label || tx('prompt')}>
       {sl.get('refs') && <div className="sk-composer__refs">{sl.get('refs')}</div>}
       {prompt}

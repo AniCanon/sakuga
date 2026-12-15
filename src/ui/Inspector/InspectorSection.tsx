@@ -29,7 +29,7 @@ export interface InspectorSectionProps {
 /**
  * A part of the side panel, named by its title: the first (`lead`) is the selected thing, the others hold its rows.
  *
- * @version 1.0
+ * @version 1.1
  */
 export function InspectorSection({ title, lead, note, busy, level, children, className }: InspectorSectionProps) {
   const sl = slots(children), tools = sl.get('actions'), Loader = useLoader(), Heading = `h${level || (lead ? 2 : 3)}` as 'h2';

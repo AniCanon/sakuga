@@ -1,4 +1,4 @@
-import type { ReactNode } from 'react';
+import { createContext, useContext, type ReactNode } from 'react';
 import { Text } from '@anicanon/sakuga/ui';
 import { $applyNodeReplacement, DecoratorNode, type LexicalNode, type NodeKey, type SerializedLexicalNode, type Spread } from 'lexical';
 import { Mention } from '../Mention/Mention';
@@ -10,6 +10,15 @@ export type MentionPayload =
   | { kind: 'reference'; alias: string; missing?: boolean };
 
 type SerializedMention = Spread<{ payload: MentionPayload }, SerializedLexicalNode>;
+
+/** The picture of who or what a mention names, from the field's `mentions` as they are now: never part of what is saved. */
+export const MentionPicture = createContext<(of: MentionPayload) => string | undefined>(() => undefined);
+
+function Piece({ of: p }: { of: MentionPayload }) {
+  const image = useContext(MentionPicture)(p);
+  if (p.kind === 'reference') return <Mention kind="reference" missing={p.missing}>{p.alias}</Mention>;
+  return <>{<Mention kind={p.kind} image={image} missing={p.kind === 'object' ? p.missing : undefined}>{p.label}</Mention>}{p.outfitLabel && <> <Text tone="muted" as="span">({p.outfitLabel})</Text></>}</>;
+}
 
 /* A mention is one solid piece of the prompt: the caret steps over it and Backspace takes it whole. Its text content is its saved
    form, so the editor's text is the saved prompt. */
@@ -44,11 +53,7 @@ export class MentionNode extends DecoratorNode<ReactNode> {
     const p = this.__payload;
     return p.kind === 'reference' ? '$' + p.alias : formatMention(p);
   }
-  decorate() {
-    const p = this.__payload;
-    if (p.kind === 'reference') return <Mention kind="reference" missing={p.missing}>{p.alias}</Mention>;
-    return <>{<Mention kind={p.kind} missing={p.kind === 'object' ? p.missing : undefined}>{p.label}</Mention>}{p.outfitLabel && <> <Text tone="muted" as="span">({p.outfitLabel})</Text></>}</>;
-  }
+  decorate() { return <Piece of={this.__payload} />; }
 }
 
 export function $createMentionNode(payload: MentionPayload) {

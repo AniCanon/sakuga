@@ -221,6 +221,40 @@ describe('PromptComposer', () => {
     expect(onChange).toHaveBeenLastCalledWith('end on $rain-look ');
   });
 
+  describe('variant="plain", the words in a panel', () => {
+    const pictured = {
+      cast: [{ id: 'lisa', name: 'Lisa', image: '/lisa.jpg' }, { id: 'ken', name: 'Ken' }],
+      places: [{ id: 'b-roof', name: 'Rooftop', image: '/roof.jpg' }, { id: 'p-flat', name: 'Flat', image: '/flat.jpg', views: [{ id: 'v-door', name: 'From the door', image: '/door.jpg' }, { id: 'v-bed', name: 'The bed' }] }],
+    };
+    const words = '@[Lisa:character:lisa] and @[Ken:character:ken] at @[Rooftop:backdrop:b-roof], then @[From the door:backdrop:v-door], then @[The bed:backdrop:v-bed]';
+    const pictures = () => [...field().querySelectorAll('.sk-mention')].map((m) => m.querySelector('img')?.getAttribute('src') ?? null);
+
+    it('mentions show the picture of who or what they name, a view with none its place’s; one with no picture is words alone', async () => {
+      const onChange = vi.fn();
+      render(<PromptComposer variant="plain" promptLabel="Take prompt" value={words} onChange={onChange} mentions={pictured} />);
+      await act(async () => undefined);
+      expect(screen.getByRole('region').classList.contains('sk-composer--plain')).toBe(true);
+      expect(pictures()).toEqual(['/lisa.jpg', null, '/roof.jpg', '/door.jpg', '/flat.jpg']);
+      expect(onChange).not.toHaveBeenCalled();
+    });
+
+    it('a picture that arrives later is shown, and nothing is saved for it', async () => {
+      const onChange = vi.fn();
+      const { rerender } = render(<PromptComposer variant="plain" promptLabel="Take prompt" value="@[Ken:character:ken]" onChange={onChange} mentions={pictured} />);
+      await act(async () => undefined);
+      rerender(<PromptComposer variant="plain" promptLabel="Take prompt" value="@[Ken:character:ken]" onChange={onChange} mentions={{ cast: [{ id: 'ken', name: 'Ken', image: '/ken.jpg' }] }} />);
+      await act(async () => undefined);
+      expect(pictures()).toEqual(['/ken.jpg']);
+      expect(onChange).not.toHaveBeenCalled();
+    });
+
+    it('every other composer’s mentions stay words', async () => {
+      render(<PromptComposer promptLabel="Take prompt" value={words} onChange={() => undefined} mentions={pictured} />);
+      await act(async () => undefined);
+      expect(field().querySelector('img')).toBeNull();
+    });
+  });
+
   it('passes className after its own class', () => {
     const { container } = render(<PromptComposer className="x">Words</PromptComposer>);
     expect(container.firstElementChild!.className).toBe('sk-composer x');
