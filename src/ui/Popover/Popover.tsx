@@ -49,7 +49,7 @@ export interface PopoverProps {
  * choice, else its first control, else itself), and a press on its words keeps focus inside; Escape, a press outside or Tab out of it runs `onClose`,
  * and after Escape focus goes back to what opened it; without `onClose` it never moves focus.
  *
- * @version 1.4
+ * @version 1.5
  * @see README.md for when to use it, its states and its accessibility in full.
  */
 export function Popover({ id, open, onKeyDown, onClose, anchored, align, label, role, style, children, className }: PopoverProps) {
@@ -63,7 +63,16 @@ export function Popover({ id, open, onKeyDown, onClose, anchored, align, label, 
   useLayoutEffect(() => {
     const el = box.current;
     if (!p.mounted || !el) return undefined;
-    if (anchored === false || isPhone()) { unlift(el); return undefined; }
+    if (anchored === false) { unlift(el); return undefined; }
+    if (isPhone()) {
+      unlift(el);
+      /* One its CSS draws as a sheet has its place already */
+      if (getComputedStyle(el).position === 'fixed') return undefined;
+      const slide = () => slideInside(el);
+      slide();
+      window.addEventListener('resize', slide);
+      return () => window.removeEventListener('resize', slide);
+    }
     const lifted = lift(el);
     const fit = lifted ? () => fitLifted(el, align) : () => fitInPlace(el);
     fit();
@@ -101,18 +110,28 @@ function fitLifted(el: HTMLElement, align: PopoverProps['align']) {
   el.style.top = Math.round(top) + 'px';
 }
 
-/* Where the browser has no top layer: kept inside the window from where its CSS puts it */
-function fitInPlace(el: HTMLElement) {
-  el.style.removeProperty('--popover-shift'); el.removeAttribute('data-side'); el.style.maxHeight = '';
-  const m = parseFloat(getComputedStyle(el).getPropertyValue('--popover-edge-margin')) || 8;
-  /* Layout boxes, not the drawn one: the drop-in animation's transform never moves what is measured */
+const edgeMargin = (el: HTMLElement) => parseFloat(getComputedStyle(el).getPropertyValue('--popover-edge-margin')) || 8;
+/* Layout boxes, not the drawn one: the drop-in animation's transform never moves what is measured */
+function laidOut(el: HTMLElement) {
   const op = el.offsetParent, opr = op ? op.getBoundingClientRect() : { left: 0, top: 0 };
-  const left = opr.left + (op ? op.clientLeft : 0) + el.offsetLeft, top = opr.top + (op ? op.clientTop : 0) + el.offsetTop;
-  const right = left + el.offsetWidth, height = el.offsetHeight, vw = document.documentElement.clientWidth, vh = window.innerHeight;
+  return { left: opr.left + (op ? op.clientLeft : 0) + el.offsetLeft, top: opr.top + (op ? op.clientTop : 0) + el.offsetTop };
+}
+
+/* Moved sideways off an edge of the window, from where its CSS puts it */
+function slideInside(el: HTMLElement) {
+  el.style.removeProperty('--popover-shift');
+  const m = edgeMargin(el), { left } = laidOut(el), right = left + el.offsetWidth, vw = document.documentElement.clientWidth;
   let dx = 0;
   if (right > vw - m) dx = vw - m - right;
   if (left + dx < m) dx = m - left;
   if (dx) el.style.setProperty('--popover-shift', Math.round(dx) + 'px');
+}
+
+/* Where the browser has no top layer: kept inside the window from where its CSS puts it */
+function fitInPlace(el: HTMLElement) {
+  el.removeAttribute('data-side'); el.style.maxHeight = '';
+  slideInside(el);
+  const m = edgeMargin(el), { top } = laidOut(el), height = el.offsetHeight, vh = window.innerHeight;
   const below = vh - m - top;
   if (height <= below) return;
   const at = el.parentElement ? el.parentElement.getBoundingClientRect() : { top, bottom: top }, above = at.top - (top - at.bottom) - m;

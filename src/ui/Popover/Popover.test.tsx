@@ -314,6 +314,38 @@ describe('Popover in the top layer', () => {
     expect(document.activeElement).toBe(opener);
   });
 
+  describe('on a phone', () => {
+    beforeEach(() => vi.stubGlobal('matchMedia', (q: string) => ({ matches: q === '(max-width: 767px)', addEventListener() {}, removeEventListener() {} })));
+    afterEach(() => vi.unstubAllGlobals());
+    const at = (left: number, width: number) => {
+      place({ left: 0, top: 50, width: 32, height: 32 }, { width, height: 120 });
+      vi.spyOn(document.documentElement, 'clientWidth', 'get').mockReturnValue(390);
+      vi.spyOn(HTMLElement.prototype, 'offsetLeft', 'get').mockReturnValue(left);
+    };
+
+    it('slides back inside the window from either side, where its CSS puts it', () => {
+      at(-60, 240);
+      render(<Anchored align="end" />);
+      expect(pop().hasAttribute('data-lifted')).toBe(false);
+      expect(pop().style.getPropertyValue('--popover-shift')).toBe('68px');
+      cleanup();
+      at(200, 240);
+      render(<Anchored align="start" />);
+      expect(pop().style.getPropertyValue('--popover-shift')).toBe('-58px');
+    });
+
+    it('leaves one drawn as a sheet alone', () => {
+      at(-60, 240);
+      const styles = window.getComputedStyle;
+      vi.spyOn(window, 'getComputedStyle').mockImplementation((el, p) => {
+        const s = styles.call(window, el, p);
+        return el.classList.contains('sk-popover') ? Object.assign(Object.create(s), { position: 'fixed', getPropertyValue: (n: string) => (n === 'position' ? 'fixed' : s.getPropertyValue(n)) }) : s;
+      });
+      render(<Anchored align="end" />);
+      expect(pop().style.getPropertyValue('--popover-shift')).toBe('');
+    });
+  });
+
   it('stays in the page on a browser with no top layer', () => {
     delete (HTMLElement.prototype as Partial<HTMLElement>).showPopover;
     place({ left: 100, top: 50, width: 200, height: 32 }, { width: 200, height: 120 });
