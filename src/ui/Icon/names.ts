@@ -125,10 +125,13 @@ export type IconName =
   | 'faction-independent'
   | 'faction-neutral'
   | 'faction-villain'
+  | 'figure-behind'
   | 'figure-flat'
+  | 'figure-front'
   | 'figure-full'
   | 'figure-large'
   | 'figure-medium'
+  | 'figure-out'
   | 'figure-small'
   | 'fill-width'
   | 'film'
@@ -382,6 +385,9 @@ export const iconNames: readonly IconName[] = [
   'tail',
   'heart-filled',
   'pages',
+  'figure-front',
+  'figure-behind',
+  'figure-out',
   'crop',
   'brush',
   'two-pages',
