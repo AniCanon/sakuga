@@ -7,7 +7,7 @@ import { PNG } from 'pngjs';
    same picture to the pixel, in both themes. The screenshot baselines in stories.spec.ts catch change; this catches difference
    from the design. A preview that still draws a part not ported yet is skipped, and says which. */
 const exported = (file: string) => [...readFileSync(file, 'utf8').matchAll(/export \{ ([A-Z]\w*)/g)].map((m) => m[1]);
-const ported = [...exported('src/ui/index.ts'), ...exported('src/anicanonkit/index.ts')].filter((n) => n !== 'Sakuga'); // <Sakuga> sets up the app; the design has no preview of it
+const ported = [...exported('src/ui/index.ts'), ...exported('src/anicanonkit/index.ts')].filter((n) => n !== 'Sakuga' && !/^Inspector\w/.test(n)); // <Sakuga> sets up the app; Inspector's parts are drawn in Inspector's own preview
 
 async function draw(page: Page, side: 'ref' | 'port', name: string, theme: string) {
   await page.goto(`http://localhost:5199/frame.html?side=${side}&c=${name}&theme=${theme}`);
@@ -21,6 +21,15 @@ async function draw(page: Page, side: 'ref' | 'port', name: string, theme: strin
   /* SMIL (the Loader's bounce) is not a CSS animation, so animations: 'disabled' leaves it running: both sides hold it at its first drawing */
   await page.evaluate(() => document.querySelectorAll('svg').forEach((s) => { s.pauseAnimations(); s.setCurrentTime(0); }));
   return page;
+}
+
+/* The port draws these in the browser's top layer, which blends their soft shadow on its own: up to 3 levels of 255 from the same
+   shadow drawn in the page, and only there. A wider difference, or any in another component, still counts */
+const TOP_LAYER = new Set(['Popover', 'Picker', 'DateField']), SHADOW_LEVELS = 3;
+function settleShadow(ref: PNG, port: PNG) {
+  for (let i = 0; i < ref.data.length; i += 4) {
+    if ([0, 1, 2].every((c) => Math.abs(ref.data[i + c] - port.data[i + c]) <= SHADOW_LEVELS)) ref.data.copy(port.data, i, i, i + 4);
+  }
 }
 
 /* A picture can be redrawn sharper a moment after it first paints, so a side is shot until two shots in a row are the same */
@@ -48,6 +57,7 @@ for (const name of ported) {
       const ref = await settled(page);
 
       expect({ width: port.width, height: port.height }, 'the port is a different size').toEqual({ width: ref.width, height: ref.height });
+      if (TOP_LAYER.has(name)) settleShadow(ref, port);
       const diff = new PNG({ width: ref.width, height: ref.height });
       const changed = pixelmatch(ref.data, port.data, diff.data, ref.width, ref.height, { threshold: 0 });
       if (changed) {

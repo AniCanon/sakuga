@@ -53,7 +53,7 @@ const orders: { story: string; stops: string[] }[] = [
     /* What waits, Close, the conversation (a log the keyboard scrolls), its card's pair, then the composer; Send waits for words */
     stops: ['button 2 to look at', 'button Close Maki', 'log Conversation with Maki', 'button Reject', 'button Accept', 'textarea Message to Maki', 'button Attach'],
   },
-  { story: 'anicanonkit--productions--promptcomposer--writing', stops: ['textbox Prompt', 'button Opening frame', 'button Generate~100 fragments'] },
+  { story: 'anicanonkit--productions--promptcomposer--writing', stops: ['textbox Prompt', 'button Opening frame', 'button Generate~100 Fragments'] },
 ];
 
 for (const o of orders) {

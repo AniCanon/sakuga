@@ -5,7 +5,7 @@ import { readFileSync } from 'node:fs';
    the same order, with the port as with Version 221's bundle. The audio is a recorder (check/parity/frame.ts, record), so this
    compares what would be heard, not the speakers. A preview that draws an unported part is skipped, as in parity.spec. */
 const exported = (file: string) => [...readFileSync(file, 'utf8').matchAll(/export \{ ([A-Z]\w*)/g)].map((m) => m[1]);
-const ported = [...exported('src/ui/index.ts'), ...exported('src/anicanonkit/index.ts')].filter((n) => n !== 'Sakuga'); // the app's setup, not a component
+const ported = [...exported('src/ui/index.ts'), ...exported('src/anicanonkit/index.ts')].filter((n) => n !== 'Sakuga' && !/^Inspector\w/.test(n)); // the app's setup; Inspector's parts sound in Inspector's own preview
 const CONTROLS = '#root button, #root a[href], #root [role="switch"], #root [role="checkbox"], #root [role="radio"], #root [role="slider"], #root [role="option"], #root [role="button"]';
 
 async function press(page: Page, side: 'ref' | 'port', name: string) {

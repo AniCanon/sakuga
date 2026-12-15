@@ -15,7 +15,6 @@ Use it for each kind of setting on a row with what it is set to, where a row ope
 - Use it when there are more options than fit a panel: the panel says what is set, the dialog (or picker) holds every option. Studio's direction for a panel is the example: shot type, angle, lighting, lens.
 - `label` names the group; slot="action" sits beside it ("All options").
 - Each item takes `label`, `value` and an optional `icon`; give `href` or `onClick` to open its choice.
-- An item's `expanded` says whether the choice it opens is open.
 - An item's `expanded` says whether the choice it opens is open; its chevron turns up while it is.
 
 ## Props
