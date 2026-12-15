@@ -47,7 +47,7 @@ export interface TextFieldProps extends FieldShellProps, FieldStateProps {
  * `readOnly` makes it read-only. With `error` the control is `aria-invalid` and described by the message (the hint is not
  * shown); with `disabled` it is disabled and Tab skips it. `onChange` gets the text as it is typed. The icon is hidden.
  *
- * @version 1.1
+ * @version 1.2
  * @see README.md for when to use it, its states and its accessibility in full.
  */
 export function TextField(props: TextFieldProps) {

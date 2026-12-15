@@ -75,7 +75,7 @@ const key = (o: SelectOption) => (o.value !== undefined ? o.value : o.label);
  * selected. With `error` the control is `aria-invalid` and described by the message (the hint is not shown); with `disabled` it
  * is disabled and Tab skips it.
  *
- * @version 1.5
+ * @version 1.6
  * @see README.md for when to use it, its states and its accessibility in full.
  */
 export function Select(props: SelectProps) {
