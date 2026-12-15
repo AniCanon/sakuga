@@ -390,6 +390,14 @@ export function MangaReader(props: MangaReaderProps) {
       </MangaPage>
     );
   });
+  /* A control on a page leaves with it (a turn, a page drawn again). The reader takes its focus, or the keys would go nowhere */
+  const onPageControl = useRef<HTMLElement | null>(null);
+  useLayoutEffect(() => {
+    const was = onPageControl.current;
+    if (!was || was.isConnected) return;
+    onPageControl.current = null;
+    if (document.activeElement === document.body) root.current?.focus({ preventScroll: true });
+  });
   const stops = readerStops({ count: pages.length, spread, end: hasEnd, shape });
   const finder = stops.length > 0 && (
     <PageFinder stops={stops} index={Math.max(0, stops.findIndex((q) => (onEnd ? !q.pages.length : q.pages.includes(page))))} rtl={rtl} total={total} form={form} width={s.w} open={rowOpen} board={props.pagesForm}
@@ -453,7 +461,8 @@ export function MangaReader(props: MangaReaderProps) {
       if (x < 0.28) left(); else if (x > 0.72) right(); else set({ chrome: !s.chrome });
     },
     /* A key that reaches a control on the page: the row gets out of its way */
-    onFocus: (e: FocusEvent<HTMLDivElement>) => { if (rowOpen && e.target.matches(':focus-visible')) setRow(false); },
+    onFocus: (e: FocusEvent<HTMLDivElement>) => { onPageControl.current = e.target; if (rowOpen && e.target.matches(':focus-visible')) setRow(false); },
+    onBlur: () => { onPageControl.current = null; },
   };
   return (
     <div ref={root} data-theme="dark" className={cx('sk-reader', 'is-' + form, compact && 'is-compact', spread && 'is-spread', props.pagesForm && 'is-board', !chrome && !onEnd && 'is-bare', onEnd && 'is-end',
