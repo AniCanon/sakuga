@@ -390,12 +390,13 @@ export function MangaReader(props: MangaReaderProps) {
       </MangaPage>
     );
   });
-  /* A control on a page leaves with it (a turn, a page drawn again). The reader takes its focus, or the keys would go nowhere */
-  const onPageControl = useRef<HTMLElement | null>(null);
-  useLayoutEffect(() => {
-    const was = onPageControl.current;
+  /* A control can leave as it is used (a page's with the page, Whole page as the zoom ends). The reader takes its focus, or the keys
+     would go nowhere; after paint, so a surface that closes has given focus back first */
+  const focused = useRef<HTMLElement | null>(null);
+  useEffect(() => {
+    const was = focused.current;
     if (!was || was.isConnected) return;
-    onPageControl.current = null;
+    focused.current = null;
     if (document.activeElement === document.body) root.current?.focus({ preventScroll: true });
   });
   const stops = readerStops({ count: pages.length, spread, end: hasEnd, shape });
@@ -461,14 +462,13 @@ export function MangaReader(props: MangaReaderProps) {
       if (x < 0.28) left(); else if (x > 0.72) right(); else set({ chrome: !s.chrome });
     },
     /* A key that reaches a control on the page: the row gets out of its way */
-    onFocus: (e: FocusEvent<HTMLDivElement>) => { onPageControl.current = e.target; if (rowOpen && e.target.matches(':focus-visible')) setRow(false); },
-    onBlur: () => { onPageControl.current = null; },
+    onFocus: (e: FocusEvent<HTMLDivElement>) => { if (rowOpen && e.target.matches(':focus-visible')) setRow(false); },
   };
   return (
     <div ref={root} data-theme="dark" className={cx('sk-reader', 'is-' + form, compact && 'is-compact', spread && 'is-spread', props.pagesForm && 'is-board', !chrome && !onEnd && 'is-bare', onEnd && 'is-end',
       !compact && fit === 'width' && !onEnd && 'is-fill', zoomed && !onEnd && 'is-zoomed', s.panning && 'is-panning', props.className)} role="region"
       aria-label={tx('readerNamed', { name: props.title || '' })} tabIndex={-1} onKeyDown={(e) => { wake(); keys(e); }}
-      onPointerMove={props.chrome === undefined ? () => { if (!pan.current) wake(); } : undefined} onFocus={props.chrome === undefined ? wake : undefined} style={props.style}>
+      onPointerMove={props.chrome === undefined ? () => { if (!pan.current) wake(); } : undefined} onFocus={(e) => { focused.current = e.target; if (props.chrome === undefined) wake(); }} onBlur={() => { focused.current = null; }} style={props.style}>
       {form === 'upright' && <header className="sk-reader__head">{close}{names}{options}</header>}
       <div ref={stage} className="sk-reader__stage" {...presses}>
         {onEnd

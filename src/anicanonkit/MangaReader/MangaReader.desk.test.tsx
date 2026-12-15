@@ -89,6 +89,16 @@ describe('MangaReader on a desk', () => {
     expect(onPage).toHaveBeenLastCalledWith(5);
   });
 
+  it('keeps the keys after Whole page, which leaves as it is pressed', () => {
+    const onPage = vi.fn();
+    render(<MangaReader {...issue} compact={false} spread={false} defaultPage={1} onPage={onPage} />);
+    fireEvent.keyDown(region(), { key: '+' });
+    const whole = screen.getByRole('button', { name: 'Whole page' });
+    act(() => whole.focus());
+    fireEvent.click(whole);
+    expect(document.activeElement).toBe(region());
+  });
+
   it('takes no focus when a page turns with focus elsewhere', () => {
     const { rerender } = render(<><button type="button">Outside</button><MangaReader {...issue} compact={false} spread={false} page={1} /></>);
     const outside = screen.getByRole('button', { name: 'Outside' });

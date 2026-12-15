@@ -35,7 +35,7 @@ Use it for a published issue on its reading page, on a desk and on a phone.
 
 - Where the reader makes the end page, Read next's row stands in a `List` named "Read next": a `ListRow` is a list item, and outside a list a screen reader meets a list item with no list. As a list's only row it draws without the hairline under it.
 - **Closing.** Close goes back to the page the reader was opened from, as the browser's Back does. Opened with nothing of AniCanon's behind it (a shared link, a new tab), it puts the issue's page in the reader's place in history rather than adding it after, so Back from there never opens the reader again. The same holds for Read next: the next issue replaces this one, it isn't stacked on it.
-- **Focus.** When the control that has focus leaves with its page (a moving panel's button, Try again), the reader takes focus, so the arrows still turn the pages.
+- **Focus.** When the control that has focus leaves as it is used (a moving panel's button as the page turns, Try again, Whole page), the reader takes focus, so the arrows still turn the pages.
 - A failed page's words and Try again sit over the page, beside its picture rather than inside it: a page is one picture to a screen reader, and a button inside a picture can't be reached.
 - A key pressed right after the row was dragged presses its page: only the press that ends the drag is let go.
 
