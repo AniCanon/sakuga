@@ -1,6 +1,6 @@
 {
  "system": "Sakuga",
- "version": "326",
+ "version": "327",
  "site": "https://sakuga.design",
  "components": [
   {
@@ -434,7 +434,7 @@
     "iOS",
     "Android"
    ],
-   "version": "1.1",
+   "version": "1.2",
    "url": "https://sakuga.design/components#TextField",
    "accessibility": {
     "standard": "WCAG 2.2 A and AA",
@@ -513,7 +513,7 @@
     "iOS",
     "Android"
    ],
-   "version": "1.5",
+   "version": "1.6",
    "url": "https://sakuga.design/components#Select",
    "accessibility": {
     "standard": "WCAG 2.2 A and AA",
@@ -2305,7 +2305,7 @@
    "used_on": [
     "Web"
    ],
-   "version": "1.4",
+   "version": "1.5",
    "url": "https://sakuga.design/components#Popover",
    "accessibility": {
     "standard": "WCAG 2.2 A and AA",
@@ -2502,7 +2502,7 @@
     "iOS",
     "Android"
    ],
-   "version": "1.14",
+   "version": "1.15",
    "url": "https://sakuga.design/components#Icon",
    "accessibility": {
     "standard": "WCAG 2.2 A and AA",
@@ -4602,7 +4602,7 @@
    "group": "Productions",
    "package": "@anicanon/sakuga/anicanonkit",
    "summary": "PromptComposer is Studio's prompt: who and where it binds on top, the words, then its tools.",
-   "use": "the prompt that makes a take (in Studio, and for episodes in Quick mode): the cast, places and references it binds on top, the words, then its tools with Generate and its cost, `variant=\"media\"` as the phone app's dock over the take and `variant=\"web\"` as the phone browser's.",
+   "use": "the prompt that makes a take (in Studio, and for episodes in Quick mode): the cast, places and references it binds on top, the words, then its tools with Generate and its cost, `variant=\"media\"` as the phone app's dock over the take, `variant=\"web\"` as the phone browser's, and `variant=\"plain\"` for the words in an editor's side panel.",
    "instead": [
     {
      "when": "writing to Maki",
@@ -4626,7 +4626,7 @@
     "iOS",
     "Android"
    ],
-   "version": "1.7",
+   "version": "1.8",
    "url": "https://sakuga.design/components#PromptComposer",
    "accessibility": {
     "standard": "WCAG 2.2 A and AA",
@@ -4636,7 +4636,7 @@
     "reviewed": []
    },
    "accessibility_declared": {
-    "design": "A region named by `label` (default \"Prompt\"): Tab reaches the refs, then the words, then the tools. A missing mention reads as its name then \"missing\" (\"$platform-edge, missing\"), and a grouped $ list is one listbox whose groups are named by their headings, the arrows moving through every group in order. With `onChange` the words are a multi-line textbox named by `promptLabel` (default \"Prompt\"), with `placeholder` as its placeholder: focus stays in the words while the list is open (the field controls it, `aria-autocomplete=\"list\"`), the arrows move its active option (announced as the field's active descendant), Enter or Tab chooses it and Escape closes it; Right opens a place's views, the list then named by the place, and Left or Backspace after the # goes back, as does the head's Back button (\"Back to Places\"), which a press leaves focus in the words. While the words have focus the composer’s frame shows the focus ring, in every form, and the words draw none of their own; without `onChange` the words are text and take no focus.",
+    "design": "A region named by `label` (default \"Prompt\"): Tab reaches the refs, then the words, then the tools. A missing mention reads as its name then \"missing\" (\"$platform-edge, missing\"), and a grouped $ list is one listbox whose groups are named by their headings, the arrows moving through every group in order. With `onChange` the words are a multi-line textbox named by `promptLabel` (default \"Prompt\"), with `placeholder` as its placeholder: focus stays in the words while the list is open (the field controls it, `aria-autocomplete=\"list\"`), the arrows move its active option (announced as the field's active descendant), Enter or Tab chooses it and Escape closes it; Right opens a place's views, the list then named by the place, and Left or Backspace after the # goes back, as does the head's Back button (\"Back to Places\"), which a press leaves focus in the words. While the words have focus the composer’s frame shows the focus ring, in every form (the panel's own ring with `variant=\"plain\"`), and the words draw none of their own; without `onChange` the words are text and take no focus.",
     "gap": ""
    }
   },
@@ -5929,7 +5929,7 @@
     "design": "A group named by `label`; each section is a region named by its title, under a heading. A choice is a button read as its name and its value, expanded while its picker is open. A number is a spin button with its unit, its least and its most: Up and Down step it, with Shift ten at a time, Enter keeps what was typed, Escape puts it back, and the result of a drag is said once. Shapes are radio buttons, one Tab stop with the arrow keys between them. The picker is a dialog named by `title`: focus goes to the choice in force, Escape or a press outside closes it and focus goes back to its row. A control that is off can still be reached, and its reason is read. `InspectorNote` is a status, read as it arrives.",
     "gap": ""
    },
-   "version": "1.0",
+   "version": "1.1",
    "used_on": [
     "Web"
    ]

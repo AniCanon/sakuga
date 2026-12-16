@@ -50,7 +50,7 @@ export interface InspectorFieldProps<V extends number | string = number | string
 /**
  * One typed value. A number also takes a drag on its letter, the arrow keys, and Shift for ten steps at a time; Escape puts it back.
  *
- * @version 1.0
+ * @version 1.1
  */
 export function InspectorField<V extends number | string>({ label, value, onChange, onChangeEnd, prefix, unit = '', min, max, step = 1, placeholder, disabled, className, board }: InspectorFieldProps<V>) {
   const tx = useWords(), input = useRef<HTMLInputElement>(null), from = useRef(0), dropped = useRef(false);

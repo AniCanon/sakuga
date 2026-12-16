@@ -75,6 +75,38 @@ describe('MangaReader on a desk', () => {
     expect(onPage).toHaveBeenLastCalledWith(3);
   });
 
+  it('keeps the keys when the focused control leaves with its page: End, then the end page, then back', () => {
+    const onPage = vi.fn();
+    const moving = pages.map((p, k) => (k === 1 ? { ...p, failed: { onRetry: () => undefined } } : p));
+    render(<MangaReader {...issue} pages={moving} end={<p>The end</p>} compact={false} spread={false} defaultPage={1} onPage={onPage} />);
+    const control = screen.getByRole('button', { name: 'Try again' });
+    act(() => control.focus());
+    fireEvent.keyDown(control, { key: 'End' });
+    expect(document.activeElement).toBe(region());
+    fireEvent.keyDown(document.activeElement!, { key: 'ArrowRight' });
+    expect(onPage).toHaveBeenLastCalledWith(6);
+    fireEvent.keyDown(document.activeElement!, { key: 'ArrowLeft' });
+    expect(onPage).toHaveBeenLastCalledWith(5);
+  });
+
+  it('keeps the keys after Whole page, which leaves as it is pressed', () => {
+    const onPage = vi.fn();
+    render(<MangaReader {...issue} compact={false} spread={false} defaultPage={1} onPage={onPage} />);
+    fireEvent.keyDown(region(), { key: '+' });
+    const whole = screen.getByRole('button', { name: 'Whole page' });
+    act(() => whole.focus());
+    fireEvent.click(whole);
+    expect(document.activeElement).toBe(region());
+  });
+
+  it('takes no focus when a page turns with focus elsewhere', () => {
+    const { rerender } = render(<><button type="button">Outside</button><MangaReader {...issue} compact={false} spread={false} page={1} /></>);
+    const outside = screen.getByRole('button', { name: 'Outside' });
+    outside.focus();
+    rerender(<><button type="button">Outside</button><MangaReader {...issue} compact={false} spread={false} page={3} /></>);
+    expect(document.activeElement).toBe(outside);
+  });
+
   it('looks closer with + and steps back with -, 0 and Escape; the level is said once it settles', () => {
     const onZoom = vi.fn(), onClose = vi.fn();
     render(<MangaReader {...issue} compact={false} spread defaultPage={1} onZoom={onZoom} onClose={onClose} />);

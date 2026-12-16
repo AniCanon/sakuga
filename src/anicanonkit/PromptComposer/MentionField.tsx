@@ -1,4 +1,4 @@
-import { useLayoutEffect, useMemo, useRef, useState, type MutableRefObject, type ReactNode, type RefObject } from 'react';
+import { useCallback, useLayoutEffect, useMemo, useRef, useState, type MutableRefObject, type ReactNode, type RefObject } from 'react';
 import { IconButton, Popover, Text, type IconName } from '@anicanon/sakuga/ui';
 import { createPortal } from 'react-dom';
 import {
@@ -13,7 +13,7 @@ import { cx } from '../../internal/cx';
 import { useUid } from '../../internal/uid';
 import { pickerOption, type PickerOption } from '../../ui/Picker/option';
 import { soundChose } from '../../ui/sound/sound';
-import { $createMentionNode, $isMentionNode, MentionNode, type MentionPayload } from './MentionNode';
+import { $createMentionNode, $isMentionNode, MentionNode, MentionPicture, type MentionPayload } from './MentionNode';
 import { bindLoose, parsePrompt } from './mentionGrammar';
 import { useWords } from '../../internal/words';
 import { words as ownWords } from './words';
@@ -137,6 +137,17 @@ function payloadOf(seg: ReturnType<typeof parsePrompt>[number], mentions: Prompt
   return { kind: 'place', ...seg, label: named || seg.label };
 }
 
+/* A character's picture or a place's; a view with none of its own has its place's */
+function pictureOf(p: MentionPayload, mentions: PromptMentions): string | undefined {
+  if (p.kind === 'character') return (mentions.cast || []).find((c) => c.id === p.id)?.image;
+  if (p.kind !== 'place') return undefined;
+  for (const place of mentions.places || []) {
+    const view = (place.views || []).find((v) => v.id === p.id);
+    if (view || place.id === p.id) return view?.image || place.image;
+  }
+  return undefined;
+}
+
 /* The saved prompt becomes the editor's lines: text, line breaks and solid mentions. A $alias with no reference behind it is a missing
    mention, since the server refuses it; a loose @Name stays text, as the server reads it. */
 function $load(value: string, mentions: PromptMentions, focused: boolean) {
@@ -178,12 +189,14 @@ export interface MentionFieldProps {
   insertRef?: MutableRefObject<((text: string) => void) | null>;
   /** `false` where outfits mean nothing (asking Maki): the @ list says no outfit line, and choosing someone never asks which they wear. */
   outfits?: boolean;
+  /** The words in a panel: mentions show their picture, and the list opens under the composer, as wide as it. */
+  plain?: boolean;
 }
 
 /* The prompt's words as a field: plain text with mentions as solid pieces. Typing @, # or $ at a word's start opens the cast,
    places or references matching what follows; a character with outfits asks for one next, so the same character can wear a
    different outfit each time it is tagged. Focus never leaves the words: the list is the field's active descendant (a multi-line textbox, since a combobox can't be multi-line). */
-export function MentionField({ value, onChange, mentions, label, placeholder, describedBy, frame, insertRef, outfits = true }: MentionFieldProps) {
+export function MentionField({ value, onChange, mentions, label, placeholder, describedBy, frame, insertRef, outfits = true, plain = false }: MentionFieldProps) {
   const tx = useWords(ownWords);
   const lid = useUid('sk-mention-list'), root = useRef<HTMLDivElement>(null), emitted = useRef<string | null>(null);
   const live = useRef({ mentions, onChange });
@@ -195,6 +208,7 @@ export function MentionField({ value, onChange, mentions, label, placeholder, de
   const [query, setQuery] = useState<Query | null>(null), [member, setMember] = useState<PromptCastMember | null>(null);
   const [at, setAt] = useState(0), [empty, setEmpty] = useState(!value), [level, setLevel] = useState<PromptPlace | null>(null);
   const decorators = useDecorators(editor);
+  const picture = useCallback((p: MentionPayload) => (plain ? pictureOf(p, mentions) : undefined), [plain, mentions]);
 
   const choices: Choice[] = useMemo(() => {
     if (member) return (member.outfits || []).map((o, i) => ({ kind: 'outfit', member, outfit: o, option: { label: o.label, hint: i === 0 ? tx('outfitDefault') : undefined } }));
@@ -393,7 +407,8 @@ export function MentionField({ value, onChange, mentions, label, placeholder, de
 
   /* The list opens at the trigger, in the top layer so no scrolling column cuts it off: its left edge on the @, above the line
      holding it when it fits there, otherwise on the side with more room, capped to that room with the list scrolling. Placed
-     before paint, and again on scroll and resize. A browser without popover keeps it in the frame. */
+     before paint, and again on scroll and resize. A browser without popover keeps it in the frame. Plain, it opens under the whole
+     composer and as wide, above it only where there is more room. */
   useLayoutEffect(() => {
     const box = frame.current, menu = box && box.querySelector<HTMLElement>('.sk-composer__menu'), q = query;
     if (!open || !box || !menu || !q) return undefined;
@@ -404,19 +419,20 @@ export function MentionField({ value, onChange, mentions, label, placeholder, de
       const range = document.createRange(), len = text.textContent!.length;
       range.setStart(text, Math.min(q.start, len));
       range.setEnd(text, Math.min(q.start + 1, len));
-      const r = range.getBoundingClientRect(), f = box.getBoundingClientRect(), top = menu.matches(':popover-open');
+      const f = box.getBoundingClientRect(), r = plain ? f : range.getBoundingClientRect(), top = menu.matches(':popover-open');
       const gap = cssLength(menu, '--composer-menu-gap'), edge = cssLength(menu, '--composer-menu-inset'), list = menu.querySelector<HTMLElement>('.sk-picker__list');
       /* Its whole height, read without lifting the cap: lifting it would scroll the list back to its top */
       const want = menu.offsetHeight + (list ? list.scrollHeight - list.clientHeight : 0);
       const above = r.top - gap - edge, below = window.innerHeight - r.bottom - gap - edge;
-      const up = want <= above || (want > below && above > below), room = up ? above : below;
+      const up = (!plain && want <= above) || (want > below && above > below), room = up ? above : below;
       menu.classList.toggle('is-below', !up);
+      menu.style.width = plain ? f.width + 'px' : '';
       if (top) {
         menu.style.left = Math.max(edge, Math.min(r.left, window.innerWidth - menu.offsetWidth - edge)) + 'px';
         menu.style.top = up ? '' : r.bottom + gap + 'px';
         menu.style.bottom = up ? window.innerHeight - r.top + gap + 'px' : '';
       } else {
-        menu.style.left = 'min(' + Math.max(0, r.left - f.left) + 'px, 100% - var(--composer-menu-width))';
+        menu.style.left = plain ? '0px' : 'min(' + Math.max(0, r.left - f.left) + 'px, 100% - var(--composer-menu-width))';
         menu.style.top = up ? '' : r.bottom - f.top + 'px';
         menu.style.bottom = up ? f.bottom - r.top + 'px' : '';
       }
@@ -454,7 +470,7 @@ export function MentionField({ value, onChange, mentions, label, placeholder, de
       <div ref={root} className={cx('sk-composer__prompt', empty && 'is-empty')} contentEditable suppressContentEditableWarning role="textbox" aria-multiline="true"
         aria-label={label} aria-placeholder={placeholder} data-placeholder={placeholder} aria-describedby={describedBy} aria-autocomplete="list"
         aria-controls={open ? lid : undefined} aria-activedescendant={open ? lid + '-o' + at : undefined} onBlur={close} />
-      {decorators}
+      <MentionPicture.Provider value={picture}>{decorators}</MentionPicture.Provider>
       {open && (
         <Popover anchored={false} role="presentation" className="sk-composer__menu">
           {level && (

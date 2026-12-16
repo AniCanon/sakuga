@@ -7,6 +7,7 @@ const preserveCommands = new Set([
   'trait-calm', 'faction-neutral', 'faction-villain',
   'anthro-body-muscular', 'anthro-body-petite', 'anthro-height-very-tall', 'body-average', 'figure-small', 'captions', 'trait-bold',
   'trait-playful', 'body-curvy',
+  'hand', 'balloon-whisper', 'balloon-speech', 'anthro-height-tall', 'line-brush', 'trait-leader',
 ]);
 
 export function optimizeIconSprite(symbols) {

@@ -32,6 +32,7 @@ Use it for one glyph from AniCanon's outline set inside a control or beside word
 - `hypothesis` is a dashed circle round a question mark: a story event kept as a hypothesis, not yet a fact. It is never `info`.
 - **Order:** `bring-to-front` and `send-to-back`: where a panel that overlaps another sits. The filled square is the item itself. Alone, their names are In front and Behind.
 - **Line styles:** `line-pen` (an even line), `line-brush` (the same line, thick in the middle and thin at the ends) and `line-none` (the line faint, struck through): the picture tiles of a balloon's or frame's border. Alone, their names are Pen, Brush and No line. `balloon-whisper` is the speech balloon outlined in round dots and `balloon-radio` a box balloon with a lightning tail, so each kind reads apart at 16 px.
+- **Where a figure sits:** `figure-front` (a person in front of the panel's frame), `figure-behind` (a person partly behind it) and `figure-out` (a person rising out of its top edge), for a figure placed over a manga page. Alone, their names are In front, Behind and Out of.
 - **Manga tools:** `select` (the arrow), `hand` (move the canvas), `panel` (draw a frame), `spread` (two pages side by side), `fit` (the whole page in view), `grid` (the layout grid over the page), `whole-issue` (every page of the issue at once), `duplicate` (a copy of a page or item) and `move-page` (put a page somewhere else in the issue), `arrow-up` and `arrow-down` (move an item up or down a list), `undo`, `redo`; the frame shapes `shape-rect`, `shape-free` and `shape-circle`; and the balloons `balloon-thought`, `balloon-whisper` and `balloon-radio` beside `balloon-speech`, `balloon-shout` and `balloon-narration`. Each is the tool's own glyph in the editor's toolbar and its Hint.
 - **Inspector:** `border` (a frame's edge), `line-solid`, `line-dashed` and `line-dotted` (a line's style), `align-left`, `align-center`, `align-right`, `align-top`, `align-middle` and `align-bottom` (where text or items sit), `type` (a typeface), `opacity`, `corner` (a corner's roundness) and `tail` (a balloon's tail). `eraser` takes something off the art; `motion` is a panel that moves in the reader, never `play`.
 - **Reader:** `pages` (the row of an issue's pages), `two-pages` and `one-page` (how many show at once), `whole-page` and `fill-width` (the page's size), and `read-ltr` and `read-rtl` (the reading direction). `spread` and `fit` are the editor's own.
@@ -65,4 +66,4 @@ export function IconExample() {
 Decorative by default: hidden from screen readers and never focusable. With `title` it is an image named by that title. In right-to-left the five listed icons point the other way, so a back arrow still points back.
 
 Used on: Web, iOS, Android
-Version: 1.14
+Version: 1.15

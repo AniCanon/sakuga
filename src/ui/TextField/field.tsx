@@ -24,7 +24,7 @@ export interface FieldShellProps {
 
 /** A field that can be off for now, or name what to fix (TextField, Select). */
 export interface FieldStateProps {
-  /** Can't be changed now: the control is natively disabled, and the whole field, label and hint with it, is dimmed. Say why nearby. */
+  /** Can't be changed now: the control is natively disabled, and it and the label are dimmed. The hint never is: say why there, or nearby. */
   disabled?: boolean;
   /** What to fix, in words ("The series already has Issue 3. Pick another number."): rings the control in the danger colour, marks it invalid and takes the hint's place under it. */
   error?: string;

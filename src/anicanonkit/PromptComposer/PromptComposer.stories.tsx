@@ -4,6 +4,7 @@ import lisa from '@design/blobs/f317ac32ab39c79831025401ea5f69c0.jpg';
 import platform from '@design/blobs/70a79c6a67f31e4250d80f3e68d60502.jpg';
 import { Button } from '../../ui/Button/Button';
 import { IconButton } from '../../ui/IconButton/IconButton';
+import { InspectorSection } from '../../ui/Inspector/InspectorSection';
 import { Mention } from '../Mention/Mention';
 import { MentionChip } from '../MentionChip/MentionChip';
 import { SpendButton } from '../SpendButton/SpendButton';
@@ -93,6 +94,24 @@ export const Planned: Story = () => {
     </div>
   );
 };
+
+/* The words in an editor's side panel: no box at rest, pictures in the mentions, the list under the words */
+const panel = { width: 320, boxSizing: 'border-box', background: 'var(--bg-surface)' } as const;
+const PanelWords = ({ value }: { value: string }) => {
+  const [text, set] = useState(value);
+  return (
+    <div style={panel}>
+      <InspectorSection title="What it shows">
+        <PromptComposer variant="plain" label="What it shows" promptLabel="What it shows" placeholder="Describe the moment. @ for a character, # for a place." value={text} onChange={set} mentions={mentions} />
+      </InspectorSection>
+    </div>
+  );
+};
+const panelText = '@[Lisa:character:lisa:outfit:school] waits at @[Red Line Platform Edge:backdrop:b-platform] while @[Ken:character:ken] runs for the doors.';
+
+export const Plain: Story = () => <PanelWords value={panelText} />;
+
+export const PlainEmpty: Story = () => <PanelWords value="" />;
 
 export const Playground: Story<PromptComposerProps> = (args) => <div style={col}><PromptComposer {...args}>{tools}{generate}</PromptComposer></div>;
 Playground.args = { label: 'Prompt', promptLabel: 'Prompt', placeholder: 'Describe the moment' };
