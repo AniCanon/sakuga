@@ -23,7 +23,7 @@ export interface CommentFieldProps {
   value?: string;
   /** Called as the words change. */
   onChange?: (text: string) => void;
-  /** Called with the words, trimmed, on Post or Cmd/Ctrl and Enter; the field then empties. */
+  /** Called with the words, trimmed, on Post or Return (Cmd/Ctrl and Return too); the field then empties. Shift and Return makes a new line. */
   onSubmit?: (text: string) => void;
   /** Post's label. Default "Post". */
   submitLabel?: string;
@@ -43,10 +43,11 @@ export interface CommentFieldProps {
  * Where a viewer writes a comment: their face, a field that grows with the words, and Post. Signed out it asks them to sign in;
  * with `off` it says why comments are closed, and nothing can be written.
  *
- * Accessibility: The field is named by its placeholder ("Add a comment"); Post is a submit button. Signed out, Sign in is a
+ * Accessibility: The field is named by its placeholder ("Add a comment"); Post is a submit button, and Return posts (Shift and Return
+ * makes a new line). Signed out, Sign in is a
  * button after the words that ask for it.
  *
- * @version 1.0
+ * @version 1.1
  * @see README.md for when to use it, its states and its accessibility in full.
  */
 export function CommentField(props: CommentFieldProps) {
@@ -82,7 +83,12 @@ export function CommentField(props: CommentFieldProps) {
         <textarea ref={area} id={id} rows={1} className="sk-tf__control sk-tf__control--area sk-cfield__area" placeholder={placeholder} aria-label={placeholder}
           value={val} disabled={props.busy}
           onChange={(e) => { setVal(e.target.value); if (props.onChange) props.onChange(e.target.value); }}
-          onKeyDown={(e) => { if (e.key === 'Enter' && (e.metaKey || e.ctrlKey)) { e.preventDefault(); send(); } }} />
+          onKeyDown={(e) => {
+            // An input method that is still composing (Japanese, Chinese, Korean) takes Return to choose its words, so it posts nothing.
+            if (e.key !== 'Enter' || e.shiftKey || e.nativeEvent.isComposing || e.keyCode === 229) return;
+            e.preventDefault();
+            send();
+          }} />
         {(words || props.value !== undefined) && (
           <div className="sk-cfield__acts">
             {props.onCancel && <Button variant="ghost" size="sm" onClick={() => { setVal(''); props.onCancel!(); }}>{tx('cancel')}</Button>}
