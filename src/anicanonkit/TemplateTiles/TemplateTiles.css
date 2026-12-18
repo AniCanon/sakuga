@@ -11,3 +11,5 @@
 .sk-tpltile:focus-visible{outline:none}
 .sk-tpltile:focus-visible .sk-tpltile__art{outline:var(--focus-ring-width) solid var(--focus-ring);outline-offset:var(--focus-ring-offset)}
 @media (forced-colors:active){.sk-tpltile[aria-checked="true"] .sk-tpltile__art{outline:2px solid Highlight}}
+.sk-tpltile-wrap{min-width:0}
+@media (hover:hover){.sk-tpltile-wrap>.sk-more-wrap__button{opacity:0;transition:opacity var(--duration-state) var(--ease-move)}.sk-tpltile-wrap:is(:hover,:focus-within,.is-open)>.sk-more-wrap__button{opacity:1}}

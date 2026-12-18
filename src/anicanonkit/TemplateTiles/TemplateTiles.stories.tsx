@@ -19,5 +19,13 @@ export const Choose: Story = () => {
 
 export const RightToLeft: Story = () => <div style={{ width: 280 }}><TemplateTiles templates={templates} value="slant" columns={3} dir="rtl" /></div>;
 
+const yours = (open?: boolean): PageTemplate[] => templates.slice(0, 3).map((t, i) => i === 1 ? {
+  ...t, value: 'back', label: 'Back and forth', menu: { open, items: [{ label: 'Rename', icon: 'edit' }, { label: 'Remove', icon: 'trash', tone: 'danger', separated: true }] },
+} : t);
+
+export const Yours: Story = () => <div style={{ width: 280 }}><TemplateTiles templates={yours()} value="grid" columns={3} /></div>;
+
+export const YoursMenuOpen: Story = () => <div style={{ width: 280, paddingBottom: 120 }}><TemplateTiles templates={yours(true)} value="grid" columns={3} /></div>;
+
 export const Playground: Story<TemplateTilesProps> = (args) => <div style={{ width: 280 }}><TemplateTiles {...args} /></div>;
 Playground.args = { templates, value: 'grid', columns: 3 };
