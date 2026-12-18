@@ -5,6 +5,7 @@ export const words = Object.freeze({
   "commentBy": "Comment by {name}",
   "commentHidden": "Only you can see this. The creator hid it.",
   "likeComment": "Like {name}’s comment",
+  "likeOwnComment": "Like this comment",
   "commentMore": "More for {name}’s comment",
   "readMore": "Read more",
   "posting": "Posting…",

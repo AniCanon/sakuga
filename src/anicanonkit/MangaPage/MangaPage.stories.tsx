@@ -59,5 +59,16 @@ export const Shapes: Story = () => (
   ]} />
 );
 
+const tiers = [{ x: 9, y: 6.4, w: 82, h: 30.6, number: '5.1' }, { x: 9, y: 40.7, w: 82, h: 26.6, number: '5.2' }, { x: 9, y: 71, w: 25, h: 22.6, number: '5.3' }, { x: 37.5, y: 71, w: 25, h: 22.6, number: '5.4' }, { x: 66, y: 71, w: 25, h: 22.6, number: '5.5' }];
+
+export const FromTemplate: Story = () => (
+  <div style={{ display: 'flex', gap: 28, alignItems: 'flex-start', padding: '0 0 40px 32px' }}>
+    <MangaPage width={240} numbers label="Page 5" frames={tiers} margins={{ x: 9, y: 6.36 }}
+      measures={[{ x: 4.5, y: 50, text: '130 px', label: 'Margin 130 px' }, { x: 50, y: 38.85, text: '51 px', label: 'Gutter 51 px' }]} tag="Preview · Place, then people" />
+    <MangaPage width={240} numbers label="Page 5" frames={[{ ...tiers[0], h: 37.6 }, { ...tiers[1], y: 47.7, h: 19.6 }, ...tiers.slice(2)]}
+      selection={{ x: 9, y: 6.4, w: 82, h: 37.6 }} selectionLabel="Panel 5.1 selected" measures={[{ x: 50, y: 45.85, text: '51 px', label: 'Gutter 51 px' }]} tag="Custom · gutters kept" />
+  </div>
+);
+
 export const Playground: Story<MangaPageProps> = (args) => <MangaPage {...args} />;
 Playground.args = { width: 120, frames, numbers: true, label: 'Page 6', title: '6', meta: 'Drawing · 1 of 4', selected: false, blank: false };

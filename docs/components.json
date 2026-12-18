@@ -1,6 +1,6 @@
 {
  "system": "Sakuga",
- "version": "327",
+ "version": "330",
  "site": "https://sakuga.design",
  "components": [
   {
@@ -4665,7 +4665,7 @@
    "used_on": [
     "Web"
    ],
-   "version": "1.3",
+   "version": "1.5",
    "url": "https://sakuga.design/components#MangaPage",
    "accessibility": {
     "standard": "WCAG 2.2 A and AA",
@@ -4675,7 +4675,7 @@
     "reviewed": []
    },
    "accessibility_declared": {
-    "design": "Not focusable; read as one image named by `label`, `alt` or `title` (else \\\"Page\\\"), followed by \\\"selected\\\", how many frames are drawing, waiting or couldn’t be drawn, how many are proposed, each marker's label, the area to redraw (`maskLabel`) and the item selected (`selectionLabel`), and with `title` or `meta` it sits in a figure captioned by them, where the `action` slot takes focus.",
+    "design": "Not focusable; read as one image named by `label`, `alt` or `title` (else \\\"Page\\\"), followed by \\\"selected\\\", how many frames are drawing, waiting or couldn’t be drawn, how many are proposed, each marker's label, each measure's `label` (else its `text`), the `tag`, the area to redraw (`maskLabel`) and the item selected (`selectionLabel`), and with `title` or `meta` it sits in a figure captioned by them, where the `action` slot takes focus. In forced colours a page not made yet keeps its dashed edge, the margin box is a Highlight outline, and the pixel labels and the tag are HighlightText on Highlight.",
     "gap": ""
    }
   },
@@ -5555,10 +5555,10 @@
    ],
    "url": "https://sakuga.design/components#Comment",
    "accessibility_declared": {
-    "design": "An article named \"Comment by {name}\". The like is a toggle button named \"Like {name}’s comment\", pressed when liked; the count beside it is hidden, since the button says it. The ⋯ is a button named \"More for {name}’s comment\" with a menu popup. Read more is a button; the hidden words are read in full by a screen reader.",
+    "design": "An article named \"Comment by {name}\". The like is a toggle button with one name, \"Like {name}’s comment\" (\"Like this comment\" on your own), liked or not: `aria-pressed` says whether it is liked, so it is read as \"Like Ana’s comment, pressed\" and never renamed \"Unlike\"; the count beside it is hidden, since the button says it. The ⋯ is a button named \"More for {name}’s comment\" with a menu popup. Read more is a button; the hidden words are read in full by a screen reader.",
     "gap": ""
    },
-   "version": "1.1",
+   "version": "1.1.1",
    "used_on": [
     "Web",
     "iOS",
@@ -5583,7 +5583,7 @@
     "design": "The field is named by its placeholder (\"Add a comment\"); Post is a submit button. Signed out, Sign in is a button after the words that ask for it.",
     "gap": ""
    },
-   "version": "1.0",
+   "version": "1.1",
    "used_on": [
     "Web",
     "iOS",
@@ -5829,10 +5829,10 @@
    ],
    "url": "https://sakuga.design/components#TemplateTiles",
    "accessibility_declared": {
-    "design": "A radio group named by `label` (else \"Templates\"): one Tab stop, on the chosen tile; the arrows move and choose, Home and End go to the ends. Each tile is read by its name; the pictures are hidden. `save` is a button before the group. In forced colours the chosen picture has a Highlight outline.",
+    "design": "A radio group named by `label` (else \"Templates\"): one Tab stop, on the chosen tile; the arrows move and choose, Home and End go to the ends. Each tile is read by its name; the pictures are hidden. `save` is a button before the group. A tile with `menu` keeps its own ⋯ after it, a Tab stop of its own named \"More for {name}\" (or `menu.label`), shown while the tile is under the pointer or has focus, and always on a screen without hover; it says it opens a menu, and Escape closes the menu and puts focus back on it. In forced colours the chosen picture has a Highlight outline.",
     "gap": ""
    },
-   "version": "1.1",
+   "version": "1.2",
    "used_on": [
     "Web"
    ]
@@ -5926,10 +5926,10 @@
    ],
    "url": "https://sakuga.design/components#Inspector",
    "accessibility_declared": {
-    "design": "A group named by `label`; each section is a region named by its title, under a heading. A choice is a button read as its name and its value, expanded while its picker is open. A number is a spin button with its unit, its least and its most: Up and Down step it, with Shift ten at a time, Enter keeps what was typed, Escape puts it back, and the result of a drag is said once. Shapes are radio buttons, one Tab stop with the arrow keys between them. The picker is a dialog named by `title`: focus goes to the choice in force, Escape or a press outside closes it and focus goes back to its row. A control that is off can still be reached, and its reason is read. `InspectorNote` is a status, read as it arrives.",
+    "design": "A group named by `label`; each section is a region named by its title, under a heading. A choice is a button read as its name and its value, expanded while its picker is open. A number is a spin button with its unit, its least and its most: Up and Down step it, with Shift ten at a time, Enter keeps what was typed, Escape puts it back, and the result of a drag is said once. An action with `expanded` is read as expanded or collapsed; one with `pressed`, as pressed. Shapes are radio buttons, one Tab stop with the arrow keys between them. The picker is a dialog named by `title`: focus goes to the choice in force, Escape or a press outside closes it and focus goes back to its row. A control that is off can still be reached, and its reason is read. `InspectorNote` is a status, read as it arrives.",
     "gap": ""
    },
-   "version": "1.1",
+   "version": "1.2",
    "used_on": [
     "Web"
    ]

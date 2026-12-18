@@ -15,6 +15,8 @@ export interface InspectorAction {
   onClick?: MouseEventHandler;
   /** Makes it a toggle: its choice is in force. */
   pressed?: boolean;
+  /** For one that opens or folds something (Show all): whether that is open now. */
+  expanded?: boolean;
   /** At its end: "Free". */
   note?: string;
   /** Drawn before the note. */
@@ -32,12 +34,12 @@ export interface InspectorAction {
 }
 
 /** One small button of the side panel. */
-export function InspectorTextButton({ label, icon, onClick, pressed, note, noteIcon, tone, disabled, reason, reasonOpen, board }: InspectorAction) {
+export function InspectorTextButton({ label, icon, onClick, pressed, expanded, note, noteIcon, tone, disabled, reason, reasonOpen, board }: InspectorAction) {
   const off = useReason({ disabled, reason, reasonOpen }, undefined, 'bottom');
   return (
     <button
       type="button" className={cx('sk-insp__act', tone && 'is-' + tone, pressed && 'is-on', boardClass(board))}
-      disabled={disabled} aria-pressed={pressed} onClick={onClick} {...off.attrs}
+      disabled={disabled} aria-pressed={pressed} aria-expanded={expanded} onClick={onClick} {...off.attrs}
     >
       {icon && <Icon name={icon} size="var(--inspector-icon-size)" />}
       <span>{label}</span>

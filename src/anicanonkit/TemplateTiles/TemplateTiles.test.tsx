@@ -44,4 +44,40 @@ describe('TemplateTiles', () => {
     expect(paths[0]).toBe('M36.40 3.96h30.80v43.56h-30.80Z');
     expect(paths[2]).toBe('M70.00 0.00L42.00 0.00L42.00 49.50Z');
   });
+  it('a template of the creator’s own keeps its own ⋯ after it: a Tab stop of its own that opens its menu, and Escape puts focus back on it', () => {
+    const rename = vi.fn();
+    const own: PageTemplate[] = [
+      templates[0],
+      { ...templates[1], value: 'mine', label: 'Back and forth', menu: { items: [{ label: 'Rename', onClick: rename }, { label: 'Remove', tone: 'danger', separated: true }] } },
+      { ...templates[2], menu: { label: 'Slant options', items: [{ label: 'Rename' }] } },
+    ];
+    const { container } = render(<TemplateTiles templates={own} value="grid" />);
+    expect(screen.getAllByRole('radio').map((r) => r.textContent)).toEqual(['Grid', 'Back and forth', 'Slant']);
+    const more = screen.getByRole('button', { name: 'More for Back and forth' });
+    expect([more.getAttribute('aria-haspopup'), more.getAttribute('aria-expanded'), more.tabIndex]).toEqual(['menu', 'false', 0]);
+    expect(screen.getByRole('button', { name: 'Slant options' })).toBeTruthy();
+    // The ⋯ follows its own tile, in a wrapper the grid lays out as the tile
+    const wrap = more.closest('.sk-tpltile-wrap') as HTMLElement;
+    expect(wrap.parentElement!.className).toBe('sk-tpltiles');
+    expect(wrap.firstElementChild!.textContent).toBe('Back and forth');
+    expect(container.querySelectorAll('.sk-tpltile-wrap')).toHaveLength(2);
+    // The arrows still move between the tiles alone
+    const onChange = vi.fn();
+    cleanup();
+    render(<TemplateTiles templates={own} value="grid" onChange={onChange} />);
+    fireEvent.keyDown(screen.getByRole('radio', { name: 'Grid' }), { key: 'ArrowRight' });
+    expect(onChange).toHaveBeenLastCalledWith('mine');
+    const button = screen.getByRole('button', { name: 'More for Back and forth' });
+    fireEvent.click(button);
+    expect(button.getAttribute('aria-expanded')).toBe('true');
+    fireEvent.click(screen.getByRole('menuitem', { name: 'Rename' }));
+    expect(rename).toHaveBeenCalledTimes(1);
+    expect(onChange).toHaveBeenCalledTimes(1);
+    button.focus();
+    fireEvent.click(button);
+    expect(document.activeElement).not.toBe(button);
+    fireEvent.keyDown(screen.getByRole('menu'), { key: 'Escape' });
+    expect(screen.queryByRole('menu')).toBeNull();
+    expect(document.activeElement).toBe(button);
+  });
 });

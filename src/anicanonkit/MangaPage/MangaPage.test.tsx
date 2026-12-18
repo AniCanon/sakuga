@@ -107,5 +107,35 @@ describe('MangaPage', () => {
     expect(frame.querySelector('polygon')!.getAttribute('points')).toBe('0.00,0.00 100.00,0.00 80.00,100.00 0.00,100.00');
     expect((frame.querySelector('.sk-mpage__fpic') as HTMLElement).style.clipPath).toContain('polygon(');
   });
+  it('laying out from a template draws the margins as a dashed box, pixel labels over the page and a tag under it, all read with the page', () => {
+    const { container, rerender } = render(
+      <MangaPage
+        label="Page 5"
+        width={240}
+        className="x"
+        margins={{ x: 9, y: 6.36 }}
+        measures={[{ x: 4.5, y: 50, text: '130 px', label: 'Margin 130 px' }, { x: 50, y: 38.85, text: '51 px' }]}
+        tag="Preview · Place, then people"
+      />,
+    );
+    const guide = container.querySelector('.sk-mpage .sk-mpage__guide') as HTMLElement;
+    expect([guide.style.left, guide.style.right, guide.style.top, guide.style.bottom]).toEqual(['9%', '9%', '6.36%', '6.36%']);
+    const page = screen.getByRole('img', { name: 'Page 5, Margin 130 px, 51 px, Preview · Place, then people' });
+    // The labels and the tag stand outside the page's clip, in a wrapper as wide as the page that takes the class
+    const wrap = container.firstElementChild as HTMLElement;
+    expect([wrap.className, wrap.style.width]).toEqual(['sk-mpage-tagged x', '240px']);
+    expect(page.className).toBe('sk-mpage');
+    const measures = [...wrap.querySelectorAll(':scope > .sk-mpage__measure')] as HTMLElement[];
+    expect(measures.map((m) => [m.textContent, m.style.left, m.style.top, m.getAttribute('aria-hidden')])).toEqual([['130 px', '4.5%', '50%', 'true'], ['51 px', '50%', '38.85%', 'true']]);
+    const tag = wrap.querySelector(':scope > .sk-mpage__tag') as HTMLElement;
+    expect([tag.textContent, tag.getAttribute('aria-hidden')]).toEqual(['Preview · Place, then people', 'true']);
+    rerender(<MangaPage label="Page 5" tag="Custom · gutters kept" title="5" />);
+    const fig = container.firstElementChild as HTMLElement;
+    expect(fig.tagName).toBe('FIGURE');
+    expect(fig.firstElementChild!.className).toBe('sk-mpage-tagged');
+    expect(screen.getByRole('img', { name: 'Page 5, Custom · gutters kept' })).toBeTruthy();
+    rerender(<MangaPage label="Page 5" />);
+    expect(container.querySelectorAll('.sk-mpage-tagged, .sk-mpage__guide, .sk-mpage__measure, .sk-mpage__tag')).toHaveLength(0);
+  });
 });
 

@@ -32,6 +32,8 @@ export interface CommentProps {
   liked?: boolean;
   /** Called when the heart is pressed. */
   onLike?: () => void;
+  /** The viewer wrote it: the heart is named for this comment, not for them. */
+  own?: boolean;
   /** Beside the name: "Creator" on a creator's own comment. */
   badge?: string;
   /** Above the comment a creator pins: "Pinned by Aya Mori". */
@@ -56,7 +58,7 @@ export interface CommentProps {
  * liked; the count beside it is hidden, since the button says it. The ⋯ is a button named "More for {name}’s comment" with a
  * menu popup. Read more is a button. A hidden comment says so in a line above it, with an eye; its like and ⋯ stay.
  *
- * @version 1.1
+ * @version 1.1.1
  * @see README.md for when to use it, its states and its accessibility in full.
  */
 export function Comment(props: CommentProps) {
@@ -82,7 +84,7 @@ export function Comment(props: CommentProps) {
       ? <div className="sk-comment__foot"><span className="sk-comment__state">{tx('posting')}</span></div>
       : (
         <div className="sk-comment__foot">
-          <IconButton variant="plain" icon="heart" pressed={!!props.liked} label={tx('likeComment', { name })} onClick={props.onLike} />
+          <IconButton variant="plain" icon="heart" pressed={!!props.liked} label={props.own ? tx('likeOwnComment') : tx('likeComment', { name })} onClick={props.onLike} />
           {likes ? <span className="sk-comment__count" aria-hidden="true">{likes}</span> : null}
         </div>
       );

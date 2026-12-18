@@ -355,4 +355,15 @@ describe('the side panel', () => {
     expect(open).toHaveBeenCalledOnce();
     expect(document.querySelector('.sk-insp__said[role=status]')!.textContent).toBe('The video failedNothing was charged');
   });
+
+  it('an action that opens or folds something says whether it is open, and one that does not says nothing of it', () => {
+    function Kept() {
+      const [all, setAll] = useState(false);
+      return <InspectorActions label="Kept pages" items={[{ label: all ? 'Show fewer' : 'Show all', expanded: all, onClick: () => setAll((v) => !v) }, { label: 'Keep this page' }]} />;
+    }
+    render(<Kept />);
+    fireEvent.click(screen.getByRole('button', { name: 'Show all', expanded: false }));
+    expect(screen.getByRole('button', { name: 'Show fewer', expanded: true })).toBeTruthy();
+    expect(screen.getByRole('button', { name: 'Keep this page' }).hasAttribute('aria-expanded')).toBe(false);
+  });
 });

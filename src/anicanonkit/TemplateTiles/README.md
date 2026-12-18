@@ -16,6 +16,7 @@ Use it for choosing a page's layout from templates, in the manga editor's left p
 - `dir="rtl"` mirrors every picture for a right-to-left issue, as its pages will be.
 - Under the pointer a picture takes a hairline ring in `border-control`.
 - `save` adds a first tile that keeps the page's own layout as a template ("Save this page").
+- A template of the creator's own carries `menu` (`{ label, items }`, as `Menu`): its ⋯ sits in the picture's corner, shown on hover or focus, and opens a Menu: Rename, a rule, then Remove in danger. Remove opens a `Dialog` that asks first; Rename opens a `Dialog` with a `TextField`.
 - `TemplatePicture` is the picture alone, for a template shown elsewhere.
 
 ## Props
@@ -37,6 +38,10 @@ Use it for choosing a page's layout from templates, in the manga editor's left p
 | `templates[].frames[].state` | `'laid-out' \| 'drawing' \| 'waiting' \| 'failed'` |  | A frame only laid out says nothing; `drawing`, `waiting` and `failed` say so inside it. |
 | `templates[].frames[].label` | `string` |  | Replaces "Drawing…", "Waiting" or "Couldn’t draw". |
 | `templates[].focus` | `number` |  | The frame the template is built round, drawn in screentone. |
+| `templates[].menu` | `CardMenu` |  | A template of the creator's own: its ⋯ in the picture's corner (Rename, Remove). |
+| `templates[].menu.label` | `string` |  |  |
+| `templates[].menu.items` | `MenuProps['items']` | required |  |
+| `templates[].menu.open` | `boolean` |  |  |
 | `value` | `string` |  | The chosen template's value. |
 | `onChange` | `(value: string) => void` |  | Called with a template's value when it is chosen. |
 | `columns` | `number` |  | Tiles to a row. |
@@ -72,7 +77,7 @@ export function Layouts({ keep }: { keep: () => void }) {
 
 ## Accessibility
 
-A radio group named by `label` (else "Templates"): one Tab stop, on the chosen tile; the arrows move and choose, Home and End go to the ends. Each tile is read by its name; the pictures are hidden. `save` is a button before the group. In forced colours the chosen picture has a Highlight outline.
+A radio group named by `label` (else "Templates"): one Tab stop, on the chosen tile; the arrows move and choose, Home and End go to the ends. Each tile is read by its name; the pictures are hidden. `save` is a button before the group. A tile with `menu` keeps its own ⋯ after it, a Tab stop of its own named "More for {name}" (or `menu.label`), shown while the tile is under the pointer or has focus, and always on a screen without hover; it says it opens a menu, and Escape closes the menu and puts focus back on it. In forced colours the chosen picture has a Highlight outline.
 
 Used on: Web
-Version: 1.1
+Version: 1.2

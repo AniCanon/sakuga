@@ -115,6 +115,7 @@ export interface SakugaMessages {
   /** "{minutes} {seconds}" · a time said aloud: "1 minute 5 seconds" */ minutesSeconds?: SakugaMessage;
   /** "Comment by {name}" · Comment, said */ commentBy?: SakugaMessage;
   /** "Like {name}’s comment" · Comment */ likeComment?: SakugaMessage;
+  /** "Like this comment" · Comment, on your own */ likeOwnComment?: SakugaMessage;
   /** "More for {name}’s comment" · Comment */ commentMore?: SakugaMessage;
   /** "Read more" · Comment */ readMore?: SakugaMessage;
   /** "Posting…" · Comment pending */ posting?: SakugaMessage;
