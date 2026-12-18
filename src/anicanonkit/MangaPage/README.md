@@ -19,6 +19,7 @@ Use it for one page of an issue: its art once drawn, its layout's frames before,
 - `proposal` is a layout offered but not accepted: frames in the accent's dashed outline, numbered, over the page until it is accepted or declined. Read as "3 proposed panels".
 - The page is paper in both themes: `bg-paper`, with its frames, numbers and empty frames in ink on it, so a page reads as a page at night too.
 - `selected` rings the page; `selection` puts one item (a panel, a balloon) under handles, in percent. Only the editor's canvas shows a selection.
+- Laying out from a template: `margins` (`x` from the left and right, `y` from the top and bottom, in percent) draw the margins as a dashed box in the accent; `measures` put pixel labels over the page (`text` shown, such as "130 px", `label` read, such as "Margin 130 px"), for the margin and the gutter; `tag` stands under the page and says what it shows: "Preview · Place, then people" while a template is tried, "Custom · gutters kept" once a panel is moved by hand.
 - `title` and `meta` caption it under the page; on a spread the right page's caption takes `align="end"`.
 - `blank` is a page not made yet, such as the back cover: a dashed edge, so it never reads as an empty page. Never fake art for a page that is not drawn.
 - `mask` (percent) marks the area an edit redraws, on a page or a single panel's picture (`ratio` to its shape); `maskLabel` names it. The mask is `accent-on-media` in both themes, because it sits on the picture.
@@ -27,11 +28,21 @@ Use it for one page of an issue: its art once drawn, its layout's frames before,
 ### Differs from the design
 
 - In forced colours a `blank` page keeps its dashed edge; the design draws a solid outline over it there.
+- With `measures` or `tag` and no caption, `className` goes on the wrapper that holds the page, its labels and its tag; the design put it on the page as well, so a class styled both.
 
 ## Props
 
 | Prop | Type | Default | What it does |
 |---|---|---|---|
+| `margins` | `object` |  | The margins as a dashed box, in percent from the left and right (x) and top and bottom (y). |
+| `margins.x` | `number` | required |  |
+| `margins.y` | `number` | required |  |
+| `measures` | `MangaMeasure[]` |  | Pixel labels over the page: `text` shown, `label` read. |
+| `measures[].x` | `number` | required | Its centre from the page's left, in percent. |
+| `measures[].y` | `number` | required | Its centre from the page's top, in percent. |
+| `measures[].text` | `string` | required | What it shows ("130 px"). |
+| `measures[].label` | `string` |  | What a screen reader hears ("Margin 130 px"); else `text`. |
+| `tag` | `string` |  | A tag under the page: what it shows ("Preview · Place, then people", "Custom · gutters kept"). |
 | `mask` | `Area` |  | The area an edit redraws, in percent. Slot: slot="action" beside the caption. |
 | `mask.x` | `number` | required |  |
 | `mask.y` | `number` | required |  |
@@ -105,7 +116,7 @@ export function MangaPageExample() {
 
 ## Accessibility
 
-Not focusable; read as one image named by `label`, `alt` or `title` (else \"Page\"), followed by \"selected\", how many frames are drawing, waiting or couldn’t be drawn, how many are proposed, each marker's label, the area to redraw (`maskLabel`) and the item selected (`selectionLabel`), and with `title` or `meta` it sits in a figure captioned by them, where the `action` slot takes focus.
+Not focusable; read as one image named by `label`, `alt` or `title` (else \"Page\"), followed by \"selected\", how many frames are drawing, waiting or couldn’t be drawn, how many are proposed, each marker's label, each measure's `label` (else its `text`), the `tag`, the area to redraw (`maskLabel`) and the item selected (`selectionLabel`), and with `title` or `meta` it sits in a figure captioned by them, where the `action` slot takes focus. In forced colours a page not made yet keeps its dashed edge, the margin box is a Highlight outline, and the pixel labels and the tag are HighlightText on Highlight.
 
 Used on: Web
-Version: 1.3
+Version: 1.5

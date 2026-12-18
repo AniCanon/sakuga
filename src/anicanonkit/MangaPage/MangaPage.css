@@ -68,3 +68,8 @@
 .sk-mpage__prop b{position:absolute;left:5px;top:4px;font:var(--mpage-prop-b-font);color:var(--accent)}
 .sk-mpage__prop.is-poly b{left:50%;top:50%;transform:translate(-50%,-50%)}
 @media (forced-colors:active){.sk-mpage__prop{outline:2px dashed Highlight}}
+.sk-mpage__guide{position:absolute;z-index:2;box-sizing:border-box;outline:var(--line-strong) dashed var(--accent);pointer-events:none}
+.sk-mpage__measure{position:absolute;z-index:3;padding:var(--space-50) var(--space-150);border-radius:var(--radius-xs);background:var(--accent);color:var(--on-accent);font:var(--text-micro);font-weight:700;white-space:nowrap;transform:translate(-50%,-50%);pointer-events:none}
+.sk-mpage-tagged{position:relative;display:block;flex:none}
+.sk-mpage__tag{position:absolute;left:0;top:calc(100% + var(--space-200));padding:calc(var(--space-base) * .75) var(--space-200);border-radius:var(--radius-sm);background:var(--accent);color:var(--on-accent);font:var(--text-micro);font-weight:700;white-space:nowrap}
+@media (forced-colors:active){.sk-mpage__guide{outline-color:Highlight}.sk-mpage__measure,.sk-mpage__tag{forced-color-adjust:none;background:Highlight;color:HighlightText}}

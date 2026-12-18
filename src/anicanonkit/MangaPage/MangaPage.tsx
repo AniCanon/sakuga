@@ -51,7 +51,25 @@ export interface MangaMarker {
 }
 
 /** Manga: one page at its size (1448 × 2048), its art once drawn or its layout's frames before. With title or meta it becomes a figure with a caption under it. */
+/** Manga: a pixel label over the page, in percent of it: `text` shown, `label` read. */
+export interface MangaMeasure {
+  /** Its centre from the page's left, in percent. */
+  x: number;
+  /** Its centre from the page's top, in percent. */
+  y: number;
+  /** What it shows ("130 px"). */
+  text: string;
+  /** What a screen reader hears ("Margin 130 px"); else `text`. */
+  label?: string;
+}
+
 export interface MangaPageProps {
+  /** The margins as a dashed box, in percent from the left and right (x) and top and bottom (y). */
+  margins?: { x: number; y: number };
+  /** Pixel labels over the page: `text` shown, `label` read. */
+  measures?: MangaMeasure[];
+  /** A tag under the page: what it shows ("Preview · Place, then people", "Custom · gutters kept"). */
+  tag?: string;
   /** The area an edit redraws, in percent. Slot: slot="action" beside the caption. */
   mask?: Area;
   /** Names the masked area for screen readers and its caption. */
@@ -95,7 +113,8 @@ export interface MangaPageProps {
 }
 
 /* Manga: a page as the creator sees it. The picture once drawn; the frames of its layout before, a frame being drawn saying so.
-   A selected region keeps its handles while the rest of the page dims; a caption reads under the page. */
+   A selected region keeps its handles while the rest of the page dims; a caption reads under the page. Laying out from a template,
+   the margins show as a dashed box, their sizes and the gutter's in pixel labels, and a tag under the page says what it shows. */
 const SEL_HANDLES = ['nw', 'n', 'ne', 'e', 'se', 's', 'sw', 'w'];
 const pct = (b: Partial<Area>) => ({ left: b.x + '%', top: b.y + '%', width: b.w + '%', height: b.h + '%' });
 /* A polygon frame lays out in its bounding box; its points are re-said in that box for the clip and the outline */
@@ -116,26 +135,29 @@ const outline = (poly: number[][]) => (
  * on a shelf (`MediaCard`).
  *
  * Accessibility: Not focusable; read as one image named by `label`, `alt` or `title` (else "Page"), followed by "selected", how
- * many frames are drawing, waiting or couldn’t be drawn, how many are proposed, each marker's label, the area to redraw
- * (`maskLabel`) and the item selected (`selectionLabel`), and with
+ * many frames are drawing, waiting or couldn’t be drawn, how many are proposed, each marker's label, each measure's `label`
+ * (else its `text`), the `tag`, the area to redraw (`maskLabel`) and the item selected (`selectionLabel`), and with
  * `title` or `meta` it sits in a figure captioned by them, where the `action` slot takes focus.
  *
- * @version 1.3
+ * @version 1.5
  * @see README.md for when to use it, its states and its accessibility in full.
  */
 export function MangaPage(props: MangaPageProps) {
   const tx = useWords(ownWords);
-  const { mask, maskLabel, image, numbers, selected, blank, selection: s, selectionLabel, label, alt, title, meta, align, children, className } = props;
+  const { margins, tag, mask, maskLabel, image, numbers, selected, blank, selection: s, selectionLabel, label, alt, title, meta, align, children, className } = props;
   const w = props.width || 120, ratio = props.ratio || 2048 / 1448, frames = props.frames || [], sl = slots(children);
   /* One picture to a screen reader, so its name carries what it shows: how many frames are drawing or waiting, whether it is selected,
      and the area an edit redraws or the item under handles */
-  const proposal = props.proposal || [];
+  const proposal = props.proposal || [], measures = props.measures || [];
   const counts: Record<string, number> = {};
   frames.forEach((f) => { if (f.state && f.state !== 'laid-out') counts[f.state] = (counts[f.state] || 0) + 1; });
   const said = [label || alt || title || tx('pageTitle'), selected && tx('selected')].concat(Object.keys(counts).map((k) => k === 'drawing' ? tx('framesDrawing', { count: counts[k] }) : k === 'waiting' ? tx('framesWaiting', { count: counts[k] }) : k === 'failed' ? tx('framesFailed', { count: counts[k] }) : tx('frames', { count: counts[k] }) + ' ' + k.replace('-', ' ')),
-    mask && (maskLabel || tx('redrawMarked')), s && (selectionLabel || tx('itemSelected')), proposal.length > 0 && tx('proposedFrames', { count: proposal.length })).concat((props.markers || []).map((m) => m.label));
-  const page = (
-    <span className={cx('sk-mpage', selected && 'is-selected', blank && 'is-blank', !title && !meta && className)} style={{ width: w, height: Math.round(w * ratio) }} role="img" aria-label={said.filter(Boolean).join(', ')}>
+    mask && (maskLabel || tx('redrawMarked')), s && (selectionLabel || tx('itemSelected')), proposal.length > 0 && tx('proposedFrames', { count: proposal.length })).concat((props.markers || []).map((m) => m.label),
+    measures.map((m) => m.label || m.text), tag);
+  /* The class goes on the outermost element only: the figure, else the wrapper the labels and the tag need, else the page */
+  const tagged = !!tag || measures.length > 0;
+  let page = (
+    <span className={cx('sk-mpage', selected && 'is-selected', blank && 'is-blank', !title && !meta && !tagged && className)} style={{ width: w, height: Math.round(w * ratio) }} role="img" aria-label={said.filter(Boolean).join(', ')}>
       {image && <img {...pictureNet} className="sk-mpage__img" src={image} alt="" />}
       {frames.map((f, i) => {
         const bx = bound(f), poly = f.points && local(f.points, bx);
@@ -165,6 +187,7 @@ export function MangaPage(props: MangaPageProps) {
         );
       })}
       {mask && <span className="sk-mpage__mask" style={pct(mask)} />}
+      {margins && <span className="sk-mpage__guide" style={{ left: margins.x + '%', right: margins.x + '%', top: margins.y + '%', bottom: margins.y + '%' }} />}
       {/* Markers say something about one spot: drawn over the art, said with the page's name, never a Tab stop of their own */}
       {(props.markers || []).map((m, i) => {
         const tone = m.tone || 'warning', icon = m.icon || (tone === 'motion' ? 'motion' : tone === 'moment' ? 'clock' : 'warning');
@@ -182,6 +205,16 @@ export function MangaPage(props: MangaPageProps) {
       {sl.body}
     </span>
   );
+  /* Pixel labels may run past the paper's edge (the margin's sits half outside), and the tag stands under the page: both outside its clip */
+  if (tagged) {
+    page = (
+      <span className={cx('sk-mpage-tagged', !title && !meta && className)} style={{ width: w }}>
+        {page}
+        {measures.map((m, i) => <span key={'g' + i} className="sk-mpage__measure" style={{ left: m.x + '%', top: m.y + '%' }} aria-hidden="true">{m.text}</span>)}
+        {tag && <span className="sk-mpage__tag" aria-hidden="true">{tag}</span>}
+      </span>
+    );
+  }
   if (!title && !meta) return page;
   return (
     <figure className={cx('sk-mpage-fig', align === 'end' && 'is-end', className)}>
