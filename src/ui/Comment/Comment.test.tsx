@@ -18,9 +18,9 @@ describe('Comment', () => {
     expect(onLike).toHaveBeenCalledTimes(1);
   });
 
-  it('a liked comment has its heart pressed, named for taking the like back', () => {
+  it('a liked comment has its heart pressed, and keeps its name: the pressed state says it is liked', () => {
     render(<Comment name="Kiko" text="That toast." liked />);
-    expect(screen.getByRole('button', { name: 'Unlike this comment' }).getAttribute('aria-pressed')).toBe('true');
+    expect(screen.getByRole('button', { name: 'Like Kiko’s comment' }).getAttribute('aria-pressed')).toBe('true');
   });
 
   it('the heart on your own comment is named for this comment, not for you, and works the same', () => {
@@ -30,7 +30,7 @@ describe('Comment', () => {
     expect(onLike).toHaveBeenCalledOnce();
     expect(screen.queryByRole('button', { name: 'Like Aya’s comment' })).toBeNull();
     rerender(<Comment name="Aya" own liked text="Mine." onLike={onLike} />);
-    expect(screen.getByRole('button', { name: 'Unlike this comment' }).getAttribute('aria-pressed')).toBe('true');
+    expect(screen.getByRole('button', { name: 'Like this comment' }).getAttribute('aria-pressed')).toBe('true');
   });
 
   it('clamps long words at four lines with Read more, which shows the rest', () => {

@@ -5555,7 +5555,7 @@
    ],
    "url": "https://sakuga.design/components#Comment",
    "accessibility_declared": {
-    "design": "An article named \"Comment by {name}\". The like is a toggle button named \"Like {name}’s comment\" (\"Like this comment\" on your own), and \"Unlike this comment\" once liked, when it is pressed; the count beside it is hidden, since the button says it. The ⋯ is a button named \"More for {name}’s comment\" with a menu popup. Read more is a button; the hidden words are read in full by a screen reader.",
+    "design": "An article named \"Comment by {name}\". The like is a toggle button named \"Like {name}’s comment\" (\"Like this comment\" on your own); its name stays the same when liked, and it is pressed then; the count beside it is hidden, since the button says it. The ⋯ is a button named \"More for {name}’s comment\" with a menu popup. Read more is a button; the hidden words are read in full by a screen reader.",
     "gap": ""
    },
    "version": "1.2",

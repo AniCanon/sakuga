@@ -84,7 +84,7 @@ export function Comment(props: CommentProps) {
       ? <div className="sk-comment__foot"><span className="sk-comment__state">{tx('posting')}</span></div>
       : (
         <div className="sk-comment__foot">
-          <IconButton variant="plain" icon="heart" pressed={!!props.liked} label={props.liked ? tx('unlikeComment') : props.own ? tx('likeOwnComment') : tx('likeComment', { name })} onClick={props.onLike} />
+          <IconButton variant="plain" icon="heart" pressed={!!props.liked} label={props.own ? tx('likeOwnComment') : tx('likeComment', { name })} onClick={props.onLike} />
           {likes ? <span className="sk-comment__count" aria-hidden="true">{likes}</span> : null}
         </div>
       );
