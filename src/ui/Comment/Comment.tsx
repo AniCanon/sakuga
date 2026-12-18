@@ -58,7 +58,7 @@ export interface CommentProps {
  * liked; the count beside it is hidden, since the button says it. The ⋯ is a button named "More for {name}’s comment" with a
  * menu popup. Read more is a button. A hidden comment says so in a line above it, with an eye; its like and ⋯ stay.
  *
- * @version 1.2
+ * @version 1.1.1
  * @see README.md for when to use it, its states and its accessibility in full.
  */
 export function Comment(props: CommentProps) {

@@ -72,7 +72,7 @@ export function OneComment({ face, liked, onLike }: { face: string; liked: boole
 
 ## Accessibility
 
-An article named "Comment by {name}". The like is a toggle button named "Like {name}’s comment" ("Like this comment" on your own); its name stays the same when liked, and it is pressed then; the count beside it is hidden, since the button says it. The ⋯ is a button named "More for {name}’s comment" with a menu popup. Read more is a button; the hidden words are read in full by a screen reader.
+An article named "Comment by {name}". The like is a toggle button with one name, "Like {name}’s comment" ("Like this comment" on your own), liked or not: `aria-pressed` says whether it is liked, so it is read as "Like Ana’s comment, pressed" and never renamed "Unlike"; the count beside it is hidden, since the button says it. The ⋯ is a button named "More for {name}’s comment" with a menu popup. Read more is a button; the hidden words are read in full by a screen reader.
 
 Used on: Web, iOS, Android
-Version: 1.2
+Version: 1.1.1
