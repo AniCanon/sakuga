@@ -197,7 +197,7 @@ npm run parity  # Compare design bundle vs. React components at localhost:5199
 npm run check   # Run tests, typecheck, build, and visual checks
 ```
 
-See [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md), [docs/PORTING.md](docs/PORTING.md), and [docs/PERFORMANCE.md](docs/PERFORMANCE.md) for internal documentation.
+See [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md), [docs/PORTING.md](docs/PORTING.md), and [docs/PERFORMANCE.md](docs/PERFORMANCE.md) for internal documentation. [RELEASING.md](RELEASING.md) says how a version is published.
 
 ## Contributing
 
