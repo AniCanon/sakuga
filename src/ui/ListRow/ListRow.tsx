@@ -1,4 +1,4 @@
-import { useContext, useLayoutEffect, useRef, useState, type CSSProperties, type FocusEvent, type MouseEventHandler, type ReactNode } from 'react';
+import { useContext, useLayoutEffect, useRef, useState, type CSSProperties, type FocusEvent, type MouseEvent, type MouseEventHandler, type ReactNode } from 'react';
 import { cx } from '../../internal/cx';
 import { insertProps, type InsertData } from '../../internal/insert';
 import { lightRest } from '../../internal/light';
@@ -119,8 +119,10 @@ export function ListRow(props: ListRowProps) {
   const act = sl.get('action') || props.action || null;
   const side = wrap && act ? <span key="a" className="sk-listrow__action">{act}</span> : null;
   const Tag = props.href ? 'a' : 'div';
+  /* A Shift or Cmd press adds a row to those picked: the browser would also select the words since the last press */
+  const keep = wrap ? (e: MouseEvent<HTMLElement>) => { if (e.shiftKey || e.metaKey || e.ctrlKey) e.preventDefault(); } : undefined;
   const row = (
-    <Tag className={cx('sk-listrow', grip.lifted && 'is-lifted', props.selected && 'is-selected', props.checked && 'is-checked', props.loose && 'is-loose', props.className)} role={wrap ? undefined : 'listitem'} href={props.href} onClick={props.onClick} onFocus={rest} aria-label={wrap ? props.linkLabel : undefined} aria-current={props.selected ? 'true' : undefined} {...press}>
+    <Tag className={cx('sk-listrow', grip.lifted && 'is-lifted', props.selected && 'is-selected', props.checked && 'is-checked', props.loose && 'is-loose', props.className)} role={wrap ? undefined : 'listitem'} href={props.href} onClick={props.onClick} onMouseDown={keep} onFocus={rest} aria-label={wrap ? props.linkLabel : undefined} aria-current={props.selected ? 'true' : undefined} {...press}>
       {grip.el}
       {grip.drop}
       {!wrap && pick}
