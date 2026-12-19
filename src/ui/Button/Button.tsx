@@ -88,7 +88,7 @@ const drop = (e: MouseEvent) => {
  * (or "Save, working" without it), and `doneLabel` when it ends; a wait shorter than the delay says nothing. In forced colours
  * it keeps an edge in ButtonText, and a disabled one turns GrayText.
  *
- * @version 1.4
+ * @version 1.5
  * @see README.md for when to use it, its states and its accessibility in full.
  */
 export function Button({ variant = 'primary', size = 'md', shape, icon, iconEnd, fullWidth, trailing, busy: busyProp, busyLabel, doneLabel, onFiles, accept, multiple, as, reason, reasonOpen, className, children, ...rest }: ButtonProps) {

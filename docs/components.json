@@ -1,6 +1,6 @@
 {
  "system": "Sakuga",
- "version": "330",
+ "version": "332",
  "site": "https://sakuga.design",
  "components": [
   {
@@ -42,7 +42,7 @@
     "iOS",
     "Android"
    ],
-   "version": "1.4",
+   "version": "1.5",
    "url": "https://sakuga.design/components#Button",
    "accessibility": {
     "standard": "WCAG 2.2 A and AA",
@@ -1603,7 +1603,7 @@
     "iOS",
     "Android"
    ],
-   "version": "1.7",
+   "version": "1.8",
    "url": "https://sakuga.design/components#ListRow",
    "accessibility": {
     "standard": "WCAG 2.2 A and AA",
@@ -2502,7 +2502,7 @@
     "iOS",
     "Android"
    ],
-   "version": "1.15",
+   "version": "1.16",
    "url": "https://sakuga.design/components#Icon",
    "accessibility": {
     "standard": "WCAG 2.2 A and AA",
@@ -5929,7 +5929,7 @@
     "design": "A group named by `label`; each section is a region named by its title, under a heading. A choice is a button read as its name and its value, expanded while its picker is open. A number is a spin button with its unit, its least and its most: Up and Down step it, with Shift ten at a time, Enter keeps what was typed, Escape puts it back, and the result of a drag is said once. An action with `expanded` is read as expanded or collapsed; one with `pressed`, as pressed. Shapes are radio buttons, one Tab stop with the arrow keys between them. The picker is a dialog named by `title`: focus goes to the choice in force, Escape or a press outside closes it and focus goes back to its row. A control that is off can still be reached, and its reason is read. `InspectorNote` is a status, read as it arrives.",
     "gap": ""
    },
-   "version": "1.2",
+   "version": "1.2.1",
    "used_on": [
     "Web"
    ]

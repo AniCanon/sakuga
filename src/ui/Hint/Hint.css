@@ -15,6 +15,6 @@
 .sk-hintwrap>.sk-hint[data-lifted]{transform:none}
 @media (forced-colors:active){.sk-hint[data-lifted]{border:1px solid CanvasText}}
 /* Why a control is off: a sentence, so it wraps, and the pointer can move onto it */
-.sk-hint--reason{flex-direction:column;align-items:flex-start;gap:var(--hint-reason-gap);box-sizing:border-box;width:max-content;max-width:min(var(--hint-reason-max-width),calc(100vw - 2 * var(--hint-edge-margin)));padding:var(--hint-reason-padding);font:var(--hint-reason-font);text-align:start;white-space:normal;text-wrap:pretty;cursor:default;pointer-events:auto}
+.sk-hint--reason{flex-direction:column;align-items:flex-start;gap:var(--hint-reason-gap);box-sizing:border-box;width:max-content;max-width:min(var(--hint-reason-max-width),calc(100vw - 2 * var(--hint-edge-margin)));padding:var(--hint-reason-padding);font:var(--hint-reason-font);text-align:start;white-space:pre-line;text-wrap:pretty;cursor:default;pointer-events:auto}
 .sk-hint--reason b{font:var(--hint-font)}
 .sk-hint--reason::before{content:"";position:absolute;z-index:-1;inset:calc(-1 * var(--hint-offset)) 0}

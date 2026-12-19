@@ -36,7 +36,7 @@ export interface InspectorChoiceProps {
 /**
  * A few pictures of one choice; the one in force says its name, the others on hover.
  *
- * @version 1.2
+ * @version 1.2.1
  */
 export function InspectorChoice({ label, value, onChange, options, disabled, hover, focus }: InspectorChoiceProps) {
   const box = useRef<HTMLDivElement>(null), rove = useRoving(box, { selector: '[role=radio]', select: true });

@@ -1,6 +1,7 @@
 import type { Story, StoryDefault } from '@ladle/react';
 import { useState, type ReactNode } from 'react';
 import { Button } from '../Button/Button';
+import { Icon } from '../Icon/Icon';
 import { IconButton } from '../IconButton/IconButton';
 import { OptionTiles } from '../OptionTiles/OptionTiles';
 import { Inspector, type InspectorProps } from './Inspector';
@@ -91,6 +92,16 @@ export const Items: Story = () => (
       <InspectorSection title="Video"><InspectorNote title="The video failed" text="Nothing was charged" /></InspectorSection>
     </Inspector>
   </Pane>
+);
+
+/* A narrow picker: with the item ticked, its long fact shortens first and the title stays whole */
+export const LongFact: Story = () => (
+  <div style={{ width: 280, padding: 'var(--space-base)', background: 'var(--bg-canvas)' }}>
+    <InspectorItem icon="clock" title="A mesma da página" value="Depois de “Tokuemon never reaches the far bank”" selected onClick={() => {}}>
+      <Icon name="check" size="var(--inspector-icon-size)" />
+    </InspectorItem>
+    <InspectorItem icon="clock" title="Antes de “Kenji”" value="Episódio 2" onClick={() => {}} />
+  </div>
 );
 
 export const Off: Story = () => {

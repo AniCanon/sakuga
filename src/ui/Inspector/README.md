@@ -20,7 +20,7 @@ Use it for the side panel beside a canvas that edits one selected thing: a panel
 - **`InspectorField`** is a typed value. With a number, `prefix` is its letter: drag the letter left or right to change it, 1 `step` a pixel, ten with Shift. Up and Down do the same from the keyboard. Escape puts the number back, in a drag too. `onChange` runs all along a drag; `onChangeEnd` once it's over, with the last value, so the app saves and undoes it as one. `InspectorFields` sets them four across, or two with `columns`.
 - **`InspectorSlider`** is a slider and its number, one value. **`InspectorText`** is a text box, `rows` lines tall. Words that name characters and places use `PromptComposer variant="plain"` instead.
 - **`InspectorChoice`** is a few pictures of one choice (a shape): the one in force says its name, the others on hover. **`InspectorActions`** are small buttons in a row, `columns={2}` two by two, with a `note` (✓ Free) at the end; one that opens or folds something (Show all) takes `expanded`. **`InspectorAlign`** is the six ways to line things up.
-- **`InspectorItem`** is a thing the section holds: a picture, number or icon, its title and a fact. `sub` makes it taller, with a second line.
+- **`InspectorItem`** is a thing the section holds: a picture, number or icon, its title and a fact. `sub` makes it taller, with a second line. Where the row is short of room, the fact shortens first, with an ellipsis, and the title stays whole.
 - **`InspectorPicker`** opens beside the panel, 12 px away and level with its row, so the row stays in sight: 352 px wide, 232 with `narrow`. `bare` leaves out the title bar, for the … menu. Where there's no room on the left it opens on the right, and it keeps 8 px from the window's edges.
 - **`InspectorNote`** says what went wrong and what it cost, in the section it happened in. It isn't a `Notice`: no box and no colour behind it.
 - **Off.** A control that can't be used yet stays in place, dimmed, and `reason` says why on hover and on focus.
@@ -81,4 +81,4 @@ export function PanelSide() {
 A group named by `label`; each section is a region named by its title, under a heading. A choice is a button read as its name and its value, expanded while its picker is open. A number is a spin button with its unit, its least and its most: Up and Down step it, with Shift ten at a time, Enter keeps what was typed, Escape puts it back, and the result of a drag is said once. An action with `expanded` is read as expanded or collapsed; one with `pressed`, as pressed. Shapes are radio buttons, one Tab stop with the arrow keys between them. The picker is a dialog named by `title`: focus goes to the choice in force, Escape or a press outside closes it and focus goes back to its row. A control that is off can still be reached, and its reason is read. `InspectorNote` is a status, read as it arrives.
 
 Used on: Web
-Version: 1.2
+Version: 1.2.1

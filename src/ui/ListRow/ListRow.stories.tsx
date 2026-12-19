@@ -31,6 +31,20 @@ export const Selected: Story = () => (
   </div>
 );
 
+/* Picked with Shift or Cmd, as Layers picks panels: a modifier press adds the row and selects none of the rows' words */
+export const Picking: Story = () => {
+  const [picked, setPicked] = useState<string[]>([]);
+  const pick = (id: string) => (e: MouseEvent) => setPicked((now) => (e.shiftKey || e.metaKey || e.ctrlKey ? [...now.filter((p) => p !== id), id] : [id]));
+  return (
+    <div style={box}>
+      <List label="Panels">
+        {['1.1', '1.2', '1.3'].map((id) => <ListRow key={id} icon="image" title={id} sub="Drawn" selected={picked.includes(id)} onClick={pick(id)} />)}
+      </List>
+      <output>{picked.join(', ')}</output>
+    </div>
+  );
+};
+
 export const Attention: Story = () => <div style={box}><List label="Takes"><ListRow image={art} imageWidth={56} imageHeight={32} title="2C · take 3" sub="Waits for your pick" attention /></List></div>;
 
 export const Picture: Story = () => (

@@ -48,6 +48,14 @@ export const Disabled: Story = () => (
   </div>
 );
 
+/* Two panels off for different reasons: a reason keeps its line breaks, one line a panel */
+export const ReasonLines: Story = () => (
+  <div style={{ display: 'flex', flexDirection: 'column', gap: 160, padding: '96px 24px' }}>
+    <Button variant="secondary" disabled reasonOpen reason={'1.4: Wait for the video to be ready.\n1.5: This panel is being drawn.'}>Draw 2 panels</Button>
+    <Button variant="secondary" disabled reasonOpen reason="This panel’s picture can’t change while its clip is being made.">Draw it again</Button>
+  </div>
+);
+
 export const Link: Story = () => <Button href="#watch" variant="outline">Remind me</Button>;
 
 export const FullWidth: Story = () => <div style={{ maxWidth: 360 }}><Button fullWidth size="lg">Done</Button></div>;

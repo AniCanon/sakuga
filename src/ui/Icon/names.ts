@@ -300,6 +300,7 @@ export type IconName =
   | 'volume-off'
   | 'warning'
   | 'weapon'
+  | 'wearing'
   | 'weather-clear'
   | 'weather-fog'
   | 'weather-haze'
@@ -627,6 +628,7 @@ export const iconNames: readonly IconName[] = [
   'occasion-sleepwear',
   'occasion-winter',
   'occasion-hanger',
+  'wearing',
 ];
 
 /** The drawn icons far from square (standing figures), by their shape as a CSS aspect-ratio. */

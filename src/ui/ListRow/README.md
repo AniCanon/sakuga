@@ -24,6 +24,7 @@ Use it for one thing on one row of a `List`: a title and a quiet line, with what
 - `subLines` clamps the quiet line to that many lines with an ellipsis: an episode's synopsis in More info takes 2. Where the row opens, the whole text is there.
 - `lightMap` gives the `image` light on art, as on `Thumb`: its own highlights glow under the pointer, and at the centre when a pressable row has keyboard focus. Never on `muted`.
 - `slot="lead"` replaces the icon or image (a play button); `slot="main"` replaces the title and quiet line (a sound's waveform and its length).
+- A Shift-, Cmd- or Ctrl-click on a row that opens or picks never selects its words: the row takes focus and its `onClick` reads the keys (two panels picked together).
 - `checked` and `onCheck` give the row a `Checkbox` for bulk selection, named "Select" and the row's title; a checked row's title takes the ink weight. On a linked row the box sits beside the link, so the box chooses and the row still opens. It is not `selected`: that marks the current row.
 - `slot="action"` (or `action`) gives a linked row an action of its own, as Publish on a ready draft: it sits beside the link, never inside it, so the row opens and the action acts. It keeps its size while the words wrap, and under the pointer only the row's own part shows the fill. One action at most, and never a second way to open the row.
 - `linkLabel` names the row link when its words alone don't say where it goes ("Continue Episode 2"). It replaces what the link reads, so it carries the state that matters too. `label` still names the box.
@@ -86,4 +87,4 @@ export function ListRowExample() {
 With `onInsert`, Enter or a double-click inserts (the item is described "Enter or a double-click inserts it at the playhead; drag it onto the timeline to place it") and Insert is its own button named "Insert" and the name, followed by the row's `action` when it has one. Inside List (a list named by its `label`) each row is a list item read as its title, quiet line, `meta` and what sits at the end, marked "current" when `selected` and "waiting for you" with `attention`; with `checked` or `onCheck` its box comes first, a checkbox named "Select" and the title (`label` names it when the title is markup); pictures, icons and the chevron are hidden. With `href` the row is a link, with only `onClick` a link-role row, and either way Tab reaches it and Enter follows it. An action beside the link is the next Tab stop, with its own ring; `linkLabel`, when set, is the link's name.
 
 Used on: Web, iOS, Android
-Version: 1.7
+Version: 1.8

@@ -29,7 +29,7 @@ export interface InspectorPickerProps {
 /**
  * A choice, open beside the side panel and level with its row, over the page; it never covers the row it belongs to.
  *
- * @version 1.2
+ * @version 1.2.1
  */
 export function InspectorPicker({ title, open = true, onClose, narrow, bare, children }: InspectorPickerProps) {
   const tx = useWords(), box = useRef<HTMLDivElement>(null), mark = useRef<HTMLSpanElement>(null), sl = slots(children), foot = sl.get('foot');

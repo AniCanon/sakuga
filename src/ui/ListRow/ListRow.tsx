@@ -1,4 +1,4 @@
-import { useContext, useLayoutEffect, useRef, useState, type CSSProperties, type FocusEvent, type MouseEventHandler, type ReactNode } from 'react';
+import { useContext, useLayoutEffect, useRef, useState, type CSSProperties, type FocusEvent, type MouseEvent, type MouseEventHandler, type ReactNode } from 'react';
 import { cx } from '../../internal/cx';
 import { insertProps, type InsertData } from '../../internal/insert';
 import { lightRest } from '../../internal/light';
@@ -98,7 +98,7 @@ export interface ListRowProps {
  * hidden. With `href` the row is a link, with only `onClick` a link-role row, and either way Tab reaches it and Enter follows
  * it. An action beside the link is the next Tab stop, with its own ring; `linkLabel`, when set, is the link's name.
  *
- * @version 1.7
+ * @version 1.8
  * @see README.md for when to use it, its states and its accessibility in full.
  */
 export function ListRow(props: ListRowProps) {
@@ -119,8 +119,17 @@ export function ListRow(props: ListRowProps) {
   const act = sl.get('action') || props.action || null;
   const side = wrap && act ? <span key="a" className="sk-listrow__action">{act}</span> : null;
   const Tag = props.href ? 'a' : 'div';
+  /* A Shift or Cmd press adds a row to those picked: the browser would also select the words since the last press */
+  const noSweep = wrap
+    ? (e: MouseEvent<HTMLElement>) => {
+        if (e.button === 0 && (e.shiftKey || e.metaKey || e.ctrlKey)) {
+          e.preventDefault();
+          e.currentTarget.focus({ preventScroll: true });
+        }
+      }
+    : undefined;
   const row = (
-    <Tag className={cx('sk-listrow', grip.lifted && 'is-lifted', props.selected && 'is-selected', props.checked && 'is-checked', props.loose && 'is-loose', props.className)} role={wrap ? undefined : 'listitem'} href={props.href} onClick={props.onClick} onFocus={rest} aria-label={wrap ? props.linkLabel : undefined} aria-current={props.selected ? 'true' : undefined} {...press}>
+    <Tag className={cx('sk-listrow', grip.lifted && 'is-lifted', props.selected && 'is-selected', props.checked && 'is-checked', props.loose && 'is-loose', props.className)} role={wrap ? undefined : 'listitem'} href={props.href} onClick={props.onClick} onMouseDown={noSweep} onFocus={rest} aria-label={wrap ? props.linkLabel : undefined} aria-current={props.selected ? 'true' : undefined} {...press}>
       {grip.el}
       {grip.drop}
       {!wrap && pick}

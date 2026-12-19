@@ -19,6 +19,7 @@ Use it for one glyph from AniCanon's outline set inside a control or beside word
 - `play` and `pause` are filled shapes; every other icon is a stroke.
 - `thing` is a cube: a thing in the world (a prop, a weapon, a pet, a vehicle), and Designs, where things are kept. A thing never uses `composition-centered`, which is a framing mark.
 - A design's kinds are outlines: `characters` (Suit), `uniform` (a shirt with a collar and badge), `armour` (a plain shield), `jersey` (a sleeveless top with a number), `occasion-hanger` (Accessory), `weapon`, `thing` (Prop), `pet` and `vehicle`. The filled `occasion-uniform`, `occasion-combat` and `occasion-athletic` stay for wardrobe occasions.
+- `wearing` is a head over a shirt: the outfit someone has on now (a story's Changes into). It is never an occasion, which are the filled shirts, nor `occasion-hanger`, an outfit nobody has on. Beside words it is hidden; alone it is named "Wearing" / "Vestindo".
 - `pet` is a paw print: the Pet kind and a pet kept in Designs. `creature-size-small` stays in the creature size chart.
 - `weapon` is a sword and `vehicle` a car: the Weapon and Vehicle kinds of a thing. A weapon never uses `bolt`, a vehicle never `movement-tracking-shot` (a camera move).
 - `lock` is a closed padlock: something only some accounts open.
@@ -66,4 +67,4 @@ export function IconExample() {
 Decorative by default: hidden from screen readers and never focusable. With `title` it is an image named by that title. In right-to-left the five listed icons point the other way, so a back arrow still points back.
 
 Used on: Web, iOS, Android
-Version: 1.15
+Version: 1.16
