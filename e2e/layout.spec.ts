@@ -53,3 +53,20 @@ for (const story of ['spread', 'phone', 'compact-in-safari']) {
     for (const bar of bars) expect(bar).toEqual({ blur: 'none', opaque: true, dark: true });
   });
 }
+
+/* A ticked picker item in a narrow column: the fact shortens first and takes the ellipsis, the title stays whole, nothing leaves the row */
+test('an inspector item keeps its title whole and shortens its fact first', async ({ page }) => {
+  await page.goto('/?story=sakuga--content--inspector--long-fact&mode=preview');
+  await page.waitForSelector('html[data-storyloaded]', { state: 'attached' });
+  await page.evaluate(() => document.fonts.ready);
+  const rows = await page.evaluate(() => [...document.querySelectorAll('.sk-insp__item')].map((item) => {
+    const row = item.getBoundingClientRect();
+    const title = item.querySelector('.sk-insp__words') as HTMLElement, fact = item.querySelector('.sk-insp__fact') as HTMLElement;
+    const inside = [...item.children].filter((c) => !c.matches('.sk-insp__itemhit')).every((c) => { const r = c.getBoundingClientRect(); return r.left >= row.left - 0.5 && r.right <= row.right + 0.5; });
+    return { titleWhole: title.scrollWidth <= title.clientWidth, factCut: fact.scrollWidth > fact.clientWidth, inside };
+  }));
+  expect(rows).toEqual([
+    { titleWhole: true, factCut: true, inside: true },
+    { titleWhole: true, factCut: false, inside: true },
+  ]);
+});
