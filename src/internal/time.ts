@@ -13,8 +13,10 @@ export function spoken(s: number, tx: Words): string {
   return m ? tx('minutesSeconds', { minutes: tx('minutes', { count: m }), seconds: sec }) : sec;
 }
 
-/* A timecode as the editor shows it ("1:05"): the total is rounded first, so 59.6 s reads "1:00", never "0:60" */
+/* A timecode as the editor shows it ("1:05", past an hour "1:02:10"): the total is rounded first, so 59.6 s reads "1:00", never
+   "0:60" */
 export function tc(s: number): string {
-  const t = Math.round(s), m = Math.floor(t / 60), r = t % 60;
-  return m + ':' + (r < 10 ? '0' : '') + r;
+  const t = Math.round(s), hr = Math.floor(t / 3600), m = Math.floor(t % 3600 / 60), r = t % 60;
+  const two = (n: number) => (n < 10 ? '0' : '') + n;
+  return (hr ? hr + ':' + two(m) : m) + ':' + two(r);
 }

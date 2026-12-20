@@ -90,3 +90,25 @@ test('a button reason keeps its line breaks, and a one-line reason keeps its siz
   expect(two.second!.top).toBeGreaterThan(two.first!.bottom - 1);
   expect(one.drawn).toEqual(one.before);
 });
+
+test('a partly cut scene shows its pictures under the canvas colour at half strength, a cut one shows them as they are', async ({ page }) => {
+  await page.goto('/?story=anicanonkit--productions--programbar--cut&mode=preview');
+  await page.waitForSelector('html[data-storyloaded]', { state: 'attached' });
+  const read = await page.evaluate(() => {
+    const probe = document.createElement('i');
+    probe.style.background = 'var(--bg-canvas)';
+    document.body.append(probe);
+    const canvas = getComputedStyle(probe).backgroundColor.match(/[\d.]+/g)!.map(Number).slice(0, 3);
+    const veil = (sel: string) => {
+      const el = document.querySelector(sel)!, a = getComputedStyle(el, '::after');
+      return { content: a.content, rgba: a.backgroundColor.match(/[\d.]+/g)?.map(Number) ?? [], width: parseFloat(a.width), of: el.getBoundingClientRect().width };
+    };
+    return { canvas, partial: veil('.sk-pbar__sec.is-partial'), cut: veil('.sk-pbar__sec.is-cut') };
+  });
+  expect(read.partial.content).toBe('""');
+  expect(read.partial.width).toBeCloseTo(read.partial.of, 0);
+  const [r, g, b, alpha] = read.partial.rgba.length === 4 ? read.partial.rgba : [...read.partial.rgba.slice(-4)];
+  expect([r, g, b].map(Math.round)).toEqual(read.canvas.map(Math.round));
+  expect(alpha).toBeCloseTo(0.5, 2);
+  expect(read.cut.content).toBe('none');
+});

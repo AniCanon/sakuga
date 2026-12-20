@@ -189,7 +189,7 @@ const RULER_STEPS = [1, 2, 5, 10, 15, 30, 60, 120, 300, 600];
  * unavailable when the whole cut shows). With `onSeek` the playhead is a slider named "Seek" (`seekLabel`), its value said in seconds and frames, in place
  * of the "Playhead at" text.
  *
- * @version 1.10
+ * @version 1.10.1
  * @see README.md for when to use it, its states and its accessibility in full.
  */
 export function Timeline(props: TimelineProps) {
