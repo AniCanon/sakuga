@@ -28,7 +28,7 @@ export interface InspectorProps {
  * Accessibility: A group named by `label`; each section is a region named by its title, under a heading. The way out can still be
  * reached while it is off, and its reason is read.
  *
- * @version 1.2.1
+ * @version 1.3
  * @see README.md for when to use it, its states and its accessibility in full.
  */
 export function Inspector({ label, remove, foot: given, children, className }: InspectorProps) {

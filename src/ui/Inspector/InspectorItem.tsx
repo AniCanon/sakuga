@@ -44,7 +44,7 @@ export interface InspectorItemProps {
 /**
  * A thing a section holds: a picture, a number or an icon, its name and a fact. `sub` makes it taller, with a second line.
  *
- * @version 1.2.1
+ * @version 1.3
  */
 export function InspectorItem({ title, sub, value, image, number, icon, initial, round, plain, muted, selected, onClick, disabled, children, className, board }: InspectorItemProps) {
   const press = onClick && !disabled && !muted, end = slots(children).body;
