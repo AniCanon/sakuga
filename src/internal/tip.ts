@@ -57,6 +57,15 @@ export function useTipPlace(tip: RefObject<HTMLElement>, open: boolean, side: Ti
   }, [open, side]);
 }
 
+/** Places a tip against its parent now, lifted into the top layer, for a tip that moves with the pointer and is placed again on every
+    render; false where the browser has no popover API. */
+export function placeTipNow(el: HTMLElement, side: TipSide = 'top'): boolean {
+  const by = el.parentElement;
+  if (!by || !lift(el)) return false;
+  placeTip(el, by, side);
+  return true;
+}
+
 /* Against the window: on its side of the control, turned to the other side where that runs off the window, and kept inside it
    along the control */
 function placeTip(el: HTMLElement, by: HTMLElement, side: TipSide) {

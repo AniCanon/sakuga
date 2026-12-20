@@ -1,6 +1,6 @@
 {
  "system": "Sakuga",
- "version": "332",
+ "version": "335",
  "site": "https://sakuga.design",
  "components": [
   {
@@ -2140,7 +2140,7 @@
    "used_on": [
     "Web"
    ],
-   "version": "1.10",
+   "version": "1.10.1",
    "url": "https://sakuga.design/components#Timeline",
    "accessibility": {
     "standard": "WCAG 2.2 A and AA",
@@ -4207,7 +4207,7 @@
    "library": "Kit",
    "group": "Productions",
    "package": "@anicanon/sakuga/anicanonkit",
-   "summary": "ProgramBar is the whole cut at a glance: sections in planned proportion (`cut`, `partial` with gaps, `missing`), the window the Timeline shows, the playhead, and numbered note `marks` from screening.",
+   "summary": "ProgramBar is the whole cut at a glance, as a filmstrip: every scene in planned proportion, showing its own pictures, so a short, a 26-minute episode and a two-hour film read the same way. It also shows the window the Timeline shows, the playhead, and numbered note `marks` from screening.",
    "use": "the whole cut at a glance: its sections in planned proportion, the window the Timeline shows, the playhead and numbered notes from screening.",
    "instead": [
     {
@@ -4230,7 +4230,7 @@
    "used_on": [
     "Web"
    ],
-   "version": "1.2",
+   "version": "2.0",
    "url": "https://sakuga.design/components#ProgramBar",
    "accessibility": {
     "standard": "WCAG 2.2 A and AA",
@@ -4240,7 +4240,7 @@
     "reviewed": []
    },
    "accessibility_declared": {
-    "design": "Not focusable without `onSeek`; a group named by `label` (default \"The whole timeline\") whose section labels (with \"partly cut\" or \"missing\"), mark labels (with \"done\"), the window (\"Timeline shows 0:30 to 1:00\"), the playhead (\"Playhead at 0:42\") and the total read as text. With `onSeek` the playhead is a slider named \"Seek\" (`seekLabel`) whose value reads \"Playhead at 0:42\".",
+    "design": "Not focusable without `onSeek`; a group named by `label` (default \"The whole timeline\"). Each scene's `label` is read with \"partly cut\" or \"not cut yet\", and a joined box reads every scene in it. Mark labels are read with \"done\", the window as \"Timeline shows 0:30 to 1:00\", the playhead as \"Playhead at 0:42\", then the readout. The chips and the card are not read, because the labels already say what they show. With `onSeek` the playhead is a slider named \"Seek\" (`seekLabel`) whose value reads \"Playhead at 0:42\"; Page Up and Page Down move a scene at a time. In forced colours every scene has an edge, the lit scene a Highlight outline and the playhead Highlight.",
     "gap": ""
    }
   },
@@ -5929,7 +5929,7 @@
     "design": "A group named by `label`; each section is a region named by its title, under a heading. A choice is a button read as its name and its value, expanded while its picker is open. A number is a spin button with its unit, its least and its most: Up and Down step it, with Shift ten at a time, Enter keeps what was typed, Escape puts it back, and the result of a drag is said once. An action with `expanded` is read as expanded or collapsed; one with `pressed`, as pressed. Shapes are radio buttons, one Tab stop with the arrow keys between them. The picker is a dialog named by `title`: focus goes to the choice in force, Escape or a press outside closes it and focus goes back to its row. A control that is off can still be reached, and its reason is read. `InspectorNote` is a status, read as it arrives.",
     "gap": ""
    },
-   "version": "1.2.1",
+   "version": "1.3",
    "used_on": [
     "Web"
    ]

@@ -313,7 +313,9 @@ export interface SakugaMessages {
   /** "at frame {n}" · Timesheet key */ atFrame?: SakugaMessage;
   /** "frames {start} to {end}" · Timesheet span */ framesFromTo?: SakugaMessage;
   /** "partly cut" · ProgramBar */ partlyCut?: SakugaMessage;
-  /** "missing" · ProgramBar, Mention */ missing?: SakugaMessage;
+  /** "missing" · Mention */ missing?: SakugaMessage;
+  /** "Not cut yet" · ProgramBar, a scene with nothing cut */ notCutYet?: SakugaMessage;
+  /** "#{n} of {total}" · ProgramBar, the scene under the playhead */ sceneOf?: SakugaMessage;
   /** "The whole timeline" · ProgramBar */ wholeCut?: SakugaMessage;
   /** "Timeline shows {start} to {end}" · ProgramBar */ timelineShows?: SakugaMessage;
   /** "Production" · ProductionNav */ production?: SakugaMessage;

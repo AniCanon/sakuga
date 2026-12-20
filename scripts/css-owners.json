@@ -147,7 +147,8 @@
     "--stage-drift-duration": "SlideStage",
     "--stage-drift-scale": "SlideStage",
     "--stage-image-filter": "SlideStage",
-    "--stage-fill": "SlideStage"
+    "--stage-fill": "SlideStage",
+    "--button-secondary-font-weight": "base"
   },
   "internal": {
     "MoreWrap": "ui",

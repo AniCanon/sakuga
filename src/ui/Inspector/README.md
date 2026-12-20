@@ -24,7 +24,8 @@ Use it for the side panel beside a canvas that edits one selected thing: a panel
 - **`InspectorPicker`** opens beside the panel, 12 px away and level with its row, so the row stays in sight: 352 px wide, 232 with `narrow`. `bare` leaves out the title bar, for the … menu. Where there's no room on the left it opens on the right, and it keeps 8 px from the window's edges.
 - **`InspectorNote`** says what went wrong and what it cost, in the section it happened in. It isn't a `Notice`: no box and no colour behind it.
 - **Off.** A control that can't be used yet stays in place, dimmed, and `reason` says why on hover and on focus.
-- **States.** A choice fills when pointed at; a field, button or shape fills one step more. Keyboard focus is the 2 px ring. A field being typed in or dragged has a 1.5 px accent ring, and a dragged number shows the left and right pointer. A press scales to .98. The only motion is the fills (`motion-fast`) and the picker's way in and out; with reduced motion the picker only fades.
+- **What each looks like.** A box with an edge is a value you set: a choice, with its chevron always showing, a typed field and a text box. A pill does something (`InspectorActions`). The white button spends: the `foot` holds the one `SpendButton variant="primary"`, and while it does, the view's other price is `secondary`, so a view never has two white buttons.
+- **States.** A choice or field fills when pointed at; a pill and a shape fill one step more. Keyboard focus is the 2 px ring. A field being typed in or dragged has a 1.5 px accent ring, and a dragged number shows the left and right pointer. A press scales to .98. The only motion is the fills (`motion-fast`) and the picker's way in and out; with reduced motion the picker only fades.
 - `board` draws one part in a state (`hover`, `focus`, `drag`) and is for drawings only.
 
 ## Props
@@ -81,4 +82,4 @@ export function PanelSide() {
 A group named by `label`; each section is a region named by its title, under a heading. A choice is a button read as its name and its value, expanded while its picker is open. A number is a spin button with its unit, its least and its most: Up and Down step it, with Shift ten at a time, Enter keeps what was typed, Escape puts it back, and the result of a drag is said once. An action with `expanded` is read as expanded or collapsed; one with `pressed`, as pressed. Shapes are radio buttons, one Tab stop with the arrow keys between them. The picker is a dialog named by `title`: focus goes to the choice in force, Escape or a press outside closes it and focus goes back to its row. A control that is off can still be reached, and its reason is read. `InspectorNote` is a status, read as it arrives.
 
 Used on: Web
-Version: 1.2.1
+Version: 1.3
