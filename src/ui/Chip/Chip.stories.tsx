@@ -45,6 +45,16 @@ export const Removable: Story = () => {
   );
 };
 
+/** Someone who can only look: the chips show what is on, and none can be pressed. */
+export const Disabled: Story = () => (
+  <Chip.Group label="Finish">
+    <Chip selected disabled>Shadow</Chip>
+    <Chip disabled>Stroke</Chip>
+    <Chip selected disabled>Bold</Chip>
+    <Chip variant="soft" icon="trait-fierce" selected disabled>Fierce</Chip>
+  </Chip.Group>
+);
+
 export const Playground: Story<ChipProps> = (args) => <Chip.Group label="Playground"><Chip {...args} /></Chip.Group>;
 Playground.args = { children: 'Episodes', selected: false };
 Playground.argTypes = { variant: { options: [undefined, 'soft'], control: { type: 'radio' } } };

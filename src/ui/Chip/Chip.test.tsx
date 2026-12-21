@@ -109,4 +109,15 @@ describe('Chip.Group focus hand-off', () => {
     fireEvent.click(kiko);
     expect(document.activeElement).toBe(screen.getByRole('button', { name: 'Remove Ken' }));
   });
+
+  it('a disabled chip runs nothing and keeps saying whether it is on', () => {
+    const onClick = vi.fn();
+    render(<Chip.Group label="Finish"><Chip selected disabled onClick={onClick}>Bold</Chip></Chip.Group>);
+    const chip = screen.getByRole('button', { name: 'Bold' }) as HTMLButtonElement;
+    fireEvent.click(chip);
+    expect([chip.disabled, chip.getAttribute('aria-pressed'), onClick.mock.calls.length]).toEqual([true, 'true', 0]);
+    expect(css).toContain('--chip-disabled-opacity:var(--opacity-disabled)');
+    expect(css).toContain('.sk-chip:disabled{opacity:var(--chip-disabled-opacity);cursor:default}');
+    expect(css).toContain('.sk-chip:active:not(:disabled){transform');
+  });
 });
