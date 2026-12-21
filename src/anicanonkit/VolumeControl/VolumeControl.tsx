@@ -33,7 +33,7 @@ export interface VolumeControlProps {
  *
  * Accessibility: Tab reaches the mute button, a toggle named "Mute" plus `what` (default "the sound") and "pressed" when muted,
  * then a slider named "Volume of the sound" and spoken as its percent or "Muted"; with `onChange`, arrows move it by 1 (10 with
- * Shift), Page Up and Page Down by 10, and Home and End to 0 and 100. Without `onChange` the slider reads as read-only;
+ * Shift), Page Up and Page Down by 10, and Home and End to 0 and 100. Without `onChange` the slider reads as read-only and its track is drawn at Slider's disabled look;
  * without `href` or `onMute`, Mute is disabled and out of the tab order.
  *
  * @version 1.0.1
@@ -43,7 +43,7 @@ export function VolumeControl({ value, muted, what: given, href, onMute, onChang
   const tx = useWords(ownWords);
   const what = given || tx('theSound');
   return (
-    <div className={cx('sk-volume', muted && 'is-muted', className)}>
+    <div className={cx('sk-volume', muted && 'is-muted', !onChange && 'is-readonly', className)}>
       <IconButton variant="plain" icon={muted ? 'volume-off' : 'volume'} pressed={!!muted} label={tx('mute', { name: what })} href={href} onClick={onMute} disabled={!href && !onMute} />
       <SliderTrack value={value} label={tx('volumeOf', { name: what })} readout={muted ? tx('muted') : tx.num(value) + '%'} onChange={onChange} />
       <b>{muted ? tx('muted') : tx.num(value) + '%'}</b>

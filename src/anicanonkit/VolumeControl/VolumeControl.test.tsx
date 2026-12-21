@@ -22,6 +22,7 @@ describe('VolumeControl', () => {
 
   it('with neither href nor onMute, Mute is disabled, and the level still reads', () => {
     const { container } = render(<VolumeControl value={40} what="the music" />);
+    expect(container.firstElementChild!.className).toBe('sk-volume is-readonly');
     expect((screen.getByRole('button', { name: 'Mute the music' }) as HTMLButtonElement).disabled).toBe(true);
     expect(screen.getByRole('slider', { name: 'Volume of the music' }).getAttribute('aria-readonly')).toBe('true');
     expect(container.querySelector('b')!.textContent).toBe('40%');
@@ -29,7 +30,7 @@ describe('VolumeControl', () => {
 
   it('muted, the toggle is pressed and the slider and readout say Muted', () => {
     const { container } = render(<VolumeControl value={80} muted onMute={() => {}} />);
-    expect(container.firstElementChild!.className).toBe('sk-volume is-muted');
+    expect(container.firstElementChild!.className).toBe('sk-volume is-muted is-readonly');
     const mute = screen.getByRole('button', { name: 'Mute the sound' });
     expect(mute.getAttribute('aria-pressed')).toBe('true');
     expect(mute.className).toContain('sk-ib--plain');
