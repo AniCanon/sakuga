@@ -55,7 +55,7 @@ export function TrimCut({ still, onNudge }: { still: string; onNudge: (end: 'in'
 
 ## Accessibility
 
-A group named by `label` (default "Trim"): each frame reads "In" or "Out" and its timecode, a frame with `href` is a link named like "In frame, 0:12" (with "selected" on the `active` one), and Tab reaches its nudge buttons ("In a frame earlier", "In a frame later", and the same for Out). Without `href` the nudges run `onNudge`.
+A group named by `label` (default "Trim"): each frame reads "In" or "Out" and its timecode, a frame with `href` is a link named like "In frame, 0:12" (with "selected" on the `active` one), and Tab reaches its nudge buttons ("In a frame earlier", "In a frame later", and the same for Out). Without `href` the nudges run `onNudge`; with neither, they are disabled and out of the tab order, and the frames only say where the cut starts and ends.
 
 Used on: Web
-Version: 1.0
+Version: 1.0.1
