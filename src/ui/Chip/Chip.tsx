@@ -94,9 +94,10 @@ function ChipButton({ selected, icon, variant, removable, removeLabel, children,
  * `label`, then each chip as a button, "pressed" when `selected` (a `removable` one is a plain button, "Remove Smith"); the
  * icon is hidden. When a keyed chip leaves the group with focus on it, focus goes to the chip now in its place, else the last
  * one. In forced colours each chip keeps an edge, and a selected one takes Highlight, its icon in HighlightText. A soft chip is
- * a 44px target, though it draws at 32px.
+ * a 44px target, though it draws at 32px. A `disabled` chip leaves the tab order, runs nothing, and is drawn at the disabled
+ * opacity Button and Switch use (GrayText in forced colours).
  *
- * @version 1.1
+ * @version 1.1.1
  * @see README.md for when to use it, its states and its accessibility in full.
  */
 export const Chip = /* @__PURE__ */ Object.assign(ChipButton, { Group: ChipGroup });

@@ -43,7 +43,7 @@ export function ChipExample() {
 
 ## Accessibility
 
-Tab focuses each chip; Enter or Space runs `onClick`. A screen reader hears the group named by Chip.Group's `label`, then each chip as a button, "pressed" when `selected` (a `removable` one is a plain button, "Remove Smith"); the icon is hidden. When a keyed chip leaves the group with focus on it, focus goes to the chip now in its place, else the last one. In forced colours each chip keeps an edge, and a selected one takes Highlight, its icon in HighlightText. A soft chip is a 44px target, though it draws at 32px.
+Tab focuses each chip; Enter or Space runs `onClick`. A screen reader hears the group named by Chip.Group's `label`, then each chip as a button, "pressed" when `selected` (a `removable` one is a plain button, "Remove Smith"); the icon is hidden. When a keyed chip leaves the group with focus on it, focus goes to the chip now in its place, else the last one. In forced colours each chip keeps an edge, and a selected one takes Highlight, its icon in HighlightText. A soft chip is a 44px target, though it draws at 32px. A `disabled` chip leaves the tab order, runs nothing, and is drawn at the disabled opacity Button and Switch use (GrayText in forced colours).
 
 Used on: Web, iOS, Android
-Version: 1.1
+Version: 1.1.1

@@ -29,6 +29,9 @@ export interface TimelineItem {
   /** A sound that loops to fill: the length made, in seconds. The item repeats it across its span, a dashed seam at each start,
       and screen readers hear "loops to fill, 8 seconds made". */
   loop?: number;
+  /** With `loop`: seconds of a repeat already played where the item starts, as on the second half of a split loop. Its first
+      seam comes `loop - loopFrom` in. Default 0, a repeat starting with the item. */
+  loopFrom?: number;
   state?: 'selected' | 'gap' | 'board' | 'rejected';
   /** Seconds trimmed off while trimming, drawn as dashed ghosts before and after the item. A selected item shows a grip at each end. */
   trimmed?: { start?: number; end?: number };
@@ -170,7 +173,8 @@ const RULER_STEPS = [1, 2, 5, 10, 15, 30, 60, 120, 300, 600];
 /**
  * Timeline is the cut's tracks under the preview, shared by every production (episode or short, Quick or Directed). Markers
  * closer than a readable flag at this zoom share one flag, the first named and the rest counted, each keeping its hairline at
- * its own time. A sound's `loop` repeats the length made across its span, with a dashed seam at each start ("Loop to fill").
+ * its own time. A sound's `loop` repeats the length made across its span, with a dashed seam at each start ("Loop to fill");
+ * `loopFrom` says how far into a repeat the item starts.
  *
  * Not for the whole cut at a glance, in planned proportion (`ProgramBar`); what gets generated for a cut on a frame grid
  * (`Timesheet`); a manga page's layers (`LayerStrip`); the playhead of an episode a viewer watches (`Scrubber`).
@@ -189,7 +193,7 @@ const RULER_STEPS = [1, 2, 5, 10, 15, 30, 60, 120, 300, 600];
  * unavailable when the whole cut shows). With `onSeek` the playhead is a slider named "Seek" (`seekLabel`), its value said in seconds and frames, in place
  * of the "Playhead at" text.
  *
- * @version 1.10.1
+ * @version 1.11
  * @see README.md for when to use it, its states and its accessibility in full.
  */
 export function Timeline(props: TimelineProps) {
@@ -384,10 +388,11 @@ export function Timeline(props: TimelineProps) {
         if (tr.kind === 'video' || tr.kind === 'board') inner = it.image ? <span className="sk-tl__strip" style={{ backgroundImage: 'url(' + it.image + ')' }} /> : null;
         if (tr.kind === 'audio' || tr.kind === 'dialogue' || tr.kind === 'music') inner = <Waveform className="sk-tl__wave" peaks={it.peaks} seed={ii + ti + 3} />;
         /* A sound that loops to fill draws once per repeat, the same sound each time, with a dashed seam where it starts again */
-        const looped = !!it.loop && it.loop > 0 && it.loop < it.length - 1e-6 && (tr.kind === 'audio' || tr.kind === 'music');
+        const into = it.loop && it.loop > 0 ? Math.min(it.loop, Math.max(0, it.loopFrom || 0)) % it.loop : 0;
+        const looped = !!it.loop && it.loop > 0 && it.loop - into < it.length - 1e-6 && (tr.kind === 'audio' || tr.kind === 'music');
         if (looped) {
           const loop = it.loop!, span = Math.max(1e-6, vis1 - vis0), reps: ReactElement[] = [];
-          for (let k = 0, s0 = it.start; s0 < it.start + it.length - 1e-6; k++, s0 += loop) {
+          for (let k = 0, s0 = it.start - into; s0 < it.start + it.length - 1e-6; k++, s0 += loop) {
             const a0 = Math.max(vis0, s0), a1 = Math.min(vis1, s0 + loop, it.start + it.length);
             if (a1 <= a0) continue;
             reps.push(

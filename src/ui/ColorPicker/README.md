@@ -58,7 +58,7 @@ export function BrandColour() {
 
 ## Accessibility
 
-A group named by `label`. The field is a slider named "Saturation and brightness" that speaks both; arrows move it 1% (10% with Shift), left and right for saturation, up and down for brightness. The hue track is a slider named "Hue" in degrees: arrows by 1 (10 with Shift), Page Up and Page Down by 30, Home and End. The hex field is a text field named by `label` and "hex". Presets and picture colours are radio groups (see SwatchPicker), the chosen one checked when it matches.
+A group named by `label`. The field is a slider named "Saturation and brightness" that speaks both; arrows move it 1% (10% with Shift), left and right for saturation, up and down for brightness. The hue track is a slider named "Hue" in degrees: arrows by 1 (10 with Shift), Page Up and Page Down by 30, Home and End. The hex field is a text field named by `label` and "hex". Presets and picture colours are radio groups (see SwatchPicker), the chosen one checked when it matches. Without `onChange` it only shows the colour: both sliders are read-only (they keep their Tab stop and are read as they are), the hex field is read-only, and the presets and picture colours are left out.
 
 Used on: Web
-Version: 1.0
+Version: 1.0.1

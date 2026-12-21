@@ -136,3 +136,11 @@ export const LoopToFill: Story = () => <div style={box}><Timeline duration={12} 
   { label: 'Sound', kind: 'audio', items: [{ start: 0, length: 11, label: 'Rain on glass', loop: 4 }] },
 ]} /></div>;
 
+/* A looping sound split at 5 s: the second half picks up 1 s into a repeat, so its first seam comes 3 s in (1.11) */
+export const LoopSplit: Story = () => <div style={box}><Timeline duration={12} rate="24 fps" tracks={[
+  { label: 'Video', kind: 'video', items: [{ start: 0, length: 12, label: 'Take 2', image: take }] },
+  { label: 'Sound', kind: 'audio', items: [
+    { start: 0, length: 5, label: 'Rain on glass', loop: 4 },
+    { start: 5, length: 6, label: 'Rain on glass', loop: 4, loopFrom: 1 },
+  ] },
+]} /></div>;

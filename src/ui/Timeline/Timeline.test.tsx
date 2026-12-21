@@ -714,4 +714,30 @@ describe('Timeline zoom', () => {
     expect(reps.map((r) => r.style.width)).toEqual(['40%', '40%', '20%']);
     expect(screen.getByRole('button', { name: /Rain on glass/ }).getAttribute('aria-label')).toContain('loops to fill, 4 seconds made');
   });
+
+  it('a sound that starts partway into a repeat draws its first seam where that repeat ends', () => {
+    const tracks = [{ label: 'Sound', kind: 'audio' as const, items: [{ start: 2, length: 8, label: 'Rain, after the cut', loop: 4, loopFrom: 3 }] }];
+    const { container } = render(<Timeline duration={10} tracks={tracks} />);
+    const reps = [...container.querySelectorAll<HTMLElement>('.sk-tl__rep')];
+    expect(reps.map((r) => r.classList.contains('is-seam'))).toEqual([false, true, true]);
+    expect(reps.map((r) => r.style.left)).toEqual(['0%', '12.5%', '62.5%']);
+    expect(reps.map((r) => r.style.width)).toEqual(['12.5%', '50%', '37.5%']);
+    // The first piece is the repeat's last second: its sound is drawn from three seconds before the item
+    expect(reps[0].querySelector<HTMLElement>('.sk-tl__repwave')!.style.left).toBe('-300%');
+  });
+
+  it('a repeat already played as far as its length, or not at all, starts with the item', () => {
+    for (const loopFrom of [0, 4, -1]) {
+      const tracks = [{ label: 'Sound', kind: 'audio' as const, items: [{ start: 0, length: 10, loop: 4, loopFrom }] }];
+      const { container, unmount } = render(<Timeline duration={10} tracks={tracks} />);
+      expect([...container.querySelectorAll<HTMLElement>('.sk-tl__rep')].map((r) => r.style.width)).toEqual(['40%', '40%', '20%']);
+      unmount();
+    }
+  });
+
+  it('a half shorter than what is left of its repeat draws no seam', () => {
+    const tracks = [{ label: 'Sound', kind: 'audio' as const, items: [{ start: 0, length: 2, loop: 4, loopFrom: 1 }] }];
+    const { container } = render(<Timeline duration={10} tracks={tracks} />);
+    expect(container.querySelectorAll('.sk-tl__rep')).toHaveLength(0);
+  });
 });

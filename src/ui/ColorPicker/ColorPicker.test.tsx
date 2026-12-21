@@ -117,4 +117,25 @@ describe('ColorPicker', () => {
     pointer('pointermove', f, 0, 0);
     expect(f.getAttribute('aria-valuetext')).toBe('Saturation 100%, brightness 0%');
   });
+
+  it('without onChange it only shows the colour: read-only sliders and hex, no swatches, and nothing moves it', () => {
+    render(<ColorPicker label="Brand colour" value="#c2335f" presets={[{ label: 'Rose', color: '#c2335f' }]} fromPicture={[{ label: 'Ink', color: '#111111' }]} />);
+    const [field, hue] = screen.getAllByRole('slider');
+    expect([field.getAttribute('aria-readonly'), hue.getAttribute('aria-readonly')]).toEqual(['true', 'true']);
+    const hex = screen.getByRole('textbox', { name: 'Brand colour, hex' }) as HTMLInputElement;
+    expect([hex.readOnly, hex.value]).toEqual([true, 'C2335F']);
+    expect(screen.queryAllByRole('radio')).toHaveLength(0);
+    const before = field.getAttribute('aria-valuetext');
+    fireEvent.keyDown(field, { key: 'ArrowLeft' });
+    fireEvent.keyDown(hue, { key: 'End' });
+    expect(field.getAttribute('aria-valuetext')).toBe(before);
+    expect(hue.getAttribute('aria-valuenow')).not.toBe('359');
+  });
+
+  it('with onChange its sliders and hex stay live, and its swatches show', () => {
+    render(<ColorPicker label="Brand colour" value="#c2335f" onChange={vi.fn()} presets={[{ label: 'Rose', color: '#c2335f' }]} />);
+    expect(screen.getAllByRole('slider').map((s) => s.getAttribute('aria-readonly'))).toEqual([null, null]);
+    expect((screen.getByRole('textbox', { name: 'Brand colour, hex' }) as HTMLInputElement).readOnly).toBe(false);
+    expect(screen.getAllByRole('radio')).toHaveLength(1);
+  });
 });

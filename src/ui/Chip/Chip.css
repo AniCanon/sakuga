@@ -2,7 +2,7 @@
 :root{--chip-height:var(--size-control-md);--chip-padding-x:var(--inset-lg);--chip-radius:var(--radius-pill);--chip-font:var(--text-label);--chip-duration:var(--duration-state);--chip-easing:var(--ease-move);--chip-active-scale:var(--scale-press-sm);--chip-active-duration:var(--duration-press);--chips-gap:var(--gap-md);--chip-gap:var(--gap-sm);--chip-soft-height:calc(var(--space-base) * 8);--chip-soft-padding-right:var(--inset-md);--chip-soft-padding-left:var(--inset-sm);--chip-soft-font-size:var(--text-caption-size);--chip-soft-line-height:var(--text-caption-line-height);--chip-soft-pressed-inset-ring-width:var(--line-strong);--chip-soft-icon-size:var(--icon-size-sm);--chip-icon-size:var(--icon-size-sm)}
 .sk-chip:focus-visible{outline:var(--focus-ring-width) solid var(--focus-ring);outline-offset:var(--focus-ring-offset)}
 .sk-chip{height:var(--chip-height);padding:0 var(--chip-padding-x);border:0;border-radius:var(--chip-radius);background:var(--chip-bg);color:var(--chip-fg);font:var(--chip-font);cursor:pointer;flex:none;transition:background-color var(--chip-duration) var(--chip-easing),color var(--chip-duration) var(--chip-easing),box-shadow var(--chip-duration) var(--chip-easing),transform var(--chip-duration) var(--chip-easing)}
-.sk-chip:active{transform:scale(var(--chip-active-scale));transition-duration:var(--chip-active-duration)}
+.sk-chip:active:not(:disabled){transform:scale(var(--chip-active-scale));transition-duration:var(--chip-active-duration)}
 .sk-chip[aria-pressed="true"]{background:var(--chip-active-bg);color:var(--chip-active-fg)}
 .sk-chips{display:flex;gap:var(--chips-gap);flex-wrap:wrap}
 .sk-chips--scroll{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}
@@ -36,3 +36,6 @@
 :root{--chip-active-icon:var(--chip-active-fg)}
 .sk-chip[aria-pressed="true"]:not(.sk-chip--soft) .sk-chip__icon,.sk-chip.is-removable:not(.sk-chip--soft) .sk-chip__icon{color:var(--chip-active-icon)}
 @media (forced-colors:active){.sk-chip[aria-pressed="true"] .sk-chip__icon,.sk-chip.is-removable .sk-chip__icon{color:HighlightText}}
+/* Disabled as Button, IconButton and Switch are: the shared disabled opacity, no press */
+:root{--chip-disabled-opacity:var(--opacity-disabled)}
+.sk-chip:disabled{opacity:var(--chip-disabled-opacity);cursor:default}

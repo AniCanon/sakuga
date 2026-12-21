@@ -67,4 +67,4 @@ export function CutEditor({ still }: { still: string }) {
 A layout with no keyboard handling of its own: Tab moves through its slots in order (nav, header, tool, the tool's resize handle, centre, the inspector's resize handle, inspector); each handle is a vertical separator named "Resize the tool panel" or "Resize the inspector", its value always the pane's width as laid out, its least and most the pane's min and max, (below 768 px, and in focus mode with the panes put away, the handles are gone, and Tab goes nav, header, tool, centre, inspector), the inspector is a complementary region named by `inspectorLabel` (default "Inspector"), and EditorHeader's title is a level-1 heading. CanvasStage's selection is a group named by `label` and described by its position and size; with `onBox` it is an application (a "movable item") and one Tab stop where arrows move it and Shift with an arrow resizes it, each change said aloud, and its handles are hidden.
 
 Used on: Web
-Version: 1.10
+Version: 1.10.1

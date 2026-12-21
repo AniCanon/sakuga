@@ -37,6 +37,19 @@ describe('TrimFrames', () => {
     expect(screen.getAllByRole('button')).toHaveLength(2);
   });
 
+  it('with neither href nor onNudge, the nudges are disabled and the frames still say where the cut runs', () => {
+    render(<TrimFrames in={{ image: 'a.jpg', timecode: '0:12' }} out={{ image: 'b.jpg', timecode: '0:18' }} />);
+    const nudges = screen.getAllByRole('button');
+    expect(nudges.map((b) => (b as HTMLButtonElement).disabled)).toEqual([true, true, true, true]);
+    expect(screen.getByText('0:12')).toBeTruthy();
+    expect(screen.getByText('0:18')).toBeTruthy();
+  });
+
+  it('with onNudge, the nudges stay live', () => {
+    render(<TrimFrames in={{ image: 'a.jpg', timecode: '0' }} out={{ image: 'b.jpg', timecode: '1' }} onNudge={vi.fn()} />);
+    expect(screen.getAllByRole('button').some((b) => (b as HTMLButtonElement).disabled)).toBe(false);
+  });
+
   it('frames take the given size', () => {
     const { container } = render(<TrimFrames in={{ image: 'a.jpg', timecode: '0' }} out={{ image: 'b.jpg', timecode: '1' }} frameWidth={60} frameHeight={107} />);
     const t = container.querySelector('.sk-thumb') as HTMLElement;

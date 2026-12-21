@@ -44,9 +44,10 @@ export interface TrimFramesProps {
  *
  * Accessibility: A group named by `label` (default "Trim"): each frame reads "In" or "Out" and its timecode, a frame with
  * `href` is a link named like "In frame, 0:12" (with "selected" on the `active` one), and Tab reaches its nudge buttons ("In a
- * frame earlier", "In a frame later", and the same for Out). Without `href` the nudges run `onNudge`.
+ * frame earlier", "In a frame later", and the same for Out). Without `href` the nudges run `onNudge`; with neither, they are
+ * disabled and out of the tab order, and the frames only say where the cut starts and ends.
  *
- * @version 1.0
+ * @version 1.0.1
  * @see README.md for when to use it, its states and its accessibility in full.
  */
 export function TrimFrames({ in: inFrame, out, active, frameWidth, frameHeight, label, onNudge }: TrimFramesProps) {
@@ -55,6 +56,8 @@ export function TrimFrames({ in: inFrame, out, active, frameWidth, frameHeight, 
   function frame(f: Partial<TrimFrame>, which: 'in' | 'out') {
     const isIn = which === 'in', name = tx(isIn ? 'trimIn' : 'trimOut');
     const on = active === which, nudge = (d: -1 | 1) => (!f.href && onNudge ? () => onNudge(which, d) : undefined);
+    /* A frame that is neither a link nor nudgeable shows where it is and nothing to press */
+    const off = !f.href && !onNudge;
     const Pic = f.href ? 'a' : 'span';
     return (
       <div className="sk-trimframes__f">
@@ -63,8 +66,8 @@ export function TrimFrames({ in: inFrame, out, active, frameWidth, frameHeight, 
         </Pic>
         <div className="sk-trimframes__lab"><b>{name}</b><span>{f.timecode}</span></div>
         <div className="sk-trimframes__nudge">
-          <IconButton variant="plain" icon="skip-back" iconSize={16} label={tx(isIn ? 'inEarlier' : 'outEarlier')} href={f.href} onClick={nudge(-1)} />
-          <IconButton variant="plain" icon="skip-forward" iconSize={16} label={tx(isIn ? 'inLater' : 'outLater')} href={f.href} onClick={nudge(1)} />
+          <IconButton variant="plain" icon="skip-back" iconSize={16} label={tx(isIn ? 'inEarlier' : 'outEarlier')} href={f.href} onClick={nudge(-1)} disabled={off} />
+          <IconButton variant="plain" icon="skip-forward" iconSize={16} label={tx(isIn ? 'inLater' : 'outLater')} href={f.href} onClick={nudge(1)} disabled={off} />
         </div>
       </div>
     );
