@@ -60,7 +60,7 @@ function lengthPx(el: HTMLElement, name: string): number {
  * and size; with `onBox` it is an application (a "movable item") and one Tab stop where arrows move it and Shift with an arrow
  * resizes it, each change said aloud, and its handles are hidden.
  *
- * @version 1.10
+ * @version 1.10.1
  * @see README.md for when to use it, its states and its accessibility in full.
  */
 export function EditorShell({ height, focus, inspectorLabel, toolWidth, inspectorWidth, onResize, children, className }: EditorShellProps) {
@@ -86,7 +86,8 @@ export function EditorShell({ height, focus, inspectorLabel, toolWidth, inspecto
       return [Math.round(el.offsetWidth), v('min'), v('max')];
     };
     const next = { tool: read('tool', toolRef.current), inspector: read('inspector', inspRef.current) };
-    setRange((o) => (JSON.stringify(o) === JSON.stringify(next) ? o : next));
+    /* Only a change: this runs after every commit, and an update with nothing to change can keep a held-back one waiting */
+    if (JSON.stringify(range) !== JSON.stringify(next)) setRange(next);
   });
   /* A pane's width between its min and max (tokens), from a drag on its handle or the arrows; onResize(pane, px) to keep it */
   function grip(pane: EditorPane, ref: RefObject<HTMLElement>, side: 1 | -1) {

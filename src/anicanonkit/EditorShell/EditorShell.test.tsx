@@ -1,4 +1,6 @@
 import { act, cleanup, fireEvent, render, screen } from '@testing-library/react';
+import { useState } from 'react';
+import { flushSync } from 'react-dom';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { EditorShell } from './EditorShell';
 
@@ -120,6 +122,44 @@ describe('EditorShell focus bars', () => {
     pointer('pointerup', 700);
     expect(container.firstElementChild!.classList.contains('is-resizing')).toBe(false);
     vi.restoreAllMocks();
+  });
+
+  /*
+   * The page's width moves the pane from a passive effect, at default priority. A key on the handle before that renders is a
+   * sync update queued behind it, re-run on every render, and the shell's layout effects must not keep scheduling more.
+   */
+  it('a key on a handle while a width the page sent is still waiting to render settles', async () => {
+    let send: (n: number) => void = () => {};
+    function Host() {
+      const [w, setW] = useState<number | undefined>();
+      send = setW;
+      return (
+        <EditorShell inspectorWidth={w}>
+          <span slot="inspector">Details</span>
+          <span>Centre</span>
+        </EditorShell>
+      );
+    }
+    render(<Host />);
+    const handle = screen.getByRole('separator', { name: 'Resize the inspector' });
+    const errors: string[] = [];
+    const hear = (e: ErrorEvent) => { errors.push(String(e.error?.message ?? e.message)); e.preventDefault(); };
+    const acting = globalThis as { IS_REACT_ACT_ENVIRONMENT?: boolean };
+    const wasActing = acting.IS_REACT_ACT_ENVIRONMENT;
+    window.addEventListener('error', hear);
+    acting.IS_REACT_ACT_ENVIRONMENT = false;
+    try {
+      flushSync(() => send(320));
+      handle.dispatchEvent(new KeyboardEvent('keydown', { key: 'Home', bubbles: true }));
+      // The loop runs in the scheduler's next tasks, after the key's own update
+      await new Promise((settled) => setTimeout(settled, 50));
+    } catch (e) {
+      errors.push(String((e as Error).message));
+    } finally {
+      acting.IS_REACT_ACT_ENVIRONMENT = wasActing;
+      window.removeEventListener('error', hear);
+    }
+    expect(errors).toEqual([]);
   });
 
   it('draws no handle beside a pane with nothing in it', () => {
