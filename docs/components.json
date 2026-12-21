@@ -4581,7 +4581,7 @@
    "used_on": [
     "Web"
    ],
-   "version": "1.0",
+   "version": "1.0.1",
    "url": "https://sakuga.design/components#VolumeControl",
    "accessibility": {
     "standard": "WCAG 2.2 A and AA",

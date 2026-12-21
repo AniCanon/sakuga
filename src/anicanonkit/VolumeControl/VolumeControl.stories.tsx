@@ -18,4 +18,4 @@ export const Muted: Story = () => <div style={box}><Live muted /></div>;
 export const ReadOnly: Story = () => <div style={box}><VolumeControl value={40} what="the music" /></div>;
 
 export const Playground: Story<VolumeControlProps> = (args) => <div style={box}><VolumeControl {...args} /></div>;
-Playground.args = { value: 80, muted: false, what: 'the sound' };
+Playground.args = { value: 80, muted: false, what: 'the sound', onMute: () => {}, onChange: () => {} };

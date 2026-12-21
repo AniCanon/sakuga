@@ -40,7 +40,7 @@ export function VolumeControlExample() {
 
 ## Accessibility
 
-Tab reaches the mute button, a toggle named "Mute" plus `what` (default "the sound") and "pressed" when muted, then a slider named "Volume of the sound" and spoken as its percent or "Muted"; with `onChange`, arrows move it by 1 (10 with Shift), Page Up and Page Down by 10, and Home and End to 0 and 100. Without `onChange` the slider reads as read-only.
+Tab reaches the mute button, a toggle named "Mute" plus `what` (default "the sound") and "pressed" when muted, then a slider named "Volume of the sound" and spoken as its percent or "Muted"; with `onChange`, arrows move it by 1 (10 with Shift), Page Up and Page Down by 10, and Home and End to 0 and 100. Without `onChange` the slider reads as read-only; without `href` or `onMute`, Mute is disabled and out of the tab order, and the readout still says the level.
 
 Used on: Web
-Version: 1.0
+Version: 1.0.1
