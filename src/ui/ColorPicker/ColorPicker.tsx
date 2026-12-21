@@ -46,8 +46,10 @@ export interface ColorPickerProps {
  * move it 1% (10% with Shift), left and right for saturation, up and down for brightness. The hue track is a slider named "Hue"
  * in degrees: arrows by 1 (10 with Shift), Page Up and Page Down by 30, Home and End. The hex field is a text field named by
  * `label` and "hex". Presets and picture colours are radio groups (see SwatchPicker), the chosen one checked when it matches.
+ * Without `onChange` it only shows the colour: both sliders are read-only (they keep their Tab stop and are read as they are),
+ * the hex field is read-only, and the presets and picture colours are left out.
  *
- * @version 1.0
+ * @version 1.0.1
  * @see README.md for when to use it, its states and its accessibility in full.
  */
 export function ColorPicker(props: ColorPickerProps) {
@@ -56,7 +58,7 @@ export function ColorPicker(props: ColorPickerProps) {
   const [c, setC] = useState<Hsv>(() => hsvOf(hex));
   const [draft, setDraft] = useState<string | null>(null);
   const field = useRef<HTMLDivElement>(null), track = useRef<HTMLDivElement>(null), id = useUid('sk-colorpick', props.id);
-  const shown = hexOfHsv(c);
+  const shown = hexOfHsv(c), live = !!props.onChange;
   useEffect(() => {
     const v = hexOf(props.value);
     if (v && v !== hexOfHsv(c)) { const n = hsvOf(v); setC(n.s && n.v ? n : { h: c.h, s: n.s, v: n.v }); }
@@ -72,23 +74,26 @@ export function ColorPicker(props: ColorPickerProps) {
     set({ h: c.h, s: Math.min(1, Math.max(0, c.s + d[0])), v: Math.min(1, Math.max(0, c.v + d[1])) });
   }
   const pct = (u: number) => Math.round(u * 100);
-  const group = (title: string, list?: { label: string; color: string }[]) => (list && list.length ? (
+  /* Without onChange it only shows the colour: the field and hue read as read-only sliders, the hex can be read but not typed in,
+     and the swatches, which are only ways to choose, are left out */
+  const group = (title: string, list?: { label: string; color: string }[]) => (live && list && list.length ? (
     <div className="sk-colorpick__group">
       <span className="sk-colorpick__title" aria-hidden="true">{title}</span>
       <SwatchPicker label={title} value={shown} options={list.map((o) => ({ label: o.label, color: o.color, value: hexOf(o.color) ?? undefined }))} onChange={pick} />
     </div>
   ) : null);
   return (
-    <div className={cx('sk-colorpick', props.className)} role="group" aria-label={props.label} style={{ '--colorpick-hue': Math.round(c.h), '--colorpick-current': shown } as CSSProperties}>
+    <div className={cx('sk-colorpick', !live && 'is-readonly', props.className)} role="group" aria-label={props.label} style={{ '--colorpick-hue': Math.round(c.h), '--colorpick-current': shown } as CSSProperties}>
       <div
         ref={field} className="sk-colorpick__field" role="slider" tabIndex={0} aria-label={tx('saturationBrightness')}
-        aria-valuemin={0} aria-valuemax={100} aria-valuenow={pct(c.s)} aria-valuetext={tx('saturationValue', { s: pct(c.s), v: pct(c.v) })} onKeyDown={fieldKeys} {...fieldDrag}
+        aria-valuemin={0} aria-valuemax={100} aria-valuenow={pct(c.s)} aria-valuetext={tx('saturationValue', { s: pct(c.s), v: pct(c.v) })}
+        aria-readonly={live ? undefined : 'true'} {...(live ? { onKeyDown: fieldKeys, ...fieldDrag } : {})}
       >
         <span className="sk-colorpick__thumb" style={{ left: c.s * 100 + '%', top: (1 - c.v) * 100 + '%' }} />
       </div>
       <div ref={track} className="sk-colorpick__hue"
-        {...sliderProps({ label: tx('hue'), value: Math.round(c.h), max: 359, step: 1, shiftStep: 10, page: 30, text: tx('hueValue', { h: Math.round(c.h) }), onChange: (v) => set({ h: v, s: c.s, v: c.v }) })}
-        {...hueDrag}>
+        {...sliderProps({ label: tx('hue'), value: Math.round(c.h), max: 359, step: 1, shiftStep: 10, page: 30, text: tx('hueValue', { h: Math.round(c.h) }), onChange: live ? (v) => set({ h: v, s: c.s, v: c.v }) : undefined })}
+        {...(live ? hueDrag : {})}>
         <span className="sk-colorpick__thumb" style={{ left: c.h / 359 * 100 + '%', top: '50%' }} />
       </div>
       <div className="sk-colorpick__row">
@@ -96,7 +101,7 @@ export function ColorPicker(props: ColorPickerProps) {
         <label className="sk-colorpick__hex" htmlFor={id}>
           <span aria-hidden="true">#</span>
           <input
-            id={id} aria-label={(props.label ? props.label + ', ' : '') + 'hex'} spellCheck={false} autoComplete="off" maxLength={7} value={draft !== null ? draft : shown.slice(1).toUpperCase()}
+            id={id} aria-label={(props.label ? props.label + ', ' : '') + 'hex'} spellCheck={false} autoComplete="off" maxLength={7} readOnly={!live} value={draft !== null ? draft : shown.slice(1).toUpperCase()}
             onChange={(e) => { const t = e.target.value.replace(/^#/, ''); setDraft(t); const v = hexOf(t); if (v && (t.length === 6 || t.length === 3)) pick(v); }}
             onBlur={() => setDraft(null)} onKeyDown={(e) => { if (e.key === 'Enter') setDraft(null); }}
           />

@@ -20,5 +20,8 @@ export const FromPicture: Story = () => <Live label="Brand colour" start="#c2335
 
 export const Grey: Story = () => <Live label="Text colour" start="#808080" presets={presets} presetsLabel="Kit colours" />;
 
-export const Playground: Story<ColorPickerProps> = (args) => <ColorPicker {...args} presets={presets} fromPicture={picture} />;
+/** Someone who can only look: the colour shown, nothing to drag, type or choose. */
+export const ReadOnly: Story = () => <ColorPicker label="Brand colour" value="#c2335f" presets={presets} fromPicture={picture} />;
+
+export const Playground: Story<ColorPickerProps> = (args) => <ColorPicker onChange={() => {}} {...args} presets={presets} fromPicture={picture} />;
 Playground.args = { label: 'Brand colour', value: '#c2335f', presetsLabel: 'Colours in use', pictureLabel: 'From the picture' };
