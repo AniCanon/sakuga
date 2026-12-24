@@ -1,5 +1,6 @@
 import { useEffect, useRef, type KeyboardEvent } from 'react';
 import { IconButton, VideoPlayer } from '@anicanon/sakuga/ui';
+import { heldControl } from '../../internal/focus';
 import { useWords } from '../../internal/words';
 import type { ReaderPanel } from './MangaReader';
 import { words as ownWords } from './words';
@@ -8,7 +9,7 @@ import { words as ownWords } from './words';
    sound, time and pause. It starts playing, with sound when the panel has it; closing returns the press to where it was. */
 export function ReaderFull({ panel, page, title, onClose }: { panel: ReaderPanel; page: number; title: string; onClose: () => void }) {
   const tx = useWords(ownWords);
-  const closeRef = useRef<HTMLButtonElement & HTMLAnchorElement>(null), back = useRef(typeof document !== 'undefined' ? (document.activeElement as HTMLElement | null) : null);
+  const closeRef = useRef<HTMLButtonElement & HTMLAnchorElement>(null), back = useRef(typeof document !== 'undefined' ? heldControl() : null);
   useEffect(() => {
     closeRef.current?.focus({ preventScroll: true });
     const b = back.current;

@@ -259,4 +259,13 @@ describe('Select states', () => {
     expect(field.getAttribute('aria-invalid')).toBe('true');
     expect(described(field)).toBe('Pick a tone the printer has.');
   });
+
+  it('opened by a press takes focus, so its keys work where a press gives a button none (Safari)', () => {
+    render(<Select label="Language" value="en" options={[{ value: 'en', label: 'English' }, { value: 'pt', label: 'Portuguese' }]} />);
+    const field = screen.getByRole('combobox');
+    fireEvent.click(field, { detail: 1 });
+    expect(document.activeElement).toBe(field);
+    fireEvent.keyDown(field, { key: 'Escape' });
+    expect(field.getAttribute('aria-expanded')).toBe('false');
+  });
 });

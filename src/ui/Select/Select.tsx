@@ -141,8 +141,10 @@ export function Select(props: SelectProps) {
   function show(i: number) { setActive(i); setOpen(true); }
   function pick(i: number) { if (opts[i].disabled) return; const k = key(opts[i]); setValue(k); setOpen(false); if (props.onChange) props.onChange(k); }
   /* Enter and Space arrive as the button's own click (detail 0): it opens the list, or picks the active option when open */
-  function click(e: MouseEvent) {
+  function click(e: MouseEvent<HTMLButtonElement>) {
     if (!opts.length) return;
+    /* Its keys are read here, and Safari gives a pressed button no focus */
+    e.currentTarget.focus({ preventScroll: true });
     if (!expanded) show(Math.max(0, at));
     else if (e.detail === 0) pick(active);
     else setOpen(false);

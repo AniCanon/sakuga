@@ -1,5 +1,5 @@
-/* DateField: split from Sakuga Version 215's bundle.css by scripts/css-split.mjs. */
-:root{--datefield-icon-size:var(--select-value-icon-size);--datefield-chevron-size:var(--select-chevron-icon-size);--datefield-disabled-opacity:var(--opacity-disabled);--datefield-body-gap:var(--gap-xl);--datefield-months-gap:var(--gap-xl);--datefield-month-gap:var(--gap-xs);--datefield-nav-size:var(--icon-button-size);--datefield-title-font:var(--text-label);--datefield-day-size:var(--size-control-sm);--datefield-weekday-height:var(--size-control-sm);--datefield-weekday-font:var(--text-small);--datefield-day-font:var(--text-body);--datefield-day-focus-offset:calc(-1 * var(--focus-ring-width));--datefield-duration:var(--duration-state);--datefield-easing:var(--ease-move);--datefield-end-font-weight:var(--weight-strong);--datefield-today-size:var(--state-dot-size);--datefield-today-bottom:var(--inset-xs);--datefield-today-radius:var(--radius-pill)}
+/* DateField: split from Sakuga Version 221's bundle.css by scripts/css-split.mjs. */
+:root{--datefield-icon-size:var(--select-value-icon-size);--datefield-chevron-size:var(--select-chevron-icon-size);--datefield-disabled-opacity:var(--opacity-disabled);--datefield-body-gap:var(--gap-xl);--datefield-months-gap:var(--gap-xl);--datefield-month-gap:var(--gap-xs);--datefield-nav-size:var(--icon-button-size);--datefield-title-font:var(--text-label);--datefield-day-size:var(--size-control-sm);--datefield-weekday-height:var(--size-control-sm);--datefield-weekday-font:var(--text-small);--datefield-day-font:var(--text-body);--datefield-day-focus-offset:calc(-1 * var(--focus-ring-width));--datefield-duration:var(--duration-state);--datefield-easing:var(--ease-move);--datefield-end-font-weight:var(--weight-strong);--datefield-today-size:var(--state-dot-size);--datefield-today-bottom:var(--inset-xs);--datefield-today-radius:var(--radius-pill);--datefield-pick-size:calc(var(--space-base) * 9);--datefield-pick-size-touch:calc(var(--space-base) * 11);--datefield-pick-rows:4.5;--datefield-list-day-width:calc(var(--space-base) * 14);--datefield-list-month-width:calc(var(--space-base) * 30);--datefield-list-year-width:calc(var(--space-base) * 18);--datefield-list-gap:var(--space-300);--datefield-panel-width:calc(var(--space-base) * 85)}
 :root,[data-theme]{--datefield-end-bg:var(--action-primary);--datefield-end-fg:var(--text-inverse);--datefield-band-bg:var(--bg-fill-subtle);--datefield-today:var(--accent);--datefield-today-on-end:var(--text-inverse)}
 .sk-datefield__trigger:disabled{opacity:var(--datefield-disabled-opacity);cursor:default}
 .sk-datefield__preset{color:var(--datefield-text-muted)}
@@ -34,3 +34,24 @@
 @media (forced-colors:active){.sk-datefield__day[aria-current="date"]::after{forced-color-adjust:none;background:CanvasText}}
 @media (forced-colors:active){.sk-datefield__day.is-end[aria-current="date"]::after{background:HighlightText}}
 :root,[data-theme]{--datefield-text-muted:var(--text-muted);--datefield-text-primary:var(--text-primary);--datefield-bg-fill-subtle:var(--bg-fill-subtle)}
+
+/* entry="lists" */
+.sk-datefield__pop.is-lists{position:fixed;inset:auto;margin:0;border:0;z-index:30;box-sizing:border-box;width:max-content;max-height:calc(100dvh - 16px);overflow:hidden auto;color:inherit;padding:var(--inset-lg);gap:var(--space-400)}
+.sk-datefield__pop.is-lists[data-side="above"]{transform-origin:bottom center}
+.sk-datefield__cols{display:flex;gap:var(--datefield-list-gap);--datefield-pick-row:var(--datefield-pick-size)}
+.sk-datefield__col{display:flex;flex-direction:column;gap:var(--space-200)}
+.sk-datefield__col.is-day{width:var(--datefield-list-day-width)}
+.sk-datefield__col.is-month{width:var(--datefield-list-month-width)}
+.sk-datefield__col.is-year{width:var(--datefield-list-year-width)}
+.sk-datefield__colname{font:var(--text-small);color:var(--datefield-text-muted);text-align:center}
+/* Four and a half rows show, so each list reads as one that scrolls */
+.sk-datefield__list{position:relative;height:calc(var(--datefield-pick-row) * var(--datefield-pick-rows));overflow:hidden auto;overscroll-behavior:contain;touch-action:pan-y;scrollbar-width:none;display:flex;flex-direction:column;border-radius:var(--select-option-radius)}
+.sk-datefield__list::-webkit-scrollbar{display:none}
+.sk-datefield__pick{flex:none;display:flex;align-items:center;justify-content:center;min-height:var(--datefield-pick-row);border-radius:var(--select-option-radius);font:var(--datefield-day-font);font-variant-numeric:tabular-nums;color:var(--datefield-text-primary);cursor:pointer;transition:background-color var(--datefield-duration) var(--datefield-easing)}
+@media (pointer:coarse){.sk-datefield__cols{--datefield-pick-row:var(--datefield-pick-size-touch)}}
+@media (hover:hover){.sk-datefield__pick:hover{background:var(--datefield-bg-fill-subtle)}}
+.sk-datefield__pick:focus-visible{outline:var(--focus-ring-width) solid var(--focus-ring);outline-offset:calc(-1 * var(--focus-ring-width))}
+.sk-datefield__pick.is-end,.sk-datefield__pick.is-end:hover{background:var(--datefield-end-bg);color:var(--datefield-end-fg);font-weight:var(--datefield-end-font-weight)}
+.sk-datefield__pick.is-off,.sk-datefield__pick.is-off:hover{background:none;color:var(--datefield-text-muted);text-decoration:line-through;cursor:default}
+@media (forced-colors:active){.sk-datefield__pick.is-end{forced-color-adjust:none;background:Highlight;color:HighlightText}}
+@media (forced-colors:active){.sk-datefield__pick.is-off{color:GrayText}}
