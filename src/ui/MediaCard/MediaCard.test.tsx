@@ -321,6 +321,22 @@ describe('MediaCard as a series, and its preview', () => {
     expect(container.querySelector('.sk-preview__none')).toBeNull();
   });
 
+  it('key art that loads after the preview is up fades in, and art already here comes in with the shape', () => {
+    const props = { kind: 'episode', title: 'E4', href: '/w', previewOpen: true, preview: { image: '/key-art.jpg' } } as const;
+    const first = render(<MediaCard {...props} />);
+    const late = first.container.querySelector('.sk-preview__art')!;
+    expect(late.classList.contains('is-late')).toBe(false);
+    fireEvent.load(late);
+    expect(late.classList.contains('is-late')).toBe(true);
+    // Its mark goes with the preview, so opening again doesn't fade art that is here
+    first.rerender(<MediaCard {...props} previewOpen={false} />);
+    first.rerender(<MediaCard {...props} />);
+    const again = first.container.querySelector('.sk-preview__art')!;
+    expect(again.classList.contains('is-ready')).toBe(true);
+    fireEvent.load(again);
+    expect(again.classList.contains('is-late')).toBe(false);
+  });
+
   it('a manga is read, not watched', () => {
     render(<MediaCard kind="manga" title="The roof" href="#" progress={0.4} />);
     expect(screen.getByRole('link').textContent).toContain(', read 40%');

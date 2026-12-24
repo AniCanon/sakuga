@@ -76,6 +76,8 @@ a.sk-card:focus-visible .sk-card__frame>.sk-clip>.sk-light{transform:scale(var(-
 .sk-preview__none.sk-preview__none{background:none}
 .sk-preview__art{opacity:0}
 .sk-preview__art.is-ready{opacity:clamp(0,(var(--p) - .06)/.44,1)}
+/* It lands on the opacity the shape gives it, so it also works while the preview opens or closes */
+.sk-preview__art.is-late{animation:sk-preview-late var(--duration-state) linear}@keyframes sk-preview-late{from{opacity:0}}
 .sk-preview__video{opacity:0;transition:opacity var(--duration-state) linear}.sk-preview__video.is-ready{opacity:1}
 /* The logo goes from where the card has it to the preview's corner; a card without one has it arrive there */
 .sk-preview__logo{position:absolute;left:0;top:0;width:var(--lw);height:var(--lh);transform-origin:0 0;transform:translate(calc(var(--lfx) + (var(--ltx) - var(--lfx))*var(--p)),calc(var(--lfy) + (var(--lty) - var(--lfy))*var(--p))) scale(calc(var(--ls) + (1 - var(--ls))*var(--p)));filter:var(--media-card-logo-shadow)}

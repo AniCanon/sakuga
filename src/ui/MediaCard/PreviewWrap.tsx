@@ -94,6 +94,8 @@ export function PreviewWrap({
   const now = useRef<State>(null);
   const [shape, setShape] = useState<Shape | null>(null);
   const [readySrc, setReady] = useState<string | null>(null);
+  // The key art that loaded only once the preview was up: it fades in, where art already here comes in with the shape
+  const [lateSrc, setLate] = useState<string | null>(null);
   // Whether the pointer is over the card's wrap now, and where it last was
   const inside = useRef(false), last = useRef({ x: 0, y: 0, t: 0 });
   const waitingScroll = useRef(() => stopWaiting());
@@ -199,6 +201,7 @@ export function PreviewWrap({
   function gone() {
     wrap.current?.removeAttribute('data-preview');
     setShape(null);
+    setLate(null);
     set(null);
   }
 
@@ -290,12 +293,15 @@ export function PreviewWrap({
           {/* The card's own picture or logo stays until the key art is here: never an empty box */}
           {picture && !same && (
             <img
-              className={cx('sk-preview__art', ready && 'is-ready')}
+              className={cx('sk-preview__art', ready && 'is-ready', lateSrc === picture && 'is-late')}
               src={picture}
               alt=""
               style={preview.imagePosition ? { objectPosition: preview.imagePosition } : undefined}
               ref={(img) => { if (img?.complete && img.naturalWidth && !ready) setReady(picture); }}
-              onLoad={() => setReady(picture)}
+              onLoad={() => {
+                if (!ready) setLate(picture);
+                setReady(picture);
+              }}
             />
           )}
           {preview.video && !quiet && (
