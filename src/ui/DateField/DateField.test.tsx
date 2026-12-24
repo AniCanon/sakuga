@@ -176,3 +176,157 @@ describe('DateField', () => {
     expect(ends.className).toContain('is-empty');
   });
 });
+
+describe('DateField with entry="lists"', () => {
+  const birth: DateFieldProps = { label: 'Date of birth', entry: 'lists', today: '2026-10-23', locale: 'en-GB', placeholder: 'Choose' };
+  const trigger = () => screen.getByRole('button', { name: /^Date of birth/ });
+  const list = (name: string) => screen.getByRole('listbox', { name });
+  const row = (part: string, name: string) => within(list(part)).getByRole('option', { name });
+  const doneButton = () => screen.getByRole('button', { name: 'Done' }) as HTMLButtonElement;
+  const pick = (day: string, month: string, year: string) => { fireEvent.click(row('Year', year)); fireEvent.click(row('Month', month)); fireEvent.click(row('Day', day)); };
+  const chosen = () => screen.getAllByRole('option', { selected: true }).map((o) => o.textContent);
+
+  it('opens with nothing chosen and Done off, and only Done gives the date, once', () => {
+    const changed = vi.fn();
+    render(<DateField {...birth} onChange={changed} />);
+    expect(screen.getByRole('button', { name: 'Date of birth Choose' })).toBeTruthy();
+    fireEvent.click(trigger());
+    expect(screen.getByRole('dialog', { name: 'Date of birth' })).toBeTruthy();
+    expect(screen.queryAllByRole('option', { selected: true })).toEqual([]);
+    fireEvent.click(row('Year', '1999')); fireEvent.click(row('Month', 'September'));
+    expect(doneButton().disabled).toBe(true);
+    fireEvent.click(row('Day', '14'));
+    expect(changed).not.toHaveBeenCalled();
+    fireEvent.click(doneButton());
+    expect(changed.mock.calls).toEqual([['1999-09-14']]);
+    expect(screen.getByRole('button', { name: 'Date of birth 14 September 1999' })).toBe(trigger());
+    expect(trigger().getAttribute('aria-expanded')).toBe('false');
+  });
+
+  it('Escape and a press outside leave the field as it was, and it opens again on what the field says', () => {
+    const changed = vi.fn();
+    render(<><DateField {...birth} value="1999-09-14" onChange={changed} /><p>outside</p></>);
+    trigger().focus();
+    fireEvent.click(trigger());
+    pick('2', 'May', '1980');
+    fireEvent.keyDown(document.activeElement!, { key: 'Escape' });
+    act(() => { vi.advanceTimersByTime(1000); });
+    expect(document.activeElement).toBe(trigger());
+    fireEvent.click(trigger());
+    expect(chosen()).toEqual(['14', 'September', '1999']);
+    pick('2', 'May', '1980');
+    fireEvent.pointerDown(screen.getByText('outside'));
+    expect(trigger().getAttribute('aria-expanded')).toBe('false');
+    expect(trigger().textContent).toBe('14 September 1999');
+    expect(changed).not.toHaveBeenCalled();
+  });
+
+  it('a day the new month does not have is let go, never moved, and that is announced', () => {
+    render(<DateField {...birth} value="1999-08-31" open />);
+    act(() => { vi.advanceTimersByTime(1200); });
+    fireEvent.click(row('Month', 'April'));
+    act(() => { vi.advanceTimersByTime(100); });
+    expect(chosen()).toEqual(['April', '1999']);
+    expect(doneButton().disabled).toBe(true);
+    expect(live()!.textContent).toBe('Day, not chosen');
+    expect(row('Day', '31').getAttribute('aria-disabled')).toBe('true');
+    fireEvent.click(row('Day', '31'));
+    expect(chosen()).toEqual(['April', '1999']);
+  });
+
+  it('29 February stays open until the year rules it out', () => {
+    render(<DateField {...birth} open />);
+    fireEvent.click(row('Month', 'February'));
+    expect(row('Day', '29').hasAttribute('aria-disabled')).toBe(false);
+    expect(row('Day', '30').getAttribute('aria-disabled')).toBe('true');
+    fireEvent.click(row('Day', '29'));
+    fireEvent.click(row('Year', '2001'));
+    expect(chosen()).toEqual(['February', '2001']);
+    fireEvent.click(row('Year', '2000'));
+    expect(row('Day', '29').hasAttribute('aria-disabled')).toBe(false);
+  });
+
+  it('runs from 1 January 1900 to today, newest year first, and what is still to come is disabled', () => {
+    render(<DateField {...birth} open />);
+    const years = within(list('Year')).getAllByRole('option').map((o) => o.textContent);
+    expect([years[0], years[years.length - 1], years.length]).toEqual(['2026', '1900', 127]);
+    fireEvent.click(row('Year', '2026'));
+    expect(row('Month', 'November').getAttribute('aria-disabled')).toBe('true');
+    fireEvent.click(row('Month', 'October'));
+    expect(row('Day', '24').getAttribute('aria-disabled')).toBe('true');
+    expect(row('Day', '23').hasAttribute('aria-disabled')).toBe(false);
+  });
+
+  it('a year that rules out the day and the month lets both go, and says both', () => {
+    render(<DateField {...birth} value="1999-12-25" open />);
+    act(() => { vi.advanceTimersByTime(1200); });
+    fireEvent.click(row('Year', '2026'));
+    act(() => { vi.advanceTimersByTime(100); });
+    expect(chosen()).toEqual(['2026']);
+    expect(live()!.textContent).toBe('Day, not chosen. Month, not chosen');
+  });
+
+  it('each list has one Tab stop; keys move without choosing, and Enter or Space chooses', () => {
+    render(<DateField {...birth} open />);
+    const stops = () => ['Day', 'Month', 'Year'].map((n) => within(list(n)).getAllByRole('option').filter((o) => o.tabIndex === 0).map((o) => o.textContent));
+    expect(stops()).toEqual([['1'], ['January'], ['2026']]);
+    const key = (k: string) => fireEvent.keyDown(document.activeElement!, { key: k });
+    row('Day', '1').focus();
+    key('ArrowDown'); key('PageDown'); expect(document.activeElement).toBe(row('Day', '12'));
+    key('End'); key('ArrowDown'); expect(document.activeElement).toBe(row('Day', '31'));
+    key('PageUp'); key('ArrowUp'); expect(document.activeElement).toBe(row('Day', '20'));
+    key('Home'); expect(document.activeElement).toBe(row('Day', '1'));
+    key('ArrowDown');
+    expect(screen.queryAllByRole('option', { selected: true })).toEqual([]);
+    expect(stops()[0]).toEqual(['2']);
+    key(' '); expect(chosen()).toEqual(['2']);
+    fireEvent.click(row('Day', '9'));
+    row('Month', 'March').focus(); key('Enter');
+    expect(chosen()).toEqual(['9', 'March']);
+    expect(stops().map((s) => s.length)).toEqual([1, 1, 1]);
+  });
+
+  it('typing goes to a match, and a pause starts a new word', () => {
+    render(<DateField {...birth} open />);
+    const type = (word: string) => [...word].forEach((k) => fireEvent.keyDown(document.activeElement!, { key: k }));
+    row('Year', '2026').focus(); type('1987');
+    expect(document.activeElement).toBe(row('Year', '1987'));
+    row('Month', 'January').focus(); type('Sep');
+    expect(document.activeElement).toBe(row('Month', 'September'));
+    act(() => { vi.advanceTimersByTime(1300); });
+    type('ma'); expect(document.activeElement).toBe(row('Month', 'March'));
+    expect(screen.queryAllByRole('option', { selected: true })).toEqual([]);
+  });
+
+  it('`year` leaves its list out, reads as a day and month, and still gives the whole date', () => {
+    const changed = vi.fn();
+    render(<DateField {...birth} year={2001} open onChange={changed} />);
+    expect(screen.getAllByRole('listbox')).toHaveLength(2);
+    fireEvent.click(row('Month', 'February'));
+    expect(row('Day', '29').getAttribute('aria-disabled')).toBe('true');
+    fireEvent.click(row('Day', '28')); fireEvent.click(doneButton());
+    expect(changed).toHaveBeenCalledWith('2001-02-28');
+    expect(trigger().textContent).toBe('28 February');
+  });
+
+  it('the order, the month names and the written date are the locale’s, in the Gregorian calendar', () => {
+    const heads = () => screen.getAllByRole('listbox').map((l) => document.getElementById(l.getAttribute('aria-labelledby')!)!.textContent);
+    const { unmount } = render(<DateField {...birth} locale="en-US" value="1999-09-14" open />);
+    expect(heads()).toEqual(['Month', 'Day', 'Year']);
+    expect(trigger().textContent).toBe('September 14, 1999');
+    unmount();
+    const pt = render(<DateField {...birth} locale="pt-BR" value="1999-09-14" open />);
+    expect(trigger().textContent).toBe('14 de setembro de 1999');
+    expect(row('Month', 'março')).toBeTruthy();
+    pt.unmount();
+    render(<DateField {...birth} locale="th-TH" value="1999-09-14" />);
+    expect(trigger().textContent).toContain('1999');
+  });
+
+  it('closes when Tab leaves the page past Done', () => {
+    render(<DateField {...birth} value="1999-09-14" open />);
+    doneButton().focus();
+    act(() => { doneButton().blur(); vi.advanceTimersByTime(1); });
+    expect(trigger().getAttribute('aria-expanded')).toBe('false');
+  });
+});

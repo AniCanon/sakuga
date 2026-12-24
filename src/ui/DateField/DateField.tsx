@@ -9,6 +9,7 @@ import { IconButton } from '../IconButton/IconButton';
 import { pickerOption, type PickerRows } from '../Picker/option';
 import { Popover } from '../Popover/Popover';
 import { fieldAria, fieldShell } from '../TextField/field';
+import { DateLists } from './DateLists';
 import { addDays, addMonths, dayOf, monthOf, todayIso, validDay, weekStartOf } from './dates';
 import { useWords } from '../../internal/words';
 import { words as ownWords } from './words';
@@ -27,9 +28,13 @@ export type DateRange = {
   end: string;
 };
 
-/** A date, or a range of dates, picked from a calendar in a Popover. Dates are 'YYYY-MM-DD'. A range shows two months and its presets;
+/** A date, or a range of dates, picked from a calendar in a Popover, or a date decades back from three lists. Dates are 'YYYY-MM-DD'. A range shows two months and its presets;
     names and numbers come from Intl in `locale`. `today`, `month` and `open` let a board show a fixed state. */
 export interface DateFieldProps {
+  /** 'lists' picks a date decades back, such as a date of birth, from three lists: day, month and year. Takes and gives 'YYYY-MM-DD'; `range`, `presets`, `align`, `month` and `weekStartsOn` don't apply. Default 'calendar'. */
+  entry?: 'calendar' | 'lists';
+  /** With entry 'lists': a year already known. Its list goes and only day and month are asked. */
+  year?: number;
   /** The field's label, over it; it also names the calendar. */
   label?: string;
   /** A quiet line under the field. */
@@ -86,7 +91,7 @@ export interface DateFieldProps {
    the end, and between them the band follows the pointer or the focused day. */
 /**
  * DateField picks a date, or a range of dates read by period: this month, the quarter, the dates on an invoice. A record people
- * read by period, a campaign's start and end.
+ * read by period, a campaign's start and end. With `entry="lists"` it picks a date decades back, such as a date of birth.
  *
  * Not for a choice from a few named periods only (`Select`); a time of day or a duration (`NumberField`).
  *
@@ -95,12 +100,19 @@ export interface DateFieldProps {
  * year), Home and End to the start and end of the week, and Enter or Space picks. Days in the range are selected, days out of
  * reach disabled, and today is the current date; the new month is announced when it changes. The presets are a listbox with one
  * Tab stop. Escape, a press outside or Tab out of it closes, and after Escape focus goes back to the field. Sliding across days
- * is for the pointer; two presses, or the keys, do the same.
+ * is for the pointer; two presses, or the keys, do the same. With `entry="lists"`, each list is a listbox named Day, Month or
+ * Year, with one Tab stop: arrows move a row, Page Up and Page Down ten, Home and End to the ends, and typing goes to a match
+ * ("1987", "sep"). Moving chooses nothing; Enter or Space does. Dates out of reach are disabled options, and a part that is let
+ * go is announced ("Day, not chosen").
  *
- * @version 1.1
+ * @version 1.2
  * @see README.md for when to use it, its states and its accessibility in full.
  */
 export function DateField(props: DateFieldProps) {
+  return props.entry === 'lists' ? <DateLists {...props} /> : <Calendar {...props} />;
+}
+
+function Calendar(props: DateFieldProps) {
   const tx = useWords(ownWords);
   const range = !!props.range, [narrow, setNarrow] = useState(false), months = range && !narrow ? 2 : 1;
   const locale = props.locale || tx.locale;

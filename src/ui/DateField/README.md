@@ -1,11 +1,12 @@
 # DateField
 
-DateField picks a date, or a range of dates read by period: this month, the quarter, the dates on an invoice.
+DateField picks a date, or a range of dates read by period: this month, the quarter, the dates on an invoice. With `entry="lists"` it picks a date decades back, such as a date of birth.
 
 ## When to use
 
 Use it for a date or a span of dates someone picks or reads by period.
 
+- Use `entry="lists"` for a date of birth, or any date years away. Near today, the calendar is quicker and shows the weekday.
 - Not for a choice from a few named periods only: use `Select`.
 - Not for a time of day or a duration: use `NumberField`.
 
@@ -25,10 +26,31 @@ Use it for a date or a span of dates someone picks or reads by period.
 - A range can also be set in one gesture: press on the start, slide to the end and let go; sliding backwards sets the range the other way round. Let go where no day in reach was crossed, and only the start is set, as after a first press.
 - Touch: on a touch screen (`pointer: coarse`) the text you type is 16 px, from `--field-touch-font-size`, so Safari on iPhone doesn't zoom the page when the field takes focus. Desk sizes don't change.
 
+### A date decades back
+
+`entry="lists"` replaces the calendar with three lists, Day, Month and Year, so any year is one scroll or four keys away.
+
+- Nothing is chosen for you, and nothing hints at the answer wanted. `placeholder` is what the empty field says ("Choose").
+- Done stays off until all three are chosen, and only Done calls `onChange`, once, with `'YYYY-MM-DD'`. Escape or a press outside leaves the field as it was.
+- A date that doesn't exist, or is past `min` or `max`, can't be chosen: it shows struck through. A chosen day the new month doesn't have (31, then April) is let go, never moved to another day, and Done goes off.
+- `max` is today unless you say otherwise, `min` is 1 January 1900, and years run newest first.
+- The order of the lists, the month names and the written date are the locale's: 14 September 1999, September 14, 1999, 14 de setembro de 1999.
+- `year` fixes a year you already have: its list goes, the field reads as a day and month, and the value is still the whole date.
+- Four and a half rows show, so each list reads as one that scrolls. Rows are 36 px, and 44 px on a touch screen. It opens below the field, or above where there is more room, over a Dialog or a fixed footer.
+- `range`, `presets`, `align`, `month` and `weekStartsOn` don't apply.
+- On iPhone and iPad it is three of the system's wheels, in a sheet on iPhone and a popover on iPad. The popover is `datefield-panel-width` (340 pt) wide, under the field's leading edge, never stretched to the field.
+
+### Differs from the design
+
+- A year that rules out both the chosen day and the chosen month lets both go and says both ("Day, not chosen. Month, not chosen"): the design says the day only.
+- The lists, their month names and the written date are always the Gregorian calendar's, so they agree in a locale whose own calendar is another (Thai, Persian): the design writes the names in the locale's calendar.
+
 ## Props
 
 | Prop | Type | Default | What it does |
 |---|---|---|---|
+| `entry` | `'calendar' \| 'lists'` |  | 'lists' picks a date decades back, such as a date of birth, from three lists: day, month and year. Takes and gives 'YYYY-MM-DD'; `range`, `presets`, `align`, `month` and `weekStartsOn` don't apply. Default 'calendar'. |
+| `year` | `number` |  | With entry 'lists': a year already known. Its list goes and only day and month are asked. |
 | `label` | `string` |  | The field's label, over it; it also names the calendar. |
 | `hint` | `string` |  | A quiet line under the field. |
 | `disabled` | `boolean` |  | The field can't be opened. |
@@ -73,7 +95,7 @@ export function AirDate() {
 
 ## Accessibility
 
-The field is a button named by `label` and the dates, that opens a dialog named by `label`. Each month is a grid named by its month and year, with one Tab stop: arrows move a day or a week, Page Up and Page Down a month (with Shift a year), Home and End to the start and end of the week, and Enter or Space picks. Days in the range are selected, days out of reach disabled, and today is the current date; the new month is announced when it changes. The presets are a listbox with one Tab stop. Escape, a press outside or Tab out of it closes, and after Escape focus goes back to the field. Sliding across days is for the pointer; two presses, or the keys, do the same.
+The field is a button named by `label` and the dates, that opens a dialog named by `label`. Each month is a grid named by its month and year, with one Tab stop: arrows move a day or a week, Page Up and Page Down a month (with Shift a year), Home and End to the start and end of the week, and Enter or Space picks. Days in the range are selected, days out of reach disabled, and today is the current date; the new month is announced when it changes. The presets are a listbox with one Tab stop. Escape, a press outside or Tab out of it closes, and after Escape focus goes back to the field. Sliding across days is for the pointer; two presses, or the keys, do the same. With `entry="lists"`, each list is a listbox named Day, Month or Year, with one Tab stop: arrows move a row, Page Up and Page Down ten, Home and End to the ends, and typing goes to a match ("1987", "sep"). Moving chooses nothing; Enter or Space does. Dates out of reach are disabled options, and a part that is let go is announced ("Day, not chosen").
 
 Used on: Web
-Version: 1.1
+Version: 1.2
