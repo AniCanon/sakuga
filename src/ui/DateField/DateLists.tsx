@@ -1,5 +1,6 @@
 import { useEffect, useLayoutEffect, useRef, useState, type FocusEvent, type KeyboardEvent } from 'react';
 import { cx } from '../../internal/cx';
+import { heldControl } from '../../internal/focus';
 import { follow, lift } from '../../internal/lift';
 import { announce, statusWords } from '../../internal/live';
 import { useUid } from '../../internal/uid';
@@ -154,13 +155,20 @@ export function DateLists(props: DateFieldProps) {
     setOpen(v);
     if (v) setGot(read());
   }
-  /* Tab past Done with nothing after it on the page: focus leaves the page, which Popover never hears of */
+  /* Tab past Done with nothing after it on the page: focus leaves the page, which Popover never hears of. A press on the field is
+     the field's own, though Safari leaves nothing focused */
   function left(e: FocusEvent) {
     if (e.relatedTarget) return;
     window.setTimeout(() => {
-      const at = document.activeElement;
+      const at = heldControl();
       if (!at || at === document.body || at === document.documentElement) setOpen(false);
     }, 0);
+  }
+  /* Safari's Tab passes over buttons unless the Mac is set otherwise. Past Done, what was chosen would be lost */
+  function toDone(e: KeyboardEvent<HTMLElement>) {
+    if (e.key !== 'Tab' || e.shiftKey || !ready || !e.currentTarget.lastElementChild!.contains(e.target as Node)) return;
+    const button = e.currentTarget.nextElementSibling;
+    if (button instanceof HTMLButtonElement) { e.preventDefault(); button.focus(); }
   }
   function choose(part: Part, n: number) {
     const next = withPart(got, part, n, min, max);
@@ -189,7 +197,7 @@ export function DateLists(props: DateFieldProps) {
         <Icon name="chevron-down" size="var(--datefield-chevron-size)" className="sk-select__chevron" />
       </button>
       <Popover open={open} onClose={() => setOpen(false)} label={props.label} anchored={false} className="sk-datefield__pop is-lists">
-        <div className="sk-datefield__cols">
+        <div className="sk-datefield__cols" onKeyDown={toDone}>
           {order.map((part) => (
             <DateList key={part} id={`${id}-${part}`} part={part} name={tx(part)} all={lists[part]} chosen={got[part]} word={(n) => word(part, n)}
               off={(n) => !withPart(got, part, n, min, max)} onChoose={(n) => choose(part, n)} />

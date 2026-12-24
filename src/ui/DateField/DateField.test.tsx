@@ -286,6 +286,20 @@ describe('DateField with entry="lists"', () => {
     expect(stops().map((s) => s.length)).toEqual([1, 1, 1]);
   });
 
+  it('Tab from the last list goes to Done once it can be pressed, in a browser whose Tab passes over buttons too', () => {
+    render(<DateField {...birth} />);
+    fireEvent.click(screen.getByRole('button', { name: /Date of birth/ }));
+    const option = (list: string, name: string) => within(screen.getByRole('listbox', { name: list })).getByRole('option', { name });
+    expect(fireEvent.keyDown(option('Year', '1999'), { key: 'Tab' })).toBe(true);
+    fireEvent.click(option('Day', '14'));
+    fireEvent.click(option('Month', 'September'));
+    fireEvent.click(option('Year', '1999'));
+    expect(fireEvent.keyDown(option('Month', 'September'), { key: 'Tab' })).toBe(true);
+    expect(fireEvent.keyDown(option('Year', '1999'), { key: 'Tab', shiftKey: true })).toBe(true);
+    expect(fireEvent.keyDown(option('Year', '1999'), { key: 'Tab' })).toBe(false);
+    expect(document.activeElement).toBe(screen.getByRole('button', { name: 'Done' }));
+  });
+
   it('typing goes to a match, and a pause starts a new word', () => {
     render(<DateField {...birth} open />);
     const type = (word: string) => [...word].forEach((k) => fireEvent.keyDown(document.activeElement!, { key: k }));
@@ -321,6 +335,24 @@ describe('DateField with entry="lists"', () => {
     pt.unmount();
     render(<DateField {...birth} locale="th-TH" value="1999-09-14" />);
     expect(trigger().textContent).toContain('1999');
+  });
+
+  it('a second press on the field closes it where a press leaves nothing focused (Safari)', () => {
+    vi.useFakeTimers();
+    try {
+      render(<DateField {...birth} />);
+      const field = screen.getByRole('button', { name: /Date of birth/ });
+      const press = () => {
+        fireEvent.pointerDown(field);
+        fireEvent.mouseDown(field);
+        act(() => { (document.activeElement as HTMLElement).blur(); vi.advanceTimersByTime(80); });
+        fireEvent.click(field);
+      };
+      press();
+      act(() => screen.getAllByRole('option')[0].focus());
+      press();
+      expect(field.getAttribute('aria-expanded')).toBe('false');
+    } finally { vi.useRealTimers(); }
   });
 
   it('closes when Tab leaves the page past Done', () => {
