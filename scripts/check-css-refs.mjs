@@ -31,6 +31,8 @@ for (const mod of modules) {
   /* A token another component sets in its own style object is there on every element that component draws, and only its rules
      read it, so a page importing that component's sheet (CanvasStage imports Monitor.css for its guides) is not missing it */
   const owners = own.map((s) => s.replace(/\.css$/, '.tsx')).filter((t) => t !== mod && existsSync(t));
+  /* A component drawn in several files (MediaCard's preview is PreviewWrap.tsx) sets them in any of its folder's */
+  owners.push(...modules.filter((t) => t !== mod && !owners.includes(t) && own.some((s) => dirname(s) === dirname(t) && existsSync(s.replace(/\.css$/, '.tsx')))));
   const theirs = owners.flatMap((t) => [...readFileSync(t, 'utf8').matchAll(/'(--[\w-]+)':/g)].map((m) => m[1]));
   const have = new Set([...always, ...inline, ...theirs, ...own.flatMap((s) => [...declared(s)])]);
   for (const sheet of own) {

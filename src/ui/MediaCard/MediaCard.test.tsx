@@ -1,11 +1,31 @@
 import { act, cleanup, fireEvent, render, screen } from '@testing-library/react';
-import { afterEach, describe, expect, it, vi } from 'vitest';
+import { afterAll, afterEach, beforeAll, describe, expect, it, vi } from 'vitest';
 import { Badge } from '../Badge/Badge';
 import { MediaCard } from './MediaCard';
 import { Sakuga } from '../Sakuga';
 
 /* The app's mark, as AniCanon's Mark draws it: hidden, at its size */
 const Mark = ({ size }: { size?: number | string }) => <span className="sk-mark" aria-hidden="true" style={{ width: size }} />;
+
+/* jsdom has no PointerEvent, and without one a pointer has no place on the page. Its time follows the tests' clock */
+class Pointer extends MouseEvent {
+  readonly pointerType: string;
+  readonly at = Date.now();
+  get timeStamp() { return this.at; }
+  constructor(type: string, init: PointerEventInit = {}) {
+    super(type, init);
+    this.pointerType = init.pointerType ?? '';
+  }
+}
+beforeAll(() => { vi.stubGlobal('PointerEvent', Pointer); });
+afterAll(() => { vi.unstubAllGlobals(); });
+
+/* A pointer that comes onto a card and slows there */
+const rest = (wrap: Element) => {
+  fireEvent.pointerEnter(wrap, { pointerType: 'mouse', clientX: 10, clientY: 10 });
+  act(() => { vi.advanceTimersByTime(10); });
+  fireEvent.pointerMove(wrap, { pointerType: 'mouse', clientX: 11, clientY: 10 });
+};
 
 afterEach(() => { cleanup(); vi.restoreAllMocks(); });
 
@@ -180,7 +200,7 @@ describe('MediaCard as a series, and its preview', () => {
       );
       const wrap = container.querySelector('.sk-preview-wrap')!;
       expect(wrap.className).toBe('sk-preview-wrap sk-card-wrap');
-      fireEvent.pointerEnter(wrap, { pointerType: 'mouse' });
+      rest(wrap);
       expect(screen.queryByRole('group')).toBeNull();
       act(() => { vi.advanceTimersByTime(600); });
       const preview = screen.getByRole('group', { name: 'Preview of EBA' });
@@ -188,7 +208,7 @@ describe('MediaCard as a series, and its preview', () => {
       expect(preview.textContent).toContain('A family name.');
       expect(screen.getByRole('button', { name: 'Play' })).toBeTruthy();
       fireEvent.keyDown(wrap, { key: 'Escape' });
-      act(() => { vi.advanceTimersByTime(400); });
+      act(() => { vi.advanceTimersByTime(1000); });
       expect(screen.queryByRole('group')).toBeNull();
       expect(document.activeElement).toBe(screen.getByRole('link'));
     } finally {
@@ -201,8 +221,8 @@ describe('MediaCard as a series, and its preview', () => {
     try {
       const { container } = render(<MediaCard kind="series" image="/p.jpg" title="EBA" href="/series/eba" preview={{ text: 'A family name.' }} />);
       const wrap = container.querySelector('.sk-preview-wrap')!;
-      fireEvent.pointerEnter(wrap, { pointerType: 'mouse' });
-      act(() => { vi.advanceTimersByTime(300); });
+      rest(wrap);
+      act(() => { vi.advanceTimersByTime(30); });
       fireEvent.scroll(window);
       act(() => { vi.advanceTimersByTime(600); });
       expect(screen.queryByRole('group')).toBeNull();
@@ -221,9 +241,9 @@ describe('MediaCard as a series, and its preview', () => {
         </>,
       );
       const [first, second] = Array.from(container.querySelectorAll('.sk-preview-wrap'));
-      fireEvent.pointerEnter(first!, { pointerType: 'mouse' });
+      rest(first!);
       fireEvent.pointerLeave(first!, { pointerType: 'mouse' });
-      fireEvent.pointerEnter(second!, { pointerType: 'mouse' });
+      rest(second!);
       act(() => { vi.advanceTimersByTime(600); });
       expect(screen.getAllByRole('group').map((g) => g.getAttribute('aria-label'))).toEqual(['Preview of Ember Tide']);
     } finally {
@@ -232,8 +252,89 @@ describe('MediaCard as a series, and its preview', () => {
   });
 
   it('previewOpen draws it open and still, for a board', () => {
-    render(<MediaCard kind="episode" image="/e.jpg" title="E4" href="/w" previewOpen preview={{ title: 'Last orders' }} />);
-    expect(screen.getByRole('group', { name: 'Preview of E4' }).className).toBe('sk-preview is-still');
+    const { container } = render(<MediaCard kind="episode" image="/e.jpg" title="E4" href="/w" previewOpen preview={{ title: 'Last orders' }} />);
+    expect(screen.getByRole('group', { name: 'Preview of E4' })).toBeTruthy();
+    expect(container.querySelector('.sk-preview-wrap')!.getAttribute('data-preview')).toBe('still');
+  });
+
+  it('a page scrolled under a still pointer opens nothing: only a pointer that moves starts the wait', () => {
+    vi.useFakeTimers();
+    try {
+      const { container } = render(<MediaCard kind="series" image="/p.jpg" title="EBA" href="/series/eba" preview={{ text: 'A family name.' }} />);
+      const wrap = container.querySelector('.sk-preview-wrap')!;
+      fireEvent.pointerEnter(wrap, { pointerType: 'mouse', clientX: 10, clientY: 10 });
+      fireEvent.pointerMove(wrap, { pointerType: 'mouse', clientX: 10, clientY: 10 });
+      act(() => { vi.advanceTimersByTime(600); });
+      expect(screen.queryByRole('group')).toBeNull();
+    } finally {
+      vi.useRealTimers();
+    }
+  });
+
+  it('a pointer passing over quickly opens nothing until it slows', () => {
+    vi.useFakeTimers();
+    try {
+      const { container } = render(<MediaCard kind="series" image="/p.jpg" title="EBA" href="/series/eba" preview={{ text: 'A family name.' }} />);
+      const wrap = container.querySelector('.sk-preview-wrap')!;
+      fireEvent.pointerEnter(wrap, { pointerType: 'mouse', clientX: 0, clientY: 10 });
+      for (let x = 20; x <= 400; x += 20) {
+        act(() => { vi.advanceTimersByTime(20); });
+        fireEvent.pointerMove(wrap, { pointerType: 'mouse', clientX: x, clientY: 10 });
+      }
+      expect(screen.queryByRole('group')).toBeNull();
+      act(() => { vi.advanceTimersByTime(150); });
+      expect(screen.getByRole('group')).toBeTruthy();
+    } finally {
+      vi.useRealTimers();
+    }
+  });
+
+  it('coming back while it leaves turns the same preview round', () => {
+    vi.useFakeTimers();
+    try {
+      const { container } = render(<MediaCard kind="series" image="/p.jpg" title="EBA" href="/series/eba" preview={{ text: 'A family name.' }} />);
+      const wrap = container.querySelector('.sk-preview-wrap')!;
+      rest(wrap);
+      act(() => { vi.advanceTimersByTime(200); });
+      const preview = screen.getByRole('group');
+      fireEvent.pointerLeave(wrap, { pointerType: 'mouse' });
+      expect(wrap.getAttribute('data-preview')).toBe('leaving');
+      act(() => { vi.advanceTimersByTime(50); });
+      fireEvent.pointerEnter(wrap, { pointerType: 'mouse', clientX: 40, clientY: 10 });
+      act(() => { vi.advanceTimersByTime(50); });
+      fireEvent.pointerMove(wrap, { pointerType: 'mouse', clientX: 41, clientY: 10 });
+      act(() => { vi.advanceTimersByTime(600); });
+      expect(wrap.getAttribute('data-preview')).toBe('open');
+      expect(screen.getByRole('group')).toBe(preview);
+    } finally {
+      vi.useRealTimers();
+    }
+  });
+
+  it('keeps what the card says until the preview has its picture', () => {
+    const { container } = render(<MediaCard kind="episode" title="E4" href="/w" previewOpen preview={{ image: '/key-art.jpg' }} />);
+    const art = container.querySelector('.sk-preview__art')!;
+    expect(container.querySelector('.sk-preview__none')!.textContent).toBe('No picture yet');
+    expect(art.classList.contains('is-ready')).toBe(false);
+    fireEvent.load(art);
+    expect(art.classList.contains('is-ready')).toBe(true);
+    expect(container.querySelector('.sk-preview__none')).toBeNull();
+  });
+
+  it('key art that loads after the preview is up fades in, and art already here comes in with the shape', () => {
+    const props = { kind: 'episode', title: 'E4', href: '/w', previewOpen: true, preview: { image: '/key-art.jpg' } } as const;
+    const first = render(<MediaCard {...props} />);
+    const late = first.container.querySelector('.sk-preview__art')!;
+    expect(late.classList.contains('is-late')).toBe(false);
+    fireEvent.load(late);
+    expect(late.classList.contains('is-late')).toBe(true);
+    // Its mark goes with the preview, so opening again doesn't fade art that is here
+    first.rerender(<MediaCard {...props} previewOpen={false} />);
+    first.rerender(<MediaCard {...props} />);
+    const again = first.container.querySelector('.sk-preview__art')!;
+    expect(again.classList.contains('is-ready')).toBe(true);
+    fireEvent.load(again);
+    expect(again.classList.contains('is-late')).toBe(false);
   });
 
   it('a manga is read, not watched', () => {

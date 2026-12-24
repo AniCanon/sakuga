@@ -1,6 +1,6 @@
 {
  "system": "Sakuga",
- "version": "335",
+ "version": "336",
  "site": "https://sakuga.design",
  "components": [
   {
@@ -175,7 +175,7 @@
     "reviewed": []
    },
    "accessibility_declared": {
-    "design": "Tab focuses each chip; Enter or Space runs `onClick`. A screen reader hears the group named by Chip.Group's `label`, then each chip as a button, \"pressed\" when `selected` (a `removable` one is a plain button, \"Remove Smith\"); the icon is hidden. When a keyed chip leaves the group with focus on it, focus goes to the chip now in its place, else the last one. In forced colours each chip keeps an edge, and a selected one takes Highlight, its icon in HighlightText. A soft chip is a 44px target, though it draws at 32px.",
+    "design": "Tab focuses each chip; Enter or Space runs `onClick`. A screen reader hears the group named by Chip.Group's `label`, then each chip as a button, \"pressed\" when `selected` (a `removable` one is a plain button, \"Remove Smith\"); the icon is hidden. When a keyed chip leaves the group with focus on it, focus goes to the chip now in its place, else the last one. In forced colours each chip keeps an edge, and a selected one takes Highlight, its icon in HighlightText. A soft chip is a 44px target, though it draws at 32px. A `disabled` chip leaves the tab order, runs nothing, and is drawn at the disabled opacity Button and Switch use (GrayText in forced colours).",
     "gap": ""
    }
   },
@@ -726,7 +726,7 @@
     "reviewed": []
    },
    "accessibility_declared": {
-    "design": "A group named by `label`. The field is a slider named \"Saturation and brightness\" that speaks both; arrows move it 1% (10% with Shift), left and right for saturation, up and down for brightness. The hue track is a slider named \"Hue\" in degrees: arrows by 1 (10 with Shift), Page Up and Page Down by 30, Home and End. The hex field is a text field named by `label` and \"hex\". Presets and picture colours are radio groups (see SwatchPicker), the chosen one checked when it matches.",
+    "design": "A group named by `label`. The field is a slider named \"Saturation and brightness\" that speaks both; arrows move it 1% (10% with Shift), left and right for saturation, up and down for brightness. The hue track is a slider named \"Hue\" in degrees: arrows by 1 (10 with Shift), Page Up and Page Down by 30, Home and End. The hex field is a text field named by `label` and \"hex\". Presets and picture colours are radio groups (see SwatchPicker), the chosen one checked when it matches. Without `onChange` it only shows the colour: both sliders are read-only (they keep their Tab stop and are read as they are), the hex field is read-only, and the presets and picture colours are left out.",
     "gap": ""
    }
   },
@@ -1321,7 +1321,7 @@
     "iOS",
     "Android"
    ],
-   "version": "1.13",
+   "version": "1.14",
    "url": "https://sakuga.design/components#MediaCard",
    "accessibility": {
     "standard": "WCAG 2.2 A and AA",
@@ -4552,7 +4552,7 @@
     "reviewed": []
    },
    "accessibility_declared": {
-    "design": "A group named by `label` (default \"Trim\"): each frame reads \"In\" or \"Out\" and its timecode, a frame with `href` is a link named like \"In frame, 0:12\" (with \"selected\" on the `active` one), and Tab reaches its nudge buttons (\"In a frame earlier\", \"In a frame later\", and the same for Out). Without `href` the nudges run `onNudge`.",
+    "design": "A group named by `label` (default \"Trim\"): each frame reads \"In\" or \"Out\" and its timecode, a frame with `href` is a link named like \"In frame, 0:12\" (with \"selected\" on the `active` one), and Tab reaches its nudge buttons (\"In a frame earlier\", \"In a frame later\", and the same for Out). Without `href` the nudges run `onNudge`; with neither, they are disabled and out of the tab order, and the frames only say where the cut starts and ends.",
     "gap": ""
    }
   },
@@ -4591,7 +4591,7 @@
     "reviewed": []
    },
    "accessibility_declared": {
-    "design": "Tab reaches the mute button, a toggle named \"Mute\" plus `what` (default \"the sound\") and \"pressed\" when muted, then a slider named \"Volume of the sound\" and spoken as its percent or \"Muted\"; with `onChange`, arrows move it by 1 (10 with Shift), Page Up and Page Down by 10, and Home and End to 0 and 100. Without `onChange` the slider reads as read-only.",
+    "design": "Tab reaches the mute button, a toggle named \"Mute\" plus `what` (default \"the sound\") and \"pressed\" when muted, then a slider named \"Volume of the sound\" and spoken as its percent or \"Muted\"; with `onChange`, arrows move it by 1 (10 with Shift), Page Up and Page Down by 10, and Home and End to 0 and 100. Without `onChange` the slider reads as read-only and its track is drawn at Slider's disabled look (GrayText in forced colours); without `href` or `onMute`, Mute is disabled and out of the tab order, and the readout still says the level.",
     "gap": ""
    }
   },
