@@ -38,6 +38,7 @@ Use it for one episode, short or manga issue: its art at its real shape (16:9, 9
 ### Differs from the design
 
 - Escape ends the wait after it gives focus back to the card: in the design that focus starts a wait of its own, so the preview opened again 360 ms later.
+- Key art that loads after the preview is open fades in over the card's own picture on `duration-state`, linear, under reduced motion too: in the design it appears at once.
 
 ## Props
 
