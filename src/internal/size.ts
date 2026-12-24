@@ -14,3 +14,13 @@ export function tokenPx(name: string, fallback: number): number {
     return fallback;
   }
 }
+
+/* A percentage token (30%) as a part of one (0.3), read from the root. */
+export function tokenPart(name: string, fallback: number): number {
+  try {
+    const v = parseFloat(getComputedStyle(document.documentElement).getPropertyValue(name));
+    return v > 0 ? v / 100 : fallback;
+  } catch {
+    return fallback;
+  }
+}
