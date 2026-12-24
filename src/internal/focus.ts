@@ -9,6 +9,23 @@ export function focusables(box: HTMLElement | null): HTMLElement[] {
   );
 }
 
+/* The control last pressed, until a key is used or focus moves on. Safari gives a pressed button no focus, so there the document
+   can't say what opened a surface */
+let pressed: HTMLElement | null = null;
+if (typeof document !== 'undefined') {
+  document.addEventListener('pointerdown', (e) => { pressed = e.target instanceof Element ? e.target.closest<HTMLElement>(FOCUSABLE) : null; }, true);
+  document.addEventListener('keydown', () => { pressed = null; }, true);
+  /* Safari may focus what holds the button: that is still the same press */
+  document.addEventListener('focusin', (e) => { if (pressed && !(e.target as Node).contains(pressed)) pressed = null; }, true);
+  /* A press that keeps focus where it was, as a toolbar over a field does */
+  window.addEventListener('mousedown', (e) => { if (e.defaultPrevented) pressed = null; });
+}
+
+/* What the person is on: the control they just pressed, else what has focus */
+export function heldControl(): HTMLElement | null {
+  return pressed && pressed.isConnected ? pressed : (document.activeElement as HTMLElement | null);
+}
+
 export interface FocusScopeOptions {
   open: boolean;
   onClose?: () => void;
@@ -28,7 +45,7 @@ export function useFocusScope(ref: RefObject<HTMLElement>, opts: FocusScopeOptio
   const open = !!opts.open;
   useEffect(() => {
     if (!open) return undefined;
-    const box = ref.current, back = document.activeElement as HTMLElement | null;
+    const box = ref.current, back = heldControl();
     /* The surface takes focus itself (never from Tab), so a press on its words keeps focus inside and Escape still closes it */
     if (box && !box.hasAttribute('tabindex')) box.setAttribute('tabindex', '-1');
     /* Only a page the person is in is pulled to it: a board on a design canvas or a background tab keeps its focus where it is */
@@ -46,6 +63,7 @@ export function useFocusScope(ref: RefObject<HTMLElement>, opts: FocusScopeOptio
     /* Tab out of a surface that closes on a press outside closes it too, and focus stays where Tab put it */
     function leave(e: FocusEvent) {
       const to = e.relatedTarget as Node | null;
+      if (back && pressed === back) return;
       if (!o.current.outside || !o.current.onClose || !to || !ref.current || ref.current.contains(to) || (back && back !== document.body && back.contains(to))) return;
       outside.current = true;
       o.current.onClose();
