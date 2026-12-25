@@ -16,6 +16,13 @@ describe('TopNav', () => {
     expect(css).toContain('--topnav-links-a-line-height:normal');
   });
 
+  it('says only the name it is given: none stands in, and with no brand there is no brand', () => {
+    const { container, rerender } = render(<TopNav brand={{ logo: '/mark.svg' }} links={links} />);
+    expect(container.querySelector('.sk-nav__brand')!.textContent).toBe('');
+    rerender(<TopNav links={links} />);
+    expect(container.querySelector('.sk-nav__brand')).toBeNull();
+  });
+
   it('is a header whose brand link reads the name, the logo hidden', () => {
     const { container } = render(<TopNav brand={{ logo: '/mark.svg', name: 'AniCanon', href: '/' }} links={links} />);
     expect(container.firstElementChild!.tagName).toBe('HEADER');
@@ -152,7 +159,7 @@ describe('TopNav', () => {
     class Observer { constructor(private run: () => void) {} observe() { this.run(); } disconnect() {} }
     vi.stubGlobal('ResizeObserver', Observer);
     const links = ['Home', 'Series', 'Shorts', 'Manga', 'Creators'].map((label) => ({ label, href: '/' + label.toLowerCase(), current: label === 'Manga' }));
-    render(<TopNav links={links} />);
+    render(<TopNav brand={{ name: 'Ember' }} links={links} />);
     const nav = screen.getByRole('navigation', { name: 'Main' });
     expect(Array.from(nav.querySelectorAll('a')).map((a) => a.textContent)).toEqual(['Manga']);
     const more = screen.getByRole('button', { name: 'More' });

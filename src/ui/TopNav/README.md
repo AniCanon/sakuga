@@ -1,10 +1,10 @@
 # TopNav
 
-TopNav is the desktop header: the AniCanon mark and wordmark, the main sections as text links, and search and account on the right.
+TopNav is the desktop header: the product's mark and name (`brand`; nothing stands in for a missing name, so always pass it), the main sections as text links, and search and account on the right.
 
 ## When to use
 
-Use it for the desktop header: the AniCanon mark, up to five main sections (Home, Series, Shorts, Manga, Creators), search and the account.
+Use it for the desktop header: the product's mark, up to five main sections (Home, Series, Shorts, Manga, Creators), search and the account.
 
 - Not for navigation on a phone: use `TabBar`.
 - Not for the creator's workspace sections: use `SideNav`.
@@ -85,4 +85,4 @@ export function SiteHeader({ mark, face }: { mark: string; face: string }) {
 A header whose brand link reads the name (the logo is hidden; without `brand.href` the brand is the name alone, not a link), then a navigation named by `label` (default "Main") whose links mark the current page (a link without `href` is a button running its `onClick`, never a link to #); Tab moves through them, then the `actions`, then, when there is an account or Create, "Search" (running `onSearch`, or `search.onOpen`; while searching, the search landmark and "Close search" take the links' place and Search is gone), then Create and the account button ("Your account, Aiko Mori", running `account.onClick`).
 
 Used on: Web
-Version: 1.7
+Version: 1.8

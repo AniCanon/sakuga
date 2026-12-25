@@ -74,6 +74,20 @@ describe('MediaCard', () => {
     expect(ep.querySelector('.sk-card__tl .sk-badge--new')!.textContent).toBe('New');
   });
 
+  it('wide, tall, page and poster are the frames alone: no play disc unless asked, no spine, and the same words when empty', () => {
+    const frames = { wide: 'episode', tall: 'short', page: 'manga', poster: 'series' } as const;
+    for (const kind of ['wide', 'tall', 'page', 'poster'] as const) {
+      const { container, rerender } = render(<MediaCard kind={kind} href="/a" image="/a.jpg" title="A quiet harbour" />);
+      expect(container.querySelector('.sk-card--' + frames[kind])).toBeTruthy();
+      expect(container.querySelector('.sk-card__play, .sk-card__spine')).toBeNull();
+      rerender(<MediaCard kind={kind} href="/a" image="/a.jpg" title="A quiet harbour" play />);
+      expect(container.querySelector('.sk-card__play')).toBeTruthy();
+      rerender(<MediaCard kind={kind} title="A quiet harbour" />);
+      expect(screen.getByText('No picture yet')).toBeTruthy();
+      cleanup();
+    }
+  });
+
   it('a small numeric width takes the small corner, never on manga', () => {
     const { container } = render(<>
       <MediaCard kind="episode" image="/e.jpg" width={280} />

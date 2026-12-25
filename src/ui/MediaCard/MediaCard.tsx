@@ -19,8 +19,8 @@ import '../MoreWrap/MoreWrap.css';
 import './MediaCard.css';
 
 export interface MediaCardProps {
-  /** Sets the frame ratio: episode 16:9, short 9:16, manga 1:1.414, series 2:3 (the series' poster, its `logo` at the foot). */
-  kind: 'episode' | 'short' | 'manga' | 'series';
+  /** Sets the frame ratio: episode 16:9, short 9:16, manga 1:1.414, series 2:3 (the series' poster, its `logo` at the foot). wide, tall, page and poster are the same four frames for anything else: no play disc without `play`, no spine. */
+  kind: 'wide' | 'tall' | 'page' | 'poster' | 'episode' | 'short' | 'manga' | 'series';
   /** The artwork. Leave it out while there is no picture: the frame is a well with the app's mark (`<Sakuga mark>`) over
    *  `placeholder` (default "No picture yet", a manga "No cover yet"), or the series' `logo` when given. */
   image?: string;
@@ -82,6 +82,8 @@ export interface MediaCardProps {
   className?: string;
 }
 
+const FRAMES: Partial<Record<MediaCardProps['kind'], 'episode' | 'short' | 'manga' | 'series'>> = { wide: 'episode', tall: 'short', page: 'manga', poster: 'series' };
+
 /**
  * MediaCard shows one episode, short or manga issue: its artwork at its real shape, then a title and a metadata line.
  *
@@ -97,13 +99,15 @@ export interface MediaCardProps {
  * title, after the card in the Tab order; it opens on focus as on hover, and Escape closes it. With `summary`, its text is read after
  * the meta, all of it. With `layout="row"`, `action` is its own Tab stop after the card. With `menu`, its ⋯ is a button after the link, named "More for" and the title, with a menu popup: Tab reaches it after the card.
  *
- * @version 1.15
+ * @version 1.16
  * @see README.md for when to use it, its states and its accessibility in full.
  */
 export function MediaCard(props: MediaCardProps) {
   const tx = useWords(ownWords);
   const Waiting = useLoader(), Brand = useMark();
-  const kind = props.kind || 'episode', crop = props.imagePosition || props.focus ? { objectPosition: props.imagePosition || focusPos(props.focus) } : undefined;
+  /* wide, tall, page and poster are the frames alone; the older kinds also say what the thing is */
+  const plain = FRAMES[props.kind];
+  const kind = plain || props.kind || 'episode', crop = props.imagePosition || props.focus ? { objectPosition: props.imagePosition || focusPos(props.focus) } : undefined;
   const pic = useImage(props.image), logoPic = useImage(props.logo);
   const frameRef = useRef<HTMLDivElement>(null), lit = props.light !== false && !!props.lightMap && !!pic.src;
   const Tag = props.href ? 'a' : 'div', row = props.layout === 'row';
@@ -126,13 +130,13 @@ export function MediaCard(props: MediaCardProps) {
             // No picture: the well says so, with the app's mark; the series' logo when the card knows it; the loader while it comes
             : props.loading ? <span className="sk-card__none" aria-hidden="true"><Waiting size="var(--card-none-mark-size)" /></span>
             : logoPic.src ? <span className="sk-card__none sk-card__none--logo"><img className="sk-card__none-logo" src={logoPic.src} alt={props.logoAlt || ''} onError={logoPic.fail} /></span>
-            : <span className="sk-card__none">{Brand && <Brand size="var(--card-none-mark-size)" />}<span>{props.placeholder || tx(kind === 'manga' ? 'noCoverYet' : kind === 'series' ? 'noPosterYet' : 'cardNoPicture')}</span></span>}
+            : <span className="sk-card__none">{Brand && <Brand size="var(--card-none-mark-size)" />}<span>{props.placeholder || tx(plain ? 'cardNoPicture' : kind === 'manga' ? 'noCoverYet' : kind === 'series' ? 'noPosterYet' : 'cardNoPicture')}</span></span>}
           {lit && lightLayer(props.lightMap!, crop)}
-          {kind === 'manga' && props.image && <span className="sk-card__spine" aria-hidden="true" />}
+          {kind === 'manga' && !plain && props.image && <span className="sk-card__spine" aria-hidden="true" />}
           {props.logo && props.image && <span className="sk-card__scrim" aria-hidden="true" />}
           {logoPic.src && pic.src && <img className="sk-card__logo" src={logoPic.src} alt={props.logoAlt || ''} onError={logoPic.fail} />}
           {/* A linked episode or short says it plays: a play disc at the frame's centre under the pointer and keyboard focus */}
-          {props.href && props.image && props.play !== false && (kind === 'episode' || kind === 'short') && <span className="sk-card__play" aria-hidden="true"><Icon name="play" size="var(--media-card-play-icon-size)" /></span>}
+          {props.href && props.image && (plain ? props.play === true : props.play !== false && (kind === 'episode' || kind === 'short')) && <span className="sk-card__play" aria-hidden="true"><Icon name="play" size="var(--media-card-play-icon-size)" /></span>}
           {props.badge && <span className="sk-card__tl">{props.badge}</span>}
           {props.duration && <span className={kind === 'short' && !props.menu ? 'sk-card__tl' : 'sk-card__br'}><Badge>{props.duration}</Badge></span>}
           {props.count && <span className="sk-card__bl"><Badge>{props.count}</Badge></span>}

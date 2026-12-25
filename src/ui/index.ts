@@ -81,10 +81,12 @@ export { FlowFooter, type FlowFooterProps } from './FlowFooter/FlowFooter';
 export { TabBar, type TabBarProps, type TabItem } from './TabBar/TabBar';
 export { TopNav, type TopNavProps, type NavLink } from './TopNav/TopNav';
 export { SideNav, type SideNavProps } from './SideNav/SideNav';
-export { CastAvatar, type CastAvatarProps } from './CastAvatar/CastAvatar';
+/* Avatar is CastAvatar by its plain name */
+export { CastAvatar, CastAvatar as Avatar, type CastAvatarProps, type CastAvatarProps as AvatarProps } from './CastAvatar/CastAvatar';
 export { Cropper, type CropperProps, type CropRegion } from './Cropper/Cropper';
 export { cropStyle, type CropValue, type CropView, type RectCrop } from './Cropper/crop';
-export { CastStack, type CastStackProps } from './CastStack/CastStack';
+/* AvatarStack is CastStack by its plain name */
+export { CastStack, CastStack as AvatarStack, type CastStackProps, type CastStackProps as AvatarStackProps } from './CastStack/CastStack';
 export { Comment, type CommentProps } from './Comment/Comment';
 export { CommentField, type CommentFieldProps } from './CommentField/CommentField';
 export { MediaCard, type MediaCardProps } from './MediaCard/MediaCard';

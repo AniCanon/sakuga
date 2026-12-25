@@ -64,8 +64,8 @@ export interface TopNavProps {
 }
 
 /**
- * TopNav is the desktop header: the AniCanon mark and wordmark, the main sections as text links, and search and account on the
- * right.
+ * TopNav is the desktop header: the product's mark and name (`brand`; nothing stands in for a missing name, so always pass it),
+ * the main sections as text links, and search and account on the right.
  *
  * Not for navigation on a phone (`TabBar`); the creator's workspace sections (`SideNav`); the views inside a production
  * (`ProductionNav`); the top bar of a full-screen flow (`FlowHeader`).
@@ -77,7 +77,7 @@ export interface TopNavProps {
  * search" take the links' place and Search is gone), then Create and the account button ("Your account, Aiko Mori", running
  * `account.onClick`). Links that don't fit fold into "More", a button that opens them as a menu; the current page never folds.
  *
- * @version 1.7
+ * @version 1.8
  * @see README.md for when to use it, its states and its accessibility in full.
  */
 export function TopNav(props: TopNavProps) {
@@ -172,7 +172,8 @@ export function TopNav(props: TopNavProps) {
     >
       {/* A brand with no address is only the mark, never a link to # */}
       {(() => {
-        const name = <span ref={nameRef} className={cx('sk-nav__name', fit.compact && brand.logo && 'sk-sr')}>{brand.name || 'AniCanon'}</span>;
+        if (!brand.logo && !brand.name) return null;
+        const name = brand.name && <span ref={nameRef} className={cx('sk-nav__name', fit.compact && brand.logo && 'sk-sr')}>{brand.name}</span>;
         return brand.href
           ? <a className="sk-nav__brand" href={brand.href}>{brand.logo && <img {...pictureNet} src={brand.logo} alt="" />}{name}</a>
           : <span className="sk-nav__brand">{brand.logo && <img {...pictureNet} src={brand.logo} alt="" />}{name}</span>;
