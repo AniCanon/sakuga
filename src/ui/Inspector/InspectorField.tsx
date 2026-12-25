@@ -1,7 +1,7 @@
-import { useEffect, useRef, type KeyboardEvent, type ReactNode } from 'react';
+import { useEffect, useRef, useState, type KeyboardEvent, type ReactNode } from 'react';
 import { cx } from '../../internal/cx';
 import { useChangeEnd } from '../../internal/changeEnd';
-import { decimalComma } from '../../internal/decimal';
+import { typedNumber } from '../../internal/decimal';
 import { useDrag } from '../../internal/drag';
 import { announce } from '../../internal/live';
 import { useWords } from '../../internal/words';
@@ -54,21 +54,20 @@ export interface InspectorFieldProps<V extends number | string = number | string
  */
 export function InspectorField<V extends number | string>({ label, value, onChange, onChangeEnd, prefix, unit = '', min, max, step = 1, placeholder, disabled, className, board }: InspectorFieldProps<V>) {
   const tx = useWords(), input = useRef<HTMLInputElement>(null), from = useRef(0), dropped = useRef(false);
+  const [handed, setHanded] = useState(0);
   const num = typeof value === 'number' ? value : null, live = !!onChange && !disabled;
   const shown = num === null ? String(value ?? '') : written(num, unit, tx.locale);
   const change = useChangeEnd(onChangeEnd as ((value: number | string) => void) | undefined);
   const set = (v: number | string) => { change.step(value, v); (onChange as ((value: number | string) => void) | undefined)?.(v); };
   const fit = (n: number) => +Math.min(max ?? Infinity, Math.max(min ?? -Infinity, n)).toFixed(4);
-  useEffect(() => { if (input.current && input.current.value !== shown) input.current.value = shown; }, [shown]);
+  useEffect(() => { if (input.current && input.current.value !== shown) input.current.value = shown; }, [shown, handed]);
 
   function commit() {
     const el = input.current;
     if (!el || el.value === shown) return;
     if (num === null) { set(el.value); change.finish(); return; }
-    let typed = el.value.replace('−', '-');
-    if (decimalComma(tx.locale)) typed = typed.replace(/\./g, '').replace(',', '.');
-    const n = parseFloat(typed.replace(/[^0-9.+-]/g, ''));
-    if (live && isFinite(n) && fit(n) !== num) { set(fit(n)); change.finish(); }
+    const n = typedNumber(el.value, unit, tx.locale);
+    if (live && n !== null && fit(n) !== num) { set(fit(n)); change.finish(); setHanded((k) => k + 1); }
     else el.value = shown;
   }
 

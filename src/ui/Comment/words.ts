@@ -4,6 +4,7 @@ import type { SakugaMessages } from '../../internal/words';
 export const words = Object.freeze({
   "commentBy": "Comment by {name}",
   "commentHidden": "Only you can see this. The creator hid it.",
+  "likesCount": { "one": "{count} like", "other": "{count} likes" },
   "likeComment": "Like {name}’s comment",
   "likeOwnComment": "Like this comment",
   "commentMore": "More for {name}’s comment",

@@ -40,11 +40,6 @@ Use it for a date or a span of dates someone picks or reads by period.
 - `range`, `presets`, `align`, `month` and `weekStartsOn` don't apply.
 - On iPhone and iPad it is three of the system's wheels, in a sheet on iPhone and a popover on iPad. The popover is `datefield-panel-width` (340 pt) wide, under the field's leading edge, never stretched to the field.
 
-### Differs from the design
-
-- A year that rules out both the chosen day and the chosen month lets both go and says both ("Day, not chosen. Month, not chosen"): the design says the day only.
-- The lists, their month names and the written date are always the Gregorian calendar's, so they agree in a locale whose own calendar is another (Thai, Persian): the design writes the names in the locale's calendar.
-
 ## Props
 
 | Prop | Type | Default | What it does |
@@ -95,7 +90,7 @@ export function AirDate() {
 
 ## Accessibility
 
-The field is a button named by `label` and the dates, that opens a dialog named by `label`. Each month is a grid named by its month and year, with one Tab stop: arrows move a day or a week, Page Up and Page Down a month (with Shift a year), Home and End to the start and end of the week, and Enter or Space picks. Days in the range are selected, days out of reach disabled, and today is the current date; the new month is announced when it changes. The presets are a listbox with one Tab stop. Escape, a press outside or Tab out of it closes, and after Escape focus goes back to the field. Sliding across days is for the pointer; two presses, or the keys, do the same. With `entry="lists"`, each list is a listbox named Day, Month or Year, with one Tab stop: arrows move a row, Page Up and Page Down ten, Home and End to the ends, and typing goes to a match ("1987", "sep"). Moving chooses nothing; Enter or Space does. Dates out of reach are disabled options, and a part that is let go is announced ("Day, not chosen").
+The field is a button named by `label` and the dates, that opens a dialog named by `label`. Each month is a grid named by its month and year, with one Tab stop: arrows move a day or a week, Page Up and Page Down a month (with Shift a year), Home and End to the start and end of the week, and Enter or Space picks. Days in the range are selected, days out of reach disabled, and today is the current date; the new month is announced when it changes. The presets are a listbox with one Tab stop. Escape, a press outside or Tab out of it closes, and after Escape focus goes back to the field. Sliding across days is for the pointer; two presses, or the keys, do the same. With `entry="lists"`, each list is a listbox named Day, Month or Year, with one Tab stop: arrows move a row, Page Up and Page Down ten, Home and End to the ends, and typing goes to a match ("1987", "sep"). Moving chooses nothing; Enter or Space does. Dates out of reach are disabled options, and every part that is let go is announced ("Day, not chosen. Month, not chosen."). Tab from the last list goes to Done once a date is chosen, in Safari too. The lists count in the Gregorian calendar, whatever the locale's own calendar is.
 
 Used on: Web
-Version: 1.2
+Version: 1.3

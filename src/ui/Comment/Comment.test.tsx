@@ -19,7 +19,7 @@ describe('Comment', () => {
   });
 
   it('a liked comment has its heart pressed, and keeps its name: the pressed state says it is liked', () => {
-    render(<Comment name="Kiko" text="That toast." liked />);
+    render(<Comment name="Kiko" text="That toast." liked onLike={() => {}} />);
     expect(screen.getByRole('button', { name: 'Like Kiko’s comment' }).getAttribute('aria-pressed')).toBe('true');
   });
 
@@ -92,7 +92,7 @@ describe('Comment', () => {
   });
 
   it('a hidden comment says so to its author above it, with its like and ⋯ kept', () => {
-    render(<Comment name="Ji-woo" text="Kiko did it." hidden menu={{ items: [{ label: 'Delete' }] }} />);
+    render(<Comment name="Ji-woo" text="Kiko did it." hidden onLike={() => {}} menu={{ items: [{ label: 'Delete' }] }} />);
     expect(screen.getByText('Only you can see this. The creator hid it.')).toBeTruthy();
     expect(screen.getByRole('button', { name: 'Like Ji-woo’s comment' })).toBeTruthy();
     expect(screen.getByRole('button', { name: 'More for Ji-woo’s comment' })).toBeTruthy();
@@ -101,5 +101,20 @@ describe('Comment', () => {
   it('a hidden comment can say it in words of its own', () => {
     render(<Comment name="Ji-woo" text="Kiko did it." hidden="Só você vê isto." />);
     expect(screen.getByText('Só você vê isto.')).toBeTruthy();
+  });
+
+  it('without onLike the likes are only read: no button, a heart and the count, said as words', () => {
+    const { container, rerender } = render(<Comment name="Kiko" text="That toast." likes={12} liked />);
+    expect(screen.queryByRole('button')).toBeNull();
+    expect(screen.getByText('12 likes')).toBeTruthy();
+    expect(screen.getByText('12').getAttribute('aria-hidden')).toBe('true');
+    rerender(<Comment name="Kiko" text="That toast." likes={1} />);
+    expect(screen.getByText('1 like')).toBeTruthy();
+    rerender(<Comment name="Kiko" text="That toast." likes="1.2K" />);
+    expect(screen.getByText('1.2K likes')).toBeTruthy();
+    for (const none of [undefined, 0, '0']) {
+      rerender(<Comment name="Kiko" text="That toast." likes={none} />);
+      expect(container.querySelector('.sk-comment__likes')).toBeNull();
+    }
   });
 });

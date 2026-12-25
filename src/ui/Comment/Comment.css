@@ -14,4 +14,5 @@
 .sk-comment__text.is-clamped{display:-webkit-box;-webkit-box-orient:vertical;overflow:hidden}
 .sk-comment__more{align-self:flex-start;padding:0;border:0;background:none;font:var(--comment-meta-font);font-weight:var(--weight-strong);color:var(--comment-more);cursor:pointer}
 .sk-comment__foot{display:flex;align-items:center;gap:var(--comment-foot-gap);margin-left:calc(var(--size-control-sm) / -4)}
+.sk-comment__likes{display:flex;align-items:center;gap:var(--comment-foot-gap);font:var(--comment-meta-font);color:var(--comment-meta)}
 .sk-comment__count,.sk-comment__state{font:var(--comment-meta-font);color:var(--comment-meta)}
