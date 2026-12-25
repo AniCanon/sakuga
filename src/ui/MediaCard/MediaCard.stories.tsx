@@ -66,6 +66,16 @@ export const Series: Story = () => (
   </div>
 );
 
+/* The frames alone, for anything that isn't an episode, a short, a manga or a series */
+export const Frames: Story = () => (
+  <div style={row}>
+    <MediaCard kind="wide" width={280} image={episode} title="Harbour at dusk" meta="Wide" href="#" />
+    <MediaCard kind="tall" width={150} image={short} title="The lamp room" meta="Tall" href="#" />
+    <MediaCard kind="page" width={150} image={manga} title="Chapter one" meta="Page" href="#" />
+    <MediaCard kind="poster" width={150} title="Night market" meta="Poster" href="#" />
+  </div>
+);
+
 /* What a card says before it is opened, drawn open and still as a board draws it */
 export const Preview: Story = () => (
   <div style={{ ...row, minHeight: 400, padding: "100px 0 0 120px" }}>

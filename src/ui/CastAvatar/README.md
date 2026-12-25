@@ -12,6 +12,8 @@ Use it for a person with their name and a one-line role: a character's round por
 - Not for a character named inside prose: use `Mention`.
 - Not for several people at a glance, overlapping: use `CastStack`.
 
+`Avatar` is the same part by its plain name, for people of any kind. Both names stay.
+
 ## How it works
 
 - `size="lg"` (104px) on the desktop series page, `md` (72px) on phone and in the player.
@@ -66,4 +68,4 @@ export function CastAvatarExample() {
 With `selected` set it is a toggle button, "pressed" when selected; with `href` a link; with only `onClick` a button; otherwise plain text, and Tab reaches each of the three controls, Enter or Space pressing the buttons. Its name and role are read, `muted` adds "not in the story at this point", and the portrait, initial and check are hidden; without `name` it is named by `label`.
 
 Used on: Web, iOS, Android
-Version: 1.3
+Version: 1.4

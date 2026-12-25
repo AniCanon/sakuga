@@ -16,6 +16,7 @@ Use it for one episode, short or manga issue: its art at its real shape (16:9, 9
 ## How it works
 
 - `kind` sets the frame: **episode** 16:9, **short** 9:16, **manga** 1:1.414 with a paper corner and a spine shadow, **series** 2:3: the series' poster with its `logo` centred at the foot over a scrim. Never put one kind's art in another's frame, and never crop key art into a poster in the product: a series with no poster shows its logo in the well.
+- For anything else, `kind` names the frame alone: **wide** 16:9, **tall** 9:16, **page** 1:1.414, **poster** 2:3. These show no play disc unless `play` is set, no spine, and "No picture yet" when empty.
 - Continue watching passes `logo` (the series logo laid over the art) and `progress` (0–1).
 - Shorts pass `duration` and `count`; episodes pass `duration`; manga pass `badge` for New.
 - `meta` joins facts with a middle dot: "EBA · Season 1 · Episode 1". In a creator's list it says where the production is ("Cut · 3 takes", "14 Oct · 3.4K views"); `attention` marks the ones waiting for the creator with the accent dot, below the art, never over it.
@@ -39,7 +40,7 @@ Use it for one episode, short or manga issue: its art at its real shape (16:9, 9
 
 | Prop | Type | Default | What it does |
 |---|---|---|---|
-| `kind` | `'episode' \| 'short' \| 'manga' \| 'series'` | required | Sets the frame ratio: episode 16:9, short 9:16, manga 1:1.414, series 2:3 (the series' poster, its `logo` at the foot). |
+| `kind` | `'wide' \| 'tall' \| 'page' \| 'poster' \| 'episode' \| 'short' \| 'manga' \| 'series'` | required | Sets the frame ratio: episode 16:9, short 9:16, manga 1:1.414, series 2:3 (the series' poster, its `logo` at the foot). wide, tall, page and poster are the same four frames for anything else: no play disc without `play`, no spine. |
 | `image` | `string` |  | The artwork. Leave it out while there is no picture: the frame is a well with the app's mark (`<Sakuga mark>`) over `placeholder` (default "No picture yet", a manga "No cover yet"), or the series' `logo` when given. |
 | `placeholder` | `string` |  | The words in the well while there is no image. |
 | `alt` | `string` |  | Names the artwork; decorative without it. |
@@ -107,4 +108,4 @@ export function EpisodeCard({ still }: { still: string }) {
 With `href` it is a link that Tab reaches and Enter follows, named by `label` if given, else by its content in order (any artwork and logo alt text, badge, duration, count, title, meta) ending with "waiting for you" when `attention` is set and "watched 40%" from `progress` ("read 40%" for a manga); without `href` the same reads as text. The artwork's alt is `alt` and the logo's `logoAlt` (both empty by default), and the spine, scrim, light and progress bar are hidden. With no `image`, the well's words, or the logo's `logoAlt`, are read with the card; the mark is hidden. With `preview`, the surface is a group named "Preview of" and the title, after the card in the Tab order, its picture and clip hidden; it opens on focus as on hover, and Escape closes it. Gap: a screen reader user isn't told the preview opened. With `loading` the card is `aria-busy` and the loader in the well is hidden; the page says once that it is loading. With `summary`, its text is read after the meta, all of it. With `layout="row"`, `action` is its own Tab stop after the card. With `menu`, its ⋯ is a button after the link, named "More for" and the title, with a menu popup: Tab reaches it after the card.
 
 Used on: Web, iOS, Android
-Version: 1.15
+Version: 1.16

@@ -42,6 +42,34 @@ describe('Dialog', () => {
     expect(screen.getByRole('heading', { level: 2, name: 'Choose a video plan' })).toBeTruthy();
   });
 
+  it('a picture leads: the title is said and not drawn, Close is on the picture, and focus opens on the dialog', () => {
+    const onClose = vi.fn();
+    render(
+      <Dialog open onClose={onClose} title="A quiet harbour" description="Three walks by the sea." media={<><img src="/harbour.jpg" alt="" /><img src="/logo.png" alt="" /></>}>
+        <button type="button">Open</button>
+      </Dialog>,
+    );
+    const d = screen.getByRole('dialog', { name: 'A quiet harbour', description: 'Three walks by the sea.' });
+    expect(screen.queryByRole('heading', { name: 'A quiet harbour' })).toBeNull();
+    expect(d.classList.contains('sk-dialog--media')).toBe(true);
+    const body = d.querySelector('.sk-dialog__body')!;
+    expect(body.firstElementChild?.querySelectorAll('img')).toHaveLength(2);
+    // Outside what scrolls, so it stays as the picture scrolls away
+    const close = screen.getByRole('button', { name: 'Close' });
+    expect(body.contains(close)).toBe(false);
+    expect(document.activeElement).toBe(d);
+    fireEvent.click(close);
+    expect(onClose).toHaveBeenCalledTimes(1);
+  });
+
+  it('takes its picture from slot="media", and keeps its head when there is none', () => {
+    const { rerender } = render(<Dialog open title="A quiet harbour"><span slot="media"><img src="/harbour.jpg" alt="" /></span><p>Words</p></Dialog>);
+    expect(document.querySelector('.sk-dialog__media img')).toBeTruthy();
+    rerender(<Dialog open title="A quiet harbour"><p>Words</p></Dialog>);
+    expect(document.querySelector('.sk-dialog__media')).toBeNull();
+    expect(screen.getByRole('heading', { level: 2, name: 'A quiet harbour' })).toBeTruthy();
+  });
+
   it('opens on the dialog itself, with no ring, when its body leads with no field', () => {
     render(<Plan body={<><button type="button" aria-pressed="false">Everyday</button><button type="button" aria-pressed="true">Festival</button></>} />);
     openIt();

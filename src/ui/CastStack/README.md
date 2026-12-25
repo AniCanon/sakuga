@@ -10,6 +10,8 @@ Use it for the people in a take, a clip or a scene at a glance, beside its name:
 - Not for choosing who is in something: use `CastAvatar` with `selected`.
 - Not for who or what a prompt binds, with its note: use `MentionChip`.
 
+`AvatarStack` is the same part by its plain name. Both names stay.
+
 ## How it works
 
 - Each face is ringed in the ground it sits on, so the overlap reads; screen readers hear the names.
@@ -44,4 +46,4 @@ export function TakeCast({ kikoFace }: { kikoFace: string }) {
 Not focusable; read as one image named by `label`, or by every person's name joined ("Aiko, Ren and Mio"), including those past `max`. The faces and the "+N" are hidden behind that name.
 
 Used on: Web, iOS, Android
-Version: 1.1
+Version: 1.2

@@ -43,3 +43,16 @@
 .sk-dialog-scrim{bottom:auto;top:var(--dialog-viewport-top,0px);height:var(--dialog-viewport-height,100%)}
 @media (max-width:767px){.sk-dialog-scrim{align-items:center;box-sizing:border-box;padding:max(var(--dialog-phone-inset),env(safe-area-inset-top,0px)) max(var(--dialog-phone-inset),env(safe-area-inset-right,0px)) max(var(--dialog-phone-inset),env(safe-area-inset-bottom,0px)) max(var(--dialog-phone-inset),env(safe-area-inset-left,0px))}}
 @media (max-width:767px) and (prefers-reduced-motion:no-preference){.sk-dialog-scrim.is-leaving .sk-dialog{animation:var(--dialog-scrim-leaving-out-animation) both}}
+/* media. The picture runs to the window's edges and its foot melts into the window's own colour, in both themes.
+   The window's ring is drawn over the picture. What sits on the picture after its first image (a logo) stays above the melt */
+:root{--dialog-media-height:364px;--dialog-media-fade-height:112px;--dialog-media-inset:var(--space-800);--dialog-media-gap:var(--space-600);--dialog-media-close-inset:var(--space-400)}
+@media (max-width:767px){:root{--dialog-media-height:236px;--dialog-media-fade-height:72px;--dialog-media-inset:var(--space-500);--dialog-media-gap:var(--space-500);--dialog-media-close-inset:var(--space-200)}}
+.sk-dialog--media{position:relative;--dialog-body-padding-x:var(--dialog-media-inset);--dialog-foot-padding-x:var(--dialog-media-inset);--dialog-body-padding-bottom:var(--dialog-media-inset);--dialog-body-gap:var(--dialog-media-gap)}
+.sk-dialog--media::after{content:"";position:absolute;inset:0;z-index:3;border-radius:inherit;box-shadow:inset 0 0 0 var(--dialog-inset-ring-width) var(--dialog-border);pointer-events:none}
+.sk-dialog--media>.sk-dialog__body{margin-top:0;padding-top:0}
+.sk-dialog__close{position:absolute;z-index:4;top:var(--dialog-media-close-inset);right:var(--dialog-media-close-inset)}
+.sk-dialog__media{position:relative;isolation:isolate;height:var(--dialog-media-height);margin:0 calc(-1 * var(--dialog-body-padding-x)) calc(-1 * var(--dialog-media-gap));overflow:hidden}
+.sk-dialog__media>img:first-child{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.sk-dialog__media::after{content:"";position:absolute;z-index:1;inset:auto 0 -1px;height:var(--dialog-media-fade-height);background:linear-gradient(0deg,var(--dialog-bg) 0%,color-mix(in srgb,var(--dialog-bg) 74%,transparent) 32%,color-mix(in srgb,var(--dialog-bg) 28%,transparent) 66%,transparent 100%);pointer-events:none}
+.sk-dialog__media>:not(:first-child){position:absolute;z-index:2;left:var(--dialog-media-inset);bottom:var(--dialog-media-inset)}
+@media (forced-colors:active){.sk-dialog__media::after{display:none}}

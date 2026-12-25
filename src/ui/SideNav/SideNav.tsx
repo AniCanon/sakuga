@@ -61,7 +61,7 @@ export interface SideNavProps {
  * are hidden. Compact keeps every name: the switcher and the account are named as above, each item by its name under its icon,
  * and the group titles stay as the groups' names.
  *
- * @version 1.10
+ * @version 1.11
  * @see README.md for when to use it, its states and its accessibility in full.
  */
 export function SideNav({ brand, switcher: sw, groups, account: acct, label, children, compact, collapsed, onToggle, className }: SideNavProps) {
@@ -69,7 +69,7 @@ export function SideNav({ brand, switcher: sw, groups, account: acct, label, chi
   const b = brand || {}, gid = useUid('sk-sidenav');
   const brandMark = <>
     {b.logo && <img {...pictureNet} src={b.logo} alt="" />}
-    <span className="sk-sidenav__name">{b.name || 'AniCanon'}</span>
+    {b.name && <span className="sk-sidenav__name">{b.name}</span>}
     {b.product && <span className="sk-sidenav__product">{b.product}</span>}
   </>;
   /* A brand with no address is only the mark, never a link to # */

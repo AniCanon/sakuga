@@ -8,6 +8,12 @@ afterEach(cleanup);
 const groups: SideNavProps['groups'] = [{ items: [{ label: 'Home', icon: 'home', href: '/home' }] }, { title: 'Make', items: [{ label: 'Studio', icon: 'image', current: true }, { label: 'Cut', icon: 'film' }] }];
 
 describe('SideNav', () => {
+  it('says only the name it is given: none stands in for a missing one', () => {
+    const { container } = render(<SideNav brand={{ product: 'Studio' }} groups={groups} account={{ name: 'Aiko Mori' }} />);
+    expect(container.querySelector('.sk-sidenav__name')).toBeNull();
+    expect(container.querySelector('.sk-sidenav__brand')!.textContent).toBe('Studio');
+  });
+
   it('is a complementary region named by label (default "Sections")', () => {
     const { rerender } = render(<SideNav groups={groups} account={{ name: 'Aiko Mori' }} />);
     expect(screen.getByRole('complementary', { name: 'Sections' }).className).toBe('sk-sidenav');
