@@ -144,7 +144,7 @@ function ThumbFrame(props: ThumbProps) {
  * action is a separate control after the frame, before its caption. In forced colours a selected frame keeps its ring, in
  * Highlight, a placeholder's too, and a placeholder keeps a hairline edge.
  *
- * @version 1.11
+ * @version 1.12
  * @see README.md for when to use it, its states and its accessibility in full.
  */
 export function Thumb(props: ThumbProps) {

@@ -33,7 +33,17 @@ export function unlockPage(): void {
   window.scrollTo(0, pageLock.y);
 }
 
-/** Holds the page still while `on`: an open Dialog, Sheet, or a Popover anchored on a phone. */
+/**
+ * Holds the page still behind an overlay you build yourself, for as long as `on` is true. `Dialog`, `Sheet` and `Popover` hold it
+ * already, and share the same lock: with several open, in whatever order they close, the page stays held until the last one is
+ * gone, then goes back to where it was scrolled. An overlay that unmounts while open lets go too.
+ *
+ * It only stops the page scrolling. Focus, Escape and hiding the page from screen readers stay with your overlay.
+ *
+ * @param on Whether the overlay is open.
+ * @example
+ * usePageLock(open);
+ */
 export function usePageLock(on: boolean): void {
   useLayoutEffect(() => {
     if (!on) return undefined;

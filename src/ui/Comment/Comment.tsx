@@ -30,7 +30,7 @@ export interface CommentProps {
   likes?: string | number;
   /** The viewer liked it: the heart is pressed. */
   liked?: boolean;
-  /** Called when the heart is pressed. */
+  /** Called when the heart is pressed. Without it the likes are only read: a still heart and the count, and nothing when there are none. */
   onLike?: () => void;
   /** The viewer wrote it: the heart is named for this comment, not for them. */
   own?: boolean;
@@ -55,10 +55,10 @@ export interface CommentProps {
  * the comment's own ⋯. Flat: a reply is a comment of its own.
  *
  * Accessibility: an article named "Comment by {name}". The like is a toggle button named "Like {name}’s comment", pressed when
- * liked; the count beside it is hidden, since the button says it. The ⋯ is a button named "More for {name}’s comment" with a
+ * liked; the count beside it is hidden, since the button says it. Without `onLike` there is no button, and the likes read as "12 likes". The ⋯ is a button named "More for {name}’s comment" with a
  * menu popup. Read more is a button. A hidden comment says so in a line above it, with an eye; its like and ⋯ stay.
  *
- * @version 1.1.1
+ * @version 1.2
  * @see README.md for when to use it, its states and its accessibility in full.
  */
 export function Comment(props: CommentProps) {
@@ -82,12 +82,19 @@ export function Comment(props: CommentProps) {
     ? <div className="sk-comment__foot"><span className="sk-comment__state">{tx('postFailed')}</span><Button variant="ghost" size="sm" onClick={props.failed.onRetry}>{tx('tryAgain')}</Button></div>
     : props.pending
       ? <div className="sk-comment__foot"><span className="sk-comment__state">{tx('posting')}</span></div>
-      : (
+      : props.onLike ? (
         <div className="sk-comment__foot">
           <IconButton variant="plain" icon="heart" pressed={!!props.liked} label={props.own ? tx('likeOwnComment') : tx('likeComment', { name })} onClick={props.onLike} />
           {likes ? <span className="sk-comment__count" aria-hidden="true">{likes}</span> : null}
         </div>
-      );
+      ) : likes && likes !== '0' ? (
+        /* Nothing to press: the likes are only read, and with none there is nothing to say */
+        <div className="sk-comment__likes">
+          <Icon name="heart" size="var(--icon-size-sm)" />
+          <span aria-hidden="true">{likes}</span>
+          <span className="sk-sr">{tx('likesCount', { count: likes })}</span>
+        </div>
+      ) : null;
   const cut = !!lines && !open;
   return (
     <article className={cx('sk-comment', props.pending && 'is-pending', props.className)} aria-label={tx('commentBy', { name })}>

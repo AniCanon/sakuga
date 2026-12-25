@@ -1,6 +1,7 @@
 import { act, cleanup, fireEvent, render, screen } from '@testing-library/react';
 import { useState } from 'react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+import { Sakuga } from '../Sakuga';
 import { NumberField } from './NumberField';
 
 const live = () => document.querySelector('[aria-live="polite"]');
@@ -130,6 +131,31 @@ describe('NumberField', () => {
     fireEvent.keyDown(s, { key: 'ArrowUp' });
     expect(change).toHaveBeenCalledWith(6);
     expect(step).not.toHaveBeenCalled();
+  });
+
+  it.each([['1999,008,00', 0], ['250', 1], ['70', 1]])('after "%s", which it cannot read or the page turns down, it shows its value again', (words, calls) => {
+    const change = vi.fn();
+    render(<NumberField label="Border" value={50} unit="px" max={100} onChange={change} />);
+    const s = screen.getByRole('spinbutton') as HTMLInputElement;
+    for (const leave of [() => fireEvent.keyDown(s, { key: 'Enter' }), () => fireEvent.blur(s)]) {
+      change.mockClear();
+      fireEvent.change(s, { target: { value: words } });
+      leave();
+      expect(change).toHaveBeenCalledTimes(calls);
+      expect(s.value).toBe('50px');
+    }
+  });
+
+  it('reads separators by the page’s language', () => {
+    const change = vi.fn();
+    const field = <NumberField label="Fragments" value={1} onChange={change} />;
+    const type = () => { const s = screen.getByRole('spinbutton'); fireEvent.change(s, { target: { value: '24,990' } }); fireEvent.blur(s); };
+    const { rerender } = render(<Sakuga icons="/icons.svg" locale="en">{field}</Sakuga>);
+    type();
+    expect(change).toHaveBeenLastCalledWith(24990);
+    rerender(<Sakuga icons="/icons.svg" locale="pt-BR">{field}</Sakuga>);
+    type();
+    expect(change).toHaveBeenLastCalledWith(24.99);
   });
 });
 

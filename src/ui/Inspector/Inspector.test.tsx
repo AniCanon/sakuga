@@ -74,6 +74,16 @@ describe('a number in the side panel', () => {
     expect(input().value).toBe('100%');
   });
 
+  it('shows its number again when the page turns down what was typed', () => {
+    const change = vi.fn();
+    render(<InspectorField label="Tilt" value={10} unit="%" onChange={change} />);
+    const field = screen.getByRole('spinbutton') as HTMLInputElement;
+    type(field, '24');
+    fireEvent.blur(field);
+    expect(change).toHaveBeenCalledWith(24);
+    expect(field.value).toBe('10%');
+  });
+
   it('puts back what was typed on Escape, which then leaves the panel around it open', () => {
     const outer = vi.fn();
     render(<div onKeyDown={outer}><Number /></div>);

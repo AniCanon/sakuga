@@ -75,6 +75,7 @@ A component that makes a choice without a state of its own changing (a Picker ha
 | `GoLink` | A place to go is a link; an action with no address is a button, never a link to # |
 | `textOf` | The words a piece of markup says, for a name built from it |
 | `announce`, `useLoadingVoice` | The live region |
+| `usePageLock` | The page held still behind overlays, one counted lock for all of them |
 
 ## React updates
 

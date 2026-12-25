@@ -148,6 +148,21 @@ import { announce } from '@anicanon/sakuga/ui';
 announce('3 balloons added'); // the same words within a second are said once
 ```
 
+### Overlays of your own
+
+`Dialog`, `Sheet` and `Popover` hold the page still behind them. For an overlay you build yourself, `usePageLock` holds it through the same lock:
+
+```tsx
+import { usePageLock } from '@anicanon/sakuga/ui';
+
+function Lightbox({ open, children }: { open: boolean; children: ReactNode }) {
+  usePageLock(open);
+  return open ? <div className="lightbox">{children}</div> : null;
+}
+```
+
+With several overlays open, the page stays held until the last one closes, in whatever order they close, then goes back to where it was scrolled. The hook only stops the scrolling: focus, Escape and hiding the page from screen readers stay with your overlay.
+
 ### Image cropping
 
 Use [`Cropper`](src/ui/Cropper/README.md) to crop an image, and `cropStyle()` to preview the crop in `Thumb`, `CastAvatar`, `MentionChip`, or `CharacterCard`:

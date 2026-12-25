@@ -3,6 +3,7 @@ export type { Theme } from './theme';
 export { sound, type SoundMoment } from './sound/sound';
 export { transition, type TransitionOptions } from './transition';
 export { announce } from '../internal/live';
+export { usePageLock } from '../internal/pageLock';
 export { messages } from '../internal/allWords';
 export type { SakugaMessage, SakugaMessages, SakugaTranslate } from '../internal/words';
 

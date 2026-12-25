@@ -105,7 +105,7 @@ export interface DateFieldProps {
  * ("1987", "sep"). Moving chooses nothing; Enter or Space does. Dates out of reach are disabled options, and a part that is let
  * go is announced ("Day, not chosen").
  *
- * @version 1.2
+ * @version 1.3
  * @see README.md for when to use it, its states and its accessibility in full.
  */
 export function DateField(props: DateFieldProps) {

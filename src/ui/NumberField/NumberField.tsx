@@ -1,6 +1,6 @@
-import { useEffect, useRef, type KeyboardEvent } from 'react';
+import { useEffect, useRef, useState, type KeyboardEvent } from 'react';
 import { cx } from '../../internal/cx';
-import { decimalComma } from '../../internal/decimal';
+import { typedNumber } from '../../internal/decimal';
 import { announce } from '../../internal/live';
 import { useUid } from '../../internal/uid';
 import { IconButton } from '../IconButton/IconButton';
@@ -49,33 +49,34 @@ export interface NumberFieldProps {
  * "More" buttons on either side ("More duration"), whose steps are said aloud. With `disabled` the value and both steps are
  * disabled and Tab skips them.
  *
- * @version 1.2
+ * @version 1.3
  * @see README.md for when to use it, its states and its accessibility in full.
  */
 export function NumberField({ label, value, unit: given, onStep, onChange, readOnly, disabled, id: idGiven, className, min, max }: NumberFieldProps) {
   const tx = useWords(ownWords);
   const id = useUid('sk-num', idGiven), name = String(label || '').toLocaleLowerCase(tx.locale);
   const input = useRef<HTMLInputElement>(null), size = useRef<HTMLSpanElement>(null), byButton = useRef(false);
+  const [handed, setHanded] = useState(0);
   const unit = given || '', shown = typeof value === 'number' ? new Intl.NumberFormat(tx.locale, { useGrouping: false, maximumFractionDigits: 20 }).format(value) : String(value);
   const text = shown + (/^[A-Za-z]{3,}/.test(unit) ? ' ' : '') + unit, num = parseFloat(String(value));
   useEffect(() => {
     if (input.current && input.current.value !== text) input.current.value = text;
     if (size.current) size.current.textContent = text;
     if (byButton.current) { byButton.current = false; announce(label + ' ' + text); }
-  }, [text]);
+  }, [text, handed]);
   const live = !!onStep && !readOnly && !disabled;
   const step = (d: -1 | 1) => (live ? () => { byButton.current = true; onStep!(d); } : undefined);
   const still = onStep ? { disabled: !!readOnly || !!disabled } : { tabIndex: -1, 'aria-hidden': true as const };
-  /* The typed words as a number: the unit and spaces fall away; a comma reads as a decimal point, and where the locale writes its
-     decimals with a comma (pt-BR), a point groups thousands and falls away too; inside min and max */
+  /* What was typed goes to onChange, inside min and max. The field then shows its value again, so words it can't read, or a number
+     the page turned down, never stay on screen */
   function commit(el: HTMLInputElement) {
     if (el.value === text) return false;
-    const typed = decimalComma(tx.locale) ? el.value.replace(/\./g, '') : el.value;
-    let n = parseFloat(typed.replace(',', '.').replace(/[^0-9.+-]/g, ''));
-    if (!onChange || readOnly || !isFinite(n)) { el.value = text; if (size.current) size.current.textContent = text; return false; }
+    let n = typedNumber(el.value, unit, tx.locale);
+    if (!onChange || readOnly || n === null) { el.value = text; if (size.current) size.current.textContent = text; return false; }
     if (min !== undefined) n = Math.max(min, n);
     if (max !== undefined) n = Math.min(max, n);
     onChange(n);
+    setHanded((k) => k + 1);
     return true;
   }
   function keys(e: KeyboardEvent<HTMLInputElement>) {

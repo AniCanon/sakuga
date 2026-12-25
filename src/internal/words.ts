@@ -174,6 +174,7 @@ export interface SakugaMessages {
   /** "Month" · DateField, lists */ month?: SakugaMessage;
   /** "Year" · DateField, lists */ year?: SakugaMessage;
   /** "{name}, not chosen" · DateField, lists, a day or month let go */ notChosen?: SakugaMessage;
+  /** "{count} likes" · Comment without onLike, read by a screen reader */ likesCount?: SakugaMessage;
   /** "Previous month" · DateField */ previousMonth?: SakugaMessage;
   /** "Next month" · DateField */ nextMonth?: SakugaMessage;
   /** "Presets" · DateField */ presets?: SakugaMessage;
