@@ -15,7 +15,7 @@ export const Confirmation: Story = () => {
     <div style={col}>
       <Button variant="secondary" size="sm" onClick={() => setOpen(true)}>Save the look</Button>
       <div style={{ minHeight: 66, width: '100%' }}>
-        <Toast open={open} onDismiss={() => setOpen(false)} title="Plaid overshirt joined his looks" text="20 fragments charged. The portrait is on us." />
+        <Toast open={open} onDismiss={() => setOpen(false)} title="Photo added to Summer 2026" text="It’s the album’s 12th." />
       </div>
     </div>
   );
@@ -30,4 +30,4 @@ export const Icon: Story = () => <Toast icon="bookmark" title="Saved for later" 
 export const Media: Story = () => <Toast media={<Loader size={20} label="Publishing" />} title="Publishing to YouTube" text="We will tell you when it is up." />;
 
 export const Playground: Story<ToastProps> = (args) => <Toast {...args} />;
-Playground.args = { title: 'Plaid overshirt joined his looks', text: '20 fragments charged.', icon: 'check' };
+Playground.args = { title: 'Photo added to Summer 2026', text: 'It’s the album’s 12th.', icon: 'check' };

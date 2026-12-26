@@ -17,7 +17,7 @@ export const Attention: Story = () => (
   </div>
 );
 
-export const WithIcon: Story = () => <div style={column}><Notice icon="comment" title="Maki left a note." text="Scene 5 contradicts the story." /></div>;
+export const WithIcon: Story = () => <div style={column}><Notice icon="comment" title="Aiko left a note." text="Scene 5 contradicts the story." /></div>;
 
 export const WithMedia: Story = () => <div style={column}><Notice media={<Loader size={20} label="Rendering" />} title="Rendering your take." text="It lands in about a minute." /></div>;
 

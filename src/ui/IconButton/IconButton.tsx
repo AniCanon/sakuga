@@ -46,15 +46,16 @@ export interface IconButtonProps extends Native {
 /**
  * IconButton is a circular control holding one icon, with a required accessible `label`.
  *
- * Not for an action whose meaning needs a word (`Button`); a glyph that only decorates (`Icon`); asking Maki (`AskMaki`).
+ * Not for an action whose meaning needs a word (`Button`); a glyph that only decorates (`Icon`).
  *
  * Accessibility: A button (a link with `href`): Tab reaches it, Enter activates it, and Space does too on a button; the icon is
  * hidden. Name it with `label`; without one it has no name, and with `pressed` set it is a toggle announced "pressed" or "not
  * pressed". A link is never a toggle: a pressed link is said to be the current one (`aria-current`) and keeps the pressed look.
  * With `href` and `disabled` it is a disabled button. With `disabled` and `reason` it keeps its place in the tab order and is
- * `aria-disabled`: Enter, Space and a press run nothing, its ring is drawn whole, and its reason is read after its name. With `keys` it reports the shortcut (`aria-keyshortcuts`); the hint itself
- * is hidden from screen readers, since the name already says it. In forced colours it keeps an edge, and pressed takes Highlight. A `ref` reaches
- * the button (or link), so a part can hand focus back to it.
+ * `aria-disabled`: Enter, Space and a press run nothing, its ring is drawn whole, and its reason is read after its name. With
+ * `keys` it reports the shortcut (`aria-keyshortcuts`); the hint itself is hidden from screen readers, since the name already
+ * says it. In forced colours it keeps an edge, and pressed takes Highlight. A `ref` reaches the button (or link), so a part can
+ * hand focus back to it.
  *
  * @version 1.8
  * @see README.md for when to use it, its states and its accessibility in full.

@@ -7,7 +7,7 @@ import '../../base.css';
 import './Panel.css';
 
 export interface PanelProps {
-  /** The AniCanon icon at the head, drawn at `panel-icon` size. Hidden from screen readers. */
+  /** The icon at the head, drawn at `panel-icon` size. Hidden from screen readers. */
   icon?: IconName;
   /** Names the panel and its region; a level-3 heading. */
   title?: string;
@@ -33,10 +33,10 @@ export interface PanelProps {
 }
 
 /**
- * Panel is a Studio card: an AniCanon icon, a title, one line that explains it, an optional action, then its controls.
+ * Panel is a card of controls: an icon, a title, one line that explains it, an optional action, then its controls.
  *
- * Not for a folded section showing its current value (`PanelRow`); the top of a side panel in Story (`PanelHeader`); a heading
- * over a shelf (`SectionHeader`); a task that needs the page's whole attention (`Dialog`).
+ * Not for a folded section showing its current value (`PanelRow`); a heading over a shelf (`SectionHeader`); a task that needs
+ * the page's whole attention (`Dialog`).
  *
  * Accessibility: A region named by `title`, with the title as a level-3 heading that ends in "selected" when `selected`, and
  * the subtitle as text; the icon is hidden, and the action and controls take focus in order. With `onToggle` the heading holds

@@ -9,7 +9,7 @@ export default { title: 'Sakuga / Navigation / SideNav' } satisfies StoryDefault
 const groups: SideNavProps['groups'] = [
   { items: [{ label: 'Home', icon: 'home' }] },
   { title: 'Make', items: [{ label: 'Studio', icon: 'image', current: true }, { label: 'Cut', icon: 'film' }] },
-  { title: 'World', items: [{ label: 'Characters', icon: 'characters' }, { label: 'Places', icon: 'place' }] },
+  { title: 'World', items: [{ label: 'Characters', icon: 'users' }, { label: 'Places', icon: 'place' }] },
 ];
 
 export const Studio: Story = () => (
@@ -34,6 +34,8 @@ export const Footer: Story = () => (
     </SideNav>
   </div>
 );
+
+export const Waiting: Story = () => <div style={{ height: 560 }}><SideNav brand={{ name: 'AniCanon', product: 'Studio' }} switcher={{ loading: true }} groups={groups} account={{ loading: true }} /></div>;
 
 export const Compact: Story = () => (
   <div style={{ height: 520 }}>

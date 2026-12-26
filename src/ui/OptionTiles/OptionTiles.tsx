@@ -24,15 +24,15 @@ export interface TileOption {
   onClick?: MouseEventHandler<HTMLElement>;
   /** Small tiles: a picture that is the choice (a balloon's shape, a pose), drawn where the icon goes. */
   art?: ReactNode;
-  /** The AniCanon icon over its name. */
+  /** The icon over its name. */
   icon?: IconName;
   /** Large tiles: a line on what it is or does. */
   description?: string;
-  /** Large tiles: the thing's own art on a stage above its name (a Fragments pack or plan). */
+  /** Large tiles: the thing's own art on a stage above its name (a pack or a plan). */
   image?: string;
   /** Where the picture's subject sits, as CSS object-position ("30% 0%"), so the crop keeps it; the centre when left out. The same as Thumb's imagePosition. */
   imagePosition?: string;
-  /** Large tiles: what it gives, set as the headline, e.g. "24,990"; as a ButtonTrailing it takes a mark before it and words read after it. Fragments: AniCanonKit's SpendTiles. */
+  /** Large tiles: what it gives, set as the headline, e.g. "24,990"; as a ButtonTrailing it takes a mark before it and words read after it. */
   amount?: string | ButtonTrailing;
   /** Large tiles: what choosing it charges, under the description, e.g. "~10 a second"; the same shape as amount. */
   cost?: string | ButtonTrailing;
@@ -44,7 +44,7 @@ export interface TileOption {
   footnote?: string;
 }
 
-/** The Studio's icon tile picker: one or many options, each with an AniCanon icon. */
+/** The icon tile picker: one or many options, each with an icon. */
 export interface OptionTilesProps {
   /** The choice's label, over the tiles; it names the group. */
   label?: string;
@@ -68,7 +68,7 @@ export interface OptionTilesProps {
   size?: 'lg';
   /** Tiles to a row. */
   columns?: number;
-  /** Large tiles with `image`: "fill" lays each option's picture across the top of its tile, edge to edge, cropped to 3:2 (a scene, such as who lives in a series); left out, the image is art on a stage (a Fragments pack). */
+  /** Large tiles with `image`: "fill" lays each option's picture across the top of its tile, edge to edge, cropped to 3:2 (a scene, such as who lives in a series); left out, the image is art on a stage. */
   art?: 'stage' | 'fill';
   /** Each tile's icon size in px. */
   iconSize?: number;
@@ -137,20 +137,21 @@ function TileMenu(props: OptionTilesProps) {
 }
 
 /**
- * OptionTiles is the Studio's picker: a grid of tiles, each an AniCanon icon over a short name, for shot type, angle, depth,
- * movement, mood, lighting, weather, effects and frame format.
+ * OptionTiles is a picker you see: a grid of tiles, each an icon or a picture over a short name, for a shape, a layout, a
+ * style, the weather or a format.
  *
  * Not for a short list of plain words (`Select`); two to four views of the same thing (`SegmentedControl`); one setting on or
  * off (`Switch`); one thing among many, with pictures and search (`Picker`).
  *
  * Accessibility: With `menu` the tiles are a menu named by `label`, each a menu item radio ("checked" when chosen); the arrows
- * move along it and choose, Home and End go to the ends, and Escape closes it. Ways in (options with `href`) are a group named by `label`, each tile a link (a button with `onClick` alone)
- * read as its name and description. With one choice the tiles are a radio group: one Tab stop, on the chosen tile (the first
- * when none is), so a Dialog opens on the chosen tile; the arrows move to a tile and choose it, Home and End go to the first
- * and last, and an option's `disabled` is skipped. With `multiple` each tile is a toggle button: Tab focuses each one, and
- * Enter or Space picks it. A screen reader hears the group, named by the words of `label` (or `ariaLabel`), then each tile with
- * its name, as a radio ("checked" when chosen) or with `multiple` a toggle button ("pressed"), large tiles adding the badge,
- * the amount or cost with its label ("24,990 fragments"), the description and the footnote, with icons and art hidden.
+ * move along it and choose, Home and End go to the ends, and Escape closes it. Ways in (options with `href`) are a group named
+ * by `label`, each tile a link (a button with `onClick` alone) read as its name and description. With one choice the tiles are
+ * a radio group: one Tab stop, on the chosen tile (the first when none is), so a Dialog opens on the chosen tile; the arrows
+ * move to a tile and choose it, Home and End go to the first and last, and an option's `disabled` is skipped. With `multiple`
+ * each tile is a toggle button: Tab focuses each one, and Enter or Space picks it. A screen reader hears the group, named by
+ * the words of `label` (or `ariaLabel`), then each tile with its name, as a radio ("checked" when chosen) or with `multiple` a
+ * toggle button ("pressed"), large tiles adding the badge, the amount or cost with its label ("24,990 credits"), the
+ * description and the footnote, with icons and art hidden.
  *
  * @version 1.5
  * @see README.md for when to use it, its states and its accessibility in full.

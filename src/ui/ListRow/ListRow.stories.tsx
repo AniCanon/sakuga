@@ -111,27 +111,3 @@ export const Slots: Story = () => (
 export const Playground: Story<ListRowProps> = (args) => <div style={box}><List label="Rows"><ListRow {...args} /></List></div>;
 Playground.args = { icon: 'volume', title: 'Cue 2 · wind', sub: 'Music', meta: '', selected: false, attention: false, loose: false, chevron: false };
 
-export const Insertable: Story = () => {
-  const [added, setAdded] = useState<string[]>([]);
-  return (
-    <div style={box}>
-      <List label="Sounds">
-        {['Rain on glass · 0:12', 'Train doors · 0:04', 'Crowd murmur · 0:20'].map((t, i) => (
-          <ListRow key={t} title={t} selected={i === 0} onInsert={() => setAdded((a) => [...a, t])} dragData={{ kind: 'audio', length: 4 }} />
-        ))}
-      </List>
-      <p style={{ margin: '8px 0 0', color: 'var(--text-secondary)', font: '400 13px/18px var(--font-sans)' }}>{added.length ? 'Added ' + added.join(', ') : 'Nothing added yet'}</p>
-    </div>
-  );
-};
-
-/* A take that adds itself keeps its More, after Insert, its own stop (1.5) */
-export const InsertWithAction: Story = () => (
-  <div style={box}><List label="Takes">
-    <ListRow image={art} lightMap={lightMap} imageWidth={56} imageHeight={32} title="2C · take 3" sub="Ready" selected onInsert={() => {}} dragData={{ kind: 'video', length: 3 }}
-      action={<IconButton variant="plain" icon="more" label="More for 2C · take 3" />} />
-    <ListRow image={art} lightMap={lightMap} imageWidth={56} imageHeight={32} title="2C · take 2" sub="Ready" onInsert={() => {}} dragData={{ kind: 'video', length: 3 }}
-      action={<IconButton variant="plain" icon="more" label="More for 2C · take 2" />} />
-  </List></div>
-);
-

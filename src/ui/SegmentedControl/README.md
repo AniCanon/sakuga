@@ -1,10 +1,10 @@
 # SegmentedControl
 
-SegmentedControl switches between two to five views of the same thing: series sections, Following / For you, reading direction, a script's blocks.
+SegmentedControl switches between two to five views of the same thing: Following / For you, List / Grid, a day, a week or a month.
 
 ## When to use
 
-Use it for switching between two to five views of the same thing (series sections, Following and For you), or a setting with two to five named values.
+Use it for switching between two to five views of the same thing (Following and For you, List and Grid), or a setting with two to five named values.
 
 - Not for six options or more, or where five don't fit: use `Select`.
 - Not for one setting that is on or off: use `Switch`.

@@ -48,7 +48,7 @@ type Swipe = DragState & { axis?: 'x' | 'y'; w?: number; still?: boolean; dx?: n
 const FIELDS = 'input,textarea,select,[contenteditable="true"],[contenteditable="plaintext-only"]';
 
 /**
- * SlideStage draws a slideshow's pictures and turns them with a swipe. Home's featured hero uses it.
+ * SlideStage draws a slideshow's pictures and turns them with a swipe.
  *
  * Not for the bars that pick a slide and show its time (`SlideBars`, inside it); a row of cards (`Shelf`).
  *

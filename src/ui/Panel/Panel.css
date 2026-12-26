@@ -24,4 +24,3 @@
 .sk-panel__chev{flex:none;margin-left:auto;align-self:center;color:var(--panel-title);transform:rotate(180deg)}
 .sk-panel.is-pane{padding:0;border-radius:0;background:none;box-shadow:none}
 .sk-panel.is-pane+.sk-panel.is-pane,.sk-panel.is-pane+.sk-panelrow{padding-top:var(--panel-padding);box-shadow:inset 0 var(--line-hairline) 0 var(--panel-border)}
-.sk-panel .sk-stage{--stage-outside:var(--panel-bg)}

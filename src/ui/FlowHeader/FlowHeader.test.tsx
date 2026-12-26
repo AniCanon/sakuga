@@ -7,14 +7,14 @@ afterEach(cleanup);
 describe('FlowHeader', () => {
   it('is a header: Tab reaches the close button, named by closeLabel, then what sits at the end', () => {
     const close = vi.fn();
-    const { container } = render(<FlowHeader title="New issue" closeLabel="Close. Nothing is created" onClose={close}><span slot="end"><button type="button">9,427 fragments</button></span></FlowHeader>);
+    const { container } = render(<FlowHeader title="New issue" closeLabel="Close. Nothing is created" onClose={close}><span slot="end"><button type="button">9,427 credits</button></span></FlowHeader>);
     const header = container.firstElementChild!;
     expect(header.tagName).toBe('HEADER');
     expect(header.className).toBe('sk-flowhead');
-    expect([...header.querySelectorAll('button')].map((b) => b.getAttribute('aria-label') || b.textContent)).toEqual(['Close. Nothing is created', '9,427 fragments']);
+    expect([...header.querySelectorAll('button')].map((b) => b.getAttribute('aria-label') || b.textContent)).toEqual(['Close. Nothing is created', '9,427 credits']);
     fireEvent.click(screen.getByRole('button', { name: 'Close. Nothing is created' }));
     expect(close).toHaveBeenCalledTimes(1);
-    expect(header.querySelector('.sk-flowhead__end')!.textContent).toBe('9,427 fragments');
+    expect(header.querySelector('.sk-flowhead__end')!.textContent).toBe('9,427 credits');
   });
 
   it('closes with "Close" by default, a link with closeHref', () => {

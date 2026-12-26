@@ -6,8 +6,6 @@ Where a viewer writes a comment: their face, a field that grows with the words, 
 
 Use it above or below a list of `Comment`.
 
-- Not for a message to Maki: use `MakiPanel`'s composer.
-
 ## How it works
 
 - Post shows once there are words and stays off until then. Return posts too, as does Cmd or Ctrl and Return; Shift and Return makes a new line. Return never posts while an input method is still composing the words, and an empty field posts nothing. No hint under the field says so. `busy` holds it while it posts. `onCancel` adds Cancel beside it.

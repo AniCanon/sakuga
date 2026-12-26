@@ -20,7 +20,7 @@ export interface SkeletonProps {
 /**
  * Skeleton stands where content will come, in its shape: flat blocks on the fill that pulse slowly until the content arrives.
  *
- * Not inside AniCanon, where a whole view loading shows the app's loader (`Loader`); one picture on its way in a card (MediaCard
+ * Not for a whole view loading (`Loader`); one picture on its way in a card (MediaCard
  * `loading`); a frame being drawn (Thumb `drawing`).
  *
  * Accessibility: Hidden from screen readers; the region holding it is busy and says once that it is loading.

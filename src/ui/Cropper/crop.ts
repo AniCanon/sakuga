@@ -45,7 +45,7 @@ export function cropClamp(v: CropValue, aspect: number, view?: CropView, min?: n
 }
 
 /** The picture placed so a square box shows exactly the square the crop cuts (or a box of a `RectCrop`'s shape, exactly the box):
- *  the `imageStyle` that previews a crop at any size in a Thumb, CastAvatar, MentionChip or a CharacterCard avatar. */
+ *  the `imageStyle` that previews a crop at any size in a Thumb or CastAvatar. */
 export function cropStyle(v: CropValue | RectCrop, aspect: number): string {
   const pct = (n: number) => (n * 100).toFixed(3) + '%';
   if ('width' in v) {

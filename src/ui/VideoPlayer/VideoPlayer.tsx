@@ -140,22 +140,22 @@ function videoAt<T>(list: T[] | undefined, t: number, at: (item: T) => number): 
 }
 
 /**
- * VideoPlayer plays a clip or an episode where it is shown: its picture, with play, the track, sound and full screen over it. An
- * episode (`step`, `title`, `chapters`, captions or `tracks`) adds back and forward, the chapter, captions, Skip intro and Audio and
+ * VideoPlayer plays a video where it is shown: its picture, with play, the track, sound and full screen over it. An episode
+ * (`step`, `title`, `chapters`, captions or `tracks`) adds back and forward, the chapter, captions, Skip intro and Audio and
  * subtitles, and takes its phone form below 600 px of its own width.
  *
- * Not for the frame being edited, with its guides (`Monitor`); a clip in a grid or a strip (`MediaCard` or `Thumb`); only the
- * playhead under a picture (`Scrubber`); hearing a voice line or a take's sound (`AudioPlayer`); a manga issue (`MangaReader`).
+ * Not for a clip in a grid or a strip (`MediaCard` or `Thumb`); only the playhead under a picture (`Scrubber`); hearing a voice
+ * line or a take's sound (`AudioPlayer`).
  *
- * Accessibility: A group named "{name}, video". Tab reaches play or pause ("Play {name}", "Pause {name}" or "Play {name} again"), an
- * episode's back and forward ("Back 10 seconds"), the seek slider ("Seek in {name}"), mute, the captions toggle ("Captions",
- * pressed while on), Audio and subtitles (expanded while open; the Picker is a listbox in two groups, the chosen ones selected) and
- * full screen. With focus anywhere in the player, Space or K plays and pauses, M mutes, F goes full screen, C turns captions on and
- * off, J and L step, Left and Right move; keyboard focus inside keeps the controls shown (a pointer's focus lets them fade); the
- * large play hands its focus to play or pause. The loader is named "Loading {name}". Failed, the message is an alert and its action
- * the one thing Tab reaches. Ended with `end`, it is a group named "{name} has ended"; focus inside the player moves to its first
- * button. Gaps: the time is read through the slider
- * only, with no live update while it plays; captions are drawn text, not a text track a screen reader's own captions can read.
+ * Accessibility: A group named "{name}, video". Tab reaches play or pause ("Play {name}", "Pause {name}" or "Play {name}
+ * again"), an episode's back and forward ("Back 10 seconds"), the seek slider ("Seek in {name}"), mute, the captions toggle
+ * ("Captions", pressed while on), Audio and subtitles (expanded while open; the Picker is a listbox in two groups, the chosen
+ * ones selected) and full screen. With focus anywhere in the player, Space or K plays and pauses, M mutes, F goes full screen,
+ * C turns captions on and off, J and L step, Left and Right move; keyboard focus inside keeps the controls shown (a pointer's
+ * focus lets them fade); the large play hands its focus to play or pause. The loader is named "Loading {name}". Failed, the
+ * message is an alert and its action the one thing Tab reaches. Ended with `end`, it is a group named "{name} has ended"; focus
+ * inside the player moves to its first button. Gaps: the time is read through the slider only, with no live update while it
+ * plays; captions are drawn text, not a text track a screen reader's own captions can read.
  *
  * @version 2.5
  * @see README.md for when to use it, its states and its accessibility in full.

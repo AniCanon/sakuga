@@ -19,7 +19,7 @@ export const Scroll: Story = () => (
 
 export const WithIcon: Story = () => (
   <Chip.Group label="Mood">
-    <Chip icon="trait-fierce" selected>Fierce</Chip>
+    <Chip icon="bolt" selected>Fierce</Chip>
     <Chip icon="heart">Tender</Chip>
   </Chip.Group>
 );
@@ -29,7 +29,7 @@ export const Soft: Story = () => {
   const toggle = (t: string) => setOn(on.includes(t) ? on.filter((x) => x !== t) : [...on, t]);
   return (
     <Chip.Group label="Traits">
-      {['Fierce', 'Loyal', 'Curious', 'Stubborn'].map((t) => <Chip key={t} variant="soft" icon={t === 'Fierce' ? 'trait-fierce' : undefined} selected={on.includes(t)} onClick={() => toggle(t)}>{t}</Chip>)}
+      {['Fierce', 'Loyal', 'Curious', 'Stubborn'].map((t) => <Chip key={t} variant="soft" icon={t === 'Fierce' ? 'bolt' : undefined} selected={on.includes(t)} onClick={() => toggle(t)}>{t}</Chip>)}
     </Chip.Group>
   );
 };
@@ -51,7 +51,7 @@ export const Disabled: Story = () => (
     <Chip selected disabled>Shadow</Chip>
     <Chip disabled>Stroke</Chip>
     <Chip selected disabled>Bold</Chip>
-    <Chip variant="soft" icon="trait-fierce" selected disabled>Fierce</Chip>
+    <Chip variant="soft" icon="bolt" selected disabled>Fierce</Chip>
   </Chip.Group>
 );
 

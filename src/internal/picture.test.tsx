@@ -1,6 +1,6 @@
 import { cleanup, fireEvent, render } from '@testing-library/react';
 import { afterEach, describe, expect, it } from 'vitest';
-import { MakiFace, Pic, pictureNet } from './picture';
+import { Pic, pictureNet } from './picture';
 
 afterEach(cleanup);
 
@@ -12,15 +12,6 @@ describe('picture fallbacks', () => {
     expect(container.querySelector('.well')).toBeTruthy();
     rerender(<Pic src="b.jpg" fallback={<span className="well" />} />);
     expect(container.querySelector('img')!.getAttribute('src')).toBe('b.jpg');
-  });
-
-  it('Maki’s face falls back to M in a flat circle, hidden', () => {
-    const { container } = render(<MakiFace src="maki.png" className="face" />);
-    fireEvent.error(container.querySelector('img')!);
-    const m = container.querySelector('.sk-pic-initial')!;
-    expect(m.textContent).toBe('M');
-    expect(m.getAttribute('aria-hidden')).toBe('true');
-    expect(m.className).toContain('face');
   });
 
   it('the net marks a failed picture broken, and clears the mark when one loads', () => {

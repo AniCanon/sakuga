@@ -1,7 +1,7 @@
 {
   "name": "@anicanon/sakuga",
-  "version": "2.96.0",
-  "description": "Sakuga 2.0, AniCanon's design system for the web: tokens, fonts, icons, the core components and AniCanonKit.",
+  "version": "2.97.0",
+  "description": "Sakuga, AniCanon's design system for the web: tokens, fonts, icons and typed React components.",
   "keywords": [
     "design-system",
     "design-tokens",
@@ -18,7 +18,6 @@
     "theming",
     "icons",
     "anime",
-    "manga",
     "video",
     "animation",
     "creative-tools",
@@ -46,10 +45,6 @@
       "types": "./dist/ui/index.d.ts",
       "import": "./dist/ui/index.js"
     },
-    "./anicanonkit": {
-      "types": "./dist/anicanonkit/index.d.ts",
-      "import": "./dist/anicanonkit/index.js"
-    },
     "./package.json": "./package.json"
   },
   "files": [
@@ -63,7 +58,7 @@
     "typecheck": "npm run -s design:fetch && tsc -p tsconfig.json --noEmit",
     "test": "npm run -s design:fetch && vitest run",
     "check:treeshake": "node scripts/check-treeshake.mjs",
-    "check": "npm run check:public && npm run check:provenance && npm run typecheck && npm run test && npm run check:layers && npm run check:reference && npm run check:components && npm run check:docs && npm run build && npm run check:css && npm run check:treeshake && npm run test:visual",
+    "check": "npm run check:public && npm run check:provenance && npm run typecheck && npm run test && npm run check:reference && npm run check:components && npm run check:docs && npm run build && npm run check:css && npm run check:treeshake && npm run test:visual",
     "parity": "npm run -s design:fetch && npm run build:tokens && node scripts/need-design.mjs --dev vite --config check/parity/vite.config.mjs",
     "check:reference": "npm run -s design:fetch && node scripts/check-reference.mjs",
     "check:components": "npm run -s design:fetch && node scripts/check-components.mjs",
@@ -73,13 +68,12 @@
     "check:provenance": "node scripts/check-provenance.mjs",
     "prepare": "node scripts/install-hooks.mjs",
     "check:css": "node scripts/check-css-refs.mjs",
-    "check:layers": "node scripts/check-layers.mjs",
     "ladle": "npm run -s design:fetch && npm run build:tokens && node scripts/need-design.mjs --dev ladle serve",
     "ladle:build": "npm run -s design:fetch && npm run build:tokens && node scripts/need-design.mjs --dev ladle build",
     "test:visual": "npm run -s design:fetch && node scripts/need-design.mjs playwright test",
     "test:visual:update": "npm run -s design:fetch && node scripts/need-design.mjs playwright test e2e/stories.spec.ts --update-snapshots",
     "test:sound": "npm run -s design:fetch && node scripts/need-design.mjs playwright test e2e/sound.spec.ts",
-    "prepublishOnly": "npm run check:public && npm run typecheck && npm test && npm run check:layers && npm run check:reference && npm run build && npm run check:css && npm run check:treeshake",
+    "prepublishOnly": "npm run check:public && npm run typecheck && npm test && npm run check:reference && npm run build && npm run check:css && npm run check:treeshake",
     "profile:renders": "node scripts/profile-renders.mjs",
     "test:render-profiler": "node --test scripts/render-profile-plugin.test.mjs"
   },
@@ -113,11 +107,5 @@
   "publishConfig": {
     "registry": "https://registry.npmjs.org",
     "access": "public"
-  },
-  "dependencies": {
-    "@lexical/history": "0.52.0",
-    "@lexical/plain-text": "0.52.0",
-    "@lexical/utils": "0.52.0",
-    "lexical": "0.52.0"
   }
 }

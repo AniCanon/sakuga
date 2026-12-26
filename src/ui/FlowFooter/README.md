@@ -12,7 +12,7 @@ Use it for the foot of a step in a full-screen flow: Back when a step precedes, 
 ## How it works
 
 - `note` says what happens next or what it costs ("Free. Nothing is generated until you start it").
-- The action is its child: one primary `Button`, or AniCanonKit's `SpendButton` with its `cost` when it spends.
+- The action is its child: one primary `Button`, with its price in `trailing` when it costs something.
 - `back` takes `label`, `href` or `onClick`.
 - `slot="start"` holds what leaves the step when it is not Back (Cancel creation, Skip for now, Show details).
 

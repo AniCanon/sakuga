@@ -37,15 +37,16 @@ export interface TagListProps {
 /* onRemove and onRestore get the tag's label and index; Enter in the box hands its words to onAdd and empties it. When a removed tag
    took focus with it, focus goes to the tag now in its place, else the last one, else the box. */
 /**
- * TagList keeps words as tags: a character's visual vibe, the garments read from a photo.
+ * TagList keeps words as tags: a photo's subjects, a recipe's ingredients.
  *
- * Not for picking words from a set, such as traits (`Chip`); a label over artwork (`Badge`); who or what a panel holds, with
- * its picture (`MentionChip`); a free sentence someone types (`TextField`).
+ * Not for picking words from a set, such as traits (`Chip`); a label over artwork (`Badge`); a free sentence someone types
+ * (`TextField`).
  *
  * Accessibility: A group named by `label`: Tab reaches each tag's button ("Remove Gentle", or "Add back Gentle" once it is out;
  * `removeLabel` and `restoreLabel` change the verb), which runs `onRemove` or `onRestore`, and focus moves to the tag that
  * takes its place; the change is said ("Gentle removed", "Gentle added back"). With `placeholder`, a text input named by
- * `inputLabel` or the placeholder shows a focus ring and hands its words to `onAdd` on Enter, and on leaving the box or the page.
+ * `inputLabel` or the placeholder shows a focus ring and hands its words to `onAdd` on Enter, and on leaving the box or the
+ * page.
  *
  * @version 1.1
  * @see README.md for when to use it, its states and its accessibility in full.

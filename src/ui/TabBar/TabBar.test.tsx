@@ -6,8 +6,8 @@ afterEach(() => { cleanup(); vi.unstubAllGlobals(); });
 
 const items: TabItem[] = [
   { label: 'Home', icon: 'home', href: '/', current: true },
-  { label: 'Shorts', icon: 'shorts', href: '/shorts' },
-  { label: 'Manga', icon: 'manga', href: '/manga' },
+  { label: 'Shorts', icon: 'video', href: '/shorts' },
+  { label: 'Manga', icon: 'pages', href: '/manga' },
   { label: 'You', icon: 'you', href: '/you' },
 ];
 

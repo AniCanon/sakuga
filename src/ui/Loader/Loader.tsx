@@ -41,7 +41,7 @@ function Drawing({ className, before, still }: { className: string; before: bool
  * and squashes on contact, and the drawing before shows through as an onion skin. Use it anywhere something is being made or
  * loading: a busy drop zone, a stage, a frame waiting for its picture, a button.
  *
- * Not for work whose share done is known (`Progress`); AniCanon's own surfaces, where the mark loads (`AniCanonKit.Loader`).
+ * Not for work whose share done is known (`Progress`).
  *
  * Accessibility: Not focusable. When it appears it says its `label` (default "Loading") once through the page's live region,
  * unless it sits in a button, a link or a card, and in place it reads as a status of that name; the drawing is hidden.

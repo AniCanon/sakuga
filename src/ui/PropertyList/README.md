@@ -4,7 +4,7 @@ PropertyList shows each kind of setting on one row with what it is set to; a row
 
 ## When to use
 
-Use it for each kind of setting on a row with what it is set to, where a row opens the full choice: Studio's direction for a panel (shot type, angle, lighting, lens).
+Use it for each kind of setting on a row with what it is set to, where a row opens the full choice: a photo's edits (crop, light, colour, lens).
 
 - Not for one section that folds open on its own: use `PanelRow`.
 - Not for measured facts that are never edited: use `FactList`.
@@ -43,7 +43,7 @@ export function Direction() {
       label="Direction"
       items={[
         { icon: 'camera', label: 'Shot type', value: 'Over the shoulder' },
-        { icon: 'angle-eye-level', label: 'Camera angle', value: 'Eye level' },
+        { icon: 'eye', label: 'Camera angle', value: 'Eye level' },
         { icon: 'bolt', label: 'Lighting', value: 'The phone’s glow' },
       ]}
     >

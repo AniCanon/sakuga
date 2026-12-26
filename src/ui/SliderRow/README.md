@@ -1,15 +1,14 @@
 # SliderRow
 
-SliderRow is a labelled value on a track: the name, the track (0–100) and the readout as the creator reads it (`+0.2`, `−3 dB`, `100%`).
+SliderRow is a labelled value on a track: the name, the track (0–100) and the readout as a person reads it (`+0.2`, `−3 dB`, `100%`).
 
 ## When to use
 
 Use it for a value set by feel on a track, with its readout in the unit people use: colour, volume, opacity and loudness in the editor.
 
 - Not for a value where one unit matters, such as 1px or 2°: use `NumberField`.
-- Not for a sound's level with its mute: use `VolumeControl`.
 - Not for one setting on or off: use `Switch`.
-- Not for the playhead of an episode or a short: use `Scrubber`.
+- Not for the playhead of a video: use `Scrubber`.
 
 ## How it works
 

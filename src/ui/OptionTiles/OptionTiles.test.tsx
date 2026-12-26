@@ -5,7 +5,7 @@ import { OptionTiles, type TileOption } from './OptionTiles';
 
 afterEach(cleanup);
 
-const shots: TileOption[] = [{ value: 'Auto', label: 'Auto', icon: 'auto' }, { value: 'Close-up', label: 'Close-up', icon: 'shot-closeup' }, { value: 'Medium', label: 'Medium', icon: 'shot-medium', disabled: true }, { value: 'Wide', label: 'Wide', icon: 'shot-wide' }];
+const shots: TileOption[] = [{ value: 'Auto', label: 'Auto', icon: 'auto' }, { value: 'Close-up', label: 'Close-up', icon: 'eye' }, { value: 'Medium', label: 'Medium', icon: 'image', disabled: true }, { value: 'Wide', label: 'Wide', icon: 'aspect' }];
 
 function One({ start = 'Close-up', onChange }: { start?: string; onChange?: (v: string) => void }) {
   const [v, set] = useState(start);
@@ -45,7 +45,7 @@ describe('OptionTiles', () => {
 
   it('with multiple each tile is a toggle button Tab reaches, pressed when chosen', () => {
     const changed = vi.fn();
-    render(<OptionTiles label="Effects" multiple value={['Rain']} onChange={changed} options={[{ value: 'Rain', label: 'Rain', icon: 'effect-rain' }, { value: 'Fog', label: 'Fog', icon: 'effect-fog' }]} />);
+    render(<OptionTiles label="Effects" multiple value={['Rain']} onChange={changed} options={[{ value: 'Rain', label: 'Rain', icon: 'weather-rain' }, { value: 'Fog', label: 'Fog', icon: 'weather-fog' }]} />);
     expect(screen.getByRole('group', { name: 'Effects' })).toBeTruthy();
     const rain = screen.getByRole('button', { name: 'Rain', pressed: true }), fog = screen.getByRole('button', { name: 'Fog', pressed: false });
     expect([rain.tabIndex, fog.tabIndex]).toEqual([0, 0]);
@@ -58,10 +58,10 @@ describe('OptionTiles', () => {
     render(
       <OptionTiles size="lg" label="Pack" value="bloom" options={[
         { value: 'spark', label: 'Spark', image: 'spark.png', amount: '4,990', description: '$4.99 · never expires' },
-        { value: 'bloom', label: 'Bloom', badge: 'Best value', amount: { value: '24,990', mark: <i aria-hidden="true" />, label: 'fragments' }, cost: '~10 a second', description: 'For a season', footnote: 'Taxes may apply' },
+        { value: 'bloom', label: 'Bloom', badge: 'Best value', amount: { value: '24,990', mark: <i aria-hidden="true" />, label: 'credits' }, cost: '~10 a second', description: 'For a season', footnote: 'Taxes may apply' },
       ]} />,
     );
-    expect(screen.getByRole('radio', { name: /^Bloom\s*, Best value\s*24,990 fragments\s*For a season\s*~10 a second\s*Taxes may apply$/ })).toBeTruthy();
+    expect(screen.getByRole('radio', { name: /^Bloom\s*, Best value\s*24,990 credits\s*For a season\s*~10 a second\s*Taxes may apply$/ })).toBeTruthy();
     const spark = screen.getByRole('radio', { name: /^Spark/ });
     expect(spark.className).toBe('sk-tile sk-tile--lg has-image');
     expect(spark.querySelector('.sk-tile__art')!.getAttribute('aria-hidden')).toBe('true');
@@ -128,7 +128,7 @@ describe('OptionTiles', () => {
   });
 
   it('draws an option\'s art in place of its icon, hidden, so the picture is the choice', () => {
-    render(<OptionTiles label="Balloon" value="speech" options={[{ value: 'speech', label: 'Speech', icon: 'balloon-speech', art: <svg data-testid="art" /> }]} />);
+    render(<OptionTiles label="Balloon" value="speech" options={[{ value: 'speech', label: 'Speech', icon: 'comment', art: <svg data-testid="art" /> }]} />);
     const tile = screen.getByRole('radio', { name: 'Speech' });
     expect(tile.querySelector('.sk-tile__pic')!.getAttribute('aria-hidden')).toBe('true');
     expect(tile.querySelector('.sk-tile__pic [data-testid="art"]')).not.toBeNull();
@@ -137,7 +137,7 @@ describe('OptionTiles', () => {
 
   it('as a tool\'s menu is a menu of radios: the arrows move along it, a choice closes it, and Escape closes it', () => {
     const onChange = vi.fn(), onClose = vi.fn();
-    const kinds: TileOption[] = [{ value: 'speech', label: 'Speech', icon: 'balloon-speech' }, { value: 'shout', label: 'Shout', icon: 'balloon-shout' }, { value: 'thought', label: 'Thought', icon: 'balloon-thought' }];
+    const kinds: TileOption[] = [{ value: 'speech', label: 'Speech', icon: 'comment' }, { value: 'shout', label: 'Shout', icon: 'shape-free' }, { value: 'thought', label: 'Thought', icon: 'shape-circle' }];
     render(<OptionTiles menu label="Balloon kind" value="shout" options={kinds} onChange={onChange} onClose={onClose} />);
     const menu = screen.getByRole('menu', { name: 'Balloon kind' });
     const items = within(menu).getAllByRole('menuitemradio');
@@ -155,7 +155,7 @@ describe('OptionTiles', () => {
 
   it('as a tool\'s menu is one surface of its own: the popover is the menu, and a press outside closes it', () => {
     const onClose = vi.fn();
-    render(<OptionTiles menu label="Balloon kind" value="speech" options={[{ value: 'speech', label: 'Speech', icon: 'balloon-speech' }]} onClose={onClose} />);
+    render(<OptionTiles menu label="Balloon kind" value="speech" options={[{ value: 'speech', label: 'Speech', icon: 'comment' }]} onClose={onClose} />);
     const menu = screen.getByRole('menu', { name: 'Balloon kind' });
     expect(menu.classList.contains('sk-popover')).toBe(true);
     expect(menu.querySelectorAll('.sk-popover, [role="menu"]').length).toBe(0);

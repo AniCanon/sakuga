@@ -1,15 +1,14 @@
 # Contents
 
-Contents lists a document's sections in order, one press each: the sections of an open canon document under its row.
+Contents lists a document's sections in order, one press each: the sections of an open guide under its row.
 
 ## When to use
 
-Use it for the sections of one document, in order, where one is open beside them: a canon document's sections under its row.
+Use it for the sections of one document, in order, where one is open beside them: a guide's sections under its row.
 
 - Not for a page's main sections: use `SideNav` or `TopNav`.
 - Not for rows with a picture, a second line or an action: use `ListRow`.
 - Not for a link inside a sentence: use `TextLink`.
-- Not for the views inside a production: use `ProductionNav`.
 
 ## How it works
 
@@ -45,7 +44,7 @@ export function WorldRulesSections() {
   return (
     <Contents
       label="Sections of World rules"
-      items={[{ label: 'Setting' }, { label: 'The premise: Ancestral Fragments' }, { label: 'The awakening mechanic' }]}
+      items={[{ label: 'Setting' }, { label: 'The premise: the founding stones' }, { label: 'The awakening mechanic' }]}
       current={open}
       onSelect={setOpen}
     />

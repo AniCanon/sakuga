@@ -28,11 +28,11 @@ export interface SegmentedControlProps {
 const PRESSED = 'button[aria-pressed="true"]';
 
 /**
- * SegmentedControl switches between two to five views of the same thing: series sections, Following / For you, reading
- * direction, a script's blocks.
+ * SegmentedControl switches between two to five views of the same thing: Following / For you, List / Grid, a day, a week or a
+ * month.
  *
- * Not for six options or more, or where five don't fit (`Select`); one setting that is on or off (`Switch`); narrowing a feed by kind (`Chip`); going
- * to another part of the product (`TabBar`).
+ * Not for six options or more, or where five don't fit (`Select`); one setting that is on or off (`Switch`); narrowing a feed
+ * by kind (`Chip`); going to another part of the product (`TabBar`).
  *
  * Accessibility: Tab focuses each option; Enter or Space picks it. A screen reader hears the group's `label`, then each option
  * as a button, "pressed" when selected. Dragging the pill is for the pointer; Enter or Space on an option does the same. With

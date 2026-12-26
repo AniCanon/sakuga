@@ -3,7 +3,7 @@ import { Select, type SelectProps } from './Select';
 
 export default { title: 'Sakuga / Forms / Select' } satisfies StoryDefault;
 
-const factions = [{ label: 'Heros', icon: 'faction-hero' as const, hint: '8' }, { label: 'E.R.A.', icon: 'faction-villain' as const, hint: '8' }, { label: 'Unaligned', icon: 'faction-independent' as const, hint: '7' }];
+const factions = [{ label: 'Heros', icon: 'heart' as const, hint: '8' }, { label: 'E.R.A.', icon: 'flag' as const, hint: '8' }, { label: 'Unaligned', icon: 'you' as const, hint: '7' }];
 const box = { maxWidth: 320 } as const;
 
 export const Closed: Story = () => <div style={box}><Select label="Faction" value="Heros" options={factions} hint="Who he stands with." /></div>;
@@ -13,7 +13,7 @@ export const Open: Story = () => <div style={{ ...box, minHeight: 220 }}><Select
 
 export const Empty: Story = () => <div style={box}><Select label="Faction" placeholder="Pick a faction" options={factions} /></div>;
 
-export const DisplayOnly: Story = () => <div style={box}><Select label="Shot" value="Medium close-up" icon="shot-medium-closeup" /></div>;
+export const DisplayOnly: Story = () => <div style={box}><Select label="Shot" value="Medium close-up" icon="you" /></div>;
 
 export const Highlight: Story = () => <div style={box}><Select label="When it happens" value="Episode 3, scene 2" highlight /></div>;
 

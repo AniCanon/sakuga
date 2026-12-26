@@ -1,9 +1,9 @@
 import { cleanup, render } from '@testing-library/react';
 import { afterEach, describe, expect, it } from 'vitest';
 import { Icon } from './Icon';
-import { setIconSprite } from './sprite';
+import { setIconRatios, setIconSprite } from './sprite';
 
-afterEach(() => { cleanup(); setIconSprite(''); });
+afterEach(() => { cleanup(); setIconSprite(''); setIconRatios({}); });
 
 describe('Icon', () => {
   it('points into the sprite the app installed', () => {
@@ -31,10 +31,11 @@ describe('Icon', () => {
     expect(container.querySelector('svg')?.getAttribute('width')).toBe('16');
   });
 
-  it('a standing figure sized by percentage keeps its own shape, as the bundle\'s inline svg does; a fixed size sets none', () => {
-    const { container, rerender } = render(<Icon name="age-adult" size="100%" />);
+  it('an app\'s tall icon sized by percentage keeps the shape the app gives; a fixed size sets none', () => {
+    setIconRatios({ you: '59 / 174' });
+    const { container, rerender } = render(<Icon name="you" size="100%" />);
     expect((container.querySelector('svg') as SVGElement).style.aspectRatio).toBe('59 / 174');
-    rerender(<Icon name="age-adult" size={24} />);
+    rerender(<Icon name="you" size={24} />);
     expect((container.querySelector('svg') as SVGElement).style.aspectRatio).toBe('');
     rerender(<Icon name="play" size="100%" />);
     expect((container.querySelector('svg') as SVGElement).style.aspectRatio).toBe('');

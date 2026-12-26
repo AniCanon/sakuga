@@ -1,4 +1,4 @@
-// Splits Sakuga Version 221's one stylesheet (the design's bundle.css, fetched by npm run design:fetch) by component, so each component ships only its own CSS.
+// Splits the design's one stylesheet (the design's bundle.css, fetched by npm run design:fetch) by component, so each component ships only its own CSS.
 //
 // Who owns what:
 //   - a custom property belongs to the component its `/* Name */` label names in bundle.css; an unlabelled one goes by the longest
@@ -22,18 +22,14 @@ const js = ref('bundle.js');
 const css = postcss.parse(ref('bundle.css'));
 const overrides = JSON.parse(readFileSync(join(root, 'scripts/css-owners.json'), 'utf8'));
 /* The public components, and the internal parts scripts/css-owners.json names ("internal"): a part two components draw, with its own file */
-const tiers = { ...Object.fromEntries(JSON.parse(readFileSync(join(root, 'docs/components.json'), 'utf8')).components.map((c) => [c.name, c.library === 'Core' ? 'ui' : 'anicanonkit'])), ...(overrides.internal || {}) };
+const tiers = { ...Object.fromEntries(JSON.parse(readFileSync(join(root, 'docs/components.json'), 'utf8')).components.map((c) => [c.name, 'ui'])), ...(overrides.internal || {}) };
 
-/* The public components and the functions that draw them: window.Sakuga = { Icon: Icon, ... } and window.AniCanonKit = { Loader: MarkLoader, ... } */
+/* The public components and the functions that draw them: window.Sakuga = { Icon: Icon, ... } */
 const publicOf = {};
-for (const ns of ['Sakuga', 'AniCanonKit']) {
-  const m = js.match(new RegExp(`window\\.${ns} = \\{([^}]*)\\}`));
-  for (const pair of m[1].split(',')) {
-    const [key, fn] = pair.split(':').map((s) => s.trim());
-    /* AniCanonKit.Loader is the AniCanonLoader component, beside the core's own Loader */
-    const name = ns === 'AniCanonKit' && tiers[key] !== 'anicanonkit' ? 'AniCanon' + key : key;
-    if (tiers[name] && !(fn in publicOf)) publicOf[fn] = name;
-  }
+const m = js.match(/window\.Sakuga = \{([^}]*)\}/);
+for (const pair of m[1].split(',')) {
+  const [name, fn] = pair.split(':').map((s) => s.trim());
+  if (tiers[name] && !(fn in publicOf)) publicOf[fn] = name;
 }
 /* Each top-level function's own body, to its closing brace: the constants between functions belong to none of them */
 function closing(at) {
@@ -218,8 +214,7 @@ if (args[0] === '--report') {
     if (items.length) (missing[p.owner] ??= []).push(...items);
   }
   for (const o of ['Sheet', 'TabBar']) delete missing[o]; /* Not ported: docs/PORTING.md · Not ported, and every glass part */
-  /* PromptComposer's media variant is the phone's glass dock: its rules, its own tokens and the colours only it reads */
-  const excluded = /glass|composer--media|^--composer-media-|^--composer-text-on-media/;
+  const excluded = /glass/;
   for (const o of Object.keys(missing)) { missing[o] = missing[o].filter((x) => !excluded.test(x)); if (!missing[o].length) delete missing[o]; }
   const total = Object.values(missing).reduce((n, l) => n + l.length, 0);
   for (const [o, l] of Object.entries(missing).sort()) console.log(o.padEnd(20), l.length);

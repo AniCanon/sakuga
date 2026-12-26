@@ -2,13 +2,7 @@ import { optimize } from 'svgo';
 
 // Relative-coordinate conversion changes Chromium rasterization for these detailed outlines even
 // without rounding. Keep their original path commands; formatting is still optimized.
-const preserveCommands = new Set([
-  'trait-stoic', 'trait-fierce', 'trait-brooding', 'trait-charismatic', 'trait-introverted',
-  'trait-calm', 'faction-neutral', 'faction-villain',
-  'anthro-body-muscular', 'anthro-body-petite', 'anthro-height-very-tall', 'body-average', 'figure-small', 'captions', 'trait-bold',
-  'trait-playful', 'body-curvy',
-  'hand', 'balloon-whisper', 'balloon-speech', 'anthro-height-tall', 'line-brush', 'trait-leader',
-]);
+const preserveCommands = new Set(['captions', 'hand', 'line-brush']);
 
 export function optimizeIconSprite(symbols) {
   const optimized = symbols.map(symbol => {

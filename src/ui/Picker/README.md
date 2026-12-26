@@ -4,7 +4,7 @@ Picker is the anchored chooser under a field: optional search, then options in g
 
 ## When to use
 
-Use it for choosing one thing from many under a field, with search and groups: a cast member, a place, an event.
+Use it for choosing one thing from many under a field, with search and groups: a person, a place, a file.
 
 - Not for a short list of plain values: use `Select`.
 - Not for options that each need an explanation or a price: use `OptionTiles`.
@@ -12,7 +12,7 @@ Use it for choosing one thing from many under a field, with search and groups: a
 
 ## How it works
 
-- Each option has a `label`, an optional `hint`, and one picture: `image` (place art, or a portrait with `shape: 'round'`), `figure` (a person with no portrait: their age figure in the same round slot), `initial`, `placeholder` (the picture's place kept when there is none yet, as Thumb's placeholder, e.g. a series with no cover), `media` (a picture the product draws: AniCanon passes `AniCanonKit.EventGlyph` for an event type) or `icon`.
+- Each option has a `label`, an optional `hint`, and one picture: `image` (place art, or a portrait with `shape: 'round'`), `figure` (a person with no portrait: their age figure in the same round slot), `initial`, `placeholder` (the picture's place kept when there is none yet, as Thumb's placeholder, e.g. a series with no cover), `media` (a picture the product draws) or `icon`.
 - `selected` sets the option's label in the strong weight with the check, and no fill; `dim` is for an option that exists but is out of reach: it can't be chosen.
 - Group titles say why the options are together ("Already at Sé station"). Put suggestions from the story above plain search results.
 - `open` works as on Popover: it drops in, and plays its exit before it goes.
@@ -51,8 +51,8 @@ Use it for choosing one thing from many under a field, with search and groups: a
 | `groups[].options[].shape` | `'round'` |  | `round` for a portrait. |
 | `groups[].options[].initial` | `string` |  | Shown in the picture's place when there is none. |
 | `groups[].options[].placeholder` | `string` |  | A picture's place kept when there is none yet (a series with no cover): Thumb's placeholder at the image's size, with these words, e.g. the initial. |
-| `groups[].options[].media` | `ReactNode` |  | A picture the product draws in the option's slot (AniCanon passes an AniCanonKit EventGlyph). |
-| `groups[].options[].figure` | `IconName` |  | A person with no portrait: their figure (age-adult, …) in the round slot a portrait takes. |
+| `groups[].options[].media` | `ReactNode` |  | A picture the product draws in the option's slot. |
+| `groups[].options[].figure` | `IconName` |  | A person with no portrait: their figure (an icon of the app's own) in the round slot a portrait takes. |
 | `groups[].options[].icon` | `IconName` |  | An icon in the picture's place. |
 | `groups[].options[].selected` | `boolean` |  | The current choice, checked. |
 | `groups[].options[].dim` | `boolean` |  | Exists but is out of reach: dimmed, said so, and it can't be chosen. |

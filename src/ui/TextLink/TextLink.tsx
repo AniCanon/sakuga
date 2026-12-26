@@ -30,7 +30,7 @@ export interface TextLinkProps {
 
 /* A quiet action in a line of text: a link with href, a button without */
 /**
- * TextLink is a quiet action inside a line or a row of text: Accept, Decline, Why; Ask Maki; Use it.
+ * TextLink is a quiet action inside a line or a row of text: Accept, Decline, Why; Undo; Use it.
  *
  * Not for the action a view exists for (`Button`); an action shown as a glyph alone (`IconButton`); a row that opens a page
  * (`ListRow`).

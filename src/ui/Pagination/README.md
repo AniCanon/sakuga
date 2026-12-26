@@ -4,16 +4,15 @@ Pagination reads a long list a page at a time: what this page holds, then previo
 
 ## When to use
 
-Use it for reading a long list a page at a time, under the list it pages: productions at 24 a page, counted as "1–24 of 31 shorts".
+Use it for reading a long list a page at a time, under the list it pages: photos at 24 a page, counted as "1–24 of 31 photos".
 
 - Not for where a person is in a flow they step through: use `Stepper`.
 - Not for a shelf that leads to everything on it: use `SectionHeader`.
-- Not for the pages of a manga issue in the editor: use `IssueStrip`.
 
 ## How it works
 
 - A list of one page shows none.
-- Pass `page`, `pages` and, when the total is known, `total`, `pageSize` and `noun`: the count reads "1–24 of 31 shorts".
+- Pass `page`, `pages` and, when the total is known, `total`, `pageSize` and `noun`: the count reads "1–24 of 31 photos".
 - Every number carries the locale's thousands separator (the Sakuga locale, README · Words; else `<html lang>`, else English): "1–25 of 2,481 people", and "2.481" on a Portuguese page. The page numbers do too, spoken and shown.
 - Lists of productions page at 24, as the product's clips list does; search and filters sit above the list and send you back to page 1.
 - Far pages fold into an ellipsis around the current one: 1 … 4 5 6 … 12.

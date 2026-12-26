@@ -4,17 +4,15 @@ Scrubber shows and sets the playhead: played, buffered and remaining time, with 
 
 ## When to use
 
-Use it for showing and setting the playhead of an episode or a short, over video or the player bar: played, buffered and remaining time, with chapter marks.
+Use it for showing and setting the playhead of a video, over the picture or the player bar: played, buffered and remaining time, with chapter marks.
 
 - Not for how far something being made has come: use `Progress`.
 - Not for seeking inside a voice line or a sound: use `AudioPlayer`.
-- Not for the playhead across the cut's tracks: use `Timeline`.
-- Not for moving through the story in story order: use `StoryScrubber`.
 
 ## How it works
 
 - It is a `slider` with spoken values ("3 minutes 12 seconds of 11 minutes 36 seconds"). Arrow keys move 10 seconds, Page keys a minute, Home and End jump to the ends.
-- Over video or the player bar it uses the media tokens and stays the same in both themes. On a surface (a Panel, a Dialog, an editor's MonitorBar) its times, thumb, track and marks take the theme's inks instead, so they read on a light page as well as a dark one.
+- Over video or the player bar it uses the media tokens and stays the same in both themes. On a surface (a Panel, a Dialog, an editor's bar) its times, thumb, track and marks take the theme's inks instead, so they read on a light page as well as a dark one.
 - `showTimes={false}` when the times are shown elsewhere (phone shorts).
 - `markers` draws chapter marks (in seconds) cut into the track.
 - The thumb grows and the track thickens under the pointer. Dragging follows the pointer with no easing; playback moves the fill linearly.

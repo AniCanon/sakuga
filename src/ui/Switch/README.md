@@ -4,7 +4,7 @@ Switch turns one thing on or off, with its name as the `label` (the visible text
 
 ## When to use
 
-Use it for one setting that takes effect the moment it changes: Loop this track, Name who speaks.
+Use it for one setting that takes effect the moment it changes: Loop this track, Show captions.
 
 - Not for a choice between named options: use `SegmentedControl`.
 - Not for a value on a range: use `SliderRow`.

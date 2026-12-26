@@ -25,8 +25,7 @@ export interface PageHeaderProps {
  * PageHeader opens an app page: its `title`, the `lead` under it that says what the page holds, and at the end the page's view
  * switch (`slot="views"`) and its one primary action (`slot="action"`).
  *
- * Not for opening a shelf or a section inside a page (`SectionHeader`); the top of a production view, with its eyebrow and Maki
- * (`ViewHeader`); the top bar of a full-screen flow (`FlowHeader`); the head of a side panel or an inspector (`PanelHeader`).
+ * Not for opening a shelf or a section inside a page (`SectionHeader`); the top bar of a full-screen flow (`FlowHeader`).
  *
  * Accessibility: A header landmark whose title is a level-1 heading (`as` changes the level), read before the lead as text; Tab
  * reaches the view switch, then the action. Below 768 px the action sits on the title's line while the switch follows the lead,

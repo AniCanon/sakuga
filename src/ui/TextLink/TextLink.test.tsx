@@ -16,9 +16,9 @@ describe('TextLink', () => {
   });
 
   it('is a link with href, with no type', () => {
-    render(<TextLink href="#maki">Ask Maki</TextLink>);
-    const a = screen.getByRole('link', { name: 'Ask Maki' });
-    expect(a.getAttribute('href')).toBe('#maki');
+    render(<TextLink href="#comment">Add a comment</TextLink>);
+    const a = screen.getByRole('link', { name: 'Add a comment' });
+    expect(a.getAttribute('href')).toBe('#comment');
     expect(a.hasAttribute('type')).toBe(false);
   });
 
@@ -29,8 +29,8 @@ describe('TextLink', () => {
   });
 
   it('is heard by its aria-label when given, with the icon hidden', () => {
-    render(<TextLink icon="comment" aria-label="Ask Maki about scene 5">Ask Maki</TextLink>);
-    const b = screen.getByRole('button', { name: 'Ask Maki about scene 5' });
+    render(<TextLink icon="comment" aria-label="Comment on scene 5">Add a comment</TextLink>);
+    const b = screen.getByRole('button', { name: 'Comment on scene 5' });
     expect(b.querySelector('svg.sk-icon')!.getAttribute('aria-hidden')).toBe('true');
   });
 

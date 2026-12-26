@@ -33,9 +33,8 @@ const TEXT_TAGS: Record<TextVariant, ElementType> = { display: 'h1', lead: 'p', 
 /**
  * Text sets words in Sakuga's type scale: a `variant` names the style, `tone` changes only its colour.
  *
- * Not for a subtitle line over video (`Caption`); an action inside a line of text (`TextLink`); a character or a place named
- * inside prose (`Mention`); a proposed change in the words, the old struck and the new underlined (`Revision`); the heading
- * that opens a shelf (`SectionHeader`).
+ * Not for a subtitle line over video (`Caption`); an action inside a line of text (`TextLink`); the heading that opens a shelf
+ * (`SectionHeader`).
  *
  * Accessibility: Not focusable; read as text, with display and title variants rendered as headings (h1 to h3), lead, body and
  * caption as paragraphs, and `mark` as highlighted text, unless `as` sets the element. `tone` changes only the colour.

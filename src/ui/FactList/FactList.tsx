@@ -16,18 +16,18 @@ export interface FactListProps {
 
 /* Facts as label and value: in two columns, or as a grid of small blocks where each value can carry a quiet note (since when, from where) */
 /**
- * FactList pairs a quiet name with its value, two columns, values to the right. For measured facts (a colour match across a
- * join, the length of a trimmed cut), never for things the creator edits. `layout="grid"` sets each fact as a small block, its
- * name over its value, with an optional `note` under it ("since Fire at Sé"): who a character is at a point in the story. The
- * blocks in a row share one height, their content at the top, so a fact without a note sits level with the ones that have one.
+ * FactList pairs a quiet name with its value, two columns, values to the right. For facts to read (a file's size, a delivery's
+ * weight), never for things a person edits. `layout="grid"` sets each fact as a small block, its name over its value, with an
+ * optional `note` under it ("since Fire at Sé"): who a character is at a point in the story. The blocks in a row share one
+ * height, their content at the top, so a fact without a note sits level with the ones that have one.
  *
- * Not for settings the creator edits, each opening its choice (`PropertyList`); a character's picked facts, each with its
- * picker's icon (`CharacterStats`); a Studio section showing what it is set to (`PanelRow`).
+ * Not for settings a person edits, each opening its choice (`PropertyList`); a folded section showing what it is set to
+ * (`PanelRow`).
  *
  * Accessibility: Not focusable; a description list, so each name is read as a term and its value, with any `note`, as its
  * description.
  *
- * @version 1.2
+ * @version 1.3
  * @see README.md for when to use it, its states and its accessibility in full.
  */
 export function FactList({ items, layout, columns, className }: FactListProps) {

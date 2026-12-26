@@ -12,9 +12,9 @@ export const Sections: Story = () => {
   return <div style={col}>{row(0, 'camera', 'Camera', 'Close-up · push in · low')}{row(1, 'film', 'Into 2D', 'Cut')}</div>;
 };
 
-export const LongValue: Story = () => <div style={col}><PanelRow icon="lighting-golden" title="Light" value="Golden hour · rim from the left · warm haze" /></div>;
+export const LongValue: Story = () => <div style={col}><PanelRow icon="sun" title="Light" value="Golden hour · rim from the left · warm haze" /></div>;
 
-export const NoValue: Story = () => <div style={col}><PanelRow icon="effect-sparks" title="Effects" /></div>;
+export const NoValue: Story = () => <div style={col}><PanelRow icon="bolt" title="Effects" /></div>;
 
 export const Playground: Story<PanelRowProps> = (args) => <div style={col}><PanelRow {...args} /></div>;
 Playground.args = { icon: 'camera', title: 'Camera', value: 'Close-up · push in · low', open: false };

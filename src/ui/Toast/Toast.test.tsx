@@ -10,9 +10,9 @@ afterEach(() => { cleanup(); vi.useRealTimers(); });
 
 describe('Toast', () => {
   it('says its title and text through the page’s live region when it appears', () => {
-    render(<Toast title="Plaid overshirt joined his looks" text="20 fragments charged." />);
+    render(<Toast title="Photo added to Summer 2026" text="It’s the album’s 12th." />);
     act(() => { vi.advanceTimersByTime(100); });
-    expect(liveRegion()!.textContent).toBe('Plaid overshirt joined his looks. 20 fragments charged.');
+    expect(liveRegion()!.textContent).toBe('Photo added to Summer 2026. It’s the album’s 12th.');
   });
 
   it('reads in place with the icon or picture hidden', () => {

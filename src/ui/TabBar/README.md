@@ -4,7 +4,7 @@ TabBar is the phone's main navigation: a floating glass capsule with four destin
 
 ## When to use
 
-Use it for the phone's main navigation: four destinations (Home, Shorts, Manga, Series) and the separate Create button.
+Use it for the phone's main navigation: four destinations (Home, Search, Library, You) and the separate Create button.
 
 - Not for navigation on desktop: use `TopNav`.
 - Not for switching between views of the same thing: use `SegmentedControl`.
@@ -60,8 +60,8 @@ export function PhoneWebTabs({ onCreate }: { onCreate: () => void }) {
       onCreate={onCreate}
       items={[
         { label: 'Home', icon: 'home', href: '/', current: true },
-        { label: 'Shorts', icon: 'shorts', href: '/shorts' },
-        { label: 'Manga', icon: 'manga', href: '/manga' },
+        { label: 'Shorts', icon: 'video', href: '/shorts' },
+        { label: 'Manga', icon: 'pages', href: '/manga' },
         { label: 'You', icon: 'you', href: '/you' },
       ]}
     />

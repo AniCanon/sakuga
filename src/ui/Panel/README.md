@@ -1,20 +1,19 @@
 # Panel
 
-Panel is a Studio card: an AniCanon icon, a title, one line that explains it, an optional action, then its controls.
+Panel is a card of controls: an icon, a title, one line that explains it, an optional action, then its controls.
 
 ## When to use
 
-Use it for a Studio card that explains itself: an AniCanon icon, a title, a one-line subtitle, an optional action, then its controls.
+Use it for a card of controls that explains itself: an icon, a title, a one-line subtitle, an optional action, then its controls.
 
 - Not for a folded section showing its current value: use `PanelRow`.
-- Not for the top of a side panel in Story: use `PanelHeader`.
 - Not for a heading over a shelf: use `SectionHeader`.
 - Not for a task that needs the page's whole attention: use `Dialog`.
 
 ## How it works
 
 - Every Panel explains itself in its subtitle ("Core shot decisions, with a technique library behind them").
-- The header icon comes from the AniCanon set and takes `panel-icon`.
+- The header icon takes `panel-icon`.
 - Put collapsed settings in rows below Panels rather than opening every Panel at once.
 - The action may be a component: pass it in `slot="action"` (a close button, Remove).
 - In a column too narrow for its words (the 320 px Direction rail), a wide action (a text button) moves under the words rather than squeezing the subtitle; an icon action stays on their line.
@@ -26,7 +25,7 @@ Use it for a Studio card that explains itself: an AniCanon icon, a title, a one-
 
 | Prop | Type | Default | What it does |
 |---|---|---|---|
-| `icon` | `IconName` |  | The AniCanon icon at the head, drawn at `panel-icon` size. Hidden from screen readers. |
+| `icon` | `IconName` |  | The icon at the head, drawn at `panel-icon` size. Hidden from screen readers. |
 | `title` | `string` |  | Names the panel and its region; a level-3 heading. |
 | `subtitle` | `string` |  | One line that explains the panel: "Core shot decisions, with a technique library behind them". |
 | `action` | `ReactNode` |  | An action at the head's end (Techniques, a close button). In a narrow column a wide one moves under the words; an icon one stays on their line. Or pass it as `slot="action"`. |

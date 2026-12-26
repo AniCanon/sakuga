@@ -7,13 +7,12 @@ import { fileURLToPath } from 'node:url';
 import ts from 'typescript';
 
 export const root = join(dirname(fileURLToPath(import.meta.url)), '..');
-const libraries = { ui: '@anicanon/sakuga/ui', anicanonkit: '@anicanon/sakuga/anicanonkit' };
+const libraries = { ui: '@anicanon/sakuga/ui' };
 
-/** The TypeScript program over both entry points, with the package paths an example imports from. */
+/** The TypeScript program over the entry point, with the package path an example imports from. */
 export function program(extraFiles = {}) {
   const config = ts.getParsedCommandLineOfConfigFile(join(root, 'tsconfig.json'), {}, { ...ts.sys, onUnRecoverableConfigFileDiagnostic: () => {} });
-  const options = { ...config.options, noEmit: true,
-    paths: { ...config.options.paths, '@anicanon/sakuga/anicanonkit': ['./src/anicanonkit/index.ts'] } };
+  const options = { ...config.options, noEmit: true };
   const entries = Object.keys(libraries).map((l) => join(root, 'src', l, 'index.ts'));
   const host = ts.createCompilerHost(options);
   const read = host.readFile.bind(host), exists = host.fileExists.bind(host), getSource = host.getSourceFile.bind(host);

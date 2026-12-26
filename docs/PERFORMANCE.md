@@ -5,7 +5,7 @@ What the icon-compiler investigation measured, and what came out of it. The inve
 ## Icons
 
 - **One sprite, cached once, stays.** A build-time compiler that picks each route's icons was built and measured on the real portal. It kept all 159 icons there, since the design-system gallery draws every one, saved 345 bytes compressed, and added about 3.5 s to each build. It needs TypeScript at build time and works only with Vite. Unfinished; not shipped.
-- **Where the sprite's weight is.** In 2.0.0, `icons.svg` is 234 KB raw and 85.9 KB compressed. The 72 detailed character pictograms (`anthro-`, `trait-`, `creature-`, `faction-`, `age-`) take 63 KB of that. With `body-`, `figure-` and `height-` they're about 80 KB. The 150 interface icons together are about 23 KB. Any lighter first load starts there, not in a compiler.
+- **Where the sprite's weight is.** In 2.0.0, `icons.svg` is 234 KB raw and 85.9 KB compressed. The 72 detailed character pictograms (`anthro-`, `trait-`, `creature-`, `faction-`, `age-`) take 63 KB of that. With `body-`, `figure-` and `height-` they're about 80 KB. The 150 interface icons together are about 23 KB. Any lighter first load starts there, not in a compiler. From 2.97.0 those pictograms are no longer part of the set: 107 icons, 4.7 KB compressed.
 
 ## Rendering
 
@@ -15,12 +15,12 @@ What the icon-compiler investigation measured, and what came out of it. The inve
 
 ## Sound
 
-- **Decoding each sound only when it's first asked for was tried and rejected.** The sounds came out of order: a Select opened and closed quickly played "close" before "open", because "open" was still decoding. Each sound's first play was also late. All eleven still decode at the first press after `sound.on()`.
+- **Decoding each sound only when it's first asked for was tried and rejected.** The sounds came out of order: a Select opened and closed quickly played "close" before "open", because "open" was still decoding. Each sound's first play was also late. All of them still decode at the first press after `sound.on()`.
 - **The sound test now names each recorded sound by its bytes**, not by the order it was decoded, so it checks what actually played, in any decoding order.
 
 ## Size limits
 
-`npm run check:treeshake` fails when the one-Button page grows past its limit, compressed: script 60,000 bytes (React included), CSS 20,000 and icons 88,000. In 2.0.0 they measured 57,646, 19,166 and 85,728. Raise a limit only for growth that was meant.
+`npm run check:treeshake` fails when the one-Button page grows past its limit, compressed: script 65,800 bytes (React included), CSS 20,600 and icons 5,000. In 2.0.0 they measured 57,646, 19,166 and 85,728. Raise a limit only for growth that was meant.
 
 ## Not taken
 

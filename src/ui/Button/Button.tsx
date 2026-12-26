@@ -17,7 +17,7 @@ export interface ButtonTrailing {
   value: ReactNode;
   /** Drawn before the value, at buttonIconSize(size). It must hide itself from a screen reader (aria-hidden); the label speaks for it. */
   mark?: ReactNode;
-  /** Read after the value, e.g. "Fragments", so "~100" is heard as "~100 Fragments". */
+  /** Read after the value, e.g. "credits", so "~100" is heard as "~100 credits". */
   label?: string;
 }
 
@@ -39,7 +39,7 @@ export interface ButtonProps extends Native {
   reason?: string;
   /** The reason shown now (a board). */
   reasonOpen?: boolean;
-  /** A value after the label, behind the hairline: what the action costs, in whatever unit the product counts. AniCanon's fragment price is AniCanonKit.SpendButton. */
+  /** A value after the label, behind the hairline: what the action costs, in whatever unit the product counts. */
   trailing?: ButtonTrailing;
   /** Waiting on the server: the fill and the tab stop stay, a second press does nothing, and after --button-busy-delay the loader takes the icon's place. */
   busy?: boolean;
@@ -78,15 +78,18 @@ const drop = (e: MouseEvent) => {
  * Not for an action inside a sentence or a row of text (`TextLink`); an action that one glyph says better than a word
  * (`IconButton`); narrowing what a feed shows (`Chip`); switching between views of the same thing (`SegmentedControl`); a
  * choice whose options each need a picture or a line of explanation (`OptionTiles`); signing in with Apple or Google
- * (`ProviderButton`); an action that spends fragments (AniCanonKit's `SpendButton`).
+ * (`ProviderButton`).
  *
- * Accessibility: A native button (a link with `href`): with `onFiles` it is still read as a button by its label, and the file input behind it is out of the tab order and hidden from screen readers; Tab reaches it, Enter activates it, and Space does too on a button;
- * `disabled` takes a button out of the tab order. With `disabled` and `reason` it keeps its place in the tab order and is `aria-disabled`: Enter, Space and a press run nothing, its ring is drawn whole, and its reason is read after its name. A screen reader hears its text (or `aria-label`), with `trailing`'s value and
- * its `label` read after it ("~100 fragments"); icons and the mark are hidden. With `href` and `disabled` it is drawn as a
- * disabled button, out of the tab order, since a link cannot be disabled. With `busy` it keeps focus and its place in the tab
- * order but is `aria-disabled`, so Enter, Space and a click do nothing; after the delay a screen reader hears `busyLabel` once
- * (or "Save, working" without it), and `doneLabel` when it ends; a wait shorter than the delay says nothing. In forced colours
- * it keeps an edge in ButtonText, and a disabled one turns GrayText.
+ * Accessibility: A native button (a link with `href`): with `onFiles` it is still read as a button by its label, and the file
+ * input behind it is out of the tab order and hidden from screen readers; Tab reaches it, Enter activates it, and Space does
+ * too on a button; `disabled` takes a button out of the tab order. With `disabled` and `reason` it keeps its place in the tab
+ * order and is `aria-disabled`: Enter, Space and a press run nothing, its ring is drawn whole, and its reason is read after its
+ * name. A screen reader hears its text (or `aria-label`), with `trailing`'s value and its `label` read after it ("~100
+ * credits"); icons and the mark are hidden. With `href` and `disabled` it is drawn as a disabled button, out of the tab
+ * order, since a link cannot be disabled. With `busy` it keeps focus and its place in the tab order but is `aria-disabled`, so
+ * Enter, Space and a click do nothing; after the delay a screen reader hears `busyLabel` once (or "Save, working" without it),
+ * and `doneLabel` when it ends; a wait shorter than the delay says nothing. In forced colours it keeps an edge in ButtonText,
+ * and a disabled one turns GrayText.
  *
  * @version 1.5
  * @see README.md for when to use it, its states and its accessibility in full.

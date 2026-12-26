@@ -4,11 +4,10 @@ A search: TextField's box with the search icon, a clear button once there are wo
 
 ## When to use
 
-Use it for finding something by its words: in a series, the library, all of AniCanon.
+Use it for finding something by its words: in a list, a library, a whole product.
 
-- Not for choosing one thing for a field (a cast member for a shot): use `Picker`, whose search is part of the chooser.
+- Not for choosing one thing for a field (a person for a task): use `Picker`, whose search is part of the chooser.
 - Not for filtering a list already on screen by a few known values: use `SegmentedControl` or `Chip`s.
-- Not for writing to Maki: use `MakiComposer`.
 
 ## How it works
 
@@ -35,8 +34,8 @@ Use it for finding something by its words: in a series, the library, all of AniC
 | `results[].options[].shape` | `'round'` |  | `round` for a portrait. |
 | `results[].options[].initial` | `string` |  | Shown in the picture's place when there is none. |
 | `results[].options[].placeholder` | `string` |  | A picture's place kept when there is none yet (a series with no cover): Thumb's placeholder at the image's size, with these words, e.g. the initial. |
-| `results[].options[].media` | `ReactNode` |  | A picture the product draws in the option's slot (AniCanon passes an AniCanonKit EventGlyph). |
-| `results[].options[].figure` | `IconName` |  | A person with no portrait: their figure (age-adult, …) in the round slot a portrait takes. |
+| `results[].options[].media` | `ReactNode` |  | A picture the product draws in the option's slot. |
+| `results[].options[].figure` | `IconName` |  | A person with no portrait: their figure (an icon of the app's own) in the round slot a portrait takes. |
 | `results[].options[].icon` | `IconName` |  | An icon in the picture's place. |
 | `results[].options[].selected` | `boolean` |  | The current choice, checked. |
 | `results[].options[].dim` | `boolean` |  | Exists but is out of reach: dimmed, said so, and it can't be chosen. |

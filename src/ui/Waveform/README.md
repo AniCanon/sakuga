@@ -1,24 +1,23 @@
 # Waveform
 
-Waveform draws a sound as bars: a voice line, a take, a track in the cut, a generated sound option.
+Waveform draws a sound as bars: a recording, a song, a sound to choose.
 
 ## When to use
 
-Use it for a sound drawn as bars: a voice line, a take, a track in the cut, a generated sound option (`selected` on the one in use).
+Use it for a sound drawn as bars: a recording, a song, a sound to choose (`selected` on the one in use).
 
 - Not for a sound with its play button and time: use `AudioPlayer`.
-- Not for the cut's tracks laid out in time: use `Timeline`.
-- Not for the playhead of an episode or a short: use `Scrubber`.
+- Not for the playhead of a video: use `Scrubber`.
 
 ## How it works
 
-- It is the one drawing every sound in Sakuga uses: `AudioPlayer` is a play button, a Waveform and the time, and `Timeline` draws its audio, dialogue and music tracks with it.
+- It is the one drawing every sound in Sakuga uses: `AudioPlayer` is a play button, a Waveform and the time.
 - Bars are 2px wide with 2px gaps and never thicker; as many as fit the width. `peaks` (0–1) is the real loudness, resampled to those bars; without it a calm, even shape is drawn from `seed`. `bars` fixes the count.
 - `value` of `duration` (seconds) puts the played part in the accent. It is one clipped layer, so playback sweeps through the bars linearly.
 - `onSeek` makes it the slider, named by `label`: click or drag to seek (the position stays under the pointer, never eased), arrow keys move a second, Home and End jump to the ends, and the value is spoken ("1 second of 4 seconds"). Without `onSeek` it is a picture, and screen readers skip it.
 - `selected` marks the sound option in use: its bars take the accent on `motion-fast`.
 - `size` `md` (28px) or `sm` (20px); `variant="media"` on dark art.
-- Tokens: `--waveform-bar`, `--waveform-played`, `--waveform-selected`. AudioPlayer feeds its `--audio-wave` tokens in; Timeline its per-track wave tokens.
+- Tokens: `--waveform-bar`, `--waveform-played`, `--waveform-selected`. AudioPlayer feeds its `--audio-wave` tokens in.
 
 ## Props
 

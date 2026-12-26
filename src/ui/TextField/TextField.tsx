@@ -40,7 +40,7 @@ export interface TextFieldProps extends FieldShellProps, FieldStateProps {
  * editing.
  *
  * Not for one choice from a list (`Select`); a number stepped a unit at a time (`NumberField`); words kept as separate tags
- * (`TagList`); Studio's prompt, with who and where it binds (`PromptComposer`); writing to Maki (`MakiComposer`).
+ * (`TagList`).
  *
  * Accessibility: A text input (a text area with `multiline`) that Tab reaches and that takes typing, named by the words of
  * `label` (with "optional"), or by `placeholder` without one, and described by `hint`; `required` adds "required", and

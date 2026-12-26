@@ -31,9 +31,9 @@ export const Options: Story = () => (
   <Opened label="Weather" groups={[{ options: [{ label: 'Clear', icon: 'weather-clear', selected: true }, { label: 'Rain', icon: 'weather-rain', hint: 'Light' }, { label: 'Storm', icon: 'weather-storm', dim: true, hint: 'Not in this season' }] }]} />
 );
 
-/* A picture the product draws in an option's slot: AniCanon passes its event glyphs */
+/* A picture the product draws in an option's slot: an app passes its own */
 export const Media: Story = () => (
-  <Opened label="Kind of event" groups={[{ options: [{ label: 'Twist', media: <Icon name="effect-sparks" size="var(--picker-slot-icon-size)" />, selected: true }, { label: 'Clue', media: <Icon name="search" size="var(--picker-slot-icon-size)" />, hint: 'Found later' }] }]} />
+  <Opened label="Kind of event" groups={[{ options: [{ label: 'Twist', media: <Icon name="bolt" size="var(--picker-slot-icon-size)" />, selected: true }, { label: 'Clue', media: <Icon name="search" size="var(--picker-slot-icon-size)" />, hint: 'Found later' }] }]} />
 );
 
 /* Options that carry a description: aligned to the button's start, the picker is as wide as its options, up to a reading measure */

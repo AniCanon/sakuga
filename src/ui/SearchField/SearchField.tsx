@@ -59,8 +59,7 @@ export interface SearchFieldProps {
  * A search: TextField's box with the search icon, a clear button once there are words, and, when the page passes `results`,
  * Picker's options under it.
  *
- * Not for filtering a list already on screen by a few known values (`SegmentedControl` or `Chip`s); writing to Maki
- * (`MakiComposer`).
+ * Not for filtering a list already on screen by a few known values (`SegmentedControl` or `Chip`s).
  *
  * Accessibility: A search landmark named by `label`, holding a search field of the same name that Tab reaches. Enter submits
  * the words, or chooses the active result; Escape closes the results, then clears the words, then calls `onClose`. With

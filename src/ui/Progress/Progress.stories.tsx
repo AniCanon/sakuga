@@ -10,7 +10,7 @@ export const UnderItsWords: Story = () => (
   <div style={column}>
     <Text variant="label">Rendering your take</Text>
     <Progress value={40} label="Rendering your take" />
-    <Text variant="caption" tone="muted">12 fragments held · charged only if it is delivered</Text>
+    <Text variant="caption" tone="muted">3 of 12 photos sent</Text>
   </div>
 );
 

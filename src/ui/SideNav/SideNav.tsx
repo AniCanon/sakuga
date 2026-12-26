@@ -4,11 +4,13 @@ import { GoLink } from '../../internal/link';
 import { useUid } from '../../internal/uid';
 import { Icon, type IconName } from '../Icon/Icon';
 import { IconButton } from '../IconButton/IconButton';
+import { Skeleton } from '../Skeleton/Skeleton';
 import { Thumb } from '../Thumb/Thumb';
 import { useWords } from '../../internal/words';
 import { useImage, pictureNet } from '../../internal/picture';
 import { words as ownWords } from './words';
 import '../../base.css';
+import '../Skeleton/Skeleton.css';
 import './SideNav.css';
 
 export interface SideNavProps {
@@ -16,6 +18,7 @@ export interface SideNavProps {
   brand?: { logo?: string; name?: string; product?: string; href?: string };
   /** The current series or workspace. Without `image` the picture's place is kept with Thumb's placeholder and the label's initial. */
   switcher?: {
+    loading?: false;
     label: string;
     /** Without it the switcher keeps the picture's place with Thumb's placeholder and the label's initial. */
     image?: string;
@@ -26,11 +29,14 @@ export interface SideNavProps {
     /** The id of what it opens. */
     controls?: string;
     onClick?: MouseEventHandler;
+  } | {
+    /** Keeps the row's place until you know the workspace. */
+    loading: true;
   };
   /** An item with href is a link; without, a button that runs its onClick. */
   groups: { title?: string; items: { label: string; icon?: IconName; current?: boolean; href?: string; onClick?: MouseEventHandler }[] }[];
-  /** Always pass it. */
-  account: { name: string; handle?: string; image?: string; onClick?: MouseEventHandler };
+  /** Always pass it; `{ loading: true }` keeps its place until you know who is signed in. */
+  account: { loading?: false; name: string; handle?: string; image?: string; onClick?: MouseEventHandler } | { loading: true };
   /** Default "Sections". */
   label?: string;
   /** The footer slot, above the account. */
@@ -45,13 +51,17 @@ export interface SideNavProps {
   className?: string;
 }
 
+/* A line whose words aren't known yet: the real line box holds the height, a skeleton is drawn over it */
+function WaitLine({ as: Tag, className }: { as: 'span' | 'b'; className?: string }) {
+  return <Tag className={cx('sk-waitline', className)}>{'\u00a0'}<Skeleton /></Tag>;
+}
+
 /**
  * The creator sidebar: product, a switcher for the current workspace, grouped sections, a footer slot and the signed-in account
  * at the bottom. The account is always shown. The current item reads in ink and bold, the others a step quieter: no dot, no
  * fill, no edge.
  *
- * Not for the main sections a viewer moves between on desktop (`TopNav`); the views and scenes inside a production
- * (`ProductionNav`); navigation on a phone (`TabBar`); the rail inside a production (`ProductionNav` `collapsed`).
+ * Not for the main sections a viewer moves between on desktop (`TopNav`); navigation on a phone (`TabBar`).
  *
  * Accessibility: A complementary region named by `label` (default "Sections"); Tab moves through the brand link (without
  * `brand.href`, the name alone), the series switcher ("Series: Ember Bay. Switch", expanded or collapsed from `switcher.open`,
@@ -59,12 +69,13 @@ export interface SideNavProps {
  * group named by its title, the current link "current page"; an item without `href` is a button running its `onClick`), the
  * footer slot (`children`) and the account button ("Your account, Aiko Mori", running `account.onClick`). Icons and pictures
  * are hidden. Compact keeps every name: the switcher and the account are named as above, each item by its name under its icon,
- * and the group titles stay as the groups' names.
+ * and the group titles stay as the groups' names. A row that is loading is hidden and is no tab stop.
  *
- * @version 1.11
+ * @version 1.12
  * @see README.md for when to use it, its states and its accessibility in full.
  */
-export function SideNav({ brand, switcher: sw, groups, account: acct, label, children, compact, collapsed, onToggle, className }: SideNavProps) {
+export function SideNav({ brand, switcher, groups, account, label, children, compact, collapsed, onToggle, className }: SideNavProps) {
+  const sw = switcher && !switcher.loading ? switcher : null, acct = account && !account.loading ? account : null;
   const tx = useWords(ownWords), acctPic = useImage(acct && acct.image);
   const b = brand || {}, gid = useUid('sk-sidenav');
   const brandMark = <>
@@ -85,6 +96,9 @@ export function SideNav({ brand, switcher: sw, groups, account: acct, label, chi
             onClick={onToggle} iconSize="var(--sidebar-item-icon-size)" />
         </div>
       ) : brandEl}
+      {switcher && switcher.loading && (
+        <div className="sk-sidenav__switch is-waiting" aria-hidden="true"><Skeleton className="sk-sidenav__waitpic" /><WaitLine as="span" className="sk-sidenav__label" /></div>
+      )}
       {sw && (
         <button type="button" className="sk-sidenav__switch" aria-haspopup="listbox" aria-expanded={sw.open === undefined ? undefined : sw.open ? 'true' : 'false'} aria-controls={sw.controls} aria-label={tx('switchSeries', { prefix: sw.prefix || tx('series'), name: sw.label })} onClick={sw.onClick}>
           {sw.image ? <img {...pictureNet} src={sw.image} alt="" /> : <Thumb placeholder={String(sw.label || '').charAt(0)} width="var(--sidebar-switch-img-size)" height="var(--sidebar-switch-img-size)" />}
@@ -106,6 +120,12 @@ export function SideNav({ brand, switcher: sw, groups, account: acct, label, chi
         ))}
       </nav>
       {children}
+      {account && account.loading && (
+        <div className="sk-sidenav__account is-waiting" aria-hidden="true">
+          <Skeleton className="sk-sidenav__waitface" round />
+          <span className="sk-sidenav__who"><WaitLine as="b" /><WaitLine as="span" /></span>
+        </div>
+      )}
       {acct && (
         <button type="button" className="sk-sidenav__account" aria-label={acct.name ? tx('accountOf', { name: acct.name }) : tx('account')} onClick={acct.onClick}>
           {acctPic.src ? <img src={acctPic.src} alt="" onError={acctPic.fail} /> : <span className="sk-sidenav__initials">{(acct.name || '?').split(' ').map((w) => w[0]).join('').slice(0, 2)}</span>}

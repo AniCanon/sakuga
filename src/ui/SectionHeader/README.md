@@ -4,12 +4,9 @@ SectionHeader opens a shelf: a heading, the line that explains what is on it, an
 
 ## When to use
 
-Use it for the heading that opens a shelf, with the line that says what is on it ("Shorts · videos under a minute") and an optional See all link.
+Use it for the heading that opens a shelf, with the line that says what is on it ("New this week · added since Monday") and an optional See all link.
 
-- Not for a labelled group of rows in a Story panel, with its count: use `PanelSection`.
-- Not for the top of a side panel in Story: use `PanelHeader`.
 - Not for the top of an app page, with its title-1 and view switch: use `PageHeader`.
-- Not for the top of a production view: use `ViewHeader`.
 - Not for the label over a single control in a form: use `Field`.
 
 ## How it works
@@ -47,7 +44,7 @@ import { SectionHeader } from '@anicanon/sakuga/ui';
 
 export function SectionHeaderExample() {
   return (
-    <SectionHeader title="Shorts" subtitle="Vertical videos under a minute from EBA · moments, trailers, behind the scenes" action={{ label: 'See all', ariaLabel: 'See all EBA shorts', href: '#shorts' }} />
+    <SectionHeader title="Shorts" subtitle="Vertical videos under a minute from EBA · moments, trailers, behind the scenes" action={{ label: 'See all', ariaLabel: 'See all EBA shorts', href: '#video' }} />
   );
 }
 ```

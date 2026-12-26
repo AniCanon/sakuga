@@ -3,7 +3,7 @@ import { liveRegion } from '../internal/live';
 import { LoaderContext, type SakugaLoader } from '../internal/loader';
 import { MarkContext, type SakugaMark } from '../internal/mark';
 import { WordsContext, wordsOf, type SakugaMessages, type SakugaTranslate } from '../internal/words';
-import { setIconSprite } from './Icon/sprite';
+import { setIconRatios, setIconSprite, type IconRatios } from './Icon/sprite';
 import { install } from './install';
 import { setTheme as switchTheme, storedTheme, type Theme } from './theme';
 
@@ -11,6 +11,8 @@ export interface SakugaProps {
   /** The icon sprite's URL on the app's own origin, `import icons from '@anicanon/sakuga/icons?url'`. An empty string points
    *  each icon at an id in the page, for a page that inlines the sprite. */
   icons: string;
+  /** The shapes of the app's own icons that are far from square, by name, as CSS aspect-ratios ({ rocket: '40 / 100' }). */
+  iconRatios?: IconRatios;
   /** The app's locale, a BCP 47 tag ('en', 'pt-BR'): plurals, numbers, dates and lists follow it. The page's <html lang> when left out. */
   locale?: string;
   /** The app's words for its locale, by key (README · Words); a key left out keeps its English. Changing either re-renders. */
@@ -18,10 +20,10 @@ export interface SakugaProps {
   /** The app's own translator, for an app whose words live in an i18n library: `t` from react-i18next's `useTranslation('sakuga')`.
    *  It is asked first; a key it doesn't have falls to `messages`, then the English. Changing it re-renders. */
   t?: SakugaTranslate;
-  /** The loader every core part that waits draws (Button busy, DropZone busy, VideoPlayer loading, Thumb drawing): AniCanon
-   *  passes `AniCanonKit.Loader`. Sakuga's own `Loader` when left out. */
+  /** The loader every core part that waits draws (Button busy, DropZone busy, VideoPlayer loading, Thumb drawing), for an
+   *  app with a loader of its own. Sakuga's own `Loader` when left out. */
   loader?: SakugaLoader;
-  /** The mark an empty picture shows over its words (MediaCard with no image): AniCanon passes `AniCanonKit.Mark`. Without
+  /** The mark an empty picture shows over its words (MediaCard with no image). Without
    *  one the well holds its words alone. */
   mark?: SakugaMark;
   /** The app. */
@@ -45,8 +47,9 @@ const ThemeContext = createContext<ThemeControl | null>(null);
  * while they wait, the mark an empty picture shows, and the theme, and gives every
  * component the page's one live region. @see docs/USING.md
  */
-export function Sakuga({ icons, locale, messages, t, loader, mark, children }: SakugaProps) {
+export function Sakuga({ icons, iconRatios, locale, messages, t, loader, mark, children }: SakugaProps) {
   setIconSprite(icons);
+  setIconRatios(iconRatios);
   useState(liveRegion);
   const [theme, follow] = useState<Theme>(storedTheme);
   useLayoutEffect(() => install(follow), []);

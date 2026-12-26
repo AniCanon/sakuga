@@ -8,7 +8,7 @@ import { words as ownWords } from './words';
 import '../../base.css';
 import './Waveform.css';
 
-/** A sound as 2px bars with 2px gaps across its width: AudioPlayer, Timeline's sound tracks and sound options draw with it. A slider only with onSeek. */
+/** A sound as 2px bars with 2px gaps across its width: AudioPlayer and sound options draw with it. A slider only with onSeek. */
 export interface WaveformProps {
   /** Real loudness, 0–1, resampled to the bars that fit. */
   peaks?: number[];
@@ -66,12 +66,10 @@ function fitPeaks(peaks: number[], n: number): number[] {
 }
 
 /**
- * Waveform draws a sound as bars: a voice line, a take, a track in the cut, a generated sound option. It is the one drawing
- * every sound in Sakuga uses: `AudioPlayer` is a play button, a Waveform and the time, and `Timeline` draws its audio, dialogue
- * and music tracks with it.
+ * Waveform draws a sound as bars: a recording, a song, a sound to choose. It is the one drawing every sound in Sakuga uses:
+ * `AudioPlayer` is a play button, a Waveform and the time.
  *
- * Not for a sound with its play button and time (`AudioPlayer`); the cut's tracks laid out in time (`Timeline`); the playhead
- * of an episode or a short (`Scrubber`).
+ * Not for a sound with its play button and time (`AudioPlayer`); the playhead of an episode or a short (`Scrubber`).
  *
  * Accessibility: Without `onSeek` it is decorative and hidden from screen readers. With `onSeek` it is a slider named by
  * `label` (default "Position") that Tab reaches: arrows move it by a second, Home and End to either end, and its value is

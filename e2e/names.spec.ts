@@ -4,8 +4,6 @@ import { expect, test } from '@playwright/test';
    unit tests cannot pin these names down. */
 const cases: { story: string; role: 'button' | 'heading'; name: string }[] = [
   { story: 'sakuga--actions--button--trailing', role: 'button', name: 'Subscribe $4 a month' },
-  { story: 'anicanonkit--fragments--spendbutton--sizes', role: 'button', name: 'Generate ~100 Fragments' },
-  { story: 'anicanonkit--fragments--spendbutton--sizes', role: 'button', name: 'Retake ~10 Fragments' },
   { story: 'sakuga--navigation--sectionheader--group', role: 'heading', name: 'The Guild 4' },
 ];
 

@@ -85,19 +85,21 @@ export interface MediaCardProps {
 const FRAMES: Partial<Record<MediaCardProps['kind'], 'episode' | 'short' | 'manga' | 'series'>> = { wide: 'episode', tall: 'short', page: 'manga', poster: 'series' };
 
 /**
- * MediaCard shows one episode, short or manga issue: its artwork at its real shape, then a title and a metadata line.
+ * MediaCard shows one thing to open, such as a video, a book or an album: its picture at its real shape, then a title and a
+ * metadata line.
  *
- * Not for a picture in a frame, such as a take or a library item (`Thumb`); an episode or an issue announced but not out yet
- * (`PremiereSlot`); a page of an issue in the editor (`MangaPage`); a cast member on the cast page (`CastCard`).
+ * Not for a picture in a frame, such as a take or a library item (`Thumb`).
  *
- * Accessibility: With `href` it is a link that Tab reaches and Enter follows, named by `label` if given, else by its content
- * in order (any artwork and logo alt text, badge, duration, count, title, meta) ending with "waiting for you" when `attention`
- * is set and "watched 40%" from `progress` ("read 40%" for a manga); without `href` the same reads as text. The artwork's alt is `alt` and the logo's
- * `logoAlt` (both empty by default), and the spine, scrim, light and progress bar are hidden. With no `image`, the well's words,
- * or the logo's `logoAlt`, are read with the card; the mark is hidden. With `loading` the card is `aria-busy` and the loader in
- * the well is hidden; the page says once that it is loading. With `preview`, the surface is a group named "Preview of" and the
- * title, after the card in the Tab order; it opens on focus as on hover, and Escape closes it. With `summary`, its text is read after
- * the meta, all of it. With `layout="row"`, `action` is its own Tab stop after the card. With `menu`, its ⋯ is a button after the link, named "More for" and the title, with a menu popup: Tab reaches it after the card.
+ * Accessibility: With `href` it is a link that Tab reaches and Enter follows, named by `label` if given, else by its content in
+ * order (any artwork and logo alt text, badge, duration, count, title, meta) ending with "waiting for you" when `attention` is
+ * set and "watched 40%" from `progress` ("read 40%" for a manga); without `href` the same reads as text. The artwork's alt is
+ * `alt` and the logo's `logoAlt` (both empty by default), and the spine, scrim, light and progress bar are hidden. With no
+ * `image`, the well's words, or the logo's `logoAlt`, are read with the card; the mark is hidden. With `loading` the card is
+ * `aria-busy` and the loader in the well is hidden; the page says once that it is loading. With `preview`, the surface is a
+ * group named "Preview of" and the title, after the card in the Tab order; it opens on focus as on hover, and Escape closes it.
+ * With `summary`, its text is read after the meta, all of it. With `layout="row"`, `action` is its own Tab stop after the card.
+ * With `menu`, its ⋯ is a button after the link, named "More for" and the title, with a menu popup: Tab reaches it after the
+ * card.
  *
  * @version 1.16
  * @see README.md for when to use it, its states and its accessibility in full.

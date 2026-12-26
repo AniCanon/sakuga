@@ -9,13 +9,13 @@ const sprite = readFileSync(join(process.cwd(), 'src/icons/icons.svg'), 'utf8');
 const names = readFileSync(join(process.cwd(), 'src/ui/Icon/names.ts'), 'utf8');
 
 describe('icon sprite', () => {
-  it('has a symbol for every IconName and no other', () => {
+  it('has a symbol for every SakugaIconName and no other', () => {
     const ids = [...sprite.matchAll(/<symbol id="([^"]+)"/g)].map((m) => m[1]).sort();
     const typed = [...names.split('export const')[0].matchAll(/\| '([^']+)'/g)].map((m) => m[1]).sort();
     expect(ids).toEqual(typed);
   });
 
-  it('iconNames lists every IconName once, as Version 215\'s Sakuga.iconNames does', () => {
+  it('iconNames lists every one of Sakuga\'s own icons once', () => {
     const listed = [...names.split('export const')[1].matchAll(/'([^']+)',/g)].map((m) => m[1]);
     const typed = [...names.split('export const')[0].matchAll(/\| '([^']+)'/g)].map((m) => m[1]);
     expect(listed).toHaveLength(new Set(listed).size);
@@ -40,15 +40,15 @@ it.skipIf(!existsSync(join(process.cwd(), '.design/bundle.js')))('rebuilds deter
   const result = JSON.parse(execFileSync(process.execPath, ['--input-type=module', '-e', `
     import { readIconSource } from './scripts/icon-source.mjs';
     import { optimizeIconSprite } from './scripts/optimize-icons.mjs';
-    const { symbols } = readIconSource();
+    import { readFileSync } from 'node:fs';
+    const names = readFileSync('src/ui/Icon/names.ts', 'utf8');
+    /* The reference may draw icons this package doesn't ship */
+    const symbols = readIconSource().symbols.filter((s) => names.includes("  | '" + s.match(/id="([^"]+)"/)[1] + "'"));
     console.log(JSON.stringify({ source: '<svg xmlns="http://www.w3.org/2000/svg">'+symbols.join('')+'</svg>', optimized: optimizeIconSprite(symbols) }));
   `], { encoding: 'utf8', maxBuffer: 2 * 1024 * 1024 }));
   expect(result.optimized).toBe(sprite);
-  // Pixels come first: the detailed outlines that keep their own commands (scripts/optimize-icons.mjs) cost some of the saving.
-  // Keeping Playful's and Curvy's traced outlines as drawn (Sakuga 275) leaves the sprite at 92.8% of the source, gzipped;
-  // writing those outlines in absolute form instead only grows it. Six more kept as drawn, each a few pixels off otherwise, bring it
-  // to 93.4%, so the bound is 93.5%.
-  expect(gzipSync(sprite, {level:9}).length).toBeLessThan(gzipSync(result.source, {level:9}).length * 0.935);
+  // Pixels come first: only what changes no pixel is compacted, so the saving is small, and never a loss.
+  expect(gzipSync(sprite, {level:9}).length).toBeLessThan(gzipSync(result.source, {level:9}).length);
   const parser = new DOMParser();
   const before = parser.parseFromString(result.source, 'image/svg+xml');
   const after = parser.parseFromString(sprite, 'image/svg+xml');

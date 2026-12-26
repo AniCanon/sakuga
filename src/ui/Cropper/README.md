@@ -17,7 +17,7 @@ Use it to choose the part of a picture that is kept: an avatar from a face sheet
 - The whole circle and its handle stay inside the stage at every position and size, on a phone's single face too.
 - The handle on its lower-right edge, the wheel or a trackpad pinch, two fingers, the slider, or its − and + size it. It is always sized about its centre.
 - A face sheet's avatar has a fixed size (`min` = `max`): a face fills its sixth of the sheet, so any closer cuts the face and any wider takes in the head beside it. The regions come from the sheet's 3×2 grid, each centred on its cell and 0.6 of the way down it, with a `size` of 0.36 of the sheet's height, so the circle stays inside its own face at every place it lands.
-- `Sakuga.cropStyle(value, aspect)` is the `imageStyle` that shows the same square in a `Thumb`, `CastAvatar`, `MentionChip` or a `CharacterCard` avatar, at any size. Previews use it, so they show exactly what will be cut.
+- `Sakuga.cropStyle(value, aspect)` is the `imageStyle` that shows the same square in a `Thumb`, or `CastAvatar`, at any size. Previews use it, so they show exactly what will be cut.
 - `shape="rect"` frames a shot on a storyboard sheet: the box keeps `ratio` at every size, may reach the picture's edges (a shot can be the whole panel) and sits on a margin of plate so its ring and handle show there too. It grows from its lower-right corner with the opposite corner held. Its `value` is `{ x, y, width, height }`, its top-left corner and size as fractions of the picture. A press on a region takes the region's crop whole, so a sheet's panels as `regions` fit the box to the panel pressed (Choose by hand), and `view` set to one panel keeps it inside that panel (Adjust).
 - `Sakuga.cropStyle(value, aspect)` previews a box too, in a `Thumb` of the box's ratio.
 - Nothing snaps: the circle or box stays where it is let go.
@@ -26,7 +26,7 @@ Use it to choose the part of a picture that is kept: an avatar from a face sheet
 ### Differs from the design
 
 - The port draws what the design means where the design has a defect, until a version carries the fix.
-- The design says Cropper's words in English: its role name, its name without a label, the zoom buttons and slider, both hints and what a move says are written in the component, outside the table of words. The port says them through the table: `crop`, `cropRole`, `zoom`, `zoomOut` (beside StoryMap's `zoomIn`), `cropHint`, `cropHintFixed`, `cropZoom` and `cropRegionZoom`.
+- The design says Cropper's words in English: its role name, its name without a label, the zoom buttons and slider, both hints and what a move says are written in the component, outside the table of words. The port says them through the table: `crop`, `cropRole`, `zoom`, `zoomIn`, `zoomOut`, `cropHint`, `cropHintFixed`, `cropZoom` and `cropRegionZoom`.
 
 ## Props
 

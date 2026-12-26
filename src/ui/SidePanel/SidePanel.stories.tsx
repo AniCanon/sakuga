@@ -6,7 +6,7 @@ import { SidePanel, type SidePanelProps } from './SidePanel';
 export default { title: 'Sakuga / Containers / SidePanel' } satisfies StoryDefault;
 
 const box = { width: 360, height: 480, display: 'flex' };
-/* The head a page passes: here a title and close, as a PanelHeader would draw them on Story */
+/* The head a page passes: here a title and close, as a page would draw them */
 const head = <><Text variant="title-4" as="h2">Fire at Sé</Text><IconButton variant="plain" icon="close" label="Close" /></>;
 const body = Array.from({ length: 14 }, (_, i) => <Text key={i} as="p">Line {i + 1} of what the panel holds, on the same 16 px edge as the head and the foot.</Text>);
 

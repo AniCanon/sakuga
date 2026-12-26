@@ -28,15 +28,14 @@ export interface NoticeProps {
  * A single line of context inside a page: something to know (info) or something that needs action (attention), with an optional
  * action on the right, or under the words when it is narrow. Not for errors that block, use the page state for those.
  *
- * Not for confirming that something finished (`Toast`); a failure where the content should be (`EmptyState`); a correction
- * pinned to work on a sheet (`Slip`).
+ * Not for confirming that something finished (`Toast`); a failure where the content should be (`EmptyState`).
  *
  * Accessibility: Not focusable itself; the title and text read in place, the icon is hidden, and any action in it takes focus.
- * With `tone` "attention" it says its title and text once, through the page’s one live region, when it appears, with a full stop
- * between them when the title has none: a status role on words there from the start is rarely read. A loader passed as `media` keeps its name. A `floating` notice is a region
- * named by its title.
+ * With `tone` "attention" it says its title and text once, through the page’s one live region, when it appears, with a full
+ * stop between them when the title has none: a status role on words there from the start is rarely read. A loader passed as
+ * `media` keeps its name. A `floating` notice is a region named by its title.
  *
- * @version 1.3
+ * @version 1.4
  * @see README.md for when to use it, its states and its accessibility in full.
  */
 export function Notice({ tone = 'info', floating, icon, media, title, text, children, className }: NoticeProps) {

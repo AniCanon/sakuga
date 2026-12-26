@@ -148,7 +148,7 @@ describe('NumberField', () => {
 
   it('reads separators by the page’s language', () => {
     const change = vi.fn();
-    const field = <NumberField label="Fragments" value={1} onChange={change} />;
+    const field = <NumberField label="Amount" value={1} onChange={change} />;
     const type = () => { const s = screen.getByRole('spinbutton'); fireEvent.change(s, { target: { value: '24,990' } }); fireEvent.blur(s); };
     const { rerender } = render(<Sakuga icons="/icons.svg" locale="en">{field}</Sakuga>);
     type();

@@ -4,11 +4,10 @@ Shelf is a row of cards that turns a page at a time: the shelves of Home (Contin
 
 ## When to use
 
-Use it for a row of cards that is longer than the page is wide: a shelf on Home, a series' episodes on a phone.
+Use it for a row of cards that is longer than the page is wide: a shelf on a home page, an album's photos on a phone.
 
 - Not for cards that all fit or wrap into rows: use a grid in the layout.
-- Not for a creator's productions with their menus: use a grid of `MediaCard`s.
-- Not for frames in the editor: use `LayerStrip` or `Thumb`s.
+- Not for a person's own work, each with its menu: use a grid of `MediaCard`s.
 
 ## How it works
 

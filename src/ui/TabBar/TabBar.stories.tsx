@@ -4,7 +4,7 @@ import { TabBar, type TabBarProps, type TabItem } from './TabBar';
 
 export default { title: 'Sakuga / Navigation / TabBar' } satisfies StoryDefault;
 
-const DESTINATIONS: [string, TabItem['icon']][] = [['Home', 'home'], ['Shorts', 'shorts'], ['Manga', 'manga'], ['You', 'you']];
+const DESTINATIONS: [string, TabItem['icon']][] = [['Home', 'home'], ['Shorts', 'video'], ['Manga', 'pages'], ['You', 'you']];
 /* A phone's page with the bar at its foot, as the web form sits in the phone shell */
 const phone: CSSProperties = { display: 'flex', flexDirection: 'column', justifyContent: 'flex-end', width: 390, height: 160, boxShadow: 'inset 0 0 0 1px var(--border-divider)' };
 

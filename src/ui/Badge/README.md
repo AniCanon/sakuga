@@ -8,7 +8,6 @@ Use it for a small label over artwork (a duration, a view count, New) and, on a 
 
 - Not for narrowing a feed by kind: use `Chip`.
 - Not for words the person keeps and removes: use `TagList`.
-- Not for a state that changed, before and after: use `StateChange`.
 - Not for the unread mark on the bell: use `IconButton`.
 
 ## How it works
@@ -19,7 +18,7 @@ Use it for a small label over artwork (a duration, a view count, New) and, on a 
 - `variant="alert"` for a state that changed for the worse: a place burning or destroyed, a character dead. It fills with `badge-alert-bg`; use it for that one state, never for decoration.
 - `icon` puts a 14 px glyph before the label. Use it when the state has a glyph of its own (a trait; Held a lock, Ransacked the chaos mark); a state the story set never takes the warning triangle, which is kept for the work, and a state with no glyph of its own goes without one; leave it off for durations and counts.
 - On a surface, not over a picture: `variant="neutral"` for a state (rendering, setup not finished), `attention` for one that waits for you, `outline` for where something comes from (Ep 1, Short), `warning` for something worth a second look ("“Cell four” happens after it"): the outline badge in amber (`badge-warning`, the `warning` role), with the warning icon, in the colour the story map draws the same link. A warning is about the work, never a state in the story: Held, Ransacked and Dead stay `neutral` or `alert`. `dot` puts a dot before a state that is live.
-- Over a picture (in a Thumb, a MediaCard or a LookPlate) those four draw as the default, on `badge-bg`, so a badge reads on any picture whatever its variant.
+- Over a picture (in a Thumb or a MediaCard) those four draw as the default, on `badge-bg`, so a badge reads on any picture whatever its variant.
 
 ## Props
 

@@ -1,22 +1,20 @@
 # VideoPlayer
 
-VideoPlayer plays a clip or an episode where it is shown: its picture, with play, the track, sound and full screen over it.
+VideoPlayer plays a video where it is shown: its picture, with play, the track, sound and full screen over it.
 
 ## When to use
 
-Use it for a clip that plays where it is shown (a Library item, a landed take on Studio's stage) and for an episode on its watch page.
+Use it for a clip that plays where it is shown (in a post, in a library) and for a film on its own page.
 
-- Not for the frame being edited, with its guides: use `Monitor`.
 - Not for a clip in a grid or a strip: use `MediaCard` or `Thumb`.
 - Not for only the playhead under a picture: use `Scrubber`.
-- Not for hearing a voice line or a take's sound: use `AudioPlayer`.
-- Not for a manga issue, video panels and all: use `MangaReader`.
+- Not for hearing a recording alone: use `AudioPlayer`.
 
 ## How it works
 
 - `src` is the video and `poster` the frame shown before it plays; `name` (or `title`) names it in every control ("Play The Legacy of Blood") and `alt` describes the picture.
 - The controls sit over the picture's foot: the `Scrubber` across with the time and length, then play or pause, and at the end mute and full screen. While they show, the picture dims under a flat scrim, never a gradient. Media surfaces, so they stay dark in both themes.
-- Paused, a large play sits in the middle, or, on a player too short for both, just above the track, so the two never meet; a press anywhere on the picture plays or pauses (only the controls themselves take a press, and none while they are hidden). Playing, the controls fade after the pointer rests and come back on a move, a press or focus. Waiting for frames, the picture dims under the app's loader (`Loader` unless the app sets one; AniCanon's mark in AniCanon). Ended, it rests on the last frame and play says "Play The Legacy of Blood again", until it plays or is moved back along the track.
+- Paused, a large play sits in the middle, or, on a player too short for both, just above the track, so the two never meet; a press anywhere on the picture plays or pauses (only the controls themselves take a press, and none while they are hidden). Playing, the controls fade after the pointer rests and come back on a move, a press or focus. Waiting for frames, the picture dims under the app's loader (`Loader` unless the app sets one). Ended, it rests on the last frame and play says "Play The Legacy of Blood again", until it plays or is moved back along the track.
 - `fill` takes its column's height and makes the player as large as its shape allows, centred (Studio's stage); `ratio` is that shape as a number, 16:9 by default. `loop` plays it again from the start; `muted` starts it silent.
 - Without `src`, the poster shows and `playing`, `time`, `duration`, `loading` and `ended` say what state it is in (a board, or a page that drives its own video). With no poster either, the player is its dark frame, never a broken picture.
 - **Failed.** `failed` (`{ message, action: { label, onClick, busy } }`) says the video couldn't load: the picture dims under the scrim, the message ("The video didn’t load." unless the app words it) and its action (a media `Button`, Try again) sit in the middle, and the large play, the controls, the captions and the keys go, so nothing answers that can't work. Its own video's error shows the same with Try again, which loads it again; a new source clears it. `failed={null}` keeps it out when the app handles errors elsewhere.
@@ -119,7 +117,6 @@ export function TakePreview({ src, still }: { src: string; still: string }) {
   return <VideoPlayer src={src} poster={still} name="Red Line fight" alt="Two fighters trade blows on a platform" duration={8} />;
 }
 ```
-
 
 ## Accessibility
 

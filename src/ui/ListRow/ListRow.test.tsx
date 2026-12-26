@@ -129,34 +129,7 @@ describe('ListRow', () => {
   });
 });
 
-describe('ListRow with onInsert', () => {
-  it('adds itself from the row: its Add button at the end, Enter or a double-click on the row', () => {
-    const insert = vi.fn();
-    render(<List label="Titles"><ListRow title="Lower third" sub="3+00" onInsert={insert} dragData={{ kind: 'overlay', length: 3 }} /></List>);
-    fireEvent.click(screen.getByRole('button', { name: 'Add Lower third' }));
-    const row = screen.getAllByRole('listitem')[0];
-    fireEvent.keyDown(row, { key: 'Enter' });
-    fireEvent.doubleClick(row);
-    expect(insert).toHaveBeenCalledTimes(3);
-    expect(row.getAttribute('draggable')).toBe('true');
-  });
-
-  it('a row that adds itself keeps its action after Insert, its own stop, and a double-click or Enter on it never inserts the row', () => {
-    const insert = vi.fn(), more = vi.fn();
-    const { container } = render(<List label="Takes"><ListRow title="2C · take 3" onInsert={insert} dragData={{ kind: 'video', length: 3 }} action={<Button variant="ghost" size="sm" onClick={more}>More</Button>} /></List>);
-    const buttons = screen.getAllByRole('button').map((b) => b.textContent || b.getAttribute('aria-label'));
-    expect(buttons).toEqual(['Add 2C · take 3', 'More']);
-    const action = container.querySelector<HTMLElement>('.sk-listrow__action')!;
-    expect(action.getAttribute('draggable')).toBe('false');
-    fireEvent.doubleClick(screen.getByText('More'));
-    fireEvent.keyDown(screen.getByText('More'), { key: 'Enter' });
-    expect(insert).not.toHaveBeenCalled();
-    fireEvent.click(screen.getByText('More'));
-    expect(more).toHaveBeenCalledTimes(1);
-    fireEvent.doubleClick(screen.getByText('2C · take 3'));
-    expect(insert).toHaveBeenCalledTimes(1);
-  });
-
+describe('ListRow subLines', () => {
   it('subLines clamps the quiet line to that many lines, the whole line still in the row', () => {
     const synopsis = 'The ministry hands Kiko the last train, and she learns who drove it before her.';
     render(<List label="Episodes"><ListRow title="The Lantern" sub={synopsis} subLines={2} /></List>);

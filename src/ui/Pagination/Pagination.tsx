@@ -36,8 +36,7 @@ const CURRENT = '.sk-pages__n.is-current';
  * Pagination reads a long list a page at a time: what this page holds, then previous, the page numbers and next. A list of one
  * page shows none.
  *
- * Not for where a person is in a flow they step through (`Stepper`); a shelf that leads to everything on it (`SectionHeader`);
- * the pages of a manga issue in the editor (`IssueStrip`).
+ * Not for where a person is in a flow they step through (`Stepper`); a shelf that leads to everything on it (`SectionHeader`).
  *
  * Accessibility: A navigation region named by `label` (default "Pages"): the count reads as text, then Tab moves through
  * "Previous page", each "Page 3" (the current one marked "current page") and "Next page", which are disabled at the ends: an

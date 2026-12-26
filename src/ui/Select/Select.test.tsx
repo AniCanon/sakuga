@@ -6,7 +6,7 @@ import { Select } from './Select';
 beforeEach(() => vi.useFakeTimers());
 afterEach(() => { cleanup(); vi.useRealTimers(); });
 
-const factions = [{ label: 'Heros', icon: 'faction-hero' as const, hint: '8' }, { label: 'E.R.A.', icon: 'faction-villain' as const, hint: '8' }, { label: 'Unaligned', icon: 'faction-independent' as const, hint: '7' }];
+const factions = [{ label: 'Heros', icon: 'heart' as const, hint: '8' }, { label: 'E.R.A.', icon: 'flag' as const, hint: '8' }, { label: 'Unaligned', icon: 'you' as const, hint: '7' }];
 const field = () => screen.getByRole('combobox');
 const key = (k: string) => fireEvent.keyDown(field(), { key: k });
 /* Enter and Space on a button arrive as its click with detail 0 */

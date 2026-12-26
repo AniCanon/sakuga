@@ -1,6 +1,6 @@
 # Chip
 
-Chip filters a feed by kind: All, Episodes, Shorts, Manga, Following.
+Chip filters a list by kind: All, Films, Books, Music, Following.
 
 ## When to use
 
@@ -36,7 +36,7 @@ import { Chip } from '@anicanon/sakuga/ui';
 
 export function ChipExample() {
   return (
-    <Chip icon="trait-fierce" selected>Fierce</Chip>
+    <Chip icon="bolt" selected>Fierce</Chip>
   );
 }
 ```

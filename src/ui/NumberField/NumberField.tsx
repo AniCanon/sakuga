@@ -41,8 +41,7 @@ export interface NumberFieldProps {
 /**
  * NumberField is a number you type or step a unit at a time: its name, a step down, the value with its unit, a step up.
  *
- * Not for a feel such as strength or mix, where the readout is the point (`SliderRow`); nudging a cut's in or out a frame at a
- * time (`TrimFrames`); words (`TextField`).
+ * Not for a feel such as strength or mix, where the readout is the point (`SliderRow`); words (`TextField`).
  *
  * Accessibility: A spinbutton named by `label` that takes typing, handed over on Enter or leaving it: Up and Down step it
  * through `onStep` and its value is read with its unit, and `min` and `max` give its range. Tab also reaches the "Less" and

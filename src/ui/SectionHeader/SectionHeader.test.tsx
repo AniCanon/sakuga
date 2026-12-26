@@ -33,7 +33,7 @@ describe('SectionHeader', () => {
   });
 
   it('reads its count inside the heading, the icon hidden, at the level as sets', () => {
-    render(<SectionHeader as="h3" size="md" icon="characters" count={4} title="The Guild" />);
+    render(<SectionHeader as="h3" size="md" icon="users" count={4} title="The Guild" />);
     const h = screen.getByRole('heading', { level: 3, name: /^The Guild ?4$/ });
     expect(h.className).toBe('sk-sec__title has-meta');
     expect(h.querySelector('svg.sk-icon')!.getAttribute('aria-hidden')).toBe('true');

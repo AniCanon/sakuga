@@ -31,8 +31,7 @@ export interface ScrubberProps {
 /**
  * Scrubber shows and sets the playhead: played, buffered and remaining time, with the current time and total length.
  *
- * Not for how far something being made has come (`Progress`); seeking inside a voice line or a sound (`AudioPlayer`); the
- * playhead across the cut's tracks (`Timeline`); moving through the story in story order (`StoryScrubber`).
+ * Not for how far something being made has come (`Progress`); seeking inside a voice line or a sound (`AudioPlayer`).
  *
  * Accessibility: A slider named by `label` (default "Seek") that Tab reaches: arrows move it by `step` seconds (default 10),
  * Page Up and Page Down by six steps, Home and End to either end, and its value is spoken as "1 minute 5 seconds of 3 minutes 0

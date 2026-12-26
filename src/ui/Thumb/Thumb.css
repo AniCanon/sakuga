@@ -1,5 +1,5 @@
 /* Thumb: split from Sakuga Version 221's bundle.css by scripts/css-split.mjs. */
-:root{--thumb-radius:var(--radius-mark);--thumb-duration:var(--duration-state);--thumb-easing:var(--ease-move);--thumb-active-scale:var(--scale-press);--thumb-active-duration:var(--duration-press);--thumb-img-develop-animation:var(--motion-develop);--thumb-img-filter-duration:var(--duration-move);--thumb-img-easing:var(--ease-move);--thumb-img-transform-duration:var(--duration-state);--thumb-img-transform-easing:var(--ease-arrive);--thumb-selected-ring-width:var(--line-strong);--thumb-img-muted-filter:grayscale(1) brightness(.6);--thumb-fig-gap:var(--gap-xs);--thumb-fig-figcaption-font:var(--text-small-strong);--thumb-fig-figcaption-span-font-weight:var(--weight-medium);--thumb-drawing-loader-size:calc(var(--space-base) * 10);--thumb-drawing-gap:var(--gap-sm);--thumb-drawing-bg:var(--bg-canvas);--thumb-radius-lg-radius:var(--radius-card);--thumb-radius-md-radius:var(--radius-control);--thumb-radius-xl-radius:var(--radius-surface);--thumb-light-duration:var(--duration-state);--thumb-light-easing:var(--ease-arrive);--ins-inset:var(--inset-xs);--ins-duration:var(--duration-state)}
+:root{--thumb-radius:var(--radius-mark);--thumb-duration:var(--duration-state);--thumb-easing:var(--ease-move);--thumb-active-scale:var(--scale-press);--thumb-active-duration:var(--duration-press);--thumb-img-develop-animation:var(--motion-develop);--thumb-img-filter-duration:var(--duration-move);--thumb-img-easing:var(--ease-move);--thumb-img-transform-duration:var(--duration-state);--thumb-img-transform-easing:var(--ease-arrive);--thumb-selected-ring-width:var(--line-strong);--thumb-img-muted-filter:grayscale(1) brightness(.6);--thumb-fig-gap:var(--gap-xs);--thumb-fig-figcaption-font:var(--text-small-strong);--thumb-fig-figcaption-span-font-weight:var(--weight-medium);--thumb-drawing-loader-size:calc(var(--space-base) * 10);--thumb-drawing-gap:var(--gap-sm);--thumb-drawing-bg:var(--bg-canvas);--thumb-radius-lg-radius:var(--radius-card);--thumb-radius-md-radius:var(--radius-control);--thumb-radius-xl-radius:var(--radius-surface);--thumb-light-duration:var(--duration-state);--thumb-light-easing:var(--ease-arrive);}
 .sk-thumb{position:relative;display:block;flex:none;overflow:hidden;border-radius:var(--thumb-radius);background:var(--thumb-bg-media);box-shadow:0 0 0 0 var(--thumb-accent);transition:box-shadow var(--thumb-duration) var(--thumb-easing),transform var(--thumb-duration) var(--thumb-easing)}
 button.sk-thumb{padding:0;border:0;cursor:pointer}
 button.sk-thumb:active{transform:scale(var(--thumb-active-scale));transition-duration:var(--thumb-active-duration)}
@@ -64,18 +64,6 @@ button.sk-thumb.has-light:focus-visible>.sk-clip>.sk-light{opacity:var(--light-s
 .sk-thumbfig figcaption{width:0;min-width:100%}
 .sk-thumb.is-drawing{background:var(--thumb-drawing-bg)}
 .sk-thumb.is-drawing>.sk-clip{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:var(--thumb-drawing-gap);width:100%;height:100%}
-.sk-ins{position:relative;display:flex}
-.sk-ins[draggable=true]{cursor:grab}
-.sk-ins__btn{position:absolute;right:var(--ins-inset);bottom:var(--ins-inset);display:flex;opacity:0;transition:opacity var(--ins-duration) var(--ease-move)}
-.sk-ins:hover .sk-ins__btn,.sk-ins:focus-within .sk-ins__btn,.sk-ins:has(.is-selected) .sk-ins__btn{opacity:1}
-@media (hover:none){.sk-ins__btn{opacity:1}}
-@media (forced-colors:active){.sk-ins__btn{opacity:1}}
-.sk-ins--row{display:flex;align-items:center;gap:var(--ins-inset)}
-.sk-ins--row>.sk-listrow{flex:1;min-width:0}
-.sk-ins--row>.sk-ins__btn{position:static;flex:none}
-.sk-ins--row>.sk-listrow__action{padding-right:0}
-/* The row's + sits at its end, flush with the row's own edge */
-.sk-ins--row>.sk-ins__btn{margin-right:calc(-1 * var(--ins-inset))}
 /* A picture still to come is a flat well with its words, not an outline */
 :root{--thumb-placeholder-bg:var(--bg-fill-subtle)}
 .sk-thumb.is-placeholder{box-shadow:none;background:var(--thumb-placeholder-bg)}

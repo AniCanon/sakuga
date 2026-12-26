@@ -1,14 +1,13 @@
 # TagList
 
-TagList keeps words as tags: a character's visual vibe, the garments read from a photo.
+TagList keeps words as tags: a photo's subjects, a recipe's ingredients.
 
 ## When to use
 
-Use it for words kept as tags, each one removable and restorable: a character's visual vibe, the garments read from a photo.
+Use it for words kept as tags, each one removable and restorable: a photo's subjects, a recipe's ingredients.
 
 - Not for picking words from a set, such as traits: use `Chip`.
 - Not for a label over artwork: use `Badge`.
-- Not for who or what a panel holds, with its picture: use `MentionChip`.
 - Not for a free sentence someone types: use `TextField`.
 
 ## How it works

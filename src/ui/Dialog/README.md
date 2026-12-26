@@ -1,10 +1,10 @@
 # Dialog
 
-Dialog is a window over the page on the web: pickers (references, opening frame, video plan), confirmations (story conflicts) and last checks (clip options).
+Dialog is a window over the page on the web: pickers (photos, a place, a plan), confirmations (unsaved changes) and last checks (what will be sent).
 
 ## When to use
 
-Use it for a task or a check that needs the page's whole attention on desktop: choosing references, a story conflict, the last check before something is spent or deleted.
+Use it for a task or a check that needs the page's whole attention on desktop: choosing photos, unsaved changes, the last check before something is paid for or deleted.
 
 - Not for the same task in the iOS or Android app: use `Sheet`.
 - Not for a menu or a hover card anchored to what opened it: use `Popover`.
@@ -14,7 +14,7 @@ Use it for a task or a check that needs the page's whole attention on desktop: c
 ## How it works
 
 - Title says the task; description says what happens and what it costs, if anything.
-- `media` (or children in `slot="media"`) is a picture that leads the window: something to open and look at, such as a film, a product or a place, before acting on it. It runs edge to edge, `dialog-media-height` (364; 236 below 768 px), and its foot melts into the window's own colour in both themes. The image comes first; one thing more, such as a logo, sits at its foot. Close is on the picture and stays there while the picture scrolls away with the body.
+- `media` (or children in `slot="media"`) is a picture that leads the window: something to open and look at, such as a film, a product or a place, before acting on it. It runs edge to edge, `dialog-media-height` (364) tall. Below 768 px it is at most 236 tall and follows the picture: a 16:9 one shows whole, a wider one is trimmed to 16:9 so a title at its foot has room, and a taller one is trimmed to 236. Say which part matters with the image's `object-position`. Its foot melts into the window's own colour in both themes. The image comes first; one thing more, such as a logo, sits at its foot. Close is on the picture and stays there while the picture scrolls away with the body.
 - With `media` the title is said and not drawn, so show the name yourself: a logo on the picture, or a heading first in the body when there is none. Never both.
 - Leave `media` out of a task, a form or a confirmation: there the drawn title leads.
 - The main action sits right in the footer, labelled with what it does ("Add 2 references", "Generate clip").
@@ -79,4 +79,4 @@ export function DeleteScene({ onDelete }: { onDelete: () => void }) {
 A modal dialog named by `title`, drawn or not, and described by `description`; a picture in `media` is decoration unless it has its own alt: focus moves to the field a form leads with, else to the dialog itself, which draws no ring and is announced by its title and description; the first Tab reaches its first control, Tab and Shift+Tab stay inside it, a press on its words keeps focus inside, and Escape, "Close" or a click on the scrim run `onClose`. When it closes, focus goes back to what opened it. With the keyboard up, the field being typed in stays in view.
 
 Used on: Web (desktop and phone)
-Version: 1.11
+Version: 1.12

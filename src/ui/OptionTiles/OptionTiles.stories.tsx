@@ -4,7 +4,7 @@ import { OptionTiles, type OptionTilesProps, type TileOption } from './OptionTil
 
 export default { title: 'Sakuga / Actions / OptionTiles' } satisfies StoryDefault;
 
-const shots: TileOption[] = [{ value: 'Auto', label: 'Auto', icon: 'auto' }, { value: 'Extreme', label: 'Extreme', icon: 'shot-extreme' }, { value: 'Close-up', label: 'Close-up', icon: 'shot-closeup' }, { value: 'Med close', label: 'Med close', icon: 'shot-medium-closeup' }, { value: 'Medium', label: 'Medium', icon: 'shot-medium' }, { value: 'Full', label: 'Full', icon: 'shot-full' }, { value: 'Wide', label: 'Wide', icon: 'shot-wide' }, { value: 'Ext wide', label: 'Ext wide', icon: 'shot-extreme-wide' }];
+const shots: TileOption[] = [{ value: 'Auto', label: 'Auto', icon: 'auto' }, { value: 'Extreme', label: 'Extreme', icon: 'crop' }, { value: 'Close-up', label: 'Close-up', icon: 'eye' }, { value: 'Med close', label: 'Med close', icon: 'you' }, { value: 'Medium', label: 'Medium', icon: 'image' }, { value: 'Full', label: 'Full', icon: 'shape-rect' }, { value: 'Wide', label: 'Wide', icon: 'aspect' }, { value: 'Ext wide', label: 'Ext wide', icon: 'fullscreen' }];
 const help = { title: 'Defines how much of the subject and environment is visible.', text: 'Examples: close-up for emotion, medium shot for dialogue, wide shot for location context.' };
 const ways: TileOption[] = [
   { value: 'prompt', label: 'From words', icon: 'document', description: 'Describe the look and we draw it.', cost: '~10 a second', footnote: 'Best for a first idea' },
@@ -33,7 +33,7 @@ export const Multiple: Story = () => {
   return (
     <div style={{ maxWidth: 360 }}>
       <OptionTiles label="Effects" multiple columns={3} value={v} onChange={(x) => set(v.includes(x) ? v.filter((y) => y !== x) : [...v, x])}
-        options={[{ value: 'Rain', label: 'Rain', icon: 'effect-rain' }, { value: 'Fog', label: 'Fog', icon: 'effect-fog' }, { value: 'Sparks', label: 'Sparks', icon: 'effect-sparks' }]} />
+        options={[{ value: 'Rain', label: 'Rain', icon: 'weather-rain' }, { value: 'Fog', label: 'Fog', icon: 'weather-fog' }, { value: 'Sparks', label: 'Sparks', icon: 'bolt' }]} />
     </div>
   );
 };
@@ -49,7 +49,7 @@ export const LargeFillRows: Story = () => <div style={{ maxWidth: 360 }}><One la
 const create: TileOption[] = [
   { value: 'episode', label: 'Episode', icon: 'play', description: 'Widescreen story, scene by scene', href: '#episode' },
   { value: 'short', label: 'Short', icon: 'video', description: 'Vertical, under a minute', href: '#short' },
-  { value: 'manga', label: 'Manga issue', icon: 'manga', description: 'Pages and panels from a script', href: '#manga' },
+  { value: 'manga', label: 'Manga issue', icon: 'pages', description: 'Pages and panels from a script', href: '#pages' },
   { value: 'character', label: 'Character', icon: 'users', description: 'A face, a body, outfits, a voice', href: '#character' },
   { value: 'place', label: 'Place', icon: 'place', description: 'A location your scenes can use', href: '#place' },
 ];
@@ -58,10 +58,10 @@ export const WaysIn: Story = () => <div style={{ maxWidth: 1112 }}><OptionTiles 
 
 const balloon = (d: string) => <svg viewBox="0 0 32 24" width="32" height="24" fill="none" stroke="currentColor" strokeWidth="1.6"><path d={d} /></svg>;
 const kinds: TileOption[] = [
-  { value: 'speech', label: 'Speech', icon: 'balloon-speech' },
-  { value: 'thought', label: 'Thought', icon: 'balloon-thought' },
-  { value: 'shout', label: 'Shout', icon: 'balloon-shout' },
-  { value: 'whisper', label: 'Whisper', icon: 'balloon-whisper' },
+  { value: 'speech', label: 'Speech', icon: 'comment' },
+  { value: 'thought', label: 'Thought', icon: 'shape-circle' },
+  { value: 'shout', label: 'Shout', icon: 'shape-free' },
+  { value: 'whisper', label: 'Whisper', icon: 'line-dotted' },
 ];
 
 export const Pictures: Story = () => (

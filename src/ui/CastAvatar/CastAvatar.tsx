@@ -44,14 +44,11 @@ export interface CastAvatarProps {
 /* A cast member: the portrait in a circle (an initial until there is one), the name and role under it, or beside it in a row.
    Given selected, it is a choice, and a ring and a check say it is chosen. A size is lg, md, sm, xs or pixels. muted: no longer in
    the story at this moment (dead, gone). */
-/* figure stands in for the initial where a Kit card draws its own (CastCard's silhouette); it is not part of the public props */
+/* figure stands in for the initial where a card draws its own; it is not part of the public props */
 /**
- * CastAvatar shows a person: a character (a round portrait from their identity sheet), or a creator (an initial until they add
- * a picture), with their name and a one-line role.
+ * CastAvatar shows a person: a round picture, or an initial until there is one, with their name and a one-line role.
  *
- * Not for a cast member on the cast page, with what they have and what is happening to them (`CastCard`); who or what a panel
- * holds, with its @ or # mark and a note (`MentionChip`); a character as one card with stats and traits (`CharacterCard`); a
- * character named inside prose (`Mention`); several people at a glance, overlapping (`CastStack`).
+ * Not for several people at a glance, overlapping (`CastStack`).
  *
  * Accessibility: With `selected` set it is a toggle button, "pressed" when selected; with `href` a link; with only `onClick` a
  * button; otherwise plain text, and Tab reaches each of the three controls, Enter or Space pressing the buttons. Its name and

@@ -4,7 +4,7 @@ The picture whole, with a ring on the point that must stay in view: who the pict
 
 ## When to use
 
-Use it to set the subject's point of a picture used at several shapes: a series' art, a production's cover.
+Use it to set the subject's point of a picture used at several shapes: a page's cover, a photo in a gallery.
 
 - Not for cutting a picture to one shape (a face, a panel): use `Cropper`.
 - Not for showing the crop: give the point to `Thumb` or `MediaCard` as `focus`.

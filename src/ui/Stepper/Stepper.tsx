@@ -25,8 +25,7 @@ export interface StepperProps {
  * Where a person is in a short multi-step flow: done steps get a check, the current one fills. Use it in the top bar of a
  * full-screen flow, three to five steps. Never for navigation between pages.
  *
- * Not for moving between the pages of a list (`Pagination`); a job's stages while it runs, with the time each took (`Stages`);
- * how far something being made has come (`Progress`); what a character is ready with (`Readiness`).
+ * Not for moving between the pages of a list (`Pagination`); how far something being made has come (`Progress`).
  *
  * Accessibility: Not focusable; an ordered list named by `label` (default "Steps"), each step read as its number and name, a
  * done one as "Done:" and its name, and the current one marked "current step". With `variant` "bar" it is a progress bar named

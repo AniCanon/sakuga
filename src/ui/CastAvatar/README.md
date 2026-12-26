@@ -1,15 +1,11 @@
 # CastAvatar
 
-CastAvatar shows a person: a character (a round portrait from their identity sheet), or a creator (an initial until they add a picture), with their name and a one-line role.
+CastAvatar shows a person: a round picture, or an initial until there is one, with their name and a one-line role.
 
 ## When to use
 
-Use it for a person with their name and a one-line role: a character's round portrait from their identity sheet, or a creator's initial until they add a picture.
+Use it for a person with their name and a one-line role: a member of a team, an author, someone in a list of people.
 
-- Not for a cast member on the cast page, with what they have and what is happening to them: use `CastCard`.
-- Not for who or what a panel holds, with its @ or # mark and a note: use `MentionChip`.
-- Not for a character as one card with stats and traits: use `CharacterCard`.
-- Not for a character named inside prose: use `Mention`.
 - Not for several people at a glance, overlapping: use `CastStack`.
 
 `Avatar` is the same part by its plain name, for people of any kind. Both names stay.
@@ -25,7 +21,6 @@ Use it for a person with their name and a one-line role: a character's round por
 - Under a small face (`sm`, `xs`) in a column, the name reads at 12 px and the name and role are cut to the cell, so a panel grid of four stays tidy, and resting on a cut one shows both whole in a tip; larger faces (`md`, `lg`) wrap the name and the role to two lines each, words broken anywhere, and cut the rest, so a long name or a long line never pushes a row of faces out of line.
 - `layout="row"` puts a small portrait beside the name and role (the people in a character's life). `size` is `lg`, `md`, `sm` (44), `xs` (36) or a number of pixels.
 - `imageStyle` (from `Sakuga.cropStyle`) shows a face not cut yet through the square it will be cut to: the avatar previews beside a `Cropper`.
-
 
 ### Differs from the design
 

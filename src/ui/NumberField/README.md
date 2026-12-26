@@ -7,7 +7,6 @@ NumberField is a number you type or step a unit at a time: its name, a step down
 Use it for a number where one unit matters, typed or stepped a unit at a time: a 1px border, 2° of rotation, a font size.
 
 - Not for a feel such as strength or mix, where the readout is the point: use `SliderRow`.
-- Not for nudging a cut's in or out a frame at a time: use `TrimFrames`.
 - Not for words: use `TextField`.
 
 ## How it works

@@ -1,10 +1,10 @@
 # SlideStage
 
-SlideStage draws a slideshow's pictures and turns them with a swipe. Home's featured hero uses it.
+SlideStage draws a slideshow's pictures and turns them with a swipe.
 
 ## When to use
 
-Use it for a slideshow of large pictures that a viewer can swipe through, such as Home's featured hero.
+Use it for a slideshow of large pictures that a viewer can swipe through.
 
 - Not for the bars that pick a slide and show its time: use `SlideBars` inside it.
 - Not for a row of cards: use `Shelf`.
@@ -26,7 +26,7 @@ Use it for a slideshow of large pictures that a viewer can swipe through, such a
 - `children` sit over the pictures: the scrim, the words, the actions and `SlideBars`. Put them inside SlideStage, so a swipe that starts on them still turns it.
 - `onImageError(index)` reports a picture that didn't load. Where a slide has no picture, the frame shows the `stage-fill` colour.
 - **Reduced motion.** The pictures don't lean in or follow the finger or the trackpad. A swipe past a third swaps the slide, and it never starts a paused slideshow.
-- Its parts are its own (`sk-slidestage`, `__art`, `__slide`, `__img`), never CanvasStage's, so its fade and drift keep their own reduced-motion rule.
+- Its parts are its own (`sk-slidestage`, `__art`, `__slide`, `__img`) so its fade and drift keep their own reduced-motion rule.
 
 ## Props
 

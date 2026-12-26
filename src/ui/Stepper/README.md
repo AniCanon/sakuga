@@ -7,9 +7,7 @@ Where a person is in a short multi-step flow: done steps get a check, the curren
 Use it for where a person is in a short flow of three to five steps, in the top bar of a full-screen flow; `variant="bar"` on a phone.
 
 - Not for moving between the pages of a list: use `Pagination`.
-- Not for a job's stages while it runs, with the time each took: use `Stages`.
 - Not for how far something being made has come: use `Progress`.
-- Not for what a character is ready with: use `Readiness`.
 
 ## How it works
 

@@ -11,7 +11,7 @@ import './SidePanel.css';
 export interface SidePanelProps {
   /** Names the section. */
   label?: string;
-  /** What sits on top and stays put: a PanelHeader, or Maki's face and name (or slot="head"). */
+  /** What sits on top and stays put: a title with its close button, or a face and name (or slot="head"). */
   head?: ReactNode;
   /** What sits at the foot and stays put: a composer (or slot="foot"). */
   foot?: ReactNode;
@@ -32,15 +32,15 @@ export interface SidePanelProps {
 }
 
 /**
- * SidePanel is the one container for a side area beside a view: an event, a character, a place, Maki. Every side area shares its
- * insets, so two of them never sit on different edges. The head and the foot stay put; only the body scrolls, a hairline under
- * the head once something is scrolled under it and over the foot while there is more below.
+ * SidePanel is the one container for a side area beside a view: a person, a place, a chat. Every side area shares its insets,
+ * so two of them never sit on different edges. The head and the foot stay put; only the body scrolls, a hairline under the head
+ * once something is scrolled under it and over the foot while there is more below.
  *
- * Not for a dialog over the view (`Dialog`); a panel that slides up on a phone (`Sheet`); a boxed group of settings inside a page
- * (`Panel`).
+ * Not for a dialog over the view (`Dialog`); a panel that slides up on a phone (`Sheet`); a boxed group of settings inside a
+ * page (`Panel`).
  *
- * Accessibility: A section named by `label`. The body is a region Tab reaches when its `role` is `region`, or a log when it is a
- * conversation (a Tab stop too, so it scrolls from the keyboard), held back while `busy`; "Jump to the latest" is a button.
+ * Accessibility: A section named by `label`. The body is a region Tab reaches when its `role` is `region`, or a log when it is
+ * a conversation (a Tab stop too, so it scrolls from the keyboard), held back while `busy`; "Jump to the latest" is a button.
  *
  * @version 1.1
  * @see README.md for when to use it, its states and its accessibility in full.
