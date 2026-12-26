@@ -39,7 +39,7 @@ Use it for a choice that is clearer seen than read: a shape, a layout or a style
 
 - `size="lg"` turns each option into a card with `icon`, `label`, `description`, `footnote` and an optional `badge`. An option that sets a price passes `cost` ("~10 a second"), shown under the description. `amount` and `cost` are neutral: a string, or `{ value, mark, label }` with a mark before the value and words read after it. The core knows no unit. Use it for the first choice of a flow (how to make something), three to four cards, with the chosen option's form directly below on the same screen.
 
-**Ways in:** large tiles whose options carry `href` (or `onClick`) are links to pages, not a choice: the same card with its icon, name and one line, no ring and no chosen state, read as a group of links named by `label`. Use it for the ways to start making something (Studio home's "Create in EBA": Episode, Short, Manga, Still, Character), up to five across.
+**Ways in:** large tiles whose options carry `href` (or `onClick`) are links to pages, not a choice: the same card with its icon, name and one line, no ring and no chosen state, read as a group of links named by `label`. Use it for the ways to start making something (a new album, a new video, a new page), up to five across.
 
 - An option with `disabled` (a plan that is not open yet, with a "Coming soon" `badge`) dims and cannot be chosen.
 

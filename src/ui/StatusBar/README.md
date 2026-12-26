@@ -1,10 +1,10 @@
 # StatusBar
 
-StatusBar is the slim bar at the foot of a working surface such as the writing room: where the work sits, whether it is saved, how long it is.
+StatusBar is the slim bar at the foot of a working surface such as an editor: where the work sits, whether it is saved, how long it is.
 
 ## When to use
 
-Use it for the slim bar at the foot of a working surface such as the writing room: where the work sits, whether it is saved, how long it is.
+Use it for the slim bar at the foot of a working surface such as an editor: where the work sits, whether it is saved, how long it is.
 
 - Not for the foot of a step in a full-screen flow: use `FlowFooter`.
 - Not for confirming that something finished: use `Toast`.

@@ -44,7 +44,12 @@ export function EventPanel({ onClose }: { onClose: () => void }) {
       label="Event"
       role="region"
       bodyLabel="Fire at Sé"
-      head={<><Text variant="title-4" as="h2">Fire at Sé</Text><IconButton variant="plain" icon="close" label="Close" onClick={onClose} /></>}
+      head={
+        <>
+          <div style={{ flex: 1, minWidth: 0 }}><Text variant="title-4" as="h2">Fire at Sé</Text></div>
+          <IconButton variant="plain" icon="close" label="Close" onClick={onClose} />
+        </>
+      }
     >
       <Text as="p">The station burns through the night; Kiko gets everyone out but Ken.</Text>
     </SidePanel>

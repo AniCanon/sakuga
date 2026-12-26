@@ -2172,8 +2172,8 @@
    "library": "Core",
    "group": "Containers",
    "package": "@anicanon/sakuga/ui",
-   "summary": "StatusBar is the slim bar at the foot of a working surface such as the writing room: where the work sits, whether it is saved, how long it is.",
-   "use": "the slim bar at the foot of a working surface such as the writing room: where the work sits, whether it is saved, how long it is.",
+   "summary": "StatusBar is the slim bar at the foot of a working surface such as an editor: where the work sits, whether it is saved, how long it is.",
+   "use": "the slim bar at the foot of a working surface such as an editor: where the work sits, whether it is saved, how long it is.",
    "instead": [
     {
      "when": "the foot of a step in a full-screen flow",
@@ -2566,8 +2566,8 @@
    "title": "SlideStage",
    "library": "Core",
    "package": "@anicanon/sakuga/ui",
-   "summary": "SlideStage draws a slideshow's pictures and turns them with a swipe. Home's featured hero uses it.",
-   "use": "a slideshow of large pictures that a viewer can swipe through, such as Home's featured hero.",
+   "summary": "SlideStage draws a slideshow's pictures and turns them with a swipe.",
+   "use": "a slideshow of large pictures that a viewer can swipe through.",
    "instead": [
     {
      "when": "the bars that pick a slide and show its time",

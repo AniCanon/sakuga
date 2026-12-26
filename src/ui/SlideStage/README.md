@@ -1,10 +1,10 @@
 # SlideStage
 
-SlideStage draws a slideshow's pictures and turns them with a swipe. Home's featured hero uses it.
+SlideStage draws a slideshow's pictures and turns them with a swipe.
 
 ## When to use
 
-Use it for a slideshow of large pictures that a viewer can swipe through, such as Home's featured hero.
+Use it for a slideshow of large pictures that a viewer can swipe through.
 
 - Not for the bars that pick a slide and show its time: use `SlideBars` inside it.
 - Not for a row of cards: use `Shelf`.
