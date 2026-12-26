@@ -20,7 +20,7 @@ npm install @anicanon/sakuga
 
 Requires React 18 or later. It is on npm, so no registry setup is needed.
 
-AniCanonKit isn't included from 2.97.0 on. The last version that has it is 2.96.0. Sakuga stays open source under the MIT licence.
+AniCanonKit and Timeline aren't included from 2.97.0 on. The last version that has them is 2.96.0. Sakuga stays open source under the MIT licence.
 
 ## Usage
 
