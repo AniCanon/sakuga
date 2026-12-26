@@ -1,6 +1,5 @@
 import { useState } from 'react';
 import type { CSSProperties, ReactNode, SyntheticEvent } from 'react';
-import { cx } from './cx';
 
 function imgFailed(e: SyntheticEvent<HTMLImageElement>) {
   e.currentTarget.setAttribute('data-sk-broken', '');
@@ -29,9 +28,4 @@ export function Pic({ src, alt, className, style, draggable, fallback }: {
   return pic.src
     ? <img src={pic.src} alt={alt || ''} className={className} style={style} draggable={draggable} onError={pic.fail} />
     : <>{fallback ?? null}</>;
-}
-
-/* Maki's face; without it, M in a flat circle */
-export function MakiFace({ src, className }: { src?: string | null; className?: string }) {
-  return <Pic src={src} className={className} fallback={<span className={cx(className, 'sk-pic-initial')} aria-hidden="true">M</span>} />;
 }

@@ -9,7 +9,7 @@ This repository is code only: the components, tokens, icons, fonts, documentatio
 Without those private files you can still:
 
 - read and change the source, and run `npm ci`, `npm run typecheck`, `npm test` (the one test that compares icons against the references skips) and `npm run build`;
-- run `npm run check:public`, `npm run check:layers`, `npm run check:docs`, `npm run check:components`, `npm run check:css` and `npm run check:treeshake`.
+- run `npm run check:public`, `npm run check:docs`, `npm run check:components`, `npm run check:css` and `npm run check:treeshake`.
 
 The checks that compare components against the references (`check:reference`, `test:visual`, `test:sound`, `parity`, `ladle`) skip with a message when the reference files are absent; maintainers have them next to their checkout. Open your pull request anyway: the team runs them before merging, and tells you what they find. Visual baselines are not shared either; if you have the reference files, `npm run test:visual:update` writes your own into `.snapshots/`.
 

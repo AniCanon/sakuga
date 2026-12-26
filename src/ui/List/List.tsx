@@ -32,11 +32,11 @@ export interface ListProps {
  * each gets a grip at its start; dragged, the row lifts while a line shows the slot it lands in; on the grip, Up and Down move
  * it a place. Rows land in slots, nothing else snaps. The app keeps the order.
  *
- * Not for measured facts, a name and its value (`FactList`); cuts on an ekonte sheet (`CutSheet`).
+ * Not for measured facts, a name and its value (`FactList`).
  *
  * Accessibility: A list (role list) named by `label`; its rows are its items, read in order across each line when it has
- * `columns`, and Tab reaches only the rows that are links or hold a control. With `onReorder` each grip is a button named
- * "Move Voices, 2 of 3", described by how to move it, with Up and Down (or Alt with them) moving the row; the move is said aloud.
+ * `columns`, and Tab reaches only the rows that are links or hold a control. With `onReorder` each grip is a button named "Move
+ * Voices, 2 of 3", described by how to move it, with Up and Down (or Alt with them) moving the row; the move is said aloud.
  *
  * @version 1.5
  * @see README.md for when to use it, its states and its accessibility in full.

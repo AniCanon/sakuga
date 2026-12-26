@@ -13,7 +13,7 @@ export const Variants: Story = () => (
   </div>
 );
 
-export const Link: Story = () => <TextLink href="#maki" icon="comment">Ask Maki</TextLink>;
+export const Link: Story = () => <TextLink href="#comment" icon="comment">Add a comment</TextLink>;
 
 export const Destructive: Story = () => <TextLink variant="destructive">Delete my account</TextLink>;
 

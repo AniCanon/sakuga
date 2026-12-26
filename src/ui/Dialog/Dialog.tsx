@@ -53,19 +53,19 @@ function useKeyboardRoom(ref: { current: HTMLElement | null }, on: boolean) {
 }
 
 /**
- * Dialog is a window over the page on the web: pickers (references, opening frame, video plan), confirmations (story conflicts)
- * and last checks (clip options).
+ * Dialog is a window over the page on the web: pickers (photos, a place, a plan), confirmations (unsaved changes) and last
+ * checks (what will be sent).
  *
  * Not for the same task in the iOS or Android app (`Sheet`); a menu or a hover card anchored to what opened it (`Popover`);
  * choosing from a searchable list under a field (`Picker`); a confirmation that needs no answer (`Toast`).
  *
  * Accessibility: A modal dialog named by `title`, drawn or not, and described by `description`; a picture in `media` is
  * decoration unless it has its own alt: focus moves to the field a form leads with, else to the dialog itself, which draws no
- * ring and is announced by its title and description; the first Tab reaches its first control, Tab and Shift+Tab stay inside it,
- * a press on its words keeps focus inside, and Escape, "Close" or a click on the scrim run `onClose`. When it closes, focus goes
- * back to what opened it. With the keyboard up, the field being typed in stays in view.
+ * ring and is announced by its title and description; the first Tab reaches its first control, Tab and Shift+Tab stay inside
+ * it, a press on its words keeps focus inside, and Escape, "Close" or a click on the scrim run `onClose`. When it closes, focus
+ * goes back to what opened it. With the keyboard up, the field being typed in stays in view.
  *
- * @version 1.11
+ * @version 1.12
  * @see README.md for when to use it, its states and its accessibility in full.
  */
 export function Dialog({ open, title, description, media, footer, width, onClose, children, className }: DialogProps) {

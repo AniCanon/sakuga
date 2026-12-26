@@ -4,11 +4,9 @@ Caption is one subtitle line drawn over video.
 
 ## When to use
 
-Use it for one subtitle line over an episode or a short, at most two lines, centred above the player controls.
+Use it for one subtitle line over a video, at most two lines, centred above the player controls.
 
 - Not for the quiet line that explains a heading or a field: use `Text`.
-- Not for the caption tracks of a cut in the editor: use `Timeline`.
-- Not for a planned line with its speaker and translation: use `DialogueLine`.
 
 ## How it works
 

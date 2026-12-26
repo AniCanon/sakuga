@@ -12,9 +12,7 @@
 // component owns (its usage line names the component, or its name starts with the component's prefix) is component, and so is
 // any token that aliases a role rather than a core value; what is left names a role and picks core values, and is semantic.
 // The report lists the component tokens that point straight at core, skipping the semantic tier.
-// Tokens Studio holds two projects: Sakuga (core, semantic, theme and component/* sets) and AniCanonKit (core, semantic, theme,
-// core/anicanon, semantic/anicanon and kit/* sets). Kit tokens read only core, semantic and theme tokens, and nothing outside the kit reads a kit token, so each
-// project resolves on its own. Writes { source, report, projects: { <name>: { projectId, setDescriptions, tokens } } } as JSON,
+// Writes { source, report, projects: { Sakuga: { projectId, setDescriptions, tokens } } } as JSON,
 // each token { token_set_name, name, type, value, description }, to the path given or to stdout; with --check <dir> it also
 // checks each project's sets with the Studio CLI (see the end of the file).
 import { spawnSync } from 'node:child_process';
@@ -26,10 +24,10 @@ const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 const src = join(root, 'src');
 const d = JSON.parse(readFileSync(join(src, 'tokens/tokens.json'), 'utf8'));
 
-const components = ['ui', 'anicanonkit'].flatMap((lib) => readdirSync(join(src, lib))
-  // A component's folder is named as the component is (Button, CutSheet); lowercase folders (sound) are modules, not components.
-  .filter((n) => /^[A-Z]/.test(n) && statSync(join(src, lib, n)).isDirectory())
-  .map((n) => ({ lib, name: n, dir: join(src, lib, n) })));
+const components = readdirSync(join(src, 'ui'))
+  // A component's folder is named as the component is (Button, SidePanel); lowercase folders (sound) are modules, not components.
+  .filter((n) => /^[A-Z]/.test(n) && statSync(join(src, 'ui', n)).isDirectory())
+  .map((n) => ({ name: n, dir: join(src, 'ui', n) }));
 const prefixOf = (name) => name.replace(/([a-z0-9])([A-Z])/g, '$1-$2').replace(/([A-Z])([A-Z][a-z])/g, '$1-$2').toLowerCase();
 const prefixes = components.map((c) => prefixOf(c.name)).sort((a, b) => b.length - a.length);
 
@@ -41,17 +39,17 @@ const fromCss = (v) => v.trim()
   .replace(/var\(--([\w-]+)\s*,(?:[^()]|\([^()]*\))*\)/g, '{$1}')
   .replace(/var\(--([\w-]+)\)/g, '{$1}');
 
-/* What a component owns: its name starts with the component's prefix ("button-…"), or its usage line names it ("Timeline: …",
+/* What a component owns: its name starts with the component's prefix ("button-…"), or its usage line names it ("Notice: …",
    "Button primary: fill"). Core tokens are never owned. */
 function owner(name, usage = '') {
-  // "Button primary: fill", "Notice, info: fill", "Kit LookPlate: edge", "Maki: message text" (the Maki family), "Fragments …"
+  // "Button primary: fill", "Notice, info: fill"
   // The component is named the house way, its name (and a variant) before a colon, never just a first word ("Text and icons…").
-  const head = usage.match(/^(?:Kit )?([A-Z][A-Za-z]+)(?:[ ,][^:.]{0,40})?:/);
+  const head = usage.match(/^([A-Z][A-Za-z]+)(?:[ ,][^:.]{0,40})?:/);
   if (head) {
     const h = head[1], one = h.replace(/s$/, '');
     const exact = components.find((x) => x.name === h || x.name === one);
     if (exact) return exact.name;
-    // A family name ("Maki", "Kit Activity") is the one of its components that reads the token; one no member reads
+    // A family name ("Side") is the one of its components that reads the token; one no member reads
     // (a "Page strip" that only starts like PageHeader) belongs to none of them.
     const family = components.filter((x) => x.name.startsWith(h) || x.name.startsWith(one));
     const reader = soleReader(name);
@@ -129,8 +127,7 @@ function studioValue(type, v) {
 
 const out = [];
 const push = (set, name, value, usage) => out.push({ token_set_name: set, name, value, description: usage || undefined });
-/* Each component's tokens are a set of their own, named as the component is: component/Button for the core library,
-   kit/CutSheet for AniCanonKit. A component token no single component owns (it aliases a role for several) stays in
+/* Each component's tokens are a set of their own, named as the component is: component/Button. A component token no single component owns (it aliases a role for several) stays in
    component/shared. */
 const cssOf = (dir) => readdirSync(dir).filter((f) => f.endsWith('.css')).map((f) => readFileSync(join(dir, f), 'utf8')).join('\n');
 const componentCss = new Map(components.map((c) => [c.name, cssOf(c.dir)]));
@@ -141,7 +138,7 @@ const soleReader = (name) => {
 };
 const setOf = (name) => {
   const c = components.find((x) => x.name === name);
-  return c ? `${c.lib === 'ui' ? 'component' : 'kit'}/${c.name}` : 'component/shared';
+  return c ? `component/${c.name}` : 'component/shared';
 };
 const place = (tier, t) => {
   if (themed(t.value)) {
@@ -215,8 +212,7 @@ for (const [n, v] of decls(readFileSync(join(src, 'tokens/roles.css'), 'utf8')))
 for (const [n, v] of decls(readFileSync(join(src, 'base.css'), 'utf8'))) {
   if (known.has(n)) continue;
   const c = owner(n);
-  // Sakuga's scrollbars are the core's furniture, read by no component: component/shared keeps them in the Sakuga project alone,
-  // where the semantic set would export them into AniCanonKit as well
+  // Sakuga's scrollbars are the page's furniture, read by no component
   const set = c ? setOf(c) : /^(--)?scrollbar-/.test(n) ? 'component/shared' : 'semantic';
   all.set(n, v); push(set, n, v, c ? `${c}.` : undefined); known.add(n);
 }
@@ -300,7 +296,7 @@ for (const c of components) {
 }
 for (const [name, doc] of docs) setDescriptions[setOf(name)] = doc.set;
 for (const t of out) {
-  const c = t.token_set_name.match(/^(?:component|kit)\/(.+)$/)?.[1];
+  const c = t.token_set_name.match(/^component\/(.+)$/)?.[1];
   if (!c || (t.description && t.description !== `${c}.`)) continue;
   // A line that only lists the tokens ("Tokens: --a, --b") says nothing about any one of them.
   const line = docs.get(c)?.lines.find((l) => !/Tokens:\s*--/.test(plain(l)) && (l.includes('`' + t.name + '`') || l.includes('`--' + t.name + '`')));
@@ -322,7 +318,6 @@ for (let i = tokens.length - 1; i >= 0; i--) if (alphas.has(tokens[i].name) && t
 /* Semantic is one set per kind, as core is: semantic/color, semantic/type, semantic/space and the rest. A role whose value
    changes with the theme stays in light and dark. A kind is read from the token's type, then from its name. */
 const semanticKinds = [
-  ['anicanon', (t) => /^(accent-spirit|bg-vault)$/.test(t.name)],
   ['color', (t) => t.type === 'color'],
   ['shadow', (t) => t.type === 'shadow'],
   ['type', (t) => t.type === 'typography' || /^(text|weight|tracking|underline|font)-/.test(t.name)],
@@ -338,19 +333,15 @@ const semanticKinds = [
   ['sound', (t) => /^sound-/.test(t.name)],
   ['motion', (t) => /^(motion|stagger|glide|duration|ease)-|^sk-ease$|-animation$/.test(t.name)],
 ];
-/* Maki's tokens (mk-*) are shared by Maki's own components (MakiPanel, MakiCard, MakiComposer, MakiFinding, MakiStep,
-   ChatMessage), so no one component owns them; they are AniCanonKit's, in kit/Maki, never a Sakuga semantic set. A
-   semantic token that no kind takes fails the run, so nothing reaches Studio in a bare "semantic" set. */
+/* A semantic token that no kind takes fails the run, so nothing reaches Studio in a bare "semantic" set. */
 const unsorted = [];
 for (const t of tokens) {
   if (t.token_set_name !== 'semantic') continue;
-  if (/^mk-/.test(t.name)) { t.token_set_name = 'kit/Maki'; continue; }
   const kind = semanticKinds.find(([, test]) => test(t))?.[0];
   if (kind) t.token_set_name = `semantic/${kind}`;
   else unsorted.push(t.name);
 }
 if (unsorted.length) process.exitCode = 1;
-setDescriptions['kit/Maki'] = 'Maki\'s shared tokens: what MakiPanel, MakiTurn, MakiCard, MakiComposer, MakiFinding, MakiStep and ChatMessage read alike.';
 Object.assign(setDescriptions, {
   'semantic/color': 'Semantic colour: the colour roles that hold in both themes, such as media, scrims and paper. A colour role that changes with the theme is in light and dark.',
   'semantic/shadow': 'Semantic shadow: the shadow roles that hold in both themes.',
@@ -383,7 +374,7 @@ for (const t of tokens) Object.assign(t, { name: dotted(t.name), value: dotRefs(
 
 /* Tokens Studio's shape. Camellia is the brand palette, so it is named brand; black is the dark end of the neutral scale, neutral.1000.
    The spacing scale is math on one base: space.base is 4px and each step is the base times its number over 100 (space.50 is
-   2px, space.1200 is 48px), the step Sakuga's scale lacks added. A component's or kit's own length that falls on the 4px grid
+   2px, space.1200 is 48px), the step Sakuga's scale lacks added. A component's own length that falls on the 4px grid
    is the base times its multiple too, so the whole system scales from one value. The theme sets are theme/light and
    theme/dark. */
 const studioNames = new Map();
@@ -404,25 +395,7 @@ if (!spaceOnBase) {
   tokens.splice(tokens.findIndex((t) => t.name === 'space.1400'), 0, { token_set_name: 'core/space', name: 'space.1200',
     value: '48px', type: 'space', description: 'Core. Twelve base steps.' });
 }
-/* Spirit is AniCanon's colour (the Fragments violet and the vault it sits on), so it lives only in the AniCanonKit project:
-   core/anicanon holds the palette on a numbered step like every other, semantic/anicanon the two roles FragmentBalance reads
-   instead of the palette itself. Every core colour's description opens with "Core." and says how it is reached; the brand
-   steps describe themselves as brand. */
-const spirit = { 'spirit.500': 'spirit.500', 'spirit.vault': 'spirit.950', 'spirit.950': 'spirit.950' };
-const spiritRoles = [
-  ['accent.spirit', 'spirit.500', 'The Fragments colour: the rim and watermark of the balance card, in both themes.'],
-  ['bg.vault', 'spirit.950', "The soul vault: the Fragments balance card's ground, dark in both themes."],
-];
-const spiritDescriptions = {
-  'spirit.500': 'Core. Spirit violet, the Fragments colour. Reached only through semantic tokens.',
-  'spirit.950': "Core. The soul vault, Fragments' dark ground. Reached only through semantic tokens.",
-};
 for (const t of tokens) {
-  if (t.token_set_name === 'core/color' && spirit[t.name]) {
-    t.name = spirit[t.name];
-    t.token_set_name = 'core/anicanon';
-    t.description = spiritDescriptions[t.name];
-  }
   if (t.token_set_name === 'core/color' && /^vermilion\./.test(t.name) && !/^Core\./.test(t.description || '')) {
     t.description = `Core. ${t.description.replace(/\.$/, '')}. Reached only through semantic tokens.`;
   }
@@ -431,15 +404,6 @@ for (const t of tokens) {
       .replace(/Camellia/, 'Brand');
   }
 }
-const spiritRole = { '{spirit.500}': '{accent.spirit}', '{spirit.vault}': '{bg.vault}' };
-for (const t of tokens) {
-  if (!t.token_set_name.startsWith('kit/') || typeof t.value !== 'string') continue;
-  t.value = t.value.replace(/\{spirit\.(500|vault)\}/g, (r) => spiritRole[r]);
-}
-tokens.splice(tokens.findIndex((t) => t.token_set_name === 'theme/light' || t.token_set_name === 'light'), 0,
-  ...spiritRoles.filter(([name]) => !tokens.some((t) => t.name === name)).map(([name, core, description]) => ({ token_set_name: 'semantic/anicanon', name, value: `{${core}}`, type: 'color', description })));
-setDescriptions['core/anicanon'] = "Core AniCanon colour, theme-stable: the palette only AniCanon's own components pick from, through semantic/anicanon.";
-setDescriptions['semantic/anicanon'] = "Semantic AniCanon colour: the roles only AniCanon's own components read, in both themes.";
 /* The state dot is one part several components draw (Badge, DateField, ListRow, the navs, CastCard): StateDot, a core
    component, wherever its label first filed it. */
 for (const t of tokens) if (/^state\.dot\./.test(t.name)) t.token_set_name = 'component/StateDot';
@@ -558,7 +522,7 @@ for (const t of tokens) {
   const px = typeof t.value === 'string' && t.value.match(/^(-?\d+)px$/);
   if (!px) continue;
   if (t.token_set_name === 'core/space' && t.name !== 'space.base') t.value = `{space.base} * ${Number(px[1]) / 4}`;
-  else if (/^(component|kit)\//.test(t.token_set_name) && grid(Number(px[1]))) t.value = grid(Number(px[1]));
+  else if (/^component\//.test(t.token_set_name) && grid(Number(px[1]))) t.value = grid(Number(px[1]));
 }
 for (const t of tokens) if (t.token_set_name === 'light' || t.token_set_name === 'dark') t.token_set_name = `theme/${t.token_set_name}`;
 for (const m of ['light', 'dark']) { setDescriptions[`theme/${m}`] = setDescriptions[m]; delete setDescriptions[m]; }
@@ -605,29 +569,7 @@ for (let pass = 0; pass < 8; pass++) {
     }
   }
 }
-const shared = (set) => !/^(component|kit)\/|\/anicanon$/.test(set);
-const projects = Object.fromEntries([
-  ['Sakuga', '1f5ca70b-0807-49c0-9826-cc6f20730345', /^component\//],
-  ['AniCanonKit', '115a6ab6-3d43-47ec-9914-755eb5b9a56b', /^kit\/|\/anicanon$/],
-].map(([name, projectId, own]) => {
-  const read = new Set();
-  if (name === 'AniCanonKit') {
-    const setOfName = new Map(tokens.map((t) => [t.name, t.token_set_name]));
-    let queue = tokens.filter((t) => own.test(t.token_set_name));
-    while (queue.length) {
-      const next = [];
-      for (const t of queue) for (const r of JSON.stringify(t.value).match(/\{[\w.]+\}/g) || []) {
-        const set = setOfName.get(r.slice(1, -1));
-        if (set && /^component\//.test(set) && !read.has(set)) { read.add(set); next.push(...tokens.filter((x) => x.token_set_name === set)); }
-      }
-      queue = next;
-    }
-  }
-  const keep = (set) => shared(set) || own.test(set) || read.has(set);
-  const held = new Set(tokens.map((t) => t.token_set_name).filter(keep));
-  return [name, { projectId, setDescriptions: Object.fromEntries(Object.entries(setDescriptions).filter(([set]) => held.has(set))),
-    tokens: tokens.filter((t) => keep(t.token_set_name)) }];
-}));
+const projects = { Sakuga: { projectId: '1f5ca70b-0807-49c0-9826-cc6f20730345', setDescriptions, tokens } };
 for (const [name, p] of Object.entries(projects)) {
   const names = new Set(p.tokens.map((t) => t.name));
   const outside = [...new Set(p.tokens.flatMap((t) => JSON.stringify(t.value).match(/\{[\w.]+\}/g) || [])
@@ -651,7 +593,7 @@ if (checkDir) rmSync(checkDir, { recursive: true, force: true });
 for (const [project, { tokens }] of checkDir ? Object.entries(projects) : []) {
   const dir = join(checkDir, project);
   const sets = [...new Set(tokens.map((t) => t.token_set_name))];
-  // Studio lists the sets in this order: core, semantic, the two themes, then the component and kit sets.
+  // Studio lists the sets in this order: core, semantic, the two themes, then the component sets.
   const rank = (x) => (x.startsWith('core/') ? 0 : x.startsWith('semantic/') ? 1 : x === 'theme/light' ? 2 : x === 'theme/dark' ? 3 : 4);
   const order = [...sets].sort((a, b) => rank(a) - rank(b) || (rank(a) === 4 ? a.localeCompare(b) : sets.indexOf(a) - sets.indexOf(b)));
   for (const set of order) {

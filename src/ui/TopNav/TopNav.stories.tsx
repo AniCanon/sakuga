@@ -26,6 +26,8 @@ export const Actions: Story = () => (
 
 export const SignedOut: Story = () => <TopNav brand={{ logo: mark, name: 'AniCanon' }} links={names.map((label) => ({ label, current: label === 'Manga' }))} />;
 
+export const Waiting: Story = () => <TopNav brand={{ logo: mark, name: 'AniCanon' }} links={names.map((label) => ({ label, current: label === 'Home' }))} account={{ loading: true }} />;
+
 export const Searching: Story = () => {
   const [open, setOpen] = useState(true);
   return (

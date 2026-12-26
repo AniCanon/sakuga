@@ -85,7 +85,7 @@ function ChipButton({ selected, icon, variant, removable, removeLabel, children,
 
 /* Mounted as Chip.Group, as the design system has it (there is no ChipGroup) */
 /**
- * Chip filters a feed by kind: All, Episodes, Shorts, Manga, Following.
+ * Chip filters a list by kind: All, Films, Books, Music, Following.
  *
  * Not for running an action (`Button`); two to four views of the same thing (`SegmentedControl`); words the person keeps and
  * removes (`TagList`); a label on artwork or a state on a surface (`Badge`).

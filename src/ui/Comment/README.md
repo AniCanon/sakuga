@@ -1,13 +1,10 @@
 # Comment
 
-One comment on an episode, a short or an issue: who wrote it, when, the words, and a like.
+One comment on a post, a video or a page: who wrote it, when, the words, and a like.
 
 ## When to use
 
-Use it in a list of comments under an episode, beside a short or at the end of an issue.
-
-- Not for a conversation with Maki: use `ChatMessage`.
-- Not for a note on the creator's own work: use `ProposalCard` or `MakiFinding`.
+Use it in a list of comments under a video, beside a post or at the end of an article.
 
 ## How it works
 
@@ -18,7 +15,6 @@ Use it in a list of comments under an episode, beside a short or at the end of a
 - `pinned` ("Pinned by Aya Mori") sits above the one comment a creator pins. `pending` dims it while it posts ("Posting…"); `failed` says it couldn't be posted, with Try again.
 - `hidden` is a comment the series' owner or an editor hid, as its author sees it; nobody else is sent it. A line above it says "Only you can see this. The creator hid it." (or the words passed), with an eye; its like and ⋯ stay. The owner's or an editor's ⋯ carries Hide and Show.
 - Comments are flat: a reply is a comment of its own, so a thread never steps inward on a phone.
-
 
 ### Differs from the design
 

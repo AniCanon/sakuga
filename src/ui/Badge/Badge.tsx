@@ -25,8 +25,8 @@ export interface BadgeProps {
 /**
  * Badge is a small label laid over artwork: a duration, a view count, or New.
  *
- * Not for narrowing a feed by kind (`Chip`); words the person keeps and removes (`TagList`); a state that changed, before and
- * after (`StateChange`); the unread mark on the bell (`IconButton`).
+ * Not for narrowing a feed by kind (`Chip`); words the person keeps and removes (`TagList`); the unread mark on the bell
+ * (`IconButton`).
  *
  * Accessibility: Not focusable; its text is read in place. The dot and the icon are hidden, and `variant` changes only its
  * colour. In forced colours every badge keeps an edge, and its dot stays visible.

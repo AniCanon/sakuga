@@ -4,18 +4,16 @@ FlowHeader is the full-screen flow's top bar: close (nothing is kept), what is b
 
 ## When to use
 
-Use it for the top bar of a full-screen flow: close, what is being made and for what ("New issue · Bad Memories"), the steps when there are several, and the balance.
+Use it for the top bar of a full-screen flow: close, what is being made and for what ("New album · Summer 2026"), the steps when there are several, and room at the end for one more thing.
 
 - Not for Back and the step's action: use `FlowFooter`.
 - Not for the desktop header of the app: use `TopNav`.
-- Not for the top of a production view: use `ViewHeader`.
-- Not for the editor's top bar: use `EditorHeader`.
 
 ## How it works
 
 - `title` and `context`: "New issue · Bad Memories". `closeLabel` says what closing does ("Close. Nothing is created").
 - `steps` and `current` draw a `Stepper` in the middle, only when the flow has more than one step.
-- `slot="end"`: the balance (`AniCanonKit.FragmentBalance`) in AniCanon.
+- `slot="end"` (or the children): one more thing at the end, such as a balance.
 - One way out per screen: this close button. Back lives in `FlowFooter`, and only when a step precedes.
 
 ## Props
@@ -30,7 +28,7 @@ Use it for the top bar of a full-screen flow: close, what is being made and for 
 | `steps` | `string[]` |  | The flow's steps, drawn as a Stepper when there are more than one. |
 | `current` | `number` |  | The step open now, by index. |
 | `stepsLabel` | `string` |  | Names the steps for screen readers. |
-| `children` | `ReactNode` |  | slot="end" (or the children): what sits at the end, the balance in AniCanon. |
+| `children` | `ReactNode` |  | slot="end" (or the children): what sits at the end. |
 | `className` | `string` |  | Extra class on the root element. |
 
 ## Example

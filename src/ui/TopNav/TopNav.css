@@ -59,3 +59,5 @@
 html[data-sk-move=page] .sk-nav--pinned{view-transition-name:sk-topnav}
 html[data-sk-move]::view-transition-group(sk-topnav),html[data-sk-move]::view-transition-old(sk-topnav),html[data-sk-move]::view-transition-new(sk-topnav){animation:none}
 html[data-sk-move]::view-transition-old(sk-topnav){display:none}
+/* The picture's place while who is signed in isn't known yet */
+.sk-nav__account.is-waiting{box-sizing:border-box;background:var(--nav-bg-canvas);cursor:default;pointer-events:none}

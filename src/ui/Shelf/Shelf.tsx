@@ -25,11 +25,11 @@ export interface ShelfProps {
  * Shelf is a row of cards that turns a page at a time: the shelves of Home (Continue watching, New episodes, a series' posters).
  *
  * Not for cards that all fit or wrap into rows (a grid in the layout); a creator's productions with their menus (a grid of
- * `MediaCard`s); frames in the editor (`LayerStrip` or `Thumb`s).
+ * `MediaCard`s).
  *
- * Accessibility: A region named by `label` holding a list; each card is a list item, and Tab walks every card while the
- * browser brings it into view. Back and More are buttons named "Back" and "More" for the pointer, kept out of the Tab order
- * because Tab already reaches every card.
+ * Accessibility: A region named by `label` holding a list; each card is a list item, and Tab walks every card while the browser
+ * brings it into view. Back and More are buttons named "Back" and "More" for the pointer, kept out of the Tab order because Tab
+ * already reaches every card.
  *
  * @version 1.1
  * @see README.md for when to use it, its states and its accessibility in full.

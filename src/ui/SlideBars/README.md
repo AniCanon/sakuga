@@ -4,7 +4,7 @@ SlideBars picks the slide a slideshow shows: a bar per slide, at the hero's foot
 
 ## When to use
 
-Use it for picking the slide of a slideshow that turns by itself: Home's featured series.
+Use it for picking the slide of a slideshow that turns by itself: the featured stories on a home page.
 
 - Not for pages of a list: use `Pagination`.
 - Not for moving through a video: use `Scrubber`.

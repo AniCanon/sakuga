@@ -14,4 +14,3 @@
 .sk-mk-tool.sk-ib{width:var(--mk-tool-size);height:var(--mk-tool-size);min-width:var(--mk-tool-size)}
 .sk-mk-tool--at span{font:var(--text-label-bold);line-height:1}
 @media (prefers-reduced-motion:reduce){.sk-side__jump{animation:none}}
-.sk-side__head>.sk-phead{flex:1;min-width:0}

@@ -1,13 +1,13 @@
 # PanelRow
 
-PanelRow is Studio’s folded section: an icon, the section’s name and its current value, with the chevron that opens it, at the row's end with or without a value.
+PanelRow is a folded section: an icon, the section’s name and its current value, with the chevron that opens it, at the row's end with or without a value.
 
 ## When to use
 
-Use it for a folded Studio section: its icon, its name and what it is set to (Close-up · push in · low), with the chevron that opens it.
+Use it for a folded section of settings: its icon, its name and what it is set to (A4 · landscape), with the chevron that opens it.
 
 - Not for several kinds of setting listed together, each opening its full choice: use `PropertyList`.
-- Not for a Studio card with its controls showing: use `Panel`.
+- Not for a card with its controls showing: use `Panel`.
 - Not for one thing on a row of a list: use `ListRow`.
 - Not for one setting on or off: use `Switch`.
 
@@ -21,7 +21,7 @@ Use it for a folded Studio section: its icon, its name and what it is set to (Cl
 
 | Prop | Type | Default | What it does |
 |---|---|---|---|
-| `icon` | `IconName` | required | The section's AniCanon icon. |
+| `icon` | `IconName` | required | The section's icon. |
 | `title` | `string` | required | The section's name. |
 | `value` | `string` |  | What the section is set to, e.g. "Close-up · push in · low". |
 | `open` | `boolean` |  | Set only when the row opens its choice in place: then it is said to be open or closed (never on a link). |
@@ -39,7 +39,7 @@ import { PanelRow } from '@anicanon/sakuga/ui';
 
 export function PanelRowExample() {
   return (
-    <PanelRow icon="lighting-golden" title="Light" value="Golden hour · rim from the left · warm haze" />
+    <PanelRow icon="sun" title="Light" value="Golden hour · rim from the left · warm haze" />
   );
 }
 ```

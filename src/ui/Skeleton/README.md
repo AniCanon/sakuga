@@ -6,7 +6,7 @@ Skeleton stands where content will come, in its shape: flat blocks on the fill t
 
 Use it where a view inside another app's chat (an MCP App) waits for its content: the hosts ask for skeletons, not spinners.
 
-- Not inside AniCanon, where a whole view loading shows the app's loader: use `Loader`.
+- Not for a whole view loading: use `Loader`.
 - Not for one picture on its way in a card: use MediaCard `loading`.
 - Not for a frame being drawn: use Thumb `drawing`.
 

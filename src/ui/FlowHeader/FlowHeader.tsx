@@ -24,7 +24,7 @@ export interface FlowHeaderProps {
   current?: number;
   /** Names the steps for screen readers. */
   stepsLabel?: string;
-  /** slot="end" (or the children): what sits at the end, the balance in AniCanon. */
+  /** slot="end" (or the children): what sits at the end. */
   children?: ReactNode;
   /** Extra class on the root element. */
   className?: string;
@@ -35,8 +35,7 @@ export interface FlowHeaderProps {
  * FlowHeader is the full-screen flow's top bar: close (nothing is kept), what is being made and for what, the steps when there
  * are several, then what sits at the end.
  *
- * Not for Back and the step's action (`FlowFooter`); the desktop header of the app (`TopNav`); the top of a production view
- * (`ViewHeader`); the editor's top bar (`EditorHeader`).
+ * Not for Back and the step's action (`FlowFooter`); the desktop header of the app (`TopNav`).
  *
  * Accessibility: A header element: Tab reaches the close button (named by `closeLabel`, default "Close"; a link with
  * `closeHref`) and then whatever sits at the end. The title and context are a level-1 heading, and the steps are a list named

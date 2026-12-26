@@ -18,7 +18,7 @@ function castTile(name: string, role: string) {
 describe('full words', () => {
   let undo: () => void;
   beforeEach(() => { vi.useFakeTimers(); undo = installFullWords(); });
-  afterEach(() => { undo(); vi.useRealTimers(); document.body.innerHTML = ''; });
+  afterEach(() => { undo(); vi.useRealTimers(); vi.unstubAllGlobals(); document.body.innerHTML = ''; });
 
   it('reads a cut part whole, its name first, never its screen-reader words; nothing when nothing is cut', () => {
     const tile = castTile('Arthur Penhaligon the Younger', 'The Professor');
@@ -51,6 +51,30 @@ describe('full words', () => {
     tile.dispatchEvent(pointer('touch'));
     vi.advanceTimersByTime(FULL_REST);
     expect(document.querySelector('.sk-fulltip')).toBeNull();
+  });
+
+  it('leaves as the control opens its list, and never shows over an open one', () => {
+    vi.stubGlobal('requestAnimationFrame', (run: () => void) => setTimeout(run, 16));
+    document.body.innerHTML = '<div class="sk-select"><button aria-haspopup="listbox" aria-expanded="false"><span class="sk-select__value">The Forbidden City at night</span></button></div>';
+    const select = document.querySelector('.sk-select')!, button = select.querySelector('button')!;
+    cut(select.querySelector('.sk-select__value')!);
+    select.dispatchEvent(pointer('mouse'));
+    vi.advanceTimersByTime(FULL_REST);
+    expect(document.querySelector('.sk-fulltip')).not.toBeNull();
+    button.click();
+    button.setAttribute('aria-expanded', 'true');
+    vi.advanceTimersByTime(50);
+    expect(document.querySelector('.sk-fulltip')).toBeNull();
+    select.dispatchEvent(pointer('mouse'));
+    vi.advanceTimersByTime(FULL_REST);
+    expect(document.querySelector('.sk-fulltip')).toBeNull();
+  });
+
+  it('serves a part built outside Sakuga that marks itself and its cut texts', () => {
+    document.body.innerHTML = '<div data-sk-full><b data-sk-cut>The Forbidden City at night</b></div>';
+    const part = document.querySelector('[data-sk-full]')!;
+    cut(part.querySelector('b')!);
+    expect(linesOf(part)).toEqual(['The Forbidden City at night']);
   });
 
   it('leaves on a scroll, and its undo stops listening', () => {

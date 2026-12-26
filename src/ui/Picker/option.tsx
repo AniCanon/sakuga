@@ -22,9 +22,9 @@ export interface PickerOption {
   initial?: string;
   /** A picture's place kept when there is none yet (a series with no cover): Thumb's placeholder at the image's size, with these words, e.g. the initial. */
   placeholder?: string;
-  /** A picture the product draws in the option's slot (AniCanon passes an AniCanonKit EventGlyph). */
+  /** A picture the product draws in the option's slot. */
   media?: ReactNode;
-  /** A person with no portrait: their figure (age-adult, …) in the round slot a portrait takes. */
+  /** A person with no portrait: their figure (an icon of the app's own) in the round slot a portrait takes. */
   figure?: IconName;
   /** An icon in the picture's place. */
   icon?: IconName;

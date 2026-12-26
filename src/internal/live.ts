@@ -57,7 +57,7 @@ export function statusWords(...parts: unknown[]): string {
 }
 
 /* A loader says what is loading once, when it appears; inside a control or a card it stays quiet, since what holds it says so */
-const QUIET = 'button,a,[role="button"],[role="link"],.sk-card,.sk-castcard,.sk-placecard,.sk-plate,.sk-ccard';
+const QUIET = 'button,a,[role="button"],[role="link"],.sk-card';
 
 export function useLoadingVoice(ref: RefObject<HTMLElement>, label: string): void {
   useEffect(() => {

@@ -1,5 +1,5 @@
-// Every drawing a ported component carries (an SVG path's d) must be the one Sakuga Version 221 draws: a path typed by hand
-// drifts by a digit and nothing else notices. Every token the design names must also hold the design's value.
+// Every drawing a ported component carries (an SVG path's d) must be the one the reference draws: a path typed by hand
+// drifts by a digit and nothing else notices. Every token must also hold the design's value; the design may name more than this package ships.
 import { readFileSync, readdirSync } from 'node:fs';
 import { join, relative } from 'node:path';
 import { readDesign, root, skipWithoutDesign } from './design.mjs';
@@ -27,9 +27,12 @@ const tokens = (o, out = new Map()) => {
   return out;
 };
 const ours = tokens(JSON.parse(readFileSync(join(root, 'src/tokens/tokens.json'), 'utf8')));
-const off = [...tokens(JSON.parse(readDesign('tokens.json')))].filter(([name, value]) => ours.get(name) !== value);
+/* A token the design keeps only in its stylesheet is there by name */
+const css = readDesign('bundle.css');
+const theirs = tokens(JSON.parse(readDesign('tokens.json')));
+const off = [...ours].filter(([name, value]) => (theirs.has(name) ? theirs.get(name) !== value : !css.includes(`--${name}:`)));
 if (off.length) {
-  console.error('Tokens that do not hold the design\'s value:\n' + off.map(([name, value]) => `${name}: ${ours.get(name) ?? 'missing'}, the design says ${value}`).join('\n'));
+  console.error('Tokens that do not hold the design\'s value:\n' + off.map(([name, value]) => `${name}: ${value}, the design says ${theirs.get(name) ?? 'nothing'}`).join('\n'));
   process.exit(1);
 }
 console.log('Every path and token matches the reference');

@@ -28,7 +28,7 @@ describe('Chip', () => {
   });
 
   it('hides its icon; soft is the multi-select look', () => {
-    render(<Chip variant="soft" icon="trait-fierce" selected>Fierce</Chip>);
+    render(<Chip variant="soft" icon="bolt" selected>Fierce</Chip>);
     const c = screen.getByRole('button', { name: 'Fierce', pressed: true });
     expect(c.className).toBe('sk-chip sk-chip--soft');
     expect(c.querySelector('.sk-chip__icon')!.getAttribute('aria-hidden')).toBe('true');

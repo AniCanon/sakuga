@@ -5,17 +5,17 @@ import { PNG } from 'pngjs';
 
 /* The design's own preview of each ported component, drawn once by Sakuga Version 221's bundle and once by the port, must be the
    same picture to the pixel, in both themes. The screenshot baselines in stories.spec.ts catch change; this catches difference
-   from the design. A preview that still draws a part not ported yet is skipped, and says which. */
+   from the design. A preview that draws a part this package doesn't have is skipped, and says which. */
 const exported = (file: string) => [...readFileSync(file, 'utf8').matchAll(/export \{ ([A-Z]\w*)/g)].map((m) => m[1]);
-const ported = [...exported('src/ui/index.ts'), ...exported('src/anicanonkit/index.ts')].filter((n) => n !== 'Sakuga' && !/^Inspector\w/.test(n)); // <Sakuga> sets up the app; Inspector's parts are drawn in Inspector's own preview
+const ported = exported('src/ui/index.ts').filter((n) => n !== 'Sakuga' && !/^Inspector\w/.test(n)); // <Sakuga> sets up the app; Inspector's parts are drawn in Inspector's own preview
 
 async function draw(page: Page, side: 'ref' | 'port', name: string, theme: string) {
   await page.goto(`http://localhost:5199/frame.html?side=${side}&c=${name}&theme=${theme}`);
   await page.waitForFunction(() => document.getElementById('root')?.childElementCount || document.body.textContent?.startsWith('No preview'));
   await page.evaluate(() => document.fonts.ready);
   await page.waitForFunction(() => [...document.querySelectorAll('svg.sk-icon use')].filter((u) => u.closest('svg')!.checkVisibility()).every((u) => (u as SVGGraphicsElement).getBBox().width > 0));
-  /* What stays native on phones (docs/PORTING.md · Not ported) is hidden on both sides, keeping its place */
-  await page.addStyleTag({ content: '[class*="--glass"]:not(.sk-seg--glass),.sk-glass,.sk-tabbar:not(.is-web),.sk-composer--media{visibility:hidden!important}' });
+  /* What stays native on phones (docs/PORTING.md · Not ported) is hidden on both sides, keeping its place, as is the reference's + for putting an item in, a part this package doesn't have */
+  await page.addStyleTag({ content: '[class*="--glass"]:not(.sk-seg--glass),.sk-glass,.sk-tabbar:not(.is-web){visibility:hidden!important}.sk-ins__btn{display:none!important}' });
   await page.evaluate(() => Promise.all([...document.images].map((i) => i.complete ? null : new Promise((r) => { i.onload = i.onerror = r; }))));
   await page.waitForTimeout(400);
   /* SMIL (the Loader's bounce) is not a CSS animation, so animations: 'disabled' leaves it running: both sides hold it at its first drawing */
@@ -51,7 +51,7 @@ for (const name of ported) {
       const body = (await page.textContent('body')) ?? '';
       test.skip(body.startsWith('No preview'), `${name} has no preview in Version 221`);
       const gaps = [...body.matchAll(/(Sakuga|AniCanonKit)\.(\w+) not ported/g)].map((m) => m[2]);
-      test.skip(gaps.length > 0, `its preview also draws ${[...new Set(gaps)].join(', ')}, not ported yet`);
+      test.skip(gaps.length > 0, `its preview also draws ${[...new Set(gaps)].join(', ')}, not in this package`);
       const port = await settled(page);
       await draw(page, 'ref', name, theme);
       const ref = await settled(page);

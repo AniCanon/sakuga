@@ -4,16 +4,14 @@ A voice line or sound clip: a round play button, a `Waveform` you can click, dra
 
 ## When to use
 
-Use it for hearing a voice line or an audio take: a round play button, a waveform to seek through, and the time.
+Use it for hearing a recording or a sound clip: a round play button, a waveform to seek through, and the time.
 
-- Not for a sound drawn as bars alone, such as a track in the cut: use `Waveform`.
-- Not for choosing a voice to cast: use `VoiceTiles`.
-- Not for a sound's level and mute: use `VolumeControl`.
-- Not for the playhead of an episode or a short: use `Scrubber`.
+- Not for a sound drawn as bars alone, such as a track on a timeline: use `Waveform`.
+- Not for the playhead of a video: use `Scrubber`.
 
 ## How it works
 
-- Use it wherever a character's voice or an audio take is heard. Listening only: voice settings live in casting, never next to the player.
+- Use it wherever a recording is heard. Listening only: its settings live elsewhere, never next to the player.
 - The waveform is the core `Waveform`: bars 2px wide with 2px gaps, never thicker, as many as fit. The played colour sweeps through them linearly as `value` advances; dragging seeks with no easing. The play button sinks on press and its icon swaps in. Tokens: `--audio-play-bg`, `--audio-play-fg`, `--audio-wave`, `--audio-wave-played`, `--audio-time`.
 - `label` names the sound for screen readers when no `title` shows: the play button says "Play" and the waveform "Position in" with it.
 

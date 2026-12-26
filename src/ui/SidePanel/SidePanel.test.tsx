@@ -15,11 +15,11 @@ describe('SidePanel', () => {
   });
 
   it('a body with role="region" is a Tab stop named by bodyLabel; a conversation is a log, a Tab stop too, held back while busy', () => {
-    const { container, rerender } = render(<SidePanel role="region" bodyLabel="What Maki found"><p>x</p></SidePanel>);
+    const { container, rerender } = render(<SidePanel role="region" bodyLabel="What was found"><p>x</p></SidePanel>);
     let b = container.querySelector('.sk-side__body')!;
     expect(b.getAttribute('tabindex')).toBe('0');
-    expect(b.getAttribute('aria-label')).toBe('What Maki found');
-    rerender(<SidePanel role="log" follow busy bodyLabel="Conversation with Maki"><p>x</p></SidePanel>);
+    expect(b.getAttribute('aria-label')).toBe('What was found');
+    rerender(<SidePanel role="log" follow busy bodyLabel="Conversation with Aiko"><p>x</p></SidePanel>);
     b = container.querySelector('.sk-side__body')!;
     expect(b.getAttribute('role')).toBe('log');
     expect(b.getAttribute('aria-busy')).toBe('true');

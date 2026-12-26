@@ -22,7 +22,7 @@ export const NameOnly: Story = () => (
 
 export const Playground: Story<HintProps> = (args) => (
   <div style={room}>
-    <Hint {...args}><IconButton icon="panel" label={args.label} /></Hint>
+    <Hint {...args}><IconButton icon="shape-rect" label={args.label} /></Hint>
   </div>
 );
 Playground.args = { label: 'Panel', keys: 'P', side: 'top', open: true };

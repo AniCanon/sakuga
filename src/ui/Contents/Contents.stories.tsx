@@ -4,7 +4,7 @@ import { Contents, type ContentsProps } from './Contents';
 
 export default { title: 'Sakuga / Navigation / Contents' } satisfies StoryDefault;
 
-const SECTIONS = ['Setting', 'The premise: Ancestral Fragments', 'The awakening mechanic', "The corporation's leash, and why it failed", 'What the Professor and the seven solved', 'The seizure was military', 'The research was destroyed by no one', 'Dates and durations are never stated', 'The three awakenings across the arc'].map((label) => ({ label }));
+const SECTIONS = ['Setting', 'The premise: the founding stones', 'The awakening mechanic', "The corporation's leash, and why it failed", 'What the Professor and the seven solved', 'The seizure was military', 'The research was destroyed by no one', 'Dates and durations are never stated', 'The three awakenings across the arc'].map((label) => ({ label }));
 
 const Box = ({ children }: { children: ReactNode }) => <div style={{ maxWidth: 300 }}>{children}</div>;
 

@@ -1,7 +1,7 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
 /* The audio is a recorder: the nth buffer decoded is the nth sound of files.ts, and every buffer started is noted */
-const NAMES = ['press', 'on', 'off', 'choose', 'open', 'close', 'ready', 'failed', 'published', 'fragments', 'maki'];
+const NAMES = ['press', 'on', 'off', 'choose', 'open', 'close', 'ready', 'failed', 'published'];
 let played: string[] = [];
 class RecordingContext {
   state = 'running';

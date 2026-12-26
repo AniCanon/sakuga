@@ -26,7 +26,7 @@ interface SliderTrackProps extends Omit<SliderRowProps, 'className'> {
   step?: number;
 }
 
-/* The track alone, for a control that draws its own label and readout (VolumeControl): 0–100, or `min` to `max` by `step` */
+/* The track alone, for a control that draws its own label and readout: 0–100, or `min` to `max` by `step` */
 export function SliderTrack({ value, label, readout, onChange, disabled, min = 0, max = 100, step = 1 }: SliderTrackProps) {
   const v = Math.max(min, Math.min(max, value || 0)), live = !!onChange && !disabled, ref = useRef<HTMLSpanElement>(null);
   const span = max - min, tidy = (n: number) => +Math.min(max, n).toFixed(4);
@@ -46,11 +46,11 @@ export function SliderTrack({ value, label, readout, onChange, disabled, min = 0
 }
 
 /**
- * SliderRow is a labelled value on a track: the name, the track (0–100) and the readout as the creator reads it (`+0.2`, `−3
- * dB`, `100%`). `disabled` dims the track.
+ * SliderRow is a labelled value on a track: the name, the track (0–100) and the readout as a person reads it (`+0.2`, `−3 dB`,
+ * `100%`). `disabled` dims the track.
  *
- * Not for a value where one unit matters, such as 1px or 2° (`NumberField`); a sound's level with its mute (`VolumeControl`);
- * one setting on or off (`Switch`); the playhead of an episode or a short (`Scrubber`).
+ * Not for a value where one unit matters, such as 1px or 2° (`NumberField`); one setting on or off (`Switch`); the playhead of
+ * an episode or a short (`Scrubber`).
  *
  * Accessibility: A slider named by `label` that Tab reaches, its value spoken as the `readout` (the name and readout beside it
  * are hidden, so neither is read twice); with `onChange`, arrows move it by 1 (10 with Shift), Page Up and Page Down by 10, and

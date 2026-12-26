@@ -14,6 +14,17 @@ describe('SideNav', () => {
     expect(container.querySelector('.sk-sidenav__brand')!.textContent).toBe('Studio');
   });
 
+  it('keeps a waiting switcher\'s and account\'s place, hidden and out of the Tab order, until they are known', () => {
+    const { container, rerender } = render(<SideNav switcher={{ loading: true }} groups={groups} account={{ loading: true }} />);
+    const waiting = [...container.querySelectorAll('.is-waiting')];
+    expect(waiting.map((el) => el.className)).toEqual(['sk-sidenav__switch is-waiting', 'sk-sidenav__account is-waiting']);
+    for (const el of waiting) expect(el.getAttribute('aria-hidden')).toBe('true');
+    expect(screen.queryByRole('button', { name: /Series|account/ })).toBeNull();
+    rerender(<SideNav switcher={{ label: 'Ember Bay' }} groups={groups} account={{ name: 'Aiko Mori' }} />);
+    expect(container.querySelector('.is-waiting')).toBeNull();
+    expect(screen.getByRole('button', { name: 'Your account, Aiko Mori' })).toBeTruthy();
+  });
+
   it('is a complementary region named by label (default "Sections")', () => {
     const { rerender } = render(<SideNav groups={groups} account={{ name: 'Aiko Mori' }} />);
     expect(screen.getByRole('complementary', { name: 'Sections' }).className).toBe('sk-sidenav');

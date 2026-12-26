@@ -8,14 +8,13 @@ Use it around `ListRow`s, for one list of things that a screen reader should hea
 
 - Not for each kind of setting with its value: use `PropertyList`, which draws its own rows.
 - Not for measured facts, a name and its value: use `FactList`.
-- Not for cuts on an ekonte sheet: use `CutSheet`.
 
 ## How it works
 
 - `label` names the list for a screen reader.
 - `surface` sets the rows in a surface, as a phone groups them (a settings list).
 - `columns` (2 to 4) flows the rows across even columns, left to right, where one row would run far wider than its words: two drafts side by side on a wide page. A column never gets narrower than `list-columns-min-width` (438): where the list is too narrow, it drops a column, down to one (two need a list 900 wide). A single column is as wide as the list, even under 438, so it never runs past a phone's edge. The rows in the last line keep no hairline at rest, as a last row doesn't. Not with `surface`; on a phone a list is one column.
-- **Reorder.** `onReorder(from, to)` gives every row a grip at its start (the same dotted handle as a Timeline track's). Drag the grip and the row lifts where it was, as a Timeline track does (the raised surface, an accent ring, nudged up and over; its words keep full contrast), while a line shows the slot it lands in; let go and it moves there. Rows land in slots, nothing else snaps. On the grip, Up and Down (or Alt with them) move it a place, focus stays on its grip, and each move is said ("Voices moved to 1 of 3"). The app keeps the order; `moving` (`{ from, to }`) draws a row mid-move, for a board. A row finds its place among the grips itself, so rows wrapped in another component still reorder. Not with `columns`.
+- **Reorder.** `onReorder(from, to)` gives every row a grip at its start. Drag the grip and the row lifts where it was (the raised surface, an accent ring, nudged up and over; its words keep full contrast), while a line shows the slot it lands in; let go and it moves there. Rows land in slots, nothing else snaps. On the grip, Up and Down (or Alt with them) move it a place, focus stays on its grip, and each move is said ("Voices moved to 1 of 3"). The app keeps the order; `moving` (`{ from, to }`) draws a row mid-move, for a board. A row finds its place among the grips itself, so rows wrapped in another component still reorder. Not with `columns`.
 - Rows go inside as children; a list never mixes a row with a block of another kind.
 
 ## Props

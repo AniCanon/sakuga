@@ -8,7 +8,7 @@ const column = { display: 'flex', flexDirection: 'column', gap: 24, maxWidth: 72
 
 export const Shelf: Story = () => (
   <div style={column}>
-    <SectionHeader title="Shorts" subtitle="Vertical videos under a minute from EBA · moments, trailers, behind the scenes" action={{ label: 'See all', ariaLabel: 'See all EBA shorts', href: '#shorts' }} />
+    <SectionHeader title="Shorts" subtitle="Vertical videos under a minute from EBA · moments, trailers, behind the scenes" action={{ label: 'See all', ariaLabel: 'See all EBA shorts', href: '#video' }} />
   </div>
 );
 
@@ -23,7 +23,7 @@ export const Sizes: Story = () => (
 
 export const Group: Story = () => (
   <div style={column}>
-    <SectionHeader as="h3" size="sm" icon="characters" count={4} title="The Guild">
+    <SectionHeader as="h3" size="sm" icon="users" count={4} title="The Guild">
       <Button size="sm" variant="secondary">Add</Button>
     </SectionHeader>
   </div>

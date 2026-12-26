@@ -1,10 +1,10 @@
 # SidePanel
 
-SidePanel is the one container for a side area beside a view: an event, a character, a place, Maki.
+SidePanel is the one container for a side area beside a view: a person, a place, a chat.
 
 ## When to use
 
-Use it for any side area beside a view: an event, a character or a place on Story, Maki's chat.
+Use it for any side area beside a view: a person or a place on a map, a chat.
 
 - Not for a dialog over the view: use `Dialog`.
 - Not for a panel that slides up on a phone: use `Sheet`.
@@ -16,14 +16,14 @@ Use it for any side area beside a view: an event, a character or a place on Stor
 - **One edge.** The head, the body and the foot sit on one 16 px edge (`inset-lg`); the body's parts are `gap-xl` apart. A side area never pads itself again inside it.
 - **The head and the foot stay put; only the body scrolls.** A hairline shows under the head once something is scrolled under it, and over the foot while there is more below; at rest neither shows. The foot clears a phone's home bar.
 - `follow` is for a conversation: it keeps to the newest line unless the person has scrolled back, and then a round button in its own row above the foot jumps to it, never over the words. `start` opens it scrolled elsewhere.
-- `head` (or `slot="head"`) takes a `PanelHeader`, or Maki's face and name; `foot` (or `slot="foot"`) a composer.
+- `head` (or `slot="head"`) takes a title with its close button, or a face and name; `foot` (or `slot="foot"`) a composer.
 
 ## Props
 
 | Prop | Type | Default | What it does |
 |---|---|---|---|
 | `label` | `string` |  | Names the section. |
-| `head` | `ReactNode` |  | What sits on top and stays put: a PanelHeader, or Maki's face and name (or slot="head"). |
+| `head` | `ReactNode` |  | What sits on top and stays put: a title with its close button, or a face and name (or slot="head"). |
 | `foot` | `ReactNode` |  | What sits at the foot and stays put: a composer (or slot="foot"). |
 | `follow` | `boolean` |  | A conversation: keeps to its newest line unless scrolled back, and then offers a jump to it. |
 | `start` | `number \| 'end'` |  | Opens scrolled here (or 'end'). |

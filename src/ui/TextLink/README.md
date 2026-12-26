@@ -1,6 +1,6 @@
 # TextLink
 
-TextLink is a quiet action inside a line or a row of text: Accept, Decline, Why; Ask Maki; Use it.
+TextLink is a quiet action inside a line or a row of text: Accept, Decline, Why; Undo; Use it.
 
 ## When to use
 

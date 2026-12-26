@@ -31,7 +31,7 @@
 .sk-dialog.is-scrolled .sk-dialog__head{box-shadow:inset 0 calc(-1 * var(--dialog-foot-border-top-width)) 0 var(--dialog-border-hairline)}
 .sk-dialog__foot{flex-wrap:wrap}
 .sk-dialog__foot>*{max-width:100%}
-:is(.sk-dialog,.sk-panel,.sk-monitorbar) .sk-scrub-wrap{--scrubber-track:var(--bg-fill);--scrubber-marker:var(--text-secondary);--scrubber-time:var(--text-secondary);--scrubber-thumb:var(--text-primary)}
+:is(.sk-dialog,.sk-panel) .sk-scrub-wrap{--scrubber-track:var(--bg-fill);--scrubber-marker:var(--text-secondary);--scrubber-time:var(--text-secondary);--scrubber-thumb:var(--text-primary)}
 /* An overlay holds its own scroll: a drag on it never scrolls the page behind */
 .sk-dialog{overscroll-behavior:contain}
 .sk-dialog-scrim{touch-action:none;overscroll-behavior:contain}
@@ -56,3 +56,8 @@
 .sk-dialog__media::after{content:"";position:absolute;z-index:1;inset:auto 0 -1px;height:var(--dialog-media-fade-height);background:linear-gradient(0deg,var(--dialog-bg) 0%,color-mix(in srgb,var(--dialog-bg) 74%,transparent) 32%,color-mix(in srgb,var(--dialog-bg) 28%,transparent) 66%,transparent 100%);pointer-events:none}
 .sk-dialog__media>:not(:first-child){position:absolute;z-index:2;left:var(--dialog-media-inset);bottom:var(--dialog-media-inset)}
 @media (forced-colors:active){.sk-dialog__media::after{display:none}}
+/* On a phone a leading picture shows whole at 16:9 or squarer, up to the space there is; a wider one is trimmed to 16:9, which
+   leaves room for a title at its foot. Until it arrives its place is kept at 16:9 */
+:root{--dialog-media-min-height:min(var(--dialog-media-height),calc((100vw - 2 * var(--dialog-phone-inset)) * 9 / 16))}
+@media (max-width:767px){.sk-dialog__media:has(>img:first-child){height:auto;min-height:var(--dialog-media-min-height);max-height:var(--dialog-media-height)}}
+@media (max-width:767px){.sk-dialog__media>img:first-child{position:static;display:block;height:auto;aspect-ratio:auto 16/9;min-height:var(--dialog-media-min-height);max-height:var(--dialog-media-height)}}

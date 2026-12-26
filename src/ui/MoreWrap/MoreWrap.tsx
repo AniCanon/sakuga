@@ -14,8 +14,8 @@ export interface CardMenu {
   open?: boolean;
 }
 
-/* A card's own ⋯ (CastCard, LookPlate, MediaCard, ProductionNav's production): in its corner, beside the card's link and never inside it,
-   opening a Menu under it. A core part, not for apps: MediaCard draws it, and AniCanonKit takes it as one of check-layers' named parts */
+/* A card's own ⋯ (MediaCard's): in its corner, beside the card's link and never inside it,
+   opening a Menu under it. A core part, not for apps: MediaCard draws it */
 export function MoreWrap({ menu, name, className, variant, align, style, children }: {
   menu: CardMenu; name: string; className: string; variant?: 'solid' | 'plain' | 'media'; align?: 'start' | 'end'; style?: CSSProperties; children?: ReactNode;
 }) {

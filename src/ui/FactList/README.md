@@ -4,16 +4,16 @@ FactList pairs a quiet name with its value, two columns, values to the right.
 
 ## When to use
 
-Use it for measured facts as a quiet name and its value (a colour match across a join, the length of a trimmed cut), and with `layout="grid"` who a character is at a point in the story.
+Use it for facts as a quiet name and its value (a file's size, a delivery's weight), and with `layout="grid"` for a thing's few facts side by side, each as a small block.
 
-- Not for settings the creator edits, each opening its choice: use `PropertyList`.
-- Not for a character's picked facts, each with its picker's icon: use `CharacterStats`.
-- Not for a Studio section showing what it is set to: use `PanelRow`.
+- Not for settings a person edits, each opening its choice: use `PropertyList`.
+- Not for a folded section showing what it is set to: use `PanelRow`.
 
 ## How it works
 
-- For measured facts (a colour match across a join, the length of a trimmed cut), never for things the creator edits. `layout="grid"` sets each fact as a small block, its name over its value, with an optional `note` under it ("since Fire at Sé"): who a character is at a point in the story. The blocks in a row share one height, their content at the top, so a fact without a note sits level with the ones that have one.
+- For facts to read (a file's size, a delivery's weight), never for things a person edits. `layout="grid"` sets each fact as a small block, its name over its value, with an optional `note` under it ("since Fire at Sé"): who a character is at a point in the story. The blocks in a row share one height, their content at the top, so a fact without a note sits level with the ones that have one.
 - In a cell taller than its rows (beside a long synopsis) the rows pack at the top, never spread down it.
+- It fills the column it sits in.
 
 ## Props
 
@@ -53,4 +53,4 @@ export function WhoSheIs() {
 Not focusable; a description list, so each name is read as a term and its value, with any `note`, as its description.
 
 Used on: Web, iOS, Android
-Version: 1.2
+Version: 1.3

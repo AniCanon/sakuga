@@ -14,7 +14,7 @@ function More({ onDelete }: { onDelete?: () => void }) {
     <div style={{ position: 'relative' }}>
       <button type="button" aria-haspopup="menu" aria-expanded={open} onClick={() => set(!open)}>More for Smith</button>
       <Menu open={open} label="More for Smith" align="end" onClose={() => set(false)} items={[
-        { label: 'Face sheet and variants', icon: 'frame-portrait', href: '/smith/face' },
+        { label: 'Face sheet and variants', icon: 'aspect', href: '/smith/face' },
         { label: 'Archive', icon: 'trash', disabled: true },
         { label: 'Delete Smith', icon: 'trash', tone: 'danger', separated: true, onClick: onDelete },
       ]} />
@@ -105,8 +105,8 @@ describe('Menu', () => {
   });
 
   it('reads a row\'s trailing value after its label, its mark hidden, at the row\'s end', () => {
-    render(<Menu open label="More for Page 1" items={[{ label: 'Suggest a name', trailing: { mark: <svg aria-hidden="true" />, value: '~68', label: 'Fragments' } }]} />);
-    const row = screen.getByRole('menuitem', { name: /^Suggest a name ?~68 Fragments$/ });
+    render(<Menu open label="More for Page 1" items={[{ label: 'Suggest a name', trailing: { mark: <svg aria-hidden="true" />, value: '~68', label: 'credits' } }]} />);
+    const row = screen.getByRole('menuitem', { name: /^Suggest a name ?~68 credits$/ });
     const cost = row.querySelector('.sk-menu__cost')!;
     expect(cost.previousElementSibling!.className).toBe('sk-menu__label');
     expect(cost.querySelector('svg')!.getAttribute('aria-hidden')).toBe('true');

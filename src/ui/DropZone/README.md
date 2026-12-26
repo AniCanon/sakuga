@@ -8,11 +8,11 @@ Use it for where a file goes, dropped or chosen, then read and held: a clip to b
 
 - Not for a page or a list with nothing in it yet: use `EmptyState`.
 - Not for a frame waiting for a picture that will be made: use `Thumb`.
-- Not for choosing one thing already in the story, such as a place: use `Picker`.
+- Not for choosing one thing the product already has, such as a saved photo: use `Picker`.
 
 ## How it works
 
-- Shows empty, busy (reading the file) and filled states. Busy draws the app's loader over the file's name (`Loader` unless the app sets one; AniCanon's mark in AniCanon).
+- Shows empty, busy (reading the file) and filled states. Busy draws the app's loader over the file's name (`Loader` unless the app sets one).
 - Motion: state changes fade with `motion-fast`; entrances use `motion-base` and `ease-enter`.
 - `onFiles(files)` makes it work: a press opens the file chooser (`accept`, `multiple`) and a drop hands over the files. `onClick` runs first; call `preventDefault` to take the press yourself.
 - A photo picked for a face, a look or a full body shows itself the moment it is picked (the picture's own object URL), so the creator sees what was chosen; each picked photo is its own tile, kept to the size of the empty ones beside it.

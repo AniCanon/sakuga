@@ -16,6 +16,16 @@ describe('TopNav', () => {
     expect(css).toContain('--topnav-links-a-line-height:normal');
   });
 
+  it('keeps the account\'s place while it waits, hidden and no button, and still offers search', () => {
+    const { container, rerender } = render(<TopNav links={links} account={{ loading: true }} />);
+    expect(container.querySelector('.sk-nav__account.is-waiting')!.getAttribute('aria-hidden')).toBe('true');
+    expect(screen.queryByRole('button', { name: /account/ })).toBeNull();
+    expect(screen.getByRole('button', { name: 'Search' })).toBeTruthy();
+    rerender(<TopNav links={links} account={{ name: 'Aiko Mori' }} />);
+    expect(container.querySelector('.is-waiting')).toBeNull();
+    expect(screen.getByRole('button', { name: 'Your account, Aiko Mori' })).toBeTruthy();
+  });
+
   it('says only the name it is given: none stands in, and with no brand there is no brand', () => {
     const { container, rerender } = render(<TopNav brand={{ logo: '/mark.svg' }} links={links} />);
     expect(container.querySelector('.sk-nav__brand')!.textContent).toBe('');

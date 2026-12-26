@@ -4,11 +4,10 @@ Who is in a take, at a glance: their faces overlapping, up to four, then +N for 
 
 ## When to use
 
-Use it for the people in a take, a clip or a scene at a glance, beside its name: up to four faces, then +N.
+Use it for the people in a project, a chat or a photo at a glance, beside its name: up to four faces, then +N.
 
 - Not for one person with their name and role: use `CastAvatar`.
 - Not for choosing who is in something: use `CastAvatar` with `selected`.
-- Not for who or what a prompt binds, with its note: use `MentionChip`.
 
 `AvatarStack` is the same part by its plain name. Both names stay.
 

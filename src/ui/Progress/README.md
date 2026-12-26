@@ -7,7 +7,7 @@ Progress is how far something being made has come, as a line that fills in the a
 Use it for how far something being made has come, when the share done is known.
 
 - Not for work whose length is unknown: use `Loader`.
-- Not for the playhead of an episode or a short: use `Scrubber`.
+- Not for the playhead of a video: use `Scrubber`.
 - Not for where a person is in a flow they step through: use `Stepper`.
 
 ## How it works

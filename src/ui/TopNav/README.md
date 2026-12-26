@@ -4,11 +4,10 @@ TopNav is the desktop header: the product's mark and name (`brand`; nothing stan
 
 ## When to use
 
-Use it for the desktop header: the product's mark, up to five main sections (Home, Series, Shorts, Manga, Creators), search and the account.
+Use it for the desktop header: the product's mark, up to five main sections (Home, Films, Books, Music, People), search and the account.
 
 - Not for navigation on a phone: use `TabBar`.
-- Not for the creator's workspace sections: use `SideNav`.
-- Not for the views inside a production: use `ProductionNav`.
+- Not for the sections of a workspace: use `SideNav`.
 - Not for the top bar of a full-screen flow: use `FlowHeader`.
 
 ## How it works
@@ -25,6 +24,7 @@ Use it for the desktop header: the product's mark, up to five main sections (Hom
 - It fits at every width. The links that don't fit fold, from the end, into More (`navMore`), a Menu under it; the current page always stays out, in the place of the last link that does. When links fold, the brand shows its mark alone if that keeps more of them out (its name is still read). The bar never scrolls the page sideways, whatever the words' length or the actions beside them.
 - `pinned`: while the page moves to another one, the bar stays solid where it is and the pages move under it.
 - `overArt` is only for art that stays dark under the bar: its words turn white. Over a hero that fades into the page colour behind the bar (a series page), leave it off: the bar keeps the page's own words, in both themes.
+- `account={{ loading: true }}` keeps the picture's place with a quiet skeleton until you know who is signed in, so a page never shows a wrong or empty name first. It is not read out and is no tab stop. Search shows as it will.
 - An account picture that fails to load shows the initials, as an account with no picture does.
 
 ## Props
@@ -43,10 +43,7 @@ Use it for the desktop header: the product's mark, up to five main sections (Hom
 | `actions` | `ReactNode` |  | Or children with slot="actions": they sit before search and the account. |
 | `label` | `string` |  | Default "Main". |
 | `className` | `string` |  | Extra class on the root element. |
-| `account` | `object` |  | The account button; onClick runs when it is pressed. |
-| `account.name` | `string` | required |  |
-| `account.image` | `string` |  |  |
-| `account.onClick` | `MouseEventHandler` |  |  |
+| `account` | `{ loading?: false; name: string; image?: string; onClick?: MouseEventHandler } \| { loading: true }` |  | The account button; onClick runs when it is pressed. `{ loading: true }` keeps the picture's place until you know who is signed in. |
 | `create` | `object` |  | With href the Create button is a link; without, a button that runs onClick. |
 | `create.label` | `string` |  |  |
 | `create.href` | `string` |  |  |
@@ -85,4 +82,4 @@ export function SiteHeader({ mark, face }: { mark: string; face: string }) {
 A header whose brand link reads the name (the logo is hidden; without `brand.href` the brand is the name alone, not a link), then a navigation named by `label` (default "Main") whose links mark the current page (a link without `href` is a button running its `onClick`, never a link to #); Tab moves through them, then the `actions`, then, when there is an account or Create, "Search" (running `onSearch`, or `search.onOpen`; while searching, the search landmark and "Close search" take the links' place and Search is gone), then Create and the account button ("Your account, Aiko Mori", running `account.onClick`).
 
 Used on: Web
-Version: 1.8
+Version: 1.9

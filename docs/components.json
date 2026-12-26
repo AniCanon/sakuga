@@ -1,6 +1,6 @@
 {
  "system": "Sakuga",
- "version": "339",
+ "version": "340",
  "site": "https://sakuga.design",
  "components": [
   {
@@ -52,7 +52,7 @@
     "reviewed": []
    },
    "accessibility_declared": {
-    "design": "A native button (a link with `href`): with `onFiles` it is still read as a button by its label, and the file input behind it is out of the tab order and hidden from screen readers; Tab reaches it, Enter activates it, and Space does too on a button; `disabled` takes a button out of the tab order. With `disabled` and `reason` it keeps its place in the tab order and is `aria-disabled`: Enter, Space and a press run nothing, its ring is drawn whole, and its reason is read after its name. A screen reader hears its text (or `aria-label`), with `trailing`'s value and its `label` read after it (\"~100 fragments\"); icons and the mark are hidden. With `href` and `disabled` it is drawn as a disabled button, out of the tab order, since a link cannot be disabled. With `busy` it keeps focus and its place in the tab order but is `aria-disabled`, so Enter, Space and a click do nothing; after the delay a screen reader hears `busyLabel` once (or \"Save, working\" without it), and `doneLabel` when it ends; a wait shorter than the delay says nothing. In forced colours it keeps an edge in ButtonText, and a disabled one turns GrayText.",
+    "design": "A native button (a link with `href`): with `onFiles` it is still read as a button by its label, and the file input behind it is out of the tab order and hidden from screen readers; Tab reaches it, Enter activates it, and Space does too on a button; `disabled` takes a button out of the tab order. With `disabled` and `reason` it keeps its place in the tab order and is `aria-disabled`: Enter, Space and a press run nothing, its ring is drawn whole, and its reason is read after its name. A screen reader hears its text (or `aria-label`), with `trailing`'s value and its `label` read after it (\"~100 credits\"); icons and the mark are hidden. With `href` and `disabled` it is drawn as a disabled button, out of the tab order, since a link cannot be disabled. With `busy` it keeps focus and its place in the tab order but is `aria-disabled`, so Enter, Space and a click do nothing; after the delay a screen reader hears `busyLabel` once (or \"Save, working\" without it), and `doneLabel` when it ends; a wait shorter than the delay says nothing. In forced colours it keeps an edge in ButtonText, and a disabled one turns GrayText.",
     "gap": ""
    }
   },
@@ -109,10 +109,6 @@
     {
      "when": "a glyph that only decorates",
      "use": "Icon"
-    },
-    {
-     "when": "asking Maki",
-     "use": "AskMaki"
     }
    ],
    "used_on": [
@@ -140,7 +136,7 @@
    "library": "Core",
    "group": "Actions",
    "package": "@anicanon/sakuga/ui",
-   "summary": "Chip filters a feed by kind: All, Episodes, Shorts, Manga, Following.",
+   "summary": "Chip filters a list by kind: All, Films, Books, Music, Following.",
    "use": "narrowing what a feed or a list shows, one kind at a time; with `variant=\"soft\"`, picking several words from a set, such as traits.",
    "instead": [
     {
@@ -185,8 +181,8 @@
    "library": "Core",
    "group": "Actions",
    "package": "@anicanon/sakuga/ui",
-   "summary": "SegmentedControl switches between two to five views of the same thing: series sections, Following / For you, reading direction, a script's blocks.",
-   "use": "switching between two to five views of the same thing (series sections, Following and For you), or a setting with two to five named values.",
+   "summary": "SegmentedControl switches between two to five views of the same thing: Following / For you, List / Grid, a day, a week or a month.",
+   "use": "switching between two to five views of the same thing (Following and For you, List and Grid), or a setting with two to five named values.",
    "instead": [
     {
      "when": "six options or more, or where five don't fit",
@@ -235,8 +231,8 @@
    "library": "Core",
    "group": "Actions",
    "package": "@anicanon/sakuga/ui",
-   "summary": "OptionTiles is the Studio's picker: a grid of tiles, each an AniCanon icon over a short name, for shot type, angle, depth, movement, mood, lighting, weather, effects and frame format.",
-   "use": "a choice that is clearer seen than read: Studio's direction pickers (shot, angle, lighting) as tiles, and with `size=\"lg\"` the first choice of a flow, a pack or a plan as cards.",
+   "summary": "OptionTiles is a picker you see: a grid of tiles, each an icon or a picture over a short name, for a shape, a layout, a style, the weather or a format.",
+   "use": "a choice that is clearer seen than read: a shape, a layout or a style as tiles, and with `size=\"lg\"` the first choice of a flow, a pack or a plan as cards.",
    "instead": [
     {
      "when": "a short list of plain words",
@@ -270,7 +266,7 @@
     "reviewed": []
    },
    "accessibility_declared": {
-    "design": "With `menu` the tiles are a menu named by `label`, each a menu item radio (\"checked\" when chosen); the arrows move along it and choose, Home and End go to the ends, and Escape closes it. Ways in (options with `href`) are a group named by `label`, each tile a link (a button with `onClick` alone) read as its name and description. With one choice the tiles are a radio group: one Tab stop, on the chosen tile (the first when none is), so a Dialog opens on the chosen tile; the arrows move to a tile and choose it, Home and End go to the first and last, and an option's `disabled` is skipped. With `multiple` each tile is a toggle button: Tab focuses each one, and Enter or Space picks it. A screen reader hears the group, named by the words of `label` (or `ariaLabel`), then each tile with its name, as a radio (\"checked\" when chosen) or with `multiple` a toggle button (\"pressed\"), large tiles adding the badge, the amount or cost with its label (\"24,990 fragments\"), the description and the footnote, with icons and art hidden.",
+    "design": "With `menu` the tiles are a menu named by `label`, each a menu item radio (\"checked\" when chosen); the arrows move along it and choose, Home and End go to the ends, and Escape closes it. Ways in (options with `href`) are a group named by `label`, each tile a link (a button with `onClick` alone) read as its name and description. With one choice the tiles are a radio group: one Tab stop, on the chosen tile (the first when none is), so a Dialog opens on the chosen tile; the arrows move to a tile and choose it, Home and End go to the first and last, and an option's `disabled` is skipped. With `multiple` each tile is a toggle button: Tab focuses each one, and Enter or Space picks it. A screen reader hears the group, named by the words of `label` (or `ariaLabel`), then each tile with its name, as a radio (\"checked\" when chosen) or with `multiple` a toggle button (\"pressed\"), large tiles adding the badge, the amount or cost with its label (\"24,990 credits\"), the description and the footnote, with icons and art hidden.",
     "gap": ""
    }
   },
@@ -281,7 +277,7 @@
    "group": "Actions",
    "package": "@anicanon/sakuga/ui",
    "summary": "Switch turns one thing on or off, with its name as the `label` (the visible text sits beside it).",
-   "use": "one setting that takes effect the moment it changes: Loop this track, Name who speaks.",
+   "use": "one setting that takes effect the moment it changes: Loop this track, Show captions.",
    "instead": [
     {
      "when": "a choice between named options",
@@ -321,15 +317,15 @@
    "library": "Core",
    "group": "Actions",
    "package": "@anicanon/sakuga/ui",
-   "summary": "PanelRow is Studio’s folded section: an icon, the section’s name and its current value, with the chevron that opens it, at the row's end with or without a value.",
-   "use": "a folded Studio section: its icon, its name and what it is set to (Close-up · push in · low), with the chevron that opens it.",
+   "summary": "PanelRow is a folded section: an icon, the section’s name and its current value, with the chevron that opens it, at the row's end with or without a value.",
+   "use": "a folded section of settings: its icon, its name and what it is set to (A4 · landscape), with the chevron that opens it.",
    "instead": [
     {
      "when": "several kinds of setting listed together, each opening its full choice",
      "use": "PropertyList"
     },
     {
-     "when": "a Studio card with its controls showing",
+     "when": "a card with its controls showing",
      "use": "Panel"
     },
     {
@@ -364,7 +360,7 @@
    "library": "Core",
    "group": "Actions",
    "package": "@anicanon/sakuga/ui",
-   "summary": "TextLink is a quiet action inside a line or a row of text: Accept, Decline, Why; Ask Maki; Use it.",
+   "summary": "TextLink is a quiet action inside a line or a row of text: Accept, Decline, Why; Undo; Use it.",
    "use": "a quiet action beside what it acts on, inside a line or a row of text (Accept, Decline, Why), and the way into a deletion.",
    "instead": [
     {
@@ -419,14 +415,6 @@
     {
      "when": "words kept as separate tags",
      "use": "TagList"
-    },
-    {
-     "when": "Studio's prompt, with who and where it binds",
-     "use": "PromptComposer"
-    },
-    {
-     "when": "writing to Maki",
-     "use": "MakiComposer"
     }
    ],
    "used_on": [
@@ -455,19 +443,15 @@
    "group": "Forms",
    "package": "@anicanon/sakuga/ui",
    "summary": "A search: TextField's box with the search icon, a clear button once there are words, and, when the page passes `results`, Picker's options under it.",
-   "use": "finding something by its words: in a series, the library, all of AniCanon.",
+   "use": "finding something by its words: in a list, a library, a whole product.",
    "instead": [
     {
-     "when": "choosing one thing for a field (a cast member for a shot)",
+     "when": "choosing one thing for a field (a person for a task)",
      "use": "Picker"
     },
     {
      "when": "filtering a list already on screen by a few known values",
      "use": "SegmentedControl"
-    },
-    {
-     "when": "writing to Maki",
-     "use": "MakiComposer"
     }
    ],
    "used_on": [
@@ -489,7 +473,7 @@
    "group": "Forms",
    "package": "@anicanon/sakuga/ui",
    "summary": "A labelled single-choice control that opens a list.",
-   "use": "one choice from a short list of plain values, in a labelled field that opens the list: a faction, with its icon.",
+   "use": "one choice from a short list of plain values, in a labelled field that opens the list: a country, with its icon.",
    "instead": [
     {
      "when": "one thing among many, with search and groups",
@@ -513,7 +497,7 @@
     "iOS",
     "Android"
    ],
-   "version": "1.6",
+   "version": "1.7",
    "url": "https://sakuga.design/components#Select",
    "accessibility": {
     "standard": "WCAG 2.2 A and AA",
@@ -586,7 +570,7 @@
      "use": "Thumb"
     },
     {
-     "when": "choosing one thing already in the story, such as a place",
+     "when": "choosing one thing the product already has, such as a saved photo",
      "use": "Picker"
     }
    ],
@@ -616,7 +600,7 @@
    "group": "Forms",
    "package": "@anicanon/sakuga/ui",
    "summary": "FieldHelp is the ⓘ beside a field name.",
-   "use": "the ⓘ beside a field's name that says what the field controls, in one bold line and examples: shot type, depth of field. With `examples`, for showing each case of a choice with its picture: how much a thing matters in a shot.",
+   "use": "the ⓘ beside a field's name that says what the field controls, in one bold line and examples: aperture, depth of field. With `examples`, for showing each case of a choice with its picture: how much of the background is sharp.",
    "instead": [
     {
      "when": "context everyone should see, kept on the page",
@@ -821,7 +805,7 @@
    "library": "Core",
    "group": "Forms",
    "package": "@anicanon/sakuga/ui",
-   "summary": "SliderRow is a labelled value on a track: the name, the track (0–100) and the readout as the creator reads it (`+0.2`, `−3 dB`, `100%`).",
+   "summary": "SliderRow is a labelled value on a track: the name, the track (0–100) and the readout as a person reads it (`+0.2`, `−3 dB`, `100%`).",
    "use": "a value set by feel on a track, with its readout in the unit people use: colour, volume, opacity and loudness in the editor.",
    "instead": [
     {
@@ -829,15 +813,11 @@
      "use": "NumberField"
     },
     {
-     "when": "a sound's level with its mute",
-     "use": "VolumeControl"
-    },
-    {
      "when": "one setting on or off",
      "use": "Switch"
     },
     {
-     "when": "the playhead of an episode or a short",
+     "when": "the playhead of a video",
      "use": "Scrubber"
     }
    ],
@@ -872,10 +852,6 @@
      "use": "SliderRow"
     },
     {
-     "when": "nudging a cut's in or out a frame at a time",
-     "use": "TrimFrames"
-    },
-    {
      "when": "words",
      "use": "TextField"
     }
@@ -904,19 +880,15 @@
    "group": "Navigation",
    "package": "@anicanon/sakuga/ui",
    "summary": "TopNav is the desktop header: the product's mark and name (`brand`; nothing stands in for a missing name, so always pass it), the main sections as text links, and search and account on the right.",
-   "use": "the desktop header: the product's mark, up to five main sections (Home, Series, Shorts, Manga, Creators), search and the account.",
+   "use": "the desktop header: the product's mark, up to five main sections (Home, Films, Books, Music, People), search and the account.",
    "instead": [
     {
      "when": "navigation on a phone",
      "use": "TabBar"
     },
     {
-     "when": "the creator's workspace sections",
+     "when": "the sections of a workspace",
      "use": "SideNav"
-    },
-    {
-     "when": "the views inside a production",
-     "use": "ProductionNav"
     },
     {
      "when": "the top bar of a full-screen flow",
@@ -926,7 +898,7 @@
    "used_on": [
     "Web"
    ],
-   "version": "1.8",
+   "version": "1.9",
    "url": "https://sakuga.design/components#TopNav",
    "accessibility": {
     "standard": "WCAG 2.2 A and AA",
@@ -947,29 +919,21 @@
    "group": "Navigation",
    "package": "@anicanon/sakuga/ui",
    "summary": "The creator sidebar: product, a switcher for the current workspace, grouped sections, a footer slot and the signed-in account at the bottom.",
-   "use": "the creator sidebar: the switcher for the current workspace, grouped sections and the signed-in account at the bottom.",
+   "use": "an app's sidebar: the switcher for the current workspace, grouped sections and the signed-in account at the bottom.",
    "instead": [
     {
      "when": "the main sections a viewer moves between on desktop",
      "use": "TopNav"
     },
     {
-     "when": "the views and scenes inside a production",
-     "use": "ProductionNav"
-    },
-    {
      "when": "navigation on a phone",
      "use": "TabBar"
-    },
-    {
-     "when": "the rail inside a production",
-     "use": "ProductionNav"
     }
    ],
    "used_on": [
     "Web"
    ],
-   "version": "1.11",
+   "version": "1.12",
    "url": "https://sakuga.design/components#SideNav",
    "accessibility": {
     "standard": "WCAG 2.2 A and AA",
@@ -979,7 +943,7 @@
     "reviewed": []
    },
    "accessibility_declared": {
-    "design": "A complementary region named by `label` (default \"Sections\"); Tab moves through the brand link (without `brand.href`, the name alone), the fold button, the series switcher (\"Series: Ember Bay. Switch\", expanded or collapsed from `switcher.open`, running `switcher.onClick`, controlling `switcher.controls`), the links of a navigation named \"Sections navigation\" (each group named by its title, the current link \"current page\"; an item without `href` is a button running its `onClick`), the footer slot (`children`) and the account button (\"Your account, Aiko Mori\", running `account.onClick`). Icons and pictures are hidden. The fold button is named for what it does next (\"Show icons only\", \"Show the full menu\"). Folded, every name stays for a screen reader and the tip shows it on focus. Compact keeps every name: the switcher and the account are named as above, each item by its name under its icon, and the group titles stay as the groups' names.",
+    "design": "A complementary region named by `label` (default \"Sections\"); Tab moves through the brand link (without `brand.href`, the name alone), the fold button, the series switcher (\"Series: Ember Bay. Switch\", expanded or collapsed from `switcher.open`, running `switcher.onClick`, controlling `switcher.controls`), the links of a navigation named \"Sections navigation\" (each group named by its title, the current link \"current page\"; an item without `href` is a button running its `onClick`), the footer slot (`children`) and the account button (\"Your account, Aiko Mori\", running `account.onClick`). Icons and pictures are hidden. The fold button is named for what it does next (\"Show icons only\", \"Show the full menu\"). Folded, every name stays for a screen reader and the tip shows it on focus. Compact keeps every name: the switcher and the account are named as above, each item by its name under its icon, and the group titles stay as the groups' names. A row that is loading is hidden and is no tab stop.",
     "gap": ""
    }
   },
@@ -990,7 +954,7 @@
    "group": "Navigation",
    "package": "@anicanon/sakuga/ui",
    "summary": "TabBar is the phone's main navigation: a floating glass capsule with four destinations and a separate round Create button.",
-   "use": "the phone's main navigation: four destinations (Home, Shorts, Manga, Series) and the separate Create button.",
+   "use": "the phone's main navigation: four destinations (Home, Search, Library, You) and the separate Create button.",
    "instead": [
     {
      "when": "navigation on desktop",
@@ -1031,23 +995,15 @@
    "group": "Navigation",
    "package": "@anicanon/sakuga/ui",
    "summary": "PageHeader opens an app page: its `title`, the `lead` under it that says what the page holds, and at the end the page's view switch (`slot=\"views\"`) and its one primary action (`slot=\"action\"`).",
-   "use": "the top of an app page beside the SideNav (Characters, Places, Library, Series settings, You, Create): its title, its lead, and its view switch and main action.",
+   "use": "the top of an app page beside the SideNav (Photos, Places, Library, Settings, You): its title, its lead, and its view switch and main action.",
    "instead": [
     {
      "when": "opening a shelf or a section inside a page",
      "use": "SectionHeader"
     },
     {
-     "when": "the top of a production view, with its eyebrow and Maki",
-     "use": "ViewHeader"
-    },
-    {
      "when": "the top bar of a full-screen flow",
      "use": "FlowHeader"
-    },
-    {
-     "when": "the head of a side panel or an inspector",
-     "use": "PanelHeader"
     }
    ],
    "used_on": [
@@ -1076,23 +1032,11 @@
    "group": "Navigation",
    "package": "@anicanon/sakuga/ui",
    "summary": "SectionHeader opens a shelf: a heading, the line that explains what is on it, and an optional See all link.",
-   "use": "the heading that opens a shelf, with the line that says what is on it (\"Shorts · videos under a minute\") and an optional See all link.",
+   "use": "the heading that opens a shelf, with the line that says what is on it (\"New this week · added since Monday\") and an optional See all link.",
    "instead": [
-    {
-     "when": "a labelled group of rows in a Story panel, with its count",
-     "use": "PanelSection"
-    },
-    {
-     "when": "the top of a side panel in Story",
-     "use": "PanelHeader"
-    },
     {
      "when": "the top of an app page, with its title-1 and view switch",
      "use": "PageHeader"
-    },
-    {
-     "when": "the top of a production view",
-     "use": "ViewHeader"
     },
     {
      "when": "the label over a single control in a form",
@@ -1125,7 +1069,7 @@
    "group": "Navigation",
    "package": "@anicanon/sakuga/ui",
    "summary": "Pagination reads a long list a page at a time: what this page holds, then previous, the page numbers and next.",
-   "use": "reading a long list a page at a time, under the list it pages: productions at 24 a page, counted as \"1–24 of 31 shorts\".",
+   "use": "reading a long list a page at a time, under the list it pages: photos at 24 a page, counted as \"1–24 of 31 photos\".",
    "instead": [
     {
      "when": "where a person is in a flow they step through",
@@ -1134,10 +1078,6 @@
     {
      "when": "a shelf that leads to everything on it",
      "use": "SectionHeader"
-    },
-    {
-     "when": "the pages of a manga issue in the editor",
-     "use": "IssueStrip"
     }
    ],
    "used_on": [
@@ -1166,7 +1106,7 @@
    "group": "Navigation",
    "package": "@anicanon/sakuga/ui",
    "summary": "FlowHeader is the full-screen flow's top bar: close (nothing is kept), what is being made and for what, the steps when there are several, then what sits at the end.",
-   "use": "the top bar of a full-screen flow: close, what is being made and for what (\"New issue · Bad Memories\"), the steps when there are several, and the balance.",
+   "use": "the top bar of a full-screen flow: close, what is being made and for what (\"New album · Summer 2026\"), the steps when there are several, and room at the end for one more thing.",
    "instead": [
     {
      "when": "Back and the step's action",
@@ -1175,14 +1115,6 @@
     {
      "when": "the desktop header of the app",
      "use": "TopNav"
-    },
-    {
-     "when": "the top of a production view",
-     "use": "ViewHeader"
-    },
-    {
-     "when": "the editor's top bar",
-     "use": "EditorHeader"
     }
    ],
    "used_on": [
@@ -1255,16 +1187,8 @@
      "use": "Pagination"
     },
     {
-     "when": "a job's stages while it runs, with the time each took",
-     "use": "Stages"
-    },
-    {
      "when": "how far something being made has come",
      "use": "Progress"
-    },
-    {
-     "when": "what a character is ready with",
-     "use": "Readiness"
     }
    ],
    "used_on": [
@@ -1292,24 +1216,12 @@
    "library": "Core",
    "group": "Content",
    "package": "@anicanon/sakuga/ui",
-   "summary": "MediaCard shows one episode, short or manga issue: its artwork at its real shape, then a title and a metadata line.",
-   "use": "one episode, short or manga issue: its art at its real shape (16:9, 9:16 or a manga page), its title and a metadata line.",
+   "summary": "MediaCard shows one thing to open, such as a video, a book or an album: its picture at its real shape, then a title and a metadata line.",
+   "use": "one video, book, album or article to open: its picture at its real shape (wide, tall, a page or a poster), its title and a metadata line.",
    "instead": [
     {
-     "when": "a picture in a frame, such as a take or a library item",
+     "when": "a picture in a frame, such as one photo of a gallery",
      "use": "Thumb"
-    },
-    {
-     "when": "an episode or an issue announced but not out yet on Home or a schedule",
-     "use": "PremiereSlot"
-    },
-    {
-     "when": "a page of an issue in the editor",
-     "use": "MangaPage"
-    },
-    {
-     "when": "a cast member on the cast page",
-     "use": "CastCard"
     },
     {
      "when": "a row of settings or a list of things without art at its real shape",
@@ -1353,10 +1265,6 @@
      "use": "TagList"
     },
     {
-     "when": "a state that changed, before and after",
-     "use": "StateChange"
-    },
-    {
      "when": "the unread mark on the bell",
      "use": "IconButton"
     }
@@ -1386,25 +1294,9 @@
    "library": "Core",
    "group": "Content",
    "package": "@anicanon/sakuga/ui",
-   "summary": "CastAvatar shows a person: a character (a round portrait from their identity sheet), or a creator (an initial until they add a picture), with their name and a one-line role.",
-   "use": "a person with their name and a one-line role: a character's round portrait from their identity sheet, or a creator's initial until they add a picture.",
+   "summary": "CastAvatar shows a person: a round picture, or an initial until there is one, with their name and a one-line role.",
+   "use": "a person with their name and a one-line role: a member of a team, an author, someone in a list of people.",
    "instead": [
-    {
-     "when": "a cast member on the cast page, with what they have and what is happening to them",
-     "use": "CastCard"
-    },
-    {
-     "when": "who or what a panel holds, with its @ or # mark and a note",
-     "use": "MentionChip"
-    },
-    {
-     "when": "a character as one card with stats and traits",
-     "use": "CharacterCard"
-    },
-    {
-     "when": "a character named inside prose",
-     "use": "Mention"
-    },
     {
      "when": "several people at a glance, overlapping",
      "use": "CastStack"
@@ -1436,7 +1328,7 @@
    "group": "Content",
    "package": "@anicanon/sakuga/ui",
    "summary": "Who is in a take, at a glance: their faces overlapping, up to four, then +N for the rest.",
-   "use": "the people in a take, a clip or a scene at a glance, beside its name: up to four faces, then +N.",
+   "use": "the people in a project, a chat or a photo at a glance, beside its name: up to four faces, then +N.",
    "instead": [
     {
      "when": "one person with their name and role",
@@ -1445,10 +1337,6 @@
     {
      "when": "choosing who is in something",
      "use": "CastAvatar"
-    },
-    {
-     "when": "who or what a prompt binds, with its note",
-     "use": "MentionChip"
     }
    ],
    "used_on": [
@@ -1476,11 +1364,11 @@
    "library": "Core",
    "group": "Content",
    "package": "@anicanon/sakuga/ui",
-   "summary": "Thumb is a picture in a frame: cover-cropped, 6 px corners, `selected` adds the accent ring, `muted` greys a rejected take.",
-   "use": "a picture in a frame: a take (`selected`, or `muted` when rejected), a library item, a panel to pick, a frame not made yet.",
+   "summary": "Thumb is a picture in a frame: cover-cropped, 6 px corners, `selected` adds the accent ring, `muted` greys a picture that was turned down.",
+   "use": "a picture in a frame: a photo in a gallery (`selected`, or `muted` when turned down), a picture to pick, a place kept for one that isn't there yet.",
    "instead": [
     {
-     "when": "an episode, short or manga issue a viewer opens",
+     "when": "a video, a book or an album a person opens",
      "use": "MediaCard"
     },
     {
@@ -1488,24 +1376,8 @@
      "use": "CastAvatar"
     },
     {
-     "when": "a manga page at its trim",
-     "use": "MangaPage"
-    },
-    {
-     "when": "one look on white with its occasion",
-     "use": "LookPlate"
-    },
-    {
-     "when": "the place or backdrop being made, on the left of its flow",
-     "use": "PlaceCard"
-    },
-    {
      "when": "a whole page or list with nothing in it yet",
      "use": "EmptyState"
-    },
-    {
-     "when": "a character on the cast page",
-     "use": "CastCard"
     }
    ],
    "used_on": [
@@ -1513,7 +1385,7 @@
     "iOS",
     "Android"
    ],
-   "version": "1.12",
+   "version": "1.13",
    "url": "https://sakuga.design/components#Thumb",
    "accessibility": {
     "standard": "WCAG 2.2 A and AA",
@@ -1523,7 +1395,7 @@
     "reviewed": []
    },
    "accessibility_declared": {
-    "design": "With `onInsert`, Enter or a double-click inserts (the item is described \"Enter or a double-click inserts it at the playhead; drag it onto the timeline to place it\") and Insert is its own button named \"Insert\" and the name. A picture whose alt is `alt` (empty, so hidden, by default), with \"selected\" and \"rejected\" (`muted`) said after it, and with `title` or `meta` a figure captioned by them. With `onClick` it is a toggle button that Tab reaches and Enter or Space presses, \"pressed\" when `selected`: name it with `label` (or `alt`), since without one it has no name. With `href` its title is a link named by the title (or `label`), the meta read after it, and its action a separate control after the link. Without `href` an action is a separate control after the frame, before its caption. In forced colours a selected frame keeps its ring, in Highlight, a placeholder's too, and a placeholder keeps a hairline edge.",
+    "design": "A picture whose alt is `alt` (empty, so hidden, by default), with \"selected\" and \"rejected\" (`muted`) said after it, and with `title` or `meta` a figure captioned by them. With `onClick` it is a toggle button that Tab reaches and Enter or Space presses, \"pressed\" when `selected`: name it with `label` (or `alt`), since without one it has no name. With `href` its title is a link named by the title (or `label`), the meta read after it, and its action a separate control after the link. Without `href` an action is a separate control after the frame, before its caption. In forced colours a selected frame keeps its ring, in Highlight, a placeholder's too, and a placeholder keeps a hairline edge.",
     "gap": ""
    }
   },
@@ -1543,10 +1415,6 @@
     {
      "when": "measured facts, a name and its value",
      "use": "FactList"
-    },
-    {
-     "when": "cuts on an ekonte sheet",
-     "use": "CutSheet"
     }
    ],
    "used_on": [
@@ -1582,20 +1450,12 @@
      "use": "TextLink"
     },
     {
-     "when": "a row on Story with a picture, a state and the work that told it",
-     "use": "EntityRow"
-    },
-    {
      "when": "each kind of setting with its value, opening the full choice",
      "use": "PropertyList"
     },
     {
      "when": "measured facts, a name and its value",
      "use": "FactList"
-    },
-    {
-     "when": "a cut on an ekonte sheet",
-     "use": "CutRow"
     }
    ],
    "used_on": [
@@ -1603,7 +1463,7 @@
     "iOS",
     "Android"
    ],
-   "version": "1.9",
+   "version": "1.10",
    "url": "https://sakuga.design/components#ListRow",
    "accessibility": {
     "standard": "WCAG 2.2 A and AA",
@@ -1613,7 +1473,7 @@
     "reviewed": []
    },
    "accessibility_declared": {
-    "design": "With `onInsert`, Enter or a double-click inserts (the item is described \"Enter or a double-click inserts it at the playhead; drag it onto the timeline to place it\") and Insert is its own button named \"Insert\" and the name, followed by the row's `action` when it has one. Inside List (a list named by its `label`) each row is a list item read as its title, quiet line, `meta` and what sits at the end, marked \"current\" when `selected` and \"waiting for you\" with `attention`; with `checked` or `onCheck` its box comes first, a checkbox named \"Select\" and the title (`label` names it when the title is markup); pictures, icons and the chevron are hidden. With `href` the row is a link, with only `onClick` a link-role row, and either way Tab reaches it and Enter follows it. An action beside the link is the next Tab stop, with its own ring; `linkLabel`, when set, is the link's name.",
+    "design": "Inside List (a list named by its `label`) each row is a list item read as its title, quiet line, `meta` and what sits at the end, marked \"current\" when `selected` and \"waiting for you\" with `attention`; with `checked` or `onCheck` its box comes first, a checkbox named \"Select\" and the title (`label` names it when the title is markup); pictures, icons and the chevron are hidden. With `href` the row is a link, with only `onClick` a link-role row, and either way Tab reaches it and Enter follows it. An action beside the link is the next Tab stop, with its own ring; `linkLabel`, when set, is the link's name.",
     "gap": ""
    }
   },
@@ -1624,18 +1484,14 @@
    "group": "Content",
    "package": "@anicanon/sakuga/ui",
    "summary": "FactList pairs a quiet name with its value, two columns, values to the right.",
-   "use": "measured facts as a quiet name and its value (a colour match across a join, the length of a trimmed cut), and with `layout=\"grid\"` who a character is at a point in the story.",
+   "use": "facts as a quiet name and its value (a file's size, a delivery's weight), and with `layout=\"grid\"` for a thing's few facts side by side, each as a small block.",
    "instead": [
     {
-     "when": "settings the creator edits, each opening its choice",
+     "when": "settings a person edits, each opening its choice",
      "use": "PropertyList"
     },
     {
-     "when": "a character's picked facts, each with its picker's icon",
-     "use": "CharacterStats"
-    },
-    {
-     "when": "a Studio section showing what it is set to",
+     "when": "a folded section showing what it is set to",
      "use": "PanelRow"
     }
    ],
@@ -1644,7 +1500,7 @@
     "iOS",
     "Android"
    ],
-   "version": "1.2",
+   "version": "1.3",
    "url": "https://sakuga.design/components#FactList",
    "accessibility": {
     "standard": "WCAG 2.2 A and AA",
@@ -1664,8 +1520,8 @@
    "library": "Core",
    "group": "Content",
    "package": "@anicanon/sakuga/ui",
-   "summary": "TagList keeps words as tags: a character's visual vibe, the garments read from a photo.",
-   "use": "words kept as tags, each one removable and restorable: a character's visual vibe, the garments read from a photo.",
+   "summary": "TagList keeps words as tags: a photo's subjects, a recipe's ingredients.",
+   "use": "words kept as tags, each one removable and restorable: a photo's subjects, a recipe's ingredients.",
    "instead": [
     {
      "when": "picking words from a set, such as traits",
@@ -1674,10 +1530,6 @@
     {
      "when": "a label over artwork",
      "use": "Badge"
-    },
-    {
-     "when": "who or what a panel holds, with its picture",
-     "use": "MentionChip"
     },
     {
      "when": "a free sentence someone types",
@@ -1710,7 +1562,7 @@
    "group": "Content",
    "package": "@anicanon/sakuga/ui",
    "summary": "PropertyList shows each kind of setting on one row with what it is set to; a row opens the full choice.",
-   "use": "each kind of setting on a row with what it is set to, where a row opens the full choice: Studio's direction for a panel (shot type, angle, lighting, lens).",
+   "use": "each kind of setting on a row with what it is set to, where a row opens the full choice: a photo's edits (crop, light, colour, lens).",
    "instead": [
     {
      "when": "one section that folds open on its own",
@@ -1758,10 +1610,6 @@
     {
      "when": "a failure where the content should be",
      "use": "EmptyState"
-    },
-    {
-     "when": "a correction pinned to work on a sheet",
-     "use": "Slip"
     }
    ],
    "used_on": [
@@ -1769,7 +1617,7 @@
     "iOS",
     "Android"
    ],
-   "version": "1.3",
+   "version": "1.4",
    "url": "https://sakuga.design/components#Notice",
    "accessibility": {
     "standard": "WCAG 2.2 A and AA",
@@ -1912,7 +1760,7 @@
      "use": "Loader"
     },
     {
-     "when": "the playhead of an episode or a short",
+     "when": "the playhead of a video",
      "use": "Scrubber"
     },
     {
@@ -1946,7 +1794,7 @@
    "group": "Media",
    "package": "@anicanon/sakuga/ui",
    "summary": "Scrubber shows and sets the playhead: played, buffered and remaining time, with the current time and total length.",
-   "use": "showing and setting the playhead of an episode or a short, over video or the player bar: played, buffered and remaining time, with chapter marks.",
+   "use": "showing and setting the playhead of a video, over the picture or the player bar: played, buffered and remaining time, with chapter marks.",
    "instead": [
     {
      "when": "how far something being made has come",
@@ -1955,14 +1803,6 @@
     {
      "when": "seeking inside a voice line or a sound",
      "use": "AudioPlayer"
-    },
-    {
-     "when": "the playhead across the cut's tracks",
-     "use": "Timeline"
-    },
-    {
-     "when": "moving through the story in story order",
-     "use": "StoryScrubber"
     }
    ],
    "used_on": [
@@ -1991,19 +1831,11 @@
    "group": "Media",
    "package": "@anicanon/sakuga/ui",
    "summary": "Caption is one subtitle line drawn over video.",
-   "use": "one subtitle line over an episode or a short, at most two lines, centred above the player controls.",
+   "use": "one subtitle line over a video, at most two lines, centred above the player controls.",
    "instead": [
     {
      "when": "the quiet line that explains a heading or a field",
      "use": "Text"
-    },
-    {
-     "when": "the caption tracks of a cut in the editor",
-     "use": "Timeline"
-    },
-    {
-     "when": "a planned line with its speaker and translation",
-     "use": "DialogueLine"
     }
    ],
    "used_on": [
@@ -2032,22 +1864,14 @@
    "group": "Media",
    "package": "@anicanon/sakuga/ui",
    "summary": "A voice line or sound clip: a round play button, a `Waveform` you can click, drag or arrow through to seek, and the time.",
-   "use": "hearing a voice line or an audio take: a round play button, a waveform to seek through, and the time.",
+   "use": "hearing a recording or a sound clip: a round play button, a waveform to seek through, and the time.",
    "instead": [
     {
-     "when": "a sound drawn as bars alone, such as a track in the cut",
+     "when": "a sound drawn as bars alone, such as a track on a timeline",
      "use": "Waveform"
     },
     {
-     "when": "choosing a voice to cast",
-     "use": "VoiceTiles"
-    },
-    {
-     "when": "a sound's level and mute",
-     "use": "VolumeControl"
-    },
-    {
-     "when": "the playhead of an episode or a short",
+     "when": "the playhead of a video",
      "use": "Scrubber"
     }
    ],
@@ -2076,19 +1900,15 @@
    "library": "Core",
    "group": "Media",
    "package": "@anicanon/sakuga/ui",
-   "summary": "Waveform draws a sound as bars: a voice line, a take, a track in the cut, a generated sound option.",
-   "use": "a sound drawn as bars: a voice line, a take, a track in the cut, a generated sound option (`selected` on the one in use).",
+   "summary": "Waveform draws a sound as bars: a recording, a song, a sound to choose.",
+   "use": "a sound drawn as bars: a recording, a song, a sound to choose (`selected` on the one in use).",
    "instead": [
     {
      "when": "a sound with its play button and time",
      "use": "AudioPlayer"
     },
     {
-     "when": "the cut's tracks laid out in time",
-     "use": "Timeline"
-    },
-    {
-     "when": "the playhead of an episode or a short",
+     "when": "the playhead of a video",
      "use": "Scrubber"
     }
    ],
@@ -2112,64 +1932,17 @@
    }
   },
   {
-   "name": "Timeline",
-   "title": "Timeline",
-   "library": "Core",
-   "group": "Media",
-   "package": "@anicanon/sakuga/ui",
-   "summary": "Timeline is the cut's tracks under the preview, shared by every production (episode or short, Quick or Directed).",
-   "use": "the cut's tracks under the preview: video, boards, overlays, sound, captions and effects in time, with the playhead and trim grips on the selected item.",
-   "instead": [
-    {
-     "when": "the whole cut at a glance, in planned proportion",
-     "use": "ProgramBar"
-    },
-    {
-     "when": "what gets generated for a cut on a frame grid",
-     "use": "Timesheet"
-    },
-    {
-     "when": "a manga page's layers",
-     "use": "LayerStrip"
-    },
-    {
-     "when": "the playhead of an episode a viewer watches",
-     "use": "Scrubber"
-    }
-   ],
-   "used_on": [
-    "Web"
-   ],
-   "version": "1.11",
-   "url": "https://sakuga.design/components#Timeline",
-   "accessibility": {
-    "standard": "WCAG 2.2 A and AA",
-    "tool": "axe-core 4.11.4",
-    "checked": "2026-10-24",
-    "issues": [],
-    "reviewed": []
-   },
-   "accessibility_declared": {
-    "design": "With `onDrop` a drop is said aloud (\"Popcorn night inserted at 2:41\", \"… on Video 3\" when it went to a free lane or \"… on Clips\" to the new lane, \"No free track at 2:41\" when refused); dragging is for the pointer, Insert and Enter on the card do the same by keyboard. A group named by `label` (default \"Timeline\") whose ruler times, track names, markers and playhead (\"Playhead at 0:04\") read as text, a looped sound adds \"loops to fill, 6 seconds made\" to its name, with waveforms and icons hidden. With `onSelect` the items are one Tab stop of buttons named by label, track, times and state (Left and Right move within a track, Home and End to its ends, Up and Down to the nearest item on the next one, Enter or Space selects), a selected item's grips are sliders (\"Trim the start of\" the item) that move a frame per arrow (`trimStep`) and a second with Shift through `onTrim`, and with `reorderable` and `onMoveTrack` Up and Down move a track by its handle, named with its place (\"Move the Picture track, 1 of 3\"), and Enter or Space lift it to move it further and drop it (Escape puts it back), each keyboard move said aloud, and a dragged track when it drops. With `onSelectMarker` each flag is a button named with its time (\"Kiko enters at 0:02\", \", selected\" when it is), and a shared flag's list holds one such button per marker; with `onMoveMarker` Alt and an arrow move it a frame (Shift a second), said aloud, and its description says so. The End calls come on the key's release, so a held arrow saves once. With `onView` the zoom controls are buttons named \"Zoom out\", \"Fit the whole cut\" and \"Zoom in\", each name shown as a tooltip under it on hover or keyboard focus (Fit and Zoom out unavailable when the whole cut shows). With `onSeek` the playhead is a slider named \"Seek\" (`seekLabel`), its value said in seconds and frames, in place of the \"Playhead at\" text.",
-    "gap": ""
-   }
-  },
-  {
    "name": "Panel",
    "title": "Panel",
    "library": "Core",
    "group": "Containers",
    "package": "@anicanon/sakuga/ui",
-   "summary": "Panel is a Studio card: an AniCanon icon, a title, one line that explains it, an optional action, then its controls.",
-   "use": "a Studio card that explains itself: an AniCanon icon, a title, a one-line subtitle, an optional action, then its controls.",
+   "summary": "Panel is a card of controls: an icon, a title, one line that explains it, an optional action, then its controls.",
+   "use": "a card of controls that explains itself: an icon, a title, a one-line subtitle, an optional action, then its controls.",
    "instead": [
     {
      "when": "a folded section showing its current value",
      "use": "PanelRow"
-    },
-    {
-     "when": "the top of a side panel in Story",
-     "use": "PanelHeader"
     },
     {
      "when": "a heading over a shelf",
@@ -2243,8 +2016,8 @@
    "library": "Core",
    "group": "Containers",
    "package": "@anicanon/sakuga/ui",
-   "summary": "Dialog is a window over the page on the web: pickers (references, opening frame, video plan), confirmations (story conflicts) and last checks (clip options).",
-   "use": "a task or a check that needs the page's whole attention on desktop: choosing references, a story conflict, the last check before something is spent or deleted.",
+   "summary": "Dialog is a window over the page on the web: pickers (photos, a place, a plan), confirmations (unsaved changes) and last checks (what will be sent).",
+   "use": "a task or a check that needs the page's whole attention on desktop: choosing photos, unsaved changes, the last check before something is paid for or deleted.",
    "instead": [
     {
      "when": "the same task in the iOS or Android app",
@@ -2266,7 +2039,7 @@
    "used_on": [
     "Web (desktop and phone)"
    ],
-   "version": "1.11",
+   "version": "1.12",
    "url": "https://sakuga.design/components#Dialog",
    "accessibility": {
     "standard": "WCAG 2.2 A and AA",
@@ -2326,7 +2099,7 @@
    "group": "Containers",
    "package": "@anicanon/sakuga/ui",
    "summary": "A menu behind a control, most often a ⋯ `IconButton`: rows of an icon and a label, left-aligned, each a link (`href`) or an action (`onClick`).",
-   "use": "the actions behind a ⋯: go somewhere (Face sheet and variants), or do something (Delete Smith). A `CastCard` opens one from its own ⋯ (`menu`); a full-screen flow puts its ⋯ at the end of its `FlowHeader`.",
+   "use": "the actions behind a ⋯: go somewhere (Settings), or do something (Delete album). A full-screen flow puts its ⋯ at the end of its `FlowHeader`.",
    "instead": [
     {
      "when": "choosing a value",
@@ -2361,7 +2134,7 @@
    "group": "Containers",
    "package": "@anicanon/sakuga/ui",
    "summary": "Picker is the anchored chooser under a field: optional search, then options in groups.",
-   "use": "choosing one thing from many under a field, with search and groups: a cast member, a place, an event.",
+   "use": "choosing one thing from many under a field, with search and groups: a person, a place, a file.",
    "instead": [
     {
      "when": "a short list of plain values",
@@ -2403,14 +2176,6 @@
    "use": "the slim bar at the foot of a working surface such as the writing room: where the work sits, whether it is saved, how long it is.",
    "instead": [
     {
-     "when": "actions on the work",
-     "use": "ViewHeader"
-    },
-    {
-     "when": "the transport and timecode under the editor's picture",
-     "use": "MonitorBar"
-    },
-    {
      "when": "the foot of a step in a full-screen flow",
      "use": "FlowFooter"
     },
@@ -2443,19 +2208,11 @@
    "group": "Containers",
    "package": "@anicanon/sakuga/ui",
    "summary": "FloatingToolbar sits over a selection and offers what can be done with it.",
-   "use": "what can be done with a selection: two or three ghost buttons just above it (Make it an event, Ask Maki), or with `count` the bar of what is selected in a list or a grid (3 selected: Move to…, Download, Delete).",
+   "use": "what can be done with a selection: two or three ghost buttons just above it (Make it a link, Add a comment), or with `count` the bar of what is selected in a list or a grid (3 selected: Move to…, Download, Delete).",
    "instead": [
     {
      "when": "a menu opened from a control",
      "use": "Popover"
-    },
-    {
-     "when": "the actions of a view",
-     "use": "ViewHeader"
-    },
-    {
-     "when": "the edit buttons under the editor's picture",
-     "use": "MonitorBar"
     }
    ],
    "used_on": [
@@ -2481,20 +2238,12 @@
    "library": "Core",
    "group": "Foundations",
    "package": "@anicanon/sakuga/ui",
-   "summary": "Icon draws one glyph from AniCanon's outline icon set: 24px grid, 2px stroke, round caps and joins, `currentColor`.",
-   "use": "one glyph from AniCanon's outline set inside a control or beside words: a field's leading glyph, a tab bar item, a Studio panel's header.",
+   "summary": "Icon draws one glyph from Sakuga's outline icon set: 24px grid, 2px stroke, round caps and joins, `currentColor`.",
+   "use": "one glyph from Sakuga's outline set inside a control or beside words: a field's leading glyph, a tab bar item, a panel's header.",
    "instead": [
     {
      "when": "an action shown as a glyph alone",
      "use": "IconButton"
-    },
-    {
-     "when": "the shape of a story event",
-     "use": "EventGlyph"
-    },
-    {
-     "when": "the Fragments mark",
-     "use": "FragmentSoul"
     }
    ],
    "used_on": [
@@ -2502,7 +2251,7 @@
     "iOS",
     "Android"
    ],
-   "version": "1.16",
+   "version": "1.17",
    "url": "https://sakuga.design/components#Icon",
    "accessibility": {
     "standard": "WCAG 2.2 A and AA",
@@ -2534,14 +2283,6 @@
      "use": "TextLink"
     },
     {
-     "when": "a character or a place named inside prose",
-     "use": "Mention"
-    },
-    {
-     "when": "a proposed change in the words, the old struck and the new underlined",
-     "use": "Revision"
-    },
-    {
      "when": "the heading that opens a shelf",
      "use": "SectionHeader"
     }
@@ -2564,2520 +2305,6 @@
     "design": "Not focusable; read as text, with display and title variants rendered as headings (h1 to h3), lead, body and caption as paragraphs, and `mark` as highlighted text, unless `as` sets the element. `tone` changes only the colour.",
     "gap": ""
    }
-  },
-  {
-   "name": "FragmentSoul",
-   "title": "FragmentSoul",
-   "library": "Kit",
-   "group": "AniCanon",
-   "package": "@anicanon/sakuga/anicanonkit",
-   "summary": "FragmentSoul is the Fragments currency mark: a hitodama spirit-flame in flat cel layers with a deep violet ink line.",
-   "use": "the mark every fragment amount carries: bare beside a balance figure, or seated in a medallion on its tinted disc.",
-   "instead": [
-    {
-     "when": "the balance with its amount, in a top bar, the sidebar or a sentence",
-     "use": "FragmentBalance"
-    },
-    {
-     "when": "the price on the action that spends it",
-     "use": "SpendButton"
-    },
-    {
-     "when": "the price on a choice card",
-     "use": "SpendTiles"
-    }
-   ],
-   "used_on": [
-    "Web",
-    "iOS",
-    "Android"
-   ],
-   "version": "1.0",
-   "url": "https://sakuga.design/components#FragmentSoul",
-   "accessibility": {
-    "standard": "WCAG 2.2 A and AA",
-    "tool": "axe-core 4.11.4",
-    "checked": "2026-10-24",
-    "issues": [],
-    "reviewed": []
-   },
-   "accessibility_declared": {
-    "design": "Decorative: the mark is hidden from screen readers.",
-    "gap": ""
-   }
-  },
-  {
-   "name": "FragmentBalance",
-   "title": "FragmentBalance",
-   "library": "Kit",
-   "group": "AniCanon",
-   "package": "@anicanon/sakuga/anicanonkit",
-   "summary": "The Fragments balance in its places: a pill in top bars, a block in the sidebar, a reserved line while a generation is running, `inline`: the mark and an amount inside a sentence (\"~520 is reserved when you start\"), and `card`: the balance as a wallet card.",
-   "use": "the Fragments balance in its places: a pill in a top bar, a block in the sidebar, a reservation while a generation runs, an amount inside a sentence (\"~520 is reserved when you start\"), and the wallet card that leads the Fragments page on desktop and phone.",
-   "instead": [
-    {
-     "when": "the bare mark or a medallion with no amount",
-     "use": "FragmentSoul"
-    },
-    {
-     "when": "the price on the action that spends it",
-     "use": "SpendButton"
-    },
-    {
-     "when": "the price on a choice card",
-     "use": "SpendTiles"
-    }
-   ],
-   "used_on": [
-    "Web",
-    "iOS",
-    "Android"
-   ],
-   "version": "1.3",
-   "url": "https://sakuga.design/components#FragmentBalance",
-   "accessibility": {
-    "standard": "WCAG 2.2 A and AA",
-    "tool": "axe-core 4.11.4",
-    "checked": "2026-10-24",
-    "issues": [],
-    "reviewed": []
-   },
-   "accessibility_declared": {
-    "design": "The `variant` decides: block is a link named \"Fragments balance: 1,240\" (a button running `onClick` without `href`), card a group of that name, and pill, card, inline and row read their amount as \"1,240 fragments\" (a row after its title); held is said once through the page's live region when it appears (\"120 reserved\"), then reads as its text. The mark is hidden in every variant.",
-    "gap": ""
-   }
-  },
-  {
-   "name": "AniCanonLoader",
-   "title": "AniCanon Loader",
-   "library": "Kit",
-   "group": "AniCanon",
-   "package": "@anicanon/sakuga/anicanonkit",
-   "summary": "AniCanon's loader is its mark: the ring traces once around in the accent while the crescent and the moon dot stay exactly where the logo has them.",
-   "use": "wherever AniCanon waits on something whose length is unknown, generating or loading.",
-   "instead": [
-    {
-     "when": "work whose share done is known",
-     "use": "Progress"
-    },
-    {
-     "when": "a job's stages in order",
-     "use": "Stages"
-    }
-   ],
-   "used_on": [
-    "Web",
-    "iOS",
-    "Android"
-   ],
-   "version": "1.1",
-   "url": "https://sakuga.design/components#AniCanonLoader",
-   "accessibility": {
-    "standard": "WCAG 2.2 A and AA",
-    "tool": "axe-core 4.11.4",
-    "checked": "2026-10-24",
-    "issues": [],
-    "reviewed": []
-   },
-   "accessibility_declared": {
-    "design": "Not focusable. When it appears it says its `label` (default \"Loading\") once through the page's live region, unless it sits in a button, a link or a card, and in place it reads as a status of that name; the mark is hidden.",
-    "gap": ""
-   }
-  },
-  {
-   "name": "ActivityRow",
-   "title": "ActivityRow",
-   "library": "Kit",
-   "group": "AniCanon",
-   "package": "@anicanon/sakuga/anicanonkit",
-   "summary": "ActivityRow is the sidebar's line for work that is running: the AniCanon loader, how many jobs are running, the latest one's line, and a chevron that opens `ActivityPanel`.",
-   "use": "in the sidebar for work that is running, opening `ActivityPanel`.",
-   "instead": [
-    {
-     "when": "one job's stages in order",
-     "use": "Stages"
-    },
-    {
-     "when": "how far one job has come where it is being made",
-     "use": "Progress"
-    }
-   ],
-   "used_on": [
-    "Web"
-   ],
-   "version": "1.1",
-   "url": "https://sakuga.design/components#ActivityRow",
-   "accessibility": {
-    "standard": "WCAG 2.2 A and AA",
-    "tool": "axe-core 4.11.4",
-    "checked": "2026-10-24",
-    "issues": [],
-    "reviewed": []
-   },
-   "accessibility_declared": {
-    "design": "A button announced as \"Activity: N running\" (with `waiting`, \"Activity: N running, M waiting\"), described by its `line`, and expanded or collapsed from `expanded`; Enter or Space runs `onClick`. The loader and the chevron are hidden.",
-    "gap": ""
-   }
-  },
-  {
-   "name": "ActivityPanel",
-   "title": "ActivityPanel",
-   "library": "Kit",
-   "group": "AniCanon",
-   "package": "@anicanon/sakuga/anicanonkit",
-   "summary": "The work in flight and the work waiting on you, in groups: running, needs you, earlier.",
-   "use": "the jobs running and waiting across a series, opened from the navigation's activity row.",
-   "instead": [
-    {
-     "when": "the row that opens it",
-     "use": "ActivityRow"
-    },
-    {
-     "when": "one job's stages in order",
-     "use": "Stages"
-    },
-    {
-     "when": "a message that comes and goes",
-     "use": "Toast"
-    }
-   ],
-   "used_on": [
-    "Web",
-    "iOS",
-    "Android"
-   ],
-   "version": "1.3",
-   "url": "https://sakuga.design/components#ActivityPanel",
-   "accessibility": {
-    "standard": "WCAG 2.2 A and AA",
-    "tool": "axe-core 4.11.4",
-    "checked": "2026-10-30",
-    "issues": [],
-    "reviewed": []
-   },
-   "accessibility_declared": {
-    "design": "A dialog named \"Activity\". With `onClose`, focus moves to the first job's link or button, Tab and Shift+Tab stay inside, and Escape or Close runs it. A job that opens its screen is a link (a button with `onClick` alone) named by its title and text; its action is a separate button after it, its bar is a named progress bar, and its `held` reads after its time (\"12 fragments reserved\"). The picture and figure are hidden, and the chevron is too.",
-    "gap": ""
-   }
-  },
-  {
-   "name": "PremiereSlot",
-   "title": "PremiereSlot",
-   "library": "Kit",
-   "group": "AniCanon",
-   "package": "@anicanon/sakuga/anicanonkit",
-   "summary": "PremiereSlot holds the place of something that is announced but not out yet: the next episode, the next manga issue.",
-   "use": "something announced but not out yet: the next episode or the next manga issue, with its premiere time (\"Premieres Friday · 21:00\") and Remind me.",
-   "instead": [
-    {
-     "when": "an episode, short or issue that is out",
-     "use": "MediaCard"
-    },
-    {
-     "when": "a frame of a production that is not made yet",
-     "use": "Thumb"
-    },
-    {
-     "when": "a place where there is nothing to show yet",
-     "use": "EmptyState"
-    }
-   ],
-   "used_on": [
-    "Web",
-    "iOS",
-    "Android"
-   ],
-   "version": "1.2",
-   "url": "https://sakuga.design/components#PremiereSlot",
-   "accessibility": {
-    "standard": "WCAG 2.2 A and AA",
-    "tool": "axe-core 4.11.4",
-    "checked": "2026-10-24",
-    "issues": [],
-    "reviewed": []
-   },
-   "accessibility_declared": {
-    "design": "When, title and subtitle read as text and the picture is hidden. Tab reaches the Remind me button, announced by `remindLabel` or one built from `title` (\"Remind me when Episode 4 premieres\"), and Enter or Space runs `onRemind`. It reads as pressed while the reminder is on, under the same name.",
-    "gap": ""
-   }
-  },
-  {
-   "name": "Stages",
-   "title": "Stages",
-   "library": "Kit",
-   "group": "AniCanon",
-   "package": "@anicanon/sakuga/anicanonkit",
-   "summary": "A job's stages in order, while it runs and after: done ones ticked with the time they took, the running one with AniCanon's loader, the rest numbered.",
-   "use": "a job's stages in order, while it runs and after: done ones with the time they took, the running one with AniCanon's loader, a failed one with why (\"Designing the first look\").",
-   "instead": [
-    {
-     "when": "where a person is in a flow they step through",
-     "use": "Stepper"
-    },
-    {
-     "when": "what a character is ready with",
-     "use": "Readiness"
-    },
-    {
-     "when": "how far one job has come as a share",
-     "use": "Progress"
-    },
-    {
-     "when": "every running and finished job",
-     "use": "ActivityPanel"
-    }
-   ],
-   "used_on": [
-    "Web",
-    "iOS",
-    "Android"
-   ],
-   "version": "1.0",
-   "url": "https://sakuga.design/components#Stages",
-   "accessibility": {
-    "standard": "WCAG 2.2 A and AA",
-    "tool": "axe-core 4.11.4",
-    "checked": "2026-10-24",
-    "issues": [],
-    "reviewed": []
-   },
-   "accessibility_declared": {
-    "design": "Not focusable; an ordered list named by `label` (default \"Stages\"), each stage read as its title, with \"done\" or \"failed\" where it applies, then its text and time. The running one is marked \"current step\", and its loader says the title once when it appears.",
-    "gap": ""
-   }
-  },
-  {
-   "name": "CharacterCard",
-   "title": "CharacterCard",
-   "library": "Kit",
-   "group": "Characters",
-   "package": "@anicanon/sakuga/anicanonkit",
-   "summary": "A character as one card: stage (silhouette, avatar or 9:16 portrait; 16:9 with `stage.creature`), role, name, stat tiles, traits, an optional listen-only voice and a note.",
-   "use": "a character as one card in every character flow (creation, editing, looks, voice and face): the stage, role, name, stats, traits and a note.",
-   "instead": [
-    {
-     "when": "a cast member on the cast page",
-     "use": "CastCard"
-    },
-    {
-     "when": "a character's facts on their own, across their page",
-     "use": "CharacterStats"
-    },
-    {
-     "when": "a character's face and name in a row or on a series page",
-     "use": "CastAvatar"
-    },
-    {
-     "when": "one look of a character",
-     "use": "LookPlate"
-    },
-    {
-     "when": "a place or backdrop being made",
-     "use": "PlaceCard"
-    }
-   ],
-   "used_on": [
-    "Web",
-    "iOS",
-    "Android"
-   ],
-   "version": "1.4",
-   "url": "https://sakuga.design/components#CharacterCard",
-   "accessibility": {
-    "standard": "WCAG 2.2 A and AA",
-    "tool": "axe-core 4.11.4",
-    "checked": "2026-10-30",
-    "issues": [],
-    "reviewed": []
-   },
-   "accessibility_declared": {
-    "design": "A complementary region named by `name` (or \"Character\"); a portrait's alt is `stage.alt` or the name, an avatar's is `stage.alt` (empty, so hidden, by default), and the silhouette is hidden. The role, name, stats, traits and note read as text, the voice's play button is named for it (\"Play Aiko's voice\"), and with `voice.onSeek` its waveform is a slider.",
-    "gap": ""
-   }
-  },
-  {
-   "name": "CharacterStats",
-   "title": "CharacterStats",
-   "library": "Kit",
-   "group": "Characters",
-   "package": "@anicanon/sakuga/anicanonkit",
-   "summary": "Who a character is at a glance: each fact as its picker's icon, the value and what it is.",
-   "use": "who a character is at a glance: each fact as its picker's icon, the value and what it is, as tiles in a card or on a phone, or as pills across the character's page.",
-   "instead": [
-    {
-     "when": "who a character is at a point in the story, with since when",
-     "use": "FactList"
-    },
-    {
-     "when": "the whole character as one card",
-     "use": "CharacterCard"
-    },
-    {
-     "when": "what a character is ready with",
-     "use": "Readiness"
-    },
-    {
-     "when": "words kept as tags, such as a visual vibe",
-     "use": "TagList"
-    }
-   ],
-   "used_on": [
-    "Web",
-    "iOS",
-    "Android"
-   ],
-   "version": "1.0",
-   "url": "https://sakuga.design/components#CharacterStats",
-   "accessibility": {
-    "standard": "WCAG 2.2 A and AA",
-    "tool": "axe-core 4.11.4",
-    "checked": "2026-10-24",
-    "issues": [],
-    "reviewed": []
-   },
-   "accessibility_declared": {
-    "design": "Not focusable; each stat reads as text, its value then its name (its name then its value as pills), with \"changed\" after a changed one, and the icons are hidden.",
-    "gap": ""
-   }
-  },
-  {
-   "name": "LookPlate",
-   "title": "LookPlate",
-   "library": "Kit",
-   "group": "Characters",
-   "package": "@anicanon/sakuga/anicanonkit",
-   "summary": "One look as a 9:16 plate on white, standing head to toe as the portrait is drawn, with its occasion (`creature`: 16:9, as a creature is drawn).",
-   "use": "one look as a 9:16 plate on white with its occasion, in each of its states: ready, wearing, drawing, waiting for review, or the plate that adds one.",
-   "instead": [
-    {
-     "when": "which occasions each character has a look for",
-     "use": "CoverageTable"
-    },
-    {
-     "when": "a plain picture in a frame",
-     "use": "Thumb"
-    },
-    {
-     "when": "the character as a whole",
-     "use": "CharacterCard"
-    },
-    {
-     "when": "choosing who wears a look",
-     "use": "CastAvatar"
-    }
-   ],
-   "used_on": [
-    "Web",
-    "iOS",
-    "Android"
-   ],
-   "version": "1.2",
-   "url": "https://sakuga.design/components#LookPlate",
-   "accessibility": {
-    "standard": "WCAG 2.2 A and AA",
-    "tool": "axe-core 4.11.4",
-    "checked": "2026-10-24",
-    "issues": [],
-    "reviewed": []
-   },
-   "accessibility_declared": {
-    "design": "A link with `href`, else a button that runs `onClick` (never a link to #), that Tab reaches and Enter follows, named by `label` and described by its tag (Review, New), its `occasion` and \"Drawing\" while it draws; Wearing and Showing plates are also announced as \"current\". With `menu`, its ⋯ is its own Tab stop after the plate, a button named \"More for {label}\" that says it opens a menu; it shows while the plate is under the pointer or holds focus, and always on a phone.",
-    "gap": ""
-   }
-  },
-  {
-   "name": "CastCard",
-   "title": "CastCard",
-   "library": "Kit",
-   "group": "Characters",
-   "package": "@anicanon/sakuga/anicanonkit",
-   "summary": "A cast member on the cast page: the portrait (an initial until one is approved), the role, the name, what they have, and what is happening to them now.",
-   "use": "one cast member on the cast page: the portrait, role and name, what they have, what is happening to them now, and the next step at its foot.",
-   "instead": [
-    {
-     "when": "laying out a faction's cast",
-     "use": "CastGrid"
-    },
-    {
-     "when": "a character in a creation or editing flow",
-     "use": "CharacterCard"
-    },
-    {
-     "when": "a character's face and name in a row or on a series page",
-     "use": "CastAvatar"
-    },
-    {
-     "when": "a cast member a panel or a prompt holds",
-     "use": "MentionChip"
-    }
-   ],
-   "used_on": [
-    "Web",
-    "iOS",
-    "Android"
-   ],
-   "version": "1.3",
-   "url": "https://sakuga.design/components#CastCard",
-   "accessibility": {
-    "standard": "WCAG 2.2 A and AA",
-    "tool": "axe-core 4.11.4",
-    "checked": "2026-10-24",
-    "issues": [],
-    "reviewed": []
-   },
-   "accessibility_declared": {
-    "design": "With `href` it is a link that Tab reaches and Enter follows, named by `name` and described by its role, meta, state and action; without `href` all of these read as text. Each of `actions` is its own button after the card, named by its label, a price read with it. With `menu`, its ⋯ is its own Tab stop after the card, a button named \"More for {name}\" that says it opens a menu and whether it is open. The portrait and the state dot are hidden, and a busy action's loader stays quiet inside the card.",
-    "gap": ""
-   }
-  },
-  {
-   "name": "CastGrid",
-   "title": "CastGrid",
-   "library": "Kit",
-   "group": "Characters",
-   "package": "@anicanon/sakuga/anicanonkit",
-   "summary": "A faction's cast as `CastCard`s, six across on desktop.",
-   "use": "a faction's cast on the cast page: its `CastCard`s six across on desktop, each linking to the character's page.",
-   "instead": [
-    {
-     "when": "one cast member on their own",
-     "use": "CastCard"
-    },
-    {
-     "when": "the faction's heading with its icon and count",
-     "use": "SectionHeader"
-    },
-    {
-     "when": "the characters on a series page",
-     "use": "CastAvatar"
-    },
-    {
-     "when": "episodes, shorts or issues in a grid",
-     "use": "MediaCard"
-    }
-   ],
-   "used_on": [
-    "Web",
-    "iOS",
-    "Android"
-   ],
-   "version": "1.0",
-   "url": "https://sakuga.design/components#CastGrid",
-   "accessibility": {
-    "standard": "WCAG 2.2 A and AA",
-    "tool": "axe-core 4.11.4",
-    "checked": "2026-10-24",
-    "issues": [],
-    "reviewed": []
-   },
-   "accessibility_declared": {
-    "design": "A list named by `label` with a card per item: a card with `href` is a link that Tab moves to and Enter follows, named by the character's name, and a card without one is not a link.",
-    "gap": ""
-   }
-  },
-  {
-   "name": "CoverageTable",
-   "title": "CoverageTable",
-   "library": "Kit",
-   "group": "Characters",
-   "package": "@anicanon/sakuga/anicanonkit",
-   "summary": "Wardrobe coverage: a row per character and a column per occasion the scripts ask for.",
-   "use": "wardrobe coverage across the cast: a row per character, a column per occasion the scripts ask for, and the gaps where a scene needs a look and nothing fits.",
-   "instead": [
-    {
-     "when": "one look and its occasion",
-     "use": "LookPlate"
-    },
-    {
-     "when": "what one character is ready with",
-     "use": "Readiness"
-    },
-    {
-     "when": "each cast member's state and next step",
-     "use": "CastGrid"
-    }
-   ],
-   "used_on": [
-    "Web",
-    "iOS",
-    "Android"
-   ],
-   "version": "1.2",
-   "url": "https://sakuga.design/components#CoverageTable",
-   "accessibility": {
-    "standard": "WCAG 2.2 A and AA",
-    "tool": "axe-core 4.11.4",
-    "checked": "2026-10-24",
-    "issues": [],
-    "reviewed": []
-   },
-   "accessibility_declared": {
-    "design": "Not focusable; a table named by `label` with a column header per occasion and a row header per character, each cell read as its label and its state in the legend's words (\"2 looks, Has a look\"; a cell without a label reads the state alone), and the legend reads as text with its swatches hidden.",
-    "gap": ""
-   }
-  },
-  {
-   "name": "Readiness",
-   "title": "Readiness",
-   "library": "Kit",
-   "group": "Characters",
-   "package": "@anicanon/sakuga/anicanonkit",
-   "summary": "What a character is ready with, at a glance on their page: looks, voice, face, props.",
-   "use": "what a character is ready with, at a glance on their page (looks, voice, face and props), or for what an issue has done and what still stands before Publish, each ticked or marked when it waits on the creator.",
-   "instead": [
-    {
-     "when": "a job's stages in order, with their times",
-     "use": "Stages"
-    },
-    {
-     "when": "where a person is in a flow they step through",
-     "use": "Stepper"
-    },
-    {
-     "when": "every page with its stage",
-     "use": "PageWall"
-    },
-    {
-     "when": "who a character is",
-     "use": "CharacterStats"
-    },
-    {
-     "when": "wardrobe across the whole cast",
-     "use": "CoverageTable"
-    }
-   ],
-   "used_on": [
-    "Web",
-    "iOS",
-    "Android"
-   ],
-   "version": "1.2",
-   "url": "https://sakuga.design/components#Readiness",
-   "accessibility": {
-    "standard": "WCAG 2.2 A and AA",
-    "tool": "axe-core 4.11.4",
-    "checked": "2026-10-24",
-    "issues": [],
-    "reviewed": []
-   },
-   "accessibility_declared": {
-    "design": "Not focusable; a list named by `label` (default \"Ready\"), each item read as its label, then \"ready\" or \"waiting for you\", then its detail.",
-    "gap": ""
-   }
-  },
-  {
-   "name": "VoiceTiles",
-   "title": "VoiceTiles",
-   "library": "Kit",
-   "group": "Characters",
-   "package": "@anicanon/sakuga/anicanonkit",
-   "summary": "Voices to cast from, each a tile with its name and a few words on how it sounds (\"Bright, determined\").",
-   "use": "casting a voice: a tile per voice with its name and a few words on how it sounds (\"Bright, determined\"), where choosing one plays it and selects it.",
-   "instead": [
-    {
-     "when": "hearing the voice already cast",
-     "use": "AudioPlayer"
-    },
-    {
-     "when": "choosing among sound options in the cut",
-     "use": "Waveform"
-    },
-    {
-     "when": "a direction choice drawn as icons",
-     "use": "OptionTiles"
-    }
-   ],
-   "used_on": [
-    "Web",
-    "iOS",
-    "Android"
-   ],
-   "version": "1.1",
-   "url": "https://sakuga.design/components#VoiceTiles",
-   "accessibility": {
-    "standard": "WCAG 2.2 A and AA",
-    "tool": "axe-core 4.11.4",
-    "checked": "2026-10-24",
-    "issues": [],
-    "reviewed": []
-   },
-   "accessibility_declared": {
-    "design": "A radio group named by `label` and one Tab stop: arrows move to a voice and choose it through `onChange`, each a radio read by its name and description and \"checked\" when chosen; the play mark is hidden.",
-    "gap": ""
-   }
-  },
-  {
-   "name": "PlaceCard",
-   "title": "PlaceCard",
-   "library": "Kit",
-   "group": "Places",
-   "package": "@anicanon/sakuga/anicanonkit",
-   "summary": "The place or backdrop being made, on the left of its flow: its picture once drawn, or before that an empty frame naming what fills it (with the loader while it draws), its name, a quiet line under it, its facts and a note.",
-   "use": "the place or backdrop being made, on the left of its flow: its picture or an empty frame, its name, its facts and what happens next.",
-   "instead": [
-    {
-     "when": "a character in its flows",
-     "use": "CharacterCard"
-    },
-    {
-     "when": "a picture with its caption, in a grid or a strip",
-     "use": "Thumb"
-    },
-    {
-     "when": "a place named in a prompt or a script",
-     "use": "MentionChip"
-    },
-    {
-     "when": "a job's stages in order",
-     "use": "Stages"
-    }
-   ],
-   "used_on": [
-    "Web"
-   ],
-   "version": "1.0",
-   "url": "https://sakuga.design/components#PlaceCard",
-   "accessibility": {
-    "standard": "WCAG 2.2 A and AA",
-    "tool": "axe-core 4.11.4",
-    "checked": "2026-10-24",
-    "issues": [],
-    "reviewed": []
-   },
-   "accessibility_declared": {
-    "design": "Not focusable; a region named by `name`, with the picture's alt from `alt` or the name, the name as a level-2 heading, then the caption, facts and note as text. While it draws, the empty frame reads its `placeholder`, and its loader stays quiet inside the card.",
-    "gap": ""
-   }
-  },
-  {
-   "name": "PanelHeader",
-   "title": "PanelHeader",
-   "library": "Kit",
-   "group": "Story",
-   "package": "@anicanon/sakuga/anicanonkit",
-   "summary": "PanelHeader opens every side panel in Story with the same grammar: a small eyebrow naming what the panel shows, the title, an optional subtitle; icon actions (most common first, the rest in ⋯), then close.",
-   "use": "the head of every side panel in Story and of an inspector: an eyebrow, the title, an optional subtitle, icon actions, then close (none on the world panel or an inspector).",
-   "instead": [
-    {
-     "when": "the top of a production view",
-     "use": "ViewHeader"
-    },
-    {
-     "when": "opening a shelf or labelling a strip",
-     "use": "SectionHeader"
-    },
-    {
-     "when": "a labelled group of rows with its count",
-     "use": "PanelSection"
-    },
-    {
-     "when": "a Studio card with its controls",
-     "use": "Panel"
-    },
-    {
-     "when": "the editor's top bar with its timecode",
-     "use": "EditorHeader"
-    }
-   ],
-   "used_on": [
-    "Web"
-   ],
-   "version": "1.0",
-   "url": "https://sakuga.design/components#PanelHeader",
-   "accessibility": {
-    "standard": "WCAG 2.2 A and AA",
-    "tool": "axe-core 4.11.4",
-    "checked": "2026-10-24",
-    "issues": [],
-    "reviewed": []
-   },
-   "accessibility_declared": {
-    "design": "Read in order: the eyebrow, the title as a heading (level `level`, default 2) and the subtitle. Tab then reaches the actions and a close button named by `closeLabel` (default \"Close\") that runs `onClose`.",
-    "gap": ""
-   }
-  },
-  {
-   "name": "PanelSection",
-   "title": "PanelSection",
-   "library": "Kit",
-   "group": "Story",
-   "package": "@anicanon/sakuga/anicanonkit",
-   "summary": "PanelSection is a labelled group of rows with its count on the right (\"Changes 3\").",
-   "use": "a labelled group of rows inside a Story panel, with its count on the right (\"Changes 3\").",
-   "instead": [
-    {
-     "when": "the head of the panel itself",
-     "use": "PanelHeader"
-    },
-    {
-     "when": "a group outside Story, such as a faction in a list",
-     "use": "SectionHeader"
-    },
-    {
-     "when": "Studio's folded section with its current value",
-     "use": "PanelRow"
-    },
-    {
-     "when": "rows outside Story that open pages",
-     "use": "List"
-    }
-   ],
-   "used_on": [
-    "Web"
-   ],
-   "version": "1.1",
-   "url": "https://sakuga.design/components#PanelSection",
-   "accessibility": {
-    "standard": "WCAG 2.2 A and AA",
-    "tool": "axe-core 4.11.4",
-    "checked": "2026-10-24",
-    "issues": [],
-    "reviewed": []
-   },
-   "accessibility_declared": {
-    "design": "Not focusable itself; the label and its count are a level-3 heading (\"Changes 3\"), then the action's button, then the rows and the footer in order.",
-    "gap": ""
-   }
-  },
-  {
-   "name": "EntityRow",
-   "title": "EntityRow",
-   "library": "Kit",
-   "group": "Story",
-   "package": "@anicanon/sakuga/anicanonkit",
-   "summary": "EntityRow is the one row kind on Story: a picture, the name, its state, and the work that told it.",
-   "use": "every row on Story: a character, a bond, a place, an event or a question, with its state and the work that told it.",
-   "instead": [
-    {
-     "when": "a row outside Story, such as a take or a setting",
-     "use": "ListRow"
-    },
-    {
-     "when": "an open question with its planted, raised and answered steps",
-     "use": "QuestionRow"
-    },
-    {
-     "when": "something found in writing, waiting for the person",
-     "use": "ProposalCard"
-    },
-    {
-     "when": "the people in a character's life beside their name",
-     "use": "CastAvatar"
-    }
-   ],
-   "used_on": [
-    "Web"
-   ],
-   "version": "1.4",
-   "url": "https://sakuga.design/components#EntityRow",
-   "accessibility": {
-    "standard": "WCAG 2.2 A and AA",
-    "tool": "axe-core 4.11.4",
-    "checked": "2026-10-24",
-    "issues": [],
-    "reviewed": []
-   },
-   "accessibility_declared": {
-    "design": "Not focusable; the name, \"not at this moment\" when `faded`, its source, its state and the chip (under the state or at the end) read as text in order, then whatever sits at the end. Pictures and initials are hidden, and a faded row dims its picture while its words stay readable.",
-    "gap": ""
-   }
-  },
-  {
-   "name": "StateChange",
-   "title": "StateChange",
-   "library": "Kit",
-   "group": "Story",
-   "package": "@anicanon/sakuga/anicanonkit",
-   "summary": "StateChange is a change written as before → after: two badges, the before faded.",
-   "use": "a change written as before and after, two badges with the before faded: a place that starts burning, a bond that turns to rivals.",
-   "instead": [
-    {
-     "when": "a single state laid over artwork",
-     "use": "Badge"
-    },
-    {
-     "when": "a proposed change to words",
-     "use": "Revision"
-    },
-    {
-     "when": "the change as a whole row with its picture",
-     "use": "EntityRow"
-    }
-   ],
-   "used_on": [
-    "Web"
-   ],
-   "version": "1.3",
-   "url": "https://sakuga.design/components#StateChange",
-   "accessibility": {
-    "standard": "WCAG 2.2 A and AA",
-    "tool": "axe-core 4.11.4",
-    "checked": "2026-10-24",
-    "issues": [],
-    "reviewed": []
-   },
-   "accessibility_declared": {
-    "design": "Not focusable; read as \"Changed from\", the before badge, \"to\" and the after badge, with the arrow itself hidden, and with no `before` it reads the after badge alone.",
-    "gap": ""
-   }
-  },
-  {
-   "name": "EventGlyph",
-   "title": "EventGlyph",
-   "library": "Kit",
-   "group": "Story",
-   "package": "@anicanon/sakuga/anicanonkit",
-   "summary": "EventGlyph is the mark of an event type, the same everywhere a story event appears: map, scrubber, rows, mentions, pickers.",
-   "use": "the mark of a story event's type wherever one appears (map, scrubber, rows, mentions, pickers): event, twist, revelation, clue or goal.",
-   "instead": [
-    {
-     "when": "a glyph from the outline set",
-     "use": "Icon"
-    },
-    {
-     "when": "an event as a row with its state",
-     "use": "EntityRow"
-    }
-   ],
-   "used_on": [
-    "Web"
-   ],
-   "version": "2.0",
-   "url": "https://sakuga.design/components#EventGlyph",
-   "accessibility": {
-    "standard": "WCAG 2.2 A and AA",
-    "tool": "axe-core 4.11.4",
-    "checked": "2026-10-24",
-    "issues": [],
-    "reviewed": []
-   },
-   "accessibility_declared": {
-    "design": "Decorative: hidden from screen readers, so the event type it draws is not announced.",
-    "gap": ""
-   }
-  },
-  {
-   "name": "StoryMap",
-   "title": "StoryMap",
-   "library": "Kit",
-   "group": "Story",
-   "package": "@anicanon/sakuga/anicanonkit",
-   "summary": "StoryMap draws the story on a canvas you move: characters (portraits) and places (art) are hubs; events are small shapes, linked to the hubs they involve.",
-   "use": "the story drawn as hubs and events on a canvas: characters and places as hubs, events on a thread in story order, and a selection's causes and conflicts.",
-   "instead": [
-    {
-     "when": "moving through the story in story order",
-     "use": "StoryScrubber"
-    },
-    {
-     "when": "the same characters, places and events as rows in a panel",
-     "use": "EntityRow"
-    },
-    {
-     "when": "the open questions the audience waits on",
-     "use": "QuestionRow"
-    }
-   ],
-   "used_on": [
-    "Web"
-   ],
-   "version": "2.15",
-   "url": "https://sakuga.design/components#StoryMap",
-   "accessibility": {
-    "standard": "WCAG 2.2 A and AA",
-    "tool": "axe-core 4.11.4",
-    "checked": "2026-10-24",
-    "issues": [],
-    "reviewed": []
-   },
-   "accessibility_declared": {
-    "design": "A group named by `label` (default \"Story map: characters and places as hubs, events between them\") whose hubs and events are one Tab stop the arrows move through, each read with what the drawing shows (an event's type, \"proposed\", \"new\", \"not at this moment\", \"not placed\", \"current\" on the focus) and, when `interactive`, as \"movable\". Dragging has a keyboard way: Shift and an arrow moves the hub or event in focus, and + and − zoom. With `onSelect` each is a button. Tab then reaches the held labels (\"Show Mio\"), the chip (\"Remove\" and its words), then the controls in the order drawn: \"Zoom in\", \"Zoom out\", \"Fit the map\", \"Arrange the map\" with `onArrange` (the group then read as \"Map tools\") and \"Key\", which says whether the key is expanded. The overview is a picture named \"The whole map, with the part in view framed\"; the arrows and Fit reach everything it does. A dimmed, ghost or muted node fades only its picture or shape; its name and quiet line keep their contrast.",
-    "gap": ""
-   }
-  },
-  {
-   "name": "StoryScrubber",
-   "title": "StoryScrubber",
-   "library": "Kit",
-   "group": "Story",
-   "package": "@anicanon/sakuga/anicanonkit",
-   "summary": "StoryScrubber moves through the story in story order (when things happen in the world, not when they were released).",
-   "use": "moving through the story in story order, when things happen in the world: a column per event under arc brackets, and a handle that names the moment (\"After Fire at Sé\").",
-   "instead": [
-    {
-     "when": "the playhead of an episode or a short",
-     "use": "Scrubber"
-    },
-    {
-     "when": "the whole cut at a glance",
-     "use": "ProgramBar"
-    },
-    {
-     "when": "the cut's tracks in time",
-     "use": "Timeline"
-    },
-    {
-     "when": "the story's people, places and events as a map",
-     "use": "StoryMap"
-    }
-   ],
-   "used_on": [
-    "Web"
-   ],
-   "version": "1.9",
-   "url": "https://sakuga.design/components#StoryScrubber",
-   "accessibility": {
-    "standard": "WCAG 2.2 A and AA",
-    "tool": "axe-core 4.11.4",
-    "checked": "2026-10-24",
-    "issues": [],
-    "reviewed": []
-   },
-   "accessibility_declared": {
-    "design": "A slider that Tab reaches, named \"Show the world at a moment in the story\" and read as `valueText` (else the first handle's label, else \"After event 3 of 12\"); with `onChange` arrows move it an event, Page Up and Page Down a tenth of the story and Home and End to either end, and without it it reads as read-only. Beside it, screen readers get the events in story order (type, title, the events at the same time, by each mark's `label` when it has one, \"in the moment shown\") and the arcs as lists, and, on a long story, buttons around it in the order drawn: \"Earlier events\" before it, then a held label (\"Show Now\") and \"Later events\" after it, each only while there is something that way; below it a group named \"Show events told by\" holds filter buttons that read \"pressed\" on the current one and run `onFilter`.",
-    "gap": ""
-   }
-  },
-  {
-   "name": "QuestionRow",
-   "title": "QuestionRow",
-   "library": "Kit",
-   "group": "Story",
-   "package": "@anicanon/sakuga/anicanonkit",
-   "summary": "QuestionRow is one open question the audience is waiting on: planted → raised → answered, each step a real event with its place.",
-   "use": "one open question the audience is waiting on, from planted to raised to answered, each step a real event with its place.",
-   "instead": [
-    {
-     "when": "a character, place or event on Story",
-     "use": "EntityRow"
-    },
-    {
-     "when": "a conflict found in writing",
-     "use": "ProposalCard"
-    },
-    {
-     "when": "where a person is in a flow they step through",
-     "use": "Stepper"
-    }
-   ],
-   "used_on": [
-    "Web"
-   ],
-   "version": "1.0",
-   "url": "https://sakuga.design/components#QuestionRow",
-   "accessibility": {
-    "standard": "WCAG 2.2 A and AA",
-    "tool": "axe-core 4.11.4",
-    "checked": "2026-10-24",
-    "issues": [],
-    "reviewed": []
-   },
-   "accessibility_declared": {
-    "design": "Not focusable; read in order as the question in quotes (then \"selected\" when `selected`), its badge (Waiting, Quiet or Answered) and note, then \"Planted\", \"Raised\" and \"Answered\" with each step's event and where it was told (\"Smoke, told in Episode 1\"), \"Not raised yet\" or \"Answer it\"; pictures and arrows are hidden.",
-    "gap": ""
-   }
-  },
-  {
-   "name": "MakiPanel",
-   "title": "MakiPanel",
-   "library": "Kit",
-   "group": "Maki",
-   "package": "@anicanon/sakuga/anicanonkit",
-   "summary": "MakiPanel is Maki in a side area: a `SidePanel` with Maki's face and name, what is waiting, and close; the conversation; the composer at the foot.",
-   "use": "the chat with Maki beside a view, opened from the Maki button in the view's header.",
-   "instead": [
-    {
-     "when": "the button that opens it",
-     "use": "AskMaki"
-    },
-    {
-     "when": "a side area about a character, place or event",
-     "use": "SidePanel"
-    },
-    {
-     "when": "one thing Maki says",
-     "use": "MakiTurn"
-    }
-   ],
-   "used_on": [
-    "Web"
-   ],
-   "version": "2.3",
-   "url": "https://sakuga.design/components#MakiPanel",
-   "accessibility": {
-    "standard": "WCAG 2.2 A and AA",
-    "tool": "axe-core 4.11.4",
-    "checked": "2026-10-24",
-    "issues": [],
-    "reviewed": [
-     {
-      "rule": "color-contrast",
-      "reason": "The flagged label is a SegmentedControl's selected segment, on its sliding highlight, which the checker can't see. Measured on screen it is about 19:1 in both themes."
-     }
-    ]
-   },
-   "accessibility_declared": {
-    "design": "A section named \"Maki\". Tab moves through \"{count} to look at\", \"Close Maki\", the conversation's controls and the composer; Maki's face is hidden. The conversation is a log named \"Conversation with Maki\", so each reply is read as it arrives, held back while `busy` or `writing`.",
-    "gap": ""
-   }
-  },
-  {
-   "name": "MakiTurn",
-   "title": "MakiTurn",
-   "library": "Kit",
-   "group": "Maki",
-   "package": "@anicanon/sakuga/anicanonkit",
-   "summary": "MakiTurn is one reply from Maki: her words on the panel's edge, in `text-body-lg`, with no who-line and no box (the head already says who).",
-   "use": "one reply from Maki in the chat, whatever it holds.",
-   "instead": [
-    {
-     "when": "what the person said",
-     "use": "ChatMessage"
-    },
-    {
-     "when": "something Maki proposes inside the reply",
-     "use": "MakiCard"
-    },
-    {
-     "when": "one thing Review found",
-     "use": "MakiFinding"
-    }
-   ],
-   "used_on": [
-    "Web",
-    "iOS",
-    "Android"
-   ],
-   "version": "2.0",
-   "url": "https://sakuga.design/components#MakiTurn",
-   "accessibility": {
-    "standard": "WCAG 2.2 A and AA",
-    "tool": "axe-core 4.11.4",
-    "checked": "2026-10-24",
-    "issues": [],
-    "reviewed": []
-   },
-   "accessibility_declared": {
-    "design": "Read as \"Maki:\" and the reply; the steps read first. While `writing`, the loader says its words once; the words beside it are hidden from screen readers.",
-    "gap": ""
-   }
-  },
-  {
-   "name": "ChatMessage",
-   "title": "ChatMessage",
-   "library": "Kit",
-   "group": "Maki",
-   "package": "@anicanon/sakuga/anicanonkit",
-   "summary": "ChatMessage is the person's own message in a chat with Maki: a neutral bubble at the right, in the same size as Maki's words.",
-   "use": "the person's own message in a chat with Maki.",
-   "instead": [
-    {
-     "when": "what Maki says",
-     "use": "MakiTurn"
-    },
-    {
-     "when": "where the person writes the next message",
-     "use": "MakiComposer"
-    }
-   ],
-   "used_on": [
-    "Web",
-    "iOS",
-    "Android"
-   ],
-   "version": "2.0",
-   "url": "https://sakuga.design/components#ChatMessage",
-   "accessibility": {
-    "standard": "WCAG 2.2 A and AA",
-    "tool": "axe-core 4.11.4",
-    "checked": "2026-10-24",
-    "issues": [],
-    "reviewed": []
-   },
-   "accessibility_declared": {
-    "design": "Not focusable; the message reads as plain text after who sent it, \"You\" (or `name`), which is said but not shown.",
-    "gap": ""
-   }
-  },
-  {
-   "name": "MakiCard",
-   "title": "MakiCard",
-   "library": "Kit",
-   "group": "Maki",
-   "package": "@anicanon/sakuga/anicanonkit",
-   "summary": "MakiCard is something Maki proposes or asks inside her reply: a story edit, a canon line, a section to add, a choice.",
-   "use": "something Maki proposes or asks inside her reply, with what was checked and its one pair of actions.",
-   "instead": [
-    {
-     "when": "Maki's words around it",
-     "use": "MakiTurn"
-    },
-    {
-     "when": "one thing Review found",
-     "use": "MakiFinding"
-    },
-    {
-     "when": "something found in writing, beside the words it came from",
-     "use": "ProposalCard"
-    },
-    {
-     "when": "a correction pinned to work on a sheet",
-     "use": "Slip"
-    }
-   ],
-   "used_on": [
-    "Web",
-    "iOS",
-    "Android"
-   ],
-   "version": "2.1",
-   "url": "https://sakuga.design/components#MakiCard",
-   "accessibility": {
-    "standard": "WCAG 2.2 A and AA",
-    "tool": "axe-core 4.11.4",
-    "checked": "2026-10-24",
-    "issues": [],
-    "reviewed": []
-   },
-   "accessibility_declared": {
-    "design": "A group named by its title; \"Already answered\" when `muted`. Choices are a radio group, one press answers. The check's icon is hidden, and the actions take focus in order.",
-    "gap": ""
-   }
-  },
-  {
-   "name": "MakiComposer",
-   "title": "MakiComposer",
-   "library": "Kit",
-   "group": "Maki",
-   "package": "@anicanon/sakuga/anicanonkit",
-   "summary": "MakiComposer is where the person writes to Maki: one container that holds what is asked about, the field and one set of controls.",
-   "use": "where the person writes to Maki.",
-   "instead": [
-    {
-     "when": "writing the prompt that makes a take",
-     "use": "PromptComposer"
-    },
-    {
-     "when": "a plain text field in a form",
-     "use": "TextField"
-    },
-    {
-     "when": "a message already sent",
-     "use": "ChatMessage"
-    }
-   ],
-   "used_on": [
-    "Web",
-    "iOS",
-    "Android"
-   ],
-   "version": "2.4",
-   "url": "https://sakuga.design/components#MakiComposer",
-   "accessibility": {
-    "standard": "WCAG 2.2 A and AA",
-    "tool": "axe-core 4.11.4",
-    "checked": "2026-10-24",
-    "issues": [],
-    "reviewed": []
-   },
-   "accessibility_declared": {
-    "design": "Tab reaches each context chip's remove (\"Remove Kiko\"), each file's Remove (\"Remove lighthouse.png\"; a file still adding is busy), the field (named by `label`, default \"Message to Maki\"), \"Attach\", \"Mention someone or something\", then \"Send\" or \"Stop\". Enter sends, Shift+Enter starts a new line; Send is unavailable until there are words, and while `blocked`, when it is described by the reason.",
-    "gap": ""
-   }
-  },
-  {
-   "name": "AskMaki",
-   "title": "AskMaki",
-   "library": "Kit",
-   "group": "Maki",
-   "package": "@anicanon/sakuga/anicanonkit",
-   "summary": "AskMaki is Maki's one button: Maki's face and a label.",
-   "use": "the one button that asks Maki: handed a conflict, a selection or a question at `size=\"sm\"`, or in a view's header as the Maki pill with its count, which opens Maki's panel.",
-   "instead": [
-    {
-     "when": "an action that is not about Maki",
-     "use": "Button"
-    },
-    {
-     "when": "a quiet Ask Maki inside a line or a row of text",
-     "use": "TextLink"
-    },
-    {
-     "when": "Maki's column with the conversation",
-     "use": "MakiPanel"
-    }
-   ],
-   "used_on": [
-    "Web",
-    "iOS",
-    "Android"
-   ],
-   "version": "1.2",
-   "url": "https://sakuga.design/components#AskMaki",
-   "accessibility": {
-    "standard": "WCAG 2.2 A and AA",
-    "tool": "axe-core 4.11.4",
-    "checked": "2026-10-24",
-    "issues": [],
-    "reviewed": []
-   },
-   "accessibility_declared": {
-    "design": "A button (a link with `href`) that Tab reaches; Enter runs `onClick`, and Space does too on a button. A screen reader hears \"Ask Maki\" (or `label`), \"Ask Maki, 3 to look at\" with `count`, and expanded or collapsed when `open` is set; Maki's face is hidden.",
-    "gap": ""
-   }
-  },
-  {
-   "name": "CutSheet",
-   "title": "CutSheet",
-   "library": "Kit",
-   "group": "Productions",
-   "package": "@anicanon/sakuga/anicanonkit",
-   "summary": "CutSheet is a scene read the way anime reads it: an ekonte sheet.",
-   "use": "a scene read as an ekonte sheet: numbered cuts as rows, columns set per view (Plan, Make, lists), rules between rows and no boxes.",
-   "instead": [
-    {
-     "when": "the cut's tracks in time",
-     "use": "Timeline"
-    },
-    {
-     "when": "what gets generated for one cut, on a frame grid",
-     "use": "Timesheet"
-    },
-    {
-     "when": "one row of the sheet",
-     "use": "CutRow"
-    },
-    {
-     "when": "a plain list of things with a title and a quiet line",
-     "use": "List"
-    },
-    {
-     "when": "the script as it is written",
-     "use": "Manuscript"
-    }
-   ],
-   "used_on": [
-    "Web"
-   ],
-   "version": "1.1",
-   "url": "https://sakuga.design/components#CutSheet",
-   "accessibility": {
-    "standard": "WCAG 2.2 A and AA",
-    "tool": "axe-core 4.11.4",
-    "checked": "2026-10-24",
-    "issues": [],
-    "reviewed": []
-   },
-   "accessibility_declared": {
-    "design": "Not focusable; a table named by `label`, its first row the column headers, then a row per CutRow, and with `surface` the footer slot follows the table.",
-    "gap": ""
-   }
-  },
-  {
-   "name": "CutRow",
-   "title": "CutRow",
-   "library": "Kit",
-   "group": "Productions",
-   "package": "@anicanon/sakuga/anicanonkit",
-   "summary": "CutRow is one cut (or video, or production) in a CutSheet.",
-   "use": "one cut, video or production as a row in a `CutSheet`, its cells in column order, banded while it is open beside the sheet.",
-   "instead": [
-    {
-     "when": "a row outside a sheet",
-     "use": "ListRow"
-    },
-    {
-     "when": "the cut number and its approval",
-     "use": "CutCell"
-    },
-    {
-     "when": "a row on Story",
-     "use": "EntityRow"
-    }
-   ],
-   "used_on": [
-    "Web"
-   ],
-   "version": "1.1",
-   "url": "https://sakuga.design/components#CutRow",
-   "accessibility": {
-    "standard": "WCAG 2.2 A and AA",
-    "tool": "axe-core 4.11.4",
-    "checked": "2026-10-24",
-    "issues": [],
-    "reviewed": []
-   },
-   "accessibility_declared": {
-    "design": "Not focusable; a table row whose children each become a cell (a plain element takes the cell role unless it has its own; a component such as CutCell, or text, is wrapped in one), read in column order. A `selected` or `changed` row starts its first cell with \"Selected\" or \"changed\", said but not shown.",
-    "gap": ""
-   }
-  },
-  {
-   "name": "CutCell",
-   "title": "CutCell",
-   "library": "Kit",
-   "group": "Productions",
-   "package": "@anicanon/sakuga/anicanonkit",
-   "summary": "CutCell is the cut number, with its approval: `approved` (filled check) or `waiting` (an empty ring).",
-   "use": "a cut's number with its approval, approved or waiting, and a short note under it such as the video it is (V3).",
-   "instead": [
-    {
-     "when": "camera and timing notation",
-     "use": "Shorthand"
-    },
-    {
-     "when": "a state on a surface",
-     "use": "Badge"
-    },
-    {
-     "when": "a whole row of the sheet",
-     "use": "CutRow"
-    }
-   ],
-   "used_on": [
-    "Web"
-   ],
-   "version": "1.0",
-   "url": "https://sakuga.design/components#CutCell",
-   "accessibility": {
-    "standard": "WCAG 2.2 A and AA",
-    "tool": "axe-core 4.11.4",
-    "checked": "2026-10-24",
-    "issues": [],
-    "reviewed": []
-   },
-   "accessibility_declared": {
-    "design": "Not focusable; the cut number and `note` read as text, and the approval is an image named by `stateLabel` (\"Approved\" or \"Waiting for you\").",
-    "gap": ""
-   }
-  },
-  {
-   "name": "Shorthand",
-   "title": "Shorthand",
-   "library": "Kit",
-   "group": "Productions",
-   "package": "@anicanon/sakuga/anicanonkit",
-   "summary": "Shorthand is camera and timing notation as an ekonte writes it: shot size, angle, move and when it starts and stops (C.U · low · T.U 0+00 → 5+00).",
-   "use": "camera and timing notation as an ekonte writes it: shot size, angle, move and when it starts and stops (C.U · low · T.U 0+00 → 5+00).",
-   "instead": [
-    {
-     "when": "choosing a shot, an angle or a move",
-     "use": "OptionTiles"
-    },
-    {
-     "when": "the direction set on a panel, a row per kind",
-     "use": "PropertyList"
-    },
-    {
-     "when": "Studio's folded section with its current value",
-     "use": "PanelRow"
-    },
-    {
-     "when": "a cut's number and approval",
-     "use": "CutCell"
-    }
-   ],
-   "used_on": [
-    "Web"
-   ],
-   "version": "1.0",
-   "url": "https://sakuga.design/components#Shorthand",
-   "accessibility": {
-    "standard": "WCAG 2.2 A and AA",
-    "tool": "axe-core 4.11.4",
-    "checked": "2026-10-24",
-    "issues": [],
-    "reviewed": []
-   },
-   "accessibility_declared": {
-    "design": "Not focusable; with `spoken` a screen reader says those words in place of the notation, which is hidden from it, and without `spoken` the notation is read as written (\"C.U\", \"T.U\").",
-    "gap": ""
-   }
-  },
-  {
-   "name": "Revision",
-   "title": "Revision",
-   "library": "Kit",
-   "group": "Productions",
-   "package": "@anicanon/sakuga/anicanonkit",
-   "summary": "Revision shows a proposed change in place: the old words struck, the new ones on a quiet tint.",
-   "use": "a proposed change shown in place, the old words struck and the new ones on a quiet tint, with Accept, Decline and Why beside it, or a new line where there was none.",
-   "instead": [
-    {
-     "when": "a change of state, such as alive to dead",
-     "use": "StateChange"
-    },
-    {
-     "when": "the Director's note on a cut",
-     "use": "Slip"
-    },
-    {
-     "when": "something Maki proposes inside the chat",
-     "use": "MakiCard"
-    },
-    {
-     "when": "an event or link found in writing",
-     "use": "ProposalCard"
-    }
-   ],
-   "used_on": [
-    "Web"
-   ],
-   "version": "1.1",
-   "url": "https://sakuga.design/components#Revision",
-   "accessibility": {
-    "standard": "WCAG 2.2 A and AA",
-    "tool": "axe-core 4.11.4",
-    "checked": "2026-10-24",
-    "issues": [],
-    "reviewed": []
-   },
-   "accessibility_declared": {
-    "design": "Not focusable; read as \"Removed:\" and the old words, then \"Added:\" and the new ones, the two labels said but not shown.",
-    "gap": ""
-   }
-  },
-  {
-   "name": "Slip",
-   "title": "Slip",
-   "library": "Kit",
-   "group": "Productions",
-   "package": "@anicanon/sakuga/anicanonkit",
-   "summary": "Slip is the correction slip, the only tinted surface on a sheet: the Director's revision note, a check, a review note pinned to a take, a story check.",
-   "use": "the correction slip, the only tinted surface on a sheet: the Director's revision note, a check, a review note pinned to a take, a story check.",
-   "instead": [
-    {
-     "when": "one line of context inside a page",
-     "use": "Notice"
-    },
-    {
-     "when": "a proposed change in the words themselves",
-     "use": "Revision"
-    },
-    {
-     "when": "something Maki proposes inside the chat",
-     "use": "MakiCard"
-    },
-    {
-     "when": "a confirmation that something finished",
-     "use": "Toast"
-    }
-   ],
-   "used_on": [
-    "Web"
-   ],
-   "version": "1.0",
-   "url": "https://sakuga.design/components#Slip",
-   "accessibility": {
-    "standard": "WCAG 2.2 A and AA",
-    "tool": "axe-core 4.11.4",
-    "checked": "2026-10-24",
-    "issues": [],
-    "reviewed": []
-   },
-   "accessibility_declared": {
-    "design": "Not focusable itself; \"Done\" when `done`, then the label, body and action read in order, and the action takes focus.",
-    "gap": ""
-   }
-  },
-  {
-   "name": "Timesheet",
-   "title": "Timesheet",
-   "library": "Kit",
-   "group": "Productions",
-   "package": "@anicanon/sakuga/anicanonkit",
-   "summary": "Timesheet is what gets generated for a cut, on a frame grid (24 a second, a tick on each whole second, the strip's two ends its first and last frames): each video's bracket, the key frames it starts and ends on, and one line per video (where it opens, how it continues).",
-   "use": "what gets generated for a cut, on a frame grid: each video's bracket, the key frames it starts and ends on, and one line per video.",
-   "instead": [
-    {
-     "when": "the cut's tracks under the preview",
-     "use": "Timeline"
-    },
-    {
-     "when": "the whole cut at a glance",
-     "use": "ProgramBar"
-    },
-    {
-     "when": "camera and timing notation in a line",
-     "use": "Shorthand"
-    },
-    {
-     "when": "a cut's in and out frames while trimming",
-     "use": "TrimFrames"
-    }
-   ],
-   "used_on": [
-    "Web"
-   ],
-   "version": "1.1",
-   "url": "https://sakuga.design/components#Timesheet",
-   "accessibility": {
-    "standard": "WCAG 2.2 A and AA",
-    "tool": "axe-core 4.11.4",
-    "checked": "2026-10-24",
-    "issues": [],
-    "reviewed": []
-   },
-   "accessibility_declared": {
-    "design": "Not focusable; a group named by `label` (default \"Videos to make\") whose label, note, key frame labels (with \"at frame 24\") and each video's line (with \"frames 0 to 48\") read as text.",
-    "gap": ""
-   }
-  },
-  {
-   "name": "ScreenplayLine",
-   "title": "ScreenplayLine",
-   "library": "Kit",
-   "group": "Productions",
-   "package": "@anicanon/sakuga/anicanonkit",
-   "summary": "ScreenplayLine is one block of a screenplay inside a `ManuscriptSection`: `slug`, `action`, `cue` (with `extension` such as O.S.), `paren`, `dialogue`, `transition`.",
-   "use": "one block of a screenplay inside a section of the script: a slugline, action, a cue with its extension (O.S.), a parenthetical, dialogue or a transition.",
-   "instead": [
-    {
-     "when": "a planned line with its delivery and translation",
-     "use": "DialogueLine"
-    },
-    {
-     "when": "a subtitle over video",
-     "use": "Caption"
-    },
-    {
-     "when": "a scene being written",
-     "use": "ScreenplayEditor"
-    }
-   ],
-   "used_on": [
-    "Web"
-   ],
-   "version": "1.1",
-   "url": "https://sakuga.design/components#ScreenplayLine",
-   "accessibility": {
-    "standard": "WCAG 2.2 A and AA",
-    "tool": "axe-core 4.11.4",
-    "checked": "2026-10-24",
-    "issues": [],
-    "reviewed": []
-   },
-   "accessibility_declared": {
-    "design": "Not focusable; the block reads as plain text, a cue followed by its extension in brackets (\"(O.S.)\"), and a `flagged` block ends with \"story conflict\".",
-    "gap": ""
-   }
-  },
-  {
-   "name": "DialogueLine",
-   "title": "DialogueLine",
-   "library": "Kit",
-   "group": "Productions",
-   "package": "@anicanon/sakuga/anicanonkit",
-   "summary": "DialogueLine is a planned line: speaker, delivery, where it falls in the beat, the line in the spoken language and its translation.",
-   "use": "a planned line: the speaker, the delivery, where it falls in the beat, the line in its spoken language and its translation.",
-   "instead": [
-    {
-     "when": "dialogue as written in the screenplay",
-     "use": "ScreenplayLine"
-    },
-    {
-     "when": "a subtitle over video",
-     "use": "Caption"
-    },
-    {
-     "when": "hearing the line",
-     "use": "AudioPlayer"
-    }
-   ],
-   "used_on": [
-    "Web"
-   ],
-   "version": "1.1",
-   "url": "https://sakuga.design/components#DialogueLine",
-   "accessibility": {
-    "standard": "WCAG 2.2 A and AA",
-    "tool": "axe-core 4.11.4",
-    "checked": "2026-10-24",
-    "issues": [],
-    "reviewed": []
-   },
-   "accessibility_declared": {
-    "design": "Not focusable; read as text in order: the speaker, the delivery and where it falls, the line as a quotation, then the translation. The speaker's picture is hidden.",
-    "gap": ""
-   }
-  },
-  {
-   "name": "ProgramBar",
-   "title": "ProgramBar",
-   "library": "Kit",
-   "group": "Productions",
-   "package": "@anicanon/sakuga/anicanonkit",
-   "summary": "ProgramBar is the whole cut at a glance, as a filmstrip: every scene in planned proportion, showing its own pictures, so a short, a 26-minute episode and a two-hour film read the same way. It also shows the window the Timeline shows, the playhead, and numbered note `marks` from screening.",
-   "use": "the whole cut at a glance: its sections in planned proportion, the window the Timeline shows, the playhead and numbered notes from screening.",
-   "instead": [
-    {
-     "when": "the cut's tracks to edit",
-     "use": "Timeline"
-    },
-    {
-     "when": "the playhead of an episode or a short being watched",
-     "use": "Scrubber"
-    },
-    {
-     "when": "how far something being made has come",
-     "use": "Progress"
-    },
-    {
-     "when": "moving through the story in story order",
-     "use": "StoryScrubber"
-    }
-   ],
-   "used_on": [
-    "Web"
-   ],
-   "version": "2.0",
-   "url": "https://sakuga.design/components#ProgramBar",
-   "accessibility": {
-    "standard": "WCAG 2.2 A and AA",
-    "tool": "axe-core 4.11.4",
-    "checked": "2026-10-24",
-    "issues": [],
-    "reviewed": []
-   },
-   "accessibility_declared": {
-    "design": "Not focusable without `onSeek`; a group named by `label` (default \"The whole timeline\"). Each scene's `label` is read with \"partly cut\" or \"not cut yet\", and a joined box reads every scene in it. Mark labels are read with \"done\", the window as \"Timeline shows 0:30 to 1:00\", the playhead as \"Playhead at 0:42\", then the readout. The chips and the card are not read, because the labels already say what they show. With `onSeek` the playhead is a slider named \"Seek\" (`seekLabel`) whose value reads \"Playhead at 0:42\"; Page Up and Page Down move a scene at a time. In forced colours every scene has an edge, the lit scene a Highlight outline and the playhead Highlight.",
-    "gap": ""
-   }
-  },
-  {
-   "name": "ProductionNav",
-   "title": "ProductionNav",
-   "library": "Kit",
-   "group": "Productions",
-   "package": "@anicanon/sakuga/anicanonkit",
-   "summary": "ProductionNav is the side bar inside a production (an episode, a short, and later a manga issue).",
-   "use": "the side bar inside a production (an episode, a short, a manga issue): its views, scenes and the facts that matter while making it, folding to a rail of views and tools in the editor.",
-   "instead": [
-    {
-     "when": "the creator sidebar outside a production, wide or `compact`",
-     "use": "SideNav"
-    },
-    {
-     "when": "the top of a view with its title and actions",
-     "use": "ViewHeader"
-    },
-    {
-     "when": "the steps of a full-screen flow",
-     "use": "Stepper"
-    },
-    {
-     "when": "the desktop header across the app",
-     "use": "TopNav"
-    }
-   ],
-   "used_on": [
-    "Web"
-   ],
-   "version": "1.10",
-   "url": "https://sakuga.design/components#ProductionNav",
-   "accessibility": {
-    "standard": "WCAG 2.2 A and AA",
-    "tool": "axe-core 4.11.4",
-    "checked": "2026-10-24",
-    "issues": [],
-    "reviewed": []
-   },
-   "accessibility_declared": {
-    "design": "A complementary region named by `label` (default \"Production\"): Tab moves through Back, the links of a navigation named \"Views\" (the current one \"current page\", with its note; a `disabled` view is a disabled link, out of the tab order, still read with its note: \"Plan, After the script, dimmed\"), the scene links (\"current\" on the selected one) and the balance link, while the production's title is a level-2 heading, the scenes' title a level-3 one, and each fact reads its value and percent; a Fragments fact adds \"Fragments\" after its amount, and one that opens something is a link or button named by `linkLabel` (\"Spent 3,420 of about 4,100 Fragments planned: see what it went on\"). Collapsed, the rail's links are named by their label and note (\"Cast · 3 waiting\"), and each one's name shows in a Hint on hover and keyboard focus, hidden from screen readers since the link says it, a `disabled` one the same way and out of the tab order, the tools sit in a navigation named \"Tools\" and are named by their `label` (not the short word under them), and the balance is the mark alone, still a link named \"Fragments balance: 1,240\"; pictures, icons and the attention dot are hidden. With `production.menu`, the ⋯ is a button after the production's heading, named \"More for\" and the title, with a menu popup.",
-    "gap": ""
-   }
-  },
-  {
-   "name": "ViewHeader",
-   "title": "ViewHeader",
-   "library": "Kit",
-   "group": "Productions",
-   "package": "@anicanon/sakuga/anicanonkit",
-   "summary": "ViewHeader opens a production view: which view it is, its title and its meta, with the view's actions beside the title.",
-   "use": "the top of a production view: the view as an eyebrow, the title on one line, the meta under it, and the view's actions beside the title (Maki, then at most one primary; three is plenty, more go in a menu).",
-   "instead": [
-    {
-     "when": "the top of an app page beside the SideNav",
-     "use": "PageHeader"
-    },
-    {
-     "when": "opening a shelf",
-     "use": "SectionHeader"
-    },
-    {
-     "when": "the head of a side panel or an inspector",
-     "use": "PanelHeader"
-    },
-    {
-     "when": "the editor's top bar with its timecode",
-     "use": "EditorHeader"
-    },
-    {
-     "when": "the top bar of a full-screen flow",
-     "use": "FlowHeader"
-    }
-   ],
-   "used_on": [
-    "Web"
-   ],
-   "version": "1.1",
-   "url": "https://sakuga.design/components#ViewHeader",
-   "accessibility": {
-    "standard": "WCAG 2.2 A and AA",
-    "tool": "axe-core 4.11.4",
-    "checked": "2026-10-24",
-    "issues": [],
-    "reviewed": []
-   },
-   "accessibility_declared": {
-    "design": "The title is a level-1 heading, with the eyebrow before it and the meta after it read as text; the actions stay in reading order after it, whichever line they sit on.",
-    "gap": ""
-   }
-  },
-  {
-   "name": "EditorShell",
-   "title": "EditorShell",
-   "library": "Kit",
-   "group": "Productions",
-   "package": "@anicanon/sakuga/anicanonkit",
-   "summary": "EditorShell is the full-screen editor (Cut).",
-   "use": "the full-screen editor (Cut, and Art and Lettering in manga): the rail, header, tool panel, inspector and the centre column with the monitor, program bar and timeline, with `focus` for the canvas alone.",
-   "instead": [
-    {
-     "when": "a production view outside the editor",
-     "use": "ViewHeader"
-    },
-    {
-     "when": "a full-screen flow that makes one thing step by step",
-     "use": "FlowHeader"
-    },
-    {
-     "when": "a task over the page",
-     "use": "Dialog"
-    }
-   ],
-   "used_on": [
-    "Web"
-   ],
-   "version": "1.10.1",
-   "url": "https://sakuga.design/components#EditorShell",
-   "accessibility": {
-    "standard": "WCAG 2.2 A and AA",
-    "tool": "axe-core 4.11.4",
-    "checked": "2026-10-24",
-    "issues": [],
-    "reviewed": []
-   },
-   "accessibility_declared": {
-    "design": "A layout with no keyboard handling of its own: Tab moves through its slots in order (nav, header, tool, the tool's resize handle, centre, the inspector's resize handle, inspector); each handle is a vertical separator named \"Resize the tool panel\" or \"Resize the inspector\", its value always the pane's width as laid out, its least and most the pane's min and max, (below 768 px, and in focus mode with the panes put away, the handles are gone, and Tab goes nav, header, tool, centre, inspector), the inspector is a complementary region named by `inspectorLabel` (default \"Inspector\"), and EditorHeader's title is a level-1 heading. CanvasStage's selection is a group named by `label` and described by its position and size; with `onBox` it is an application (a \"movable item\") and one Tab stop where arrows move it and Shift with an arrow resizes it, each change said aloud, and its handles are hidden.",
-    "gap": ""
-   }
-  },
-  {
-   "name": "EditorHeader",
-   "title": "EditorHeader",
-   "library": "Kit",
-   "group": "Productions",
-   "package": "@anicanon/sakuga/anicanonkit",
-   "summary": "EditorHeader is the editor's top bar: what is being edited, its timecode, whether it rebuilds exactly, and the editor's actions.",
-   "use": "in `EditorShell`'s `header` slot.",
-   "instead": [
-    {
-     "when": "a production view outside the editor",
-     "use": "ViewHeader"
-    },
-    {
-     "when": "a full-screen flow that makes one thing step by step",
-     "use": "FlowHeader"
-    }
-   ],
-   "used_on": [
-    "Web"
-   ],
-   "version": "1.0",
-   "url": "https://sakuga.design/components#EditorHeader",
-   "accessibility": {
-    "standard": "WCAG 2.2 A and AA",
-    "tool": "axe-core 4.11.4",
-    "checked": "2026-10-24",
-    "issues": [],
-    "reviewed": []
-   },
-   "accessibility_declared": {
-    "design": "The title is a level-1 heading; the timecode and status are read as text, the status is a live region, so a change to it is said once, its mark is hidden, and the actions are their own buttons in order.",
-    "gap": ""
-   }
-  },
-  {
-   "name": "Monitor",
-   "title": "Monitor",
-   "library": "Kit",
-   "group": "Productions",
-   "package": "@anicanon/sakuga/anicanonkit",
-   "summary": "Monitor is the editor's picture: the frame being edited, with its corner labels, the guides and the region an edit works on.",
-   "use": "in `EditorShell`'s centre column for the picture being edited.",
-   "instead": [
-    {
-     "when": "a take shown in a list or a strip",
-     "use": "Thumb"
-    },
-    {
-     "when": "a clip that plays where it is shown",
-     "use": "VideoPlayer"
-    }
-   ],
-   "used_on": [
-    "Web"
-   ],
-   "version": "1.3",
-   "url": "https://sakuga.design/components#Monitor",
-   "accessibility": {
-    "standard": "WCAG 2.2 A and AA",
-    "tool": "axe-core 4.11.4",
-    "checked": "2026-10-24",
-    "issues": [],
-    "reviewed": []
-   },
-   "accessibility_declared": {
-    "design": "The picture is an image named by `alt` (decorative without it); the labels are read as text; the guides are hidden, and the region is read by its label. With `picks` the picture is for the pointer: the outline and its name are hidden from assistive technology, and the timeline is where a keyboard selects the same items.",
-    "gap": ""
-   }
-  },
-  {
-   "name": "MonitorBar",
-   "title": "MonitorBar",
-   "library": "Kit",
-   "group": "Productions",
-   "package": "@anicanon/sakuga/anicanonkit",
-   "summary": "MonitorBar is the bar under the editor's picture: the transport, the timecode, the edit buttons and what sits at the end.",
-   "use": "under `Monitor` or `CanvasStage` in `EditorShell`.",
-   "instead": [
-    {
-     "when": "a bar of tools that floats over the canvas",
-     "use": "FloatingToolbar"
-    },
-    {
-     "when": "the status line at the bottom of a view",
-     "use": "StatusBar"
-    }
-   ],
-   "used_on": [
-    "Web"
-   ],
-   "version": "1.1",
-   "url": "https://sakuga.design/components#MonitorBar",
-   "accessibility": {
-    "standard": "WCAG 2.2 A and AA",
-    "tool": "axe-core 4.11.4",
-    "checked": "2026-10-24",
-    "issues": [],
-    "reviewed": []
-   },
-   "accessibility_declared": {
-    "design": "A row with no role of its own: its buttons are in order (transport, edit buttons, end), the timecode is read as text (the whole `timecodeHint` when given) and the separator is hidden. Gap: the hint shows under a pointer, not on keyboard focus, as the timecode takes none; the page's name also stands in the header.",
-    "gap": ""
-   }
-  },
-  {
-   "name": "CanvasStage",
-   "title": "CanvasStage",
-   "library": "Kit",
-   "group": "Productions",
-   "package": "@anicanon/sakuga/anicanonkit",
-   "summary": "CanvasStage is the editor's canvas while an item on it is selected: the frame, the item at its size and place, and a box with eight handles to move and resize it.",
-   "use": "in place of `Monitor` while an item is selected on the canvas.",
-   "instead": [
-    {
-     "when": "the picture while nothing is selected",
-     "use": "Monitor"
-    },
-    {
-     "when": "a page's frames and selection in manga",
-     "use": "MangaPage"
-    }
-   ],
-   "used_on": [
-    "Web"
-   ],
-   "version": "1.4",
-   "url": "https://sakuga.design/components#CanvasStage",
-   "accessibility": {
-    "standard": "WCAG 2.2 A and AA",
-    "tool": "axe-core 4.11.4",
-    "checked": "2026-10-24",
-    "issues": [],
-    "reviewed": []
-   },
-   "accessibility_declared": {
-    "design": "The selection is a group named by `label` (default \"Selected item\") and described by its position and size. With `onBox` it is an application (a \"movable item\"), so a screen reader in browse mode hands it the arrows, and one Tab stop: arrows move it a percent and Shift with an arrow resizes it from its right or bottom edge, each change said aloud. The handles are for the pointer, dragged to resize, and are hidden; dragging the box moves it as the arrows do. With `onPick`, Escape on the selected box clears the selection; a click on the box that was not a drag takes the pick beneath it, and a click on its dimmed part past the frame does nothing.",
-    "gap": ""
-   }
-  },
-  {
-   "name": "TrimFrames",
-   "title": "TrimFrames",
-   "library": "Kit",
-   "group": "Productions",
-   "package": "@anicanon/sakuga/anicanonkit",
-   "summary": "TrimFrames shows a cut’s in and out frames with their timecodes and a frame-at-a-time nudge under each.",
-   "use": "the selected cut's in and out frames with their timecodes and a frame-at-a-time nudge under each, ringing the one being trimmed.",
-   "instead": [
-    {
-     "when": "trimming an item on the tracks by its ends",
-     "use": "Timeline"
-    },
-    {
-     "when": "a picture in a frame",
-     "use": "Thumb"
-    },
-    {
-     "when": "a number stepped a unit at a time",
-     "use": "NumberField"
-    },
-    {
-     "when": "the frame grid of what gets generated for a cut",
-     "use": "Timesheet"
-    }
-   ],
-   "used_on": [
-    "Web"
-   ],
-   "version": "1.0.1",
-   "url": "https://sakuga.design/components#TrimFrames",
-   "accessibility": {
-    "standard": "WCAG 2.2 A and AA",
-    "tool": "axe-core 4.11.4",
-    "checked": "2026-10-24",
-    "issues": [],
-    "reviewed": []
-   },
-   "accessibility_declared": {
-    "design": "A group named by `label` (default \"Trim\"): each frame reads \"In\" or \"Out\" and its timecode, a frame with `href` is a link named like \"In frame, 0:12\" (with \"selected\" on the `active` one), and Tab reaches its nudge buttons (\"In a frame earlier\", \"In a frame later\", and the same for Out). Without `href` the nudges run `onNudge`; with neither, they are disabled and out of the tab order, and the frames only say where the cut starts and ends.",
-    "gap": ""
-   }
-  },
-  {
-   "name": "VolumeControl",
-   "title": "VolumeControl",
-   "library": "Kit",
-   "group": "Productions",
-   "package": "@anicanon/sakuga/anicanonkit",
-   "summary": "VolumeControl is a sound’s mute button, its level and the readout (Muted when muted).",
-   "use": "a sound's mute button, its level and the readout (Muted when muted), such as the video's own sound on the selected cut.",
-   "instead": [
-    {
-     "when": "any other labelled value on a track",
-     "use": "SliderRow"
-    },
-    {
-     "when": "one setting on or off",
-     "use": "Switch"
-    },
-    {
-     "when": "hearing a voice line or a take",
-     "use": "AudioPlayer"
-    }
-   ],
-   "used_on": [
-    "Web"
-   ],
-   "version": "1.0.1",
-   "url": "https://sakuga.design/components#VolumeControl",
-   "accessibility": {
-    "standard": "WCAG 2.2 A and AA",
-    "tool": "axe-core 4.11.4",
-    "checked": "2026-10-24",
-    "issues": [],
-    "reviewed": []
-   },
-   "accessibility_declared": {
-    "design": "Tab reaches the mute button, a toggle named \"Mute\" plus `what` (default \"the sound\") and \"pressed\" when muted, then a slider named \"Volume of the sound\" and spoken as its percent or \"Muted\"; with `onChange`, arrows move it by 1 (10 with Shift), Page Up and Page Down by 10, and Home and End to 0 and 100. Without `onChange` the slider reads as read-only and its track is drawn at Slider's disabled look (GrayText in forced colours); without `href` or `onMute`, Mute is disabled and out of the tab order, and the readout still says the level.",
-    "gap": ""
-   }
-  },
-  {
-   "name": "PromptComposer",
-   "title": "PromptComposer",
-   "library": "Kit",
-   "group": "Productions",
-   "package": "@anicanon/sakuga/anicanonkit",
-   "summary": "PromptComposer is Studio's prompt: who and where it binds on top, the words, then its tools.",
-   "use": "the prompt that makes a take (in Studio, and for episodes in Quick mode): the cast, places and references it binds on top, the words, then its tools with Generate and its cost, `variant=\"media\"` as the phone app's dock over the take, `variant=\"web\"` as the phone browser's, and `variant=\"plain\"` for the words in an editor's side panel.",
-   "instead": [
-    {
-     "when": "writing to Maki",
-     "use": "MakiComposer"
-    },
-    {
-     "when": "a plain text field",
-     "use": "TextField"
-    },
-    {
-     "when": "the script itself",
-     "use": "Manuscript"
-    },
-    {
-     "when": "choosing direction as tiles",
-     "use": "OptionTiles"
-    }
-   ],
-   "used_on": [
-    "Web",
-    "iOS",
-    "Android"
-   ],
-   "version": "1.8",
-   "url": "https://sakuga.design/components#PromptComposer",
-   "accessibility": {
-    "standard": "WCAG 2.2 A and AA",
-    "tool": "axe-core 4.11.4",
-    "checked": "2026-10-24",
-    "issues": [],
-    "reviewed": []
-   },
-   "accessibility_declared": {
-    "design": "A region named by `label` (default \"Prompt\"): Tab reaches the refs, then the words, then the tools. A missing mention reads as its name then \"missing\" (\"$platform-edge, missing\"), and a grouped $ list is one listbox whose groups are named by their headings, the arrows moving through every group in order. With `onChange` the words are a multi-line textbox named by `promptLabel` (default \"Prompt\"), with `placeholder` as its placeholder: focus stays in the words while the list is open (the field controls it, `aria-autocomplete=\"list\"`), the arrows move its active option (announced as the field's active descendant), Enter or Tab chooses it and Escape closes it; Right opens a place's views, the list then named by the place, and Left or Backspace after the # goes back, as does the head's Back button (\"Back to Places\"), which a press leaves focus in the words. While the words have focus the composer’s frame shows the focus ring, in every form (the panel's own ring with `variant=\"plain\"`), and the words draw none of their own; without `onChange` the words are text and take no focus.",
-    "gap": ""
-   }
-  },
-  {
-   "name": "MangaPage",
-   "title": "MangaPage",
-   "library": "Kit",
-   "group": "Manga",
-   "package": "@anicanon/sakuga/anicanonkit",
-   "summary": "MangaPage draws one page of an issue at its size (1448 × 2048): its art once drawn, or its layout's frames before.",
-   "use": "one page of an issue: its art once drawn, its layout's frames before, or blank when it is not made yet, with a selection only on the editor's canvas.",
-   "instead": [
-    {
-     "when": "the issue's pages as the reader turns them",
-     "use": "IssueStrip"
-    },
-    {
-     "when": "every page with its stage at once",
-     "use": "PageWall"
-    },
-    {
-     "when": "an issue on a shelf",
-     "use": "MediaCard"
-    }
-   ],
-   "used_on": [
-    "Web"
-   ],
-   "version": "1.5",
-   "url": "https://sakuga.design/components#MangaPage",
-   "accessibility": {
-    "standard": "WCAG 2.2 A and AA",
-    "tool": "axe-core 4.11.4",
-    "checked": "2026-10-24",
-    "issues": [],
-    "reviewed": []
-   },
-   "accessibility_declared": {
-    "design": "Not focusable; read as one image named by `label`, `alt` or `title` (else \\\"Page\\\"), followed by \\\"selected\\\", how many frames are drawing, waiting or couldn’t be drawn, how many are proposed, each marker's label, each measure's `label` (else its `text`), the `tag`, the area to redraw (`maskLabel`) and the item selected (`selectionLabel`), and with `title` or `meta` it sits in a figure captioned by them, where the `action` slot takes focus. In forced colours a page not made yet keeps its dashed edge, the margin box is a Highlight outline, and the pixel labels and the tag are HighlightText on Highlight.",
-    "gap": ""
-   }
-  },
-  {
-   "name": "IssueStrip",
-   "title": "IssueStrip",
-   "library": "Kit",
-   "group": "Manga",
-   "package": "@anicanon/sakuga/anicanonkit",
-   "summary": "IssueStrip shows the issue as the reader turns it: the cover alone, then the content pages paired into spreads, with a rule at every page turn.",
-   "use": "the issue as the reader turns it, in Layout and under the editor's canvas: the cover alone, then the pages in spreads with a rule at every page turn.",
-   "instead": [
-    {
-     "when": "Proof, every page with how far it has come",
-     "use": "PageWall"
-    },
-    {
-     "when": "one page on its own",
-     "use": "MangaPage"
-    },
-    {
-     "when": "a page's panels, lettering and sound effects",
-     "use": "LayerStrip"
-    },
-    {
-     "when": "an issue on a shelf",
-     "use": "MediaCard"
-    }
-   ],
-   "used_on": [
-    "Web"
-   ],
-   "version": "1.0",
-   "url": "https://sakuga.design/components#IssueStrip",
-   "accessibility": {
-    "standard": "WCAG 2.2 A and AA",
-    "tool": "axe-core 4.11.4",
-    "checked": "2026-10-24",
-    "issues": [],
-    "reviewed": []
-   },
-   "accessibility_declared": {
-    "design": "Not focusable; its label (default \"The issue, spread by spread\") and key read as text, then a list named \"Spreads\", each spread a list item holding its pages as images (named by `label` or `alt`, else \"Page\", with \"selected\"), the one `selectSpread` rings starting with \"Selected spread\", and the page-turn rules hidden.",
-    "gap": ""
-   }
-  },
-  {
-   "name": "PageWall",
-   "title": "PageWall",
-   "library": "Kit",
-   "group": "Manga",
-   "package": "@anicanon/sakuga/anicanonkit",
-   "summary": "PageWall is every page of the issue at once, in spreads, each with its caption and how far it has come: zoomed out past Fit in the manga editor, and as its page rail.",
-   "use": "the whole issue at once: to see how far each page has come, open one, or put them in order.",
-   "instead": [
-    {
-     "when": "placing a page in its issue while editing",
-     "use": "IssueStrip"
-    },
-    {
-     "when": "editing a page",
-     "use": "EditorShell"
-    },
-    {
-     "when": "what still stands before Publish",
-     "use": "Readiness"
-    },
-    {
-     "when": "one page on its own",
-     "use": "MangaPage"
-    }
-   ],
-   "used_on": [
-    "Web"
-   ],
-   "version": "1.4",
-   "url": "https://sakuga.design/components#PageWall",
-   "accessibility": {
-    "standard": "WCAG 2.2 A and AA",
-    "tool": "axe-core 4.11.4",
-    "checked": "2026-10-24",
-    "issues": [],
-    "reviewed": []
-   },
-   "accessibility_declared": {
-    "design": "Without `onSelect` or `onMove`, not focusable; a list named by `label` (default \"The whole issue\") with a spread per item: each page is an image named by its `label`, `alt` or `title`, then its title, meta and stage (an image named by its step) read as text, with a \"Page turn\" separator between spreads; a page that has passed no step is \"Not laid out\". With `onSelect` or `onMove` each page is a button named by its title, the current one `aria-current=\"page\"`; the arrows move between pages, Home and End to the ends. With `onMove`, Alt and an arrow moves the focused page (mirrored in right-to-left); when `onMove` takes the move, focus stays on it and \"{name} moved to place {place} of {count}\" is said aloud; each page tells how (\"Alt and an arrow key move it\"). Each ⋯ is its own Tab stop, named \"More for {name}\". In forced colours the drop line is Highlight.",
-    "gap": ""
-   }
-  },
-  {
-   "name": "LayerStrip",
-   "title": "LayerStrip",
-   "library": "Kit",
-   "group": "Manga",
-   "package": "@anicanon/sakuga/anicanonkit",
-   "summary": "LayerStrip lists a page's layers by kind, in reading order, under the editor's canvas: panels, lettering, sound effects.",
-   "use": "a page's layers under the editor's canvas: panels, lettering and sound effects, a track per kind in reading order, with the issue strip on top.",
-   "instead": [
-    {
-     "when": "a cut's tracks in time",
-     "use": "Timeline"
-    },
-    {
-     "when": "the issue's spreads on their own",
-     "use": "IssueStrip"
-    },
-    {
-     "when": "who or what a panel holds",
-     "use": "MentionChip"
-    }
-   ],
-   "used_on": [
-    "Web"
-   ],
-   "version": "1.0",
-   "url": "https://sakuga.design/components#LayerStrip",
-   "accessibility": {
-    "standard": "WCAG 2.2 A and AA",
-    "tool": "axe-core 4.11.4",
-    "checked": "2026-10-24",
-    "issues": [],
-    "reviewed": []
-   },
-   "accessibility_declared": {
-    "design": "Each track reads its name and count, then its layers: with `onSelect`, a listbox named by the track and one Tab stop, where Left and Right move between layers, Enter, Space or a click choose one, and the chosen one reads \"selected\"; without it, a list whose selected item reads \"current\". Each layer reads its number and label, with \"drawn into the art\" when `muted`, pictures are hidden, and an empty track reads \"None yet\".",
-    "gap": ""
-   }
-  },
-  {
-   "name": "MentionChip",
-   "title": "MentionChip",
-   "library": "Kit",
-   "group": "Manga",
-   "package": "@anicanon/sakuga/anicanonkit",
-   "summary": "MentionChip shows who or what a panel holds: a cast member (@), a place (#) or a prop, with its picture and a quiet note.",
-   "use": "who or what a panel or a prompt holds: a cast member (@), a place (#), a reference ($) or a prop, with its picture and a quiet note such as the outfit and the emotion.",
-   "instead": [
-    {
-     "when": "a character's face, name and role in a row",
-     "use": "CastAvatar"
-    },
-    {
-     "when": "a mention inside prose",
-     "use": "Mention"
-    },
-    {
-     "when": "narrowing a feed by kind",
-     "use": "Chip"
-    },
-    {
-     "when": "words kept as removable tags",
-     "use": "TagList"
-    }
-   ],
-   "used_on": [
-    "Web",
-    "iOS",
-    "Android"
-   ],
-   "version": "1.5",
-   "url": "https://sakuga.design/components#MentionChip",
-   "accessibility": {
-    "standard": "WCAG 2.2 A and AA",
-    "tool": "axe-core 4.11.4",
-    "checked": "2026-10-30",
-    "issues": [],
-    "reviewed": []
-   },
-   "accessibility_declared": {
-    "design": "Read as text, its mark first (\"@Aiko\", \"#Harbour\") then the note; with `href` it is a link that Tab reaches and Enter follows, named the same way; with `onClick` it is a button, named by `label` when given, that says whether what it opens is expanded. The picture is hidden. A panel's reference is named \"Continues from panel 5.2\" by `label`; the feelings are a radio group named \"Feeling for Bruce\".",
-    "gap": ""
-   }
-  },
-  {
-   "name": "Manuscript",
-   "title": "Manuscript",
-   "library": "Kit",
-   "group": "Writing",
-   "package": "@anicanon/sakuga/anicanonkit",
-   "summary": "Manuscript is the script's page: its tools on top (the block type, where the cursor is), the sections, and what it reports under them (saved, length, Maki's check).",
-   "use": "the script's page, for episodes and manga issues alike: its tools on top, the numbered sections, and what it reports under them (saved, length, Maki's check).",
-   "instead": [
-    {
-     "when": "one numbered section",
-     "use": "ManuscriptSection"
-    },
-    {
-     "when": "a scene read as cuts",
-     "use": "CutSheet"
-    },
-    {
-     "when": "Studio's prompt",
-     "use": "PromptComposer"
-    },
-    {
-     "when": "a long text in a form",
-     "use": "TextField"
-    }
-   ],
-   "used_on": [
-    "Web"
-   ],
-   "version": "1.3",
-   "url": "https://sakuga.design/components#Manuscript",
-   "accessibility": {
-    "standard": "WCAG 2.2 A and AA",
-    "tool": "axe-core 4.11.4",
-    "checked": "2026-10-24",
-    "issues": [],
-    "reviewed": []
-   },
-   "accessibility_declared": {
-    "design": "A region named by `label` (default \"Script\"); its toolbar, sections and footer read and take focus in order. While the body scrolls it is itself a Tab stop, a group named \"Scenes\", so the arrows and Page Up and Page Down scroll it (axe: a scrolling region must be reachable by keyboard); it shows the focus ring inside its edge. When everything fits it is no stop at all.",
-    "gap": ""
-   }
-  },
-  {
-   "name": "ManuscriptSection",
-   "title": "ManuscriptSection",
-   "library": "Kit",
-   "group": "Writing",
-   "package": "@anicanon/sakuga/anicanonkit",
-   "summary": "ManuscriptSection is one numbered section of a scene note or an imported script: #number, title (or a slugline with `slug`), the prose, the word count.",
-   "use": "one numbered section of a scene note or an imported script: its number, title or slugline, the prose and the word count, with what was found in it in the margin.",
-   "instead": [
-    {
-     "when": "one block of a screenplay inside it",
-     "use": "ScreenplayLine"
-    },
-    {
-     "when": "the whole page with its tools and status",
-     "use": "Manuscript"
-    },
-    {
-     "when": "something found in the words",
-     "use": "ProposalCard"
-    },
-    {
-     "when": "a shelf's heading",
-     "use": "SectionHeader"
-    }
-   ],
-   "used_on": [
-    "Web"
-   ],
-   "version": "1.5",
-   "url": "https://sakuga.design/components#ManuscriptSection",
-   "accessibility": {
-    "standard": "WCAG 2.2 A and AA",
-    "tool": "axe-core 4.11.4",
-    "checked": "2026-10-24",
-    "issues": [],
-    "reviewed": []
-   },
-   "accessibility_declared": {
-    "design": "Not focusable; read as \"#\" and its number, the title as a level-3 heading, the prose and its word count (\"240 words\"), the section being written (`current`) is marked \"current\", and `with` reads as its line (\"At the same time as #4 · Toddy's bedroom\"). With `onTold` the told words are a button Tab reaches, named \"How the two are told: Cut between them\", with a menu popup whose choice in force is read as checked; Up and Down move through it, Enter chooses, Escape closes it and focus goes back to the words. While it is renamed the heading is a text field named \"Section title\", with its words selected; Enter or Escape gives focus back to what had it. A double-click isn't reachable from the keyboard, so always offer Rename in the section's menu too. The margin's proposals follow in reading order.",
-    "gap": ""
-   }
-  },
-  {
-   "name": "Mention",
-   "title": "Mention",
-   "library": "Kit",
-   "group": "Writing",
-   "package": "@anicanon/sakuga/anicanonkit",
-   "summary": "Mention is a reference inside prose: `@` a character (filled), `#` a place (underlined), `&` an object (`kind=\"object\"`, a hairline box, never broken across lines).",
-   "use": "a reference inside prose or a prompt: @ a character, # a place, $ a reference the creator added, ringed while its card is open.",
-   "instead": [
-    {
-     "when": "who or what a panel or a prompt binds, with its picture and note",
-     "use": "MentionChip"
-    },
-    {
-     "when": "a quiet action inside a line of text",
-     "use": "TextLink"
-    },
-    {
-     "when": "words a check flagged inside a sentence",
-     "use": "Text"
-    }
-   ],
-   "used_on": [
-    "Web",
-    "iOS",
-    "Android"
-   ],
-   "version": "1.3",
-   "url": "https://sakuga.design/components#Mention",
-   "accessibility": {
-    "standard": "WCAG 2.2 A and AA",
-    "tool": "axe-core 4.11.4",
-    "checked": "2026-10-24",
-    "issues": [],
-    "reviewed": []
-   },
-   "accessibility_declared": {
-    "design": "Not focusable; read as text, its mark first (\"@Aiko\", \"#Harbour\", \"&The red watch\"), an event as its quoted title and where it was told, the picture and glyph hidden, with \"missing\" after a `missing` one and \"card open\" after the `active` one.",
-    "gap": ""
-   }
-  },
-  {
-   "name": "ProposalCard",
-   "title": "ProposalCard",
-   "library": "Kit",
-   "group": "Writing",
-   "package": "@anicanon/sakuga/anicanonkit",
-   "summary": "ProposalCard is one event, change or link found in writing, waiting for the person.",
-   "use": "one event, change or link found in writing, waiting for the person beside the words it came from: stated, inferred, or a conflict with its Ask Maki.",
-   "instead": [
-    {
-     "when": "something Maki proposes inside the chat",
-     "use": "MakiCard"
-    },
-    {
-     "when": "a change shown in place in the words",
-     "use": "Revision"
-    },
-    {
-     "when": "a check pinned to a cut on a sheet",
-     "use": "Slip"
-    }
-   ],
-   "used_on": [
-    "Web"
-   ],
-   "version": "1.0",
-   "url": "https://sakuga.design/components#ProposalCard",
-   "accessibility": {
-    "standard": "WCAG 2.2 A and AA",
-    "tool": "axe-core 4.11.4",
-    "checked": "2026-10-24",
-    "issues": [],
-    "reviewed": []
-   },
-   "accessibility_declared": {
-    "design": "Read as text: the title, \"conflict\" on a conflict, the note and \"Inferred\" on an inferred find, with the picture hidden; the `action` slot takes focus. With `accepted` set, Tab reaches the \"Accept\" toggle button, \"pressed\" when accepted, which runs `onAccept`.",
-    "gap": ""
-   }
-  },
-  {
-   "name": "SpendButton",
-   "title": "SpendButton",
-   "library": "Kit",
-   "group": "Fragments",
-   "package": "@anicanon/sakuga/anicanonkit",
-   "summary": "An action that spends Fragments: Sakuga's `Button` with AniCanon's price after the label, behind the hairline, with the fragment mark.",
-   "use": "an action that spends Fragments: Generate, Draw it again, Make the clip, Plan scene 5.",
-   "instead": [
-    {
-     "when": "an action that costs nothing",
-     "use": "Button"
-    },
-    {
-     "when": "a fragment amount inside a sentence",
-     "use": "FragmentBalance variant=\"inline\""
-    },
-    {
-     "when": "a price on a choice card",
-     "use": "SpendTiles"
-    }
-   ],
-   "url": "https://sakuga.design/components#SpendButton",
-   "accessibility_declared": {
-    "design": "Button's own: a native button (a link with `href`), so Tab reaches it, Enter activates it, and Space does too on a button. A screen reader hears its label, then the price as \"~100 Fragments\"; the mark and icons are hidden. With `href` and `disabled` it is a disabled button, out of the tab order, so a price can't be spent through a disabled link. With `disabled` and `reason` it stays focusable, spends nothing, and its reason is read after the price. While `busy` it stays focusable and a second press can't spend twice; a screen reader hears `busyLabel` once.",
-    "gap": ""
-   },
-   "version": "1.4",
-   "used_on": [
-    "Web",
-    "iOS",
-    "Android"
-   ]
-  },
-  {
-   "name": "SpendTiles",
-   "title": "SpendTiles",
-   "library": "Kit",
-   "group": "Fragments",
-   "package": "@anicanon/sakuga/anicanonkit",
-   "summary": "`OptionTiles` whose large cards carry fragments: an option's `amount` (what a pack or plan gives, the card's headline) and `cost` (what choosing it charges, under its description), each with the fragment mark.",
-   "use": "a choice whose cards carry fragments: the Fragments packs and plans, and the first choice of a flow when each way costs something different.",
-   "instead": [
-    {
-     "when": "a choice that costs nothing",
-     "use": "OptionTiles"
-    },
-    {
-     "when": "the action that spends them",
-     "use": "SpendButton"
-    }
-   ],
-   "url": "https://sakuga.design/components#SpendTiles",
-   "accessibility_declared": {
-    "design": "OptionTiles' own: with one choice the cards are a radio group, one Tab stop that the arrows move through. A screen reader hears each card's name, the amount or cost as \"24,990 fragments\", the description and the footnote; the mark and art are hidden.",
-    "gap": ""
-   },
-   "version": "1.0",
-   "used_on": [
-    "Web",
-    "iOS",
-    "Android"
-   ]
   },
   {
    "name": "Cropper",
@@ -5126,13 +2353,9 @@
    "library": "Core",
    "group": "Media",
    "package": "@anicanon/sakuga/ui",
-   "summary": "VideoPlayer plays a clip or an episode where it is shown: its picture, with play, the track, sound and full screen over it.",
-   "use": "a clip that plays where it is shown (a Library item, a landed take on Studio's stage) and for an episode on its watch page.",
+   "summary": "VideoPlayer plays a video where it is shown: its picture, with play, the track, sound and full screen over it.",
+   "use": "a clip that plays where it is shown (in a post, in a library) and for a film on its own page.",
    "instead": [
-    {
-     "when": "the frame being edited, with its guides",
-     "use": "Monitor"
-    },
     {
      "when": "a clip in a grid or a strip",
      "use": "MediaCard"
@@ -5142,12 +2365,8 @@
      "use": "Scrubber"
     },
     {
-     "when": "hearing a voice line or a take's sound",
+     "when": "hearing a recording alone",
      "use": "AudioPlayer"
-    },
-    {
-     "when": "a manga issue, video panels and all",
-     "use": "MangaReader"
     }
    ],
    "url": "https://sakuga.design/components#VideoPlayer",
@@ -5161,43 +2380,12 @@
    ]
   },
   {
-   "name": "MakiFinding",
-   "title": "MakiFinding",
-   "library": "Kit",
-   "package": "@anicanon/sakuga/anicanonkit",
-   "summary": "MakiFinding is one thing Maki's Review found, as a line of her reply: a small mark, what doesn't hold up and why, and every event it is in.",
-   "use": "one thing Maki's Review found, inside a `MakiFindingGroup` in her reply.",
-   "instead": [
-    {
-     "when": "something Maki proposes inside a reply",
-     "use": "MakiCard"
-    },
-    {
-     "when": "something found in writing, beside the words it came from",
-     "use": "ProposalCard"
-    },
-    {
-     "when": "a check pinned to work on a sheet",
-     "use": "Slip"
-    }
-   ],
-   "url": "https://sakuga.design/components#MakiFinding",
-   "accessibility_declared": {
-    "design": "An item of its group's list, named by its title. A line that opens is one button, read as its severity, \"Show {title} on the map\" and its note, expanded or collapsed; the mark is hidden. Open, its events are a list named \"In 3 events\", then Ask Maki and Keep on purpose take focus. A kept one reads \"Kept on purpose by {name} · {date}\", or \"Kept on purpose\" with no one named, and its reason, then Reopen.",
-    "gap": ""
-   },
-   "version": "2.2",
-   "used_on": [
-    "Web"
-   ]
-  },
-  {
    "name": "SidePanel",
    "title": "SidePanel",
    "library": "Core",
    "package": "@anicanon/sakuga/ui",
-   "summary": "SidePanel is the one container for a side area beside a view: an event, a character, a place, Maki.",
-   "use": "any side area beside a view: an event, a character or a place on Story, Maki's chat.",
+   "summary": "SidePanel is the one container for a side area beside a view: a person, a place, a chat.",
+   "use": "any side area beside a view: a person or a place on a map, a chat.",
    "instead": [
     {
      "when": "a dialog over the view",
@@ -5223,128 +2411,12 @@
    ]
   },
   {
-   "name": "MakiFindingGroup",
-   "title": "MakiFindingGroup",
-   "library": "Kit",
-   "package": "@anicanon/sakuga/anicanonkit",
-   "summary": "MakiFindingGroup is one group of what Review found, inside Maki's reply: its label and count (\"Conflicts · 2\"), an optional quiet note, then its `MakiFinding`s.",
-   "use": "to group Review's findings inside Maki's reply.",
-   "instead": [
-    {
-     "when": "a section of a side area",
-     "use": "PanelSection"
-    },
-    {
-     "when": "a section of a page",
-     "use": "SectionHeader"
-    }
-   ],
-   "url": "https://sakuga.design/components#MakiFindingGroup",
-   "accessibility_declared": {
-    "design": "Its findings are a list named by its label.",
-    "gap": ""
-   },
-   "version": "1.0",
-   "used_on": [
-    "Web"
-   ]
-  },
-  {
-   "name": "MakiStep",
-   "title": "MakiStep",
-   "library": "Kit",
-   "package": "@anicanon/sakuga/anicanonkit",
-   "summary": "MakiStep is one line of what Maki is doing or did, at the top of her reply: \"Read the story · 26 events\".",
-   "use": "what Maki did before she answered, at the top of a `MakiTurn`.",
-   "instead": [
-    {
-     "when": "Maki's answer itself",
-     "use": "MakiTurn"
-    },
-    {
-     "when": "a job running elsewhere",
-     "use": "ActivityRow"
-    }
-   ],
-   "url": "https://sakuga.design/components#MakiStep",
-   "accessibility_declared": {
-    "design": "Read as text; a step that opens is a button, expanded or collapsed. A running step's loader says its label once.",
-    "gap": ""
-   },
-   "version": "1.0",
-   "used_on": [
-    "Web",
-    "iOS",
-    "Android"
-   ]
-  },
-  {
-   "name": "MakiSuggestions",
-   "title": "MakiSuggestions",
-   "library": "Kit",
-   "package": "@anicanon/sakuga/anicanonkit",
-   "summary": "MakiSuggestions is what to ask Maki first, as rows that send on a press, phrased as the person would type them.",
-   "use": "the first things to ask, when nothing has been said yet in `MakiPanel`.",
-   "instead": [
-    {
-     "when": "an answer Maki asks for",
-     "use": "MakiCard"
-    },
-    {
-     "when": "a filter or a toggle",
-     "use": "Chip"
-    }
-   ],
-   "url": "https://sakuga.design/components#MakiSuggestions",
-   "accessibility_declared": {
-    "design": "A list named \"What to ask\"; each row is a button that sends its words.",
-    "gap": ""
-   },
-   "version": "1.0",
-   "used_on": [
-    "Web",
-    "iOS",
-    "Android"
-   ]
-  },
-  {
-   "name": "ScreenplayEditor",
-   "title": "ScreenplayEditor",
-   "library": "Kit",
-   "package": "@anicanon/sakuga/anicanonkit",
-   "summary": "ScreenplayEditor is a scene written on the page: each block is a `ScreenplayLine` of its kind, typed in place, with no box around the words.",
-   "use": "to write a scene of a script on the page, inside a `ManuscriptSection`, the blocks typed as screenplay lines; with `prose`, prose with cast and places as tokens in it (manga Script sections).",
-   "instead": [
-    {
-     "when": "a scene that only reads",
-     "use": "ScreenplayLine"
-    },
-    {
-     "when": "the prompt that makes a take",
-     "use": "PromptComposer"
-    },
-    {
-     "when": "a plain multi-line field",
-     "use": "TextArea"
-    }
-   ],
-   "url": "https://sakuga.design/components#ScreenplayEditor",
-   "accessibility_declared": {
-    "design": "A group named by `label` (default \"Script\") and described by its keys (\"Enter starts the next block, … Escape, then Tab, leaves the script\"). Each block is a textbox named by its kind (\"Scene heading\", \"Action\", \"Character\", \"Parenthetical\", \"Dialogue\", \"Transition\"), multi-line for action and dialogue, one Tab stop for the whole script (the block last written in). A change of kind is said in a polite live region. The mention list is a listbox the line controls, its active option the line's active descendant. On the page, `onKind`'s offered kinds let a Block bar hide what Tab won't reach, and a heading that opens a new scene says \"New scene\". Plain is one multi-line textbox named by `label` (default \"Script\"), described by the plain text's rules; moving into another scene says \"Scene n\", and a line that becomes a heading says \"New scene\", politely. A told row is text (\"Told at the same time…\"), not a textbox and not colour alone. The @/# list is a listbox the text box controls, its active option the text box's active descendant. The current scene's rule and the unknown-name underline also show in forced colours, and an unknown name's note is words, not colour alone. Prose is one multi-line textbox named by `label` (default \"Script\", aria-readonly when read-only), described by its keys (\"Type @ for cast or # for places. …\"). A mention reads as its sign and label. The @/# list is a listbox named Cast, Places or \"Outfit for {name}\", tied with aria-controls and aria-activedescendant; its group names are drawn, not read. The hover card is a tooltip and repeats the label; nothing in it is needed to write.",
-    "gap": ""
-   },
-   "version": "1.3",
-   "used_on": [
-    "Web"
-   ]
-  },
-  {
    "name": "Contents",
    "title": "Contents",
    "library": "Core",
    "package": "@anicanon/sakuga/ui",
-   "summary": "Contents lists a document's sections in order, one press each: the sections of an open canon document under its row.",
-   "use": "the sections of one document, in order, where one is open beside them: a canon document's sections under its row.",
+   "summary": "Contents lists a document's sections in order, one press each: the sections of an open guide under its row.",
+   "use": "the sections of one document, in order, where one is open beside them: a guide's sections under its row.",
    "instead": [
     {
      "when": "a page's main sections",
@@ -5357,10 +2429,6 @@
     {
      "when": "a link inside a sentence",
      "use": "TextLink"
-    },
-    {
-     "when": "the views inside a production",
-     "use": "ProductionNav"
     }
    ],
    "url": "https://sakuga.design/components#Contents",
@@ -5374,43 +2442,13 @@
    ]
   },
   {
-   "name": "Mark",
-   "title": "Mark",
-   "library": "Kit",
-   "package": "@anicanon/sakuga/anicanonkit",
-   "summary": "AniCanon's mark, still and whole in the text's colour: what an empty picture shows. The loader is the same mark with its ring tracing.",
-   "use": "where a picture is missing for good and the well says so: set it as the app's mark and `MediaCard` draws it over its words.",
-   "instead": [
-    {
-     "when": "anything that waits",
-     "use": "Loader"
-    }
-   ],
-   "url": "https://sakuga.design/components#Mark",
-   "accessibility_declared": {
-    "design": "Hidden from screen readers; the words beside it say what it stands for.",
-    "gap": ""
-   },
-   "version": "1.0",
-   "used_on": [
-    "Web",
-    "iOS",
-    "Android"
-   ]
-  },
-  {
    "name": "Shelf",
    "title": "Shelf",
    "library": "Core",
    "package": "@anicanon/sakuga/ui",
    "summary": "Shelf is a row of cards that turns a page at a time: the shelves of Home (Continue watching, New episodes, a series' posters).",
-   "use": "a row of cards that is longer than the page is wide: a shelf on Home, a series' episodes on a phone.",
-   "instead": [
-    {
-     "when": "frames in the editor",
-     "use": "LayerStrip"
-    }
-   ],
+   "use": "a row of cards that is longer than the page is wide: a shelf on a home page, an album's photos on a phone.",
+   "instead": [],
    "url": "https://sakuga.design/components#Shelf",
    "accessibility_declared": {
     "design": "A region named by `label` holding a list; each card is a list item, and Tab walks every card while the browser brings it into view. Back and More are buttons named \"Back\" and \"More\" for the pointer, kept out of the Tab order because Tab already reaches every card.",
@@ -5429,7 +2467,7 @@
    "library": "Core",
    "package": "@anicanon/sakuga/ui",
    "summary": "SlideBars picks the slide a slideshow shows: a bar per slide, at the hero's foot, with the slideshow's pause beside them.",
-   "use": "picking the slide of a slideshow that turns by itself: Home's featured series.",
+   "use": "picking the slide of a slideshow that turns by itself: the featured stories on a home page.",
    "instead": [
     {
      "when": "pages of a list",
@@ -5467,7 +2505,12 @@
    "package": "@anicanon/sakuga/ui",
    "summary": "Skeleton stands where content will come, in its shape: flat blocks on the fill that pulse slowly until the content arrives.",
    "use": "where a view inside another app's chat (an MCP App) waits for its content: the hosts ask for skeletons, not spinners.",
-   "instead": [],
+   "instead": [
+    {
+     "when": "a whole view loading",
+     "use": "Loader"
+    }
+   ],
    "url": "https://sakuga.design/components#Skeleton",
    "accessibility_declared": {
     "gap": "",
@@ -5479,80 +2522,13 @@
    ]
   },
   {
-   "name": "AppView",
-   "title": "AppView",
-   "library": "Kit",
-   "package": "@anicanon/sakuga/anicanonkit",
-   "summary": "AppView is the frame an AniCanon view sits in when it appears inside another app's chat, as an MCP App in Claude or ChatGPT.",
-   "use": "every AniCanon view inside another app's chat: an episode, its script, a price to confirm, a story check, a job, a plan, a cut, a release.",
-   "instead": [
-    {
-     "when": "a panel inside AniCanon",
-     "use": "Panel"
-    },
-    {
-     "when": "a dialog inside AniCanon",
-     "use": "Dialog"
-    }
-   ],
-   "url": "https://sakuga.design/components#AppView",
-   "accessibility_declared": {
-    "gap": "",
-    "design": "A region named by `label` or the title, busy while it loads; the header's names are text, Open in AniCanon a link that says which episode; the actions are buttons after the body in reading order."
-   },
-   "version": "1.0",
-   "used_on": [
-    "Web"
-   ]
-  },
-  {
-   "name": "MangaReader",
-   "title": "MangaReader",
-   "library": "Kit",
-   "package": "@anicanon/sakuga/anicanonkit",
-   "summary": "MangaReader is an issue read by a viewer: page by page or spread by spread, in the issue's reading direction, on a dark surface in both themes.",
-   "use": "a published issue on its reading page, on a desk and on a phone.",
-   "instead": [
-    {
-     "when": "the issue as the editor sees it, with its page turns",
-     "use": "IssueStrip"
-    },
-    {
-     "when": "one page at its trim in the editor",
-     "use": "MangaPage"
-    },
-    {
-     "when": "an episode",
-     "use": "VideoPlayer"
-    }
-   ],
-   "url": "https://sakuga.design/components#MangaReader",
-   "accessibility_declared": {
-    "design": "A region named \"{title}, reader\", taking the keys while focus is in it. The open page or pages are a group named for them, each picture named by its `alt`; the place is said through Sakuga's live region as it changes. The end page is a group named \"The end\", reached and left like a page, its arrival said the same way. Close, the turns (\"Next page\", \"Previous page\", named for the direction they go; at the first or last page they say they are unavailable and keep focus), Pages (pressed while the row is open), full screen and each page of the row (\"Go to pages 3–4\", the open one `aria-current`) are buttons. The slider is named \"Page\" and reads the place (\"23–24 of 60\"); a drag says nothing until it's let go. Opened by a key, the row puts focus on the open page, and gives it back to Pages when it closes; its pages take one stop in the tab order. On a phone, the middle of the page is a button that shows or hides the controls, Reading options is a sheet, and every control is at least 44px. Reading options is a dialog of labelled radio groups, and it opens on the current choice. Video panels start silent unless the creator set one to start with its sound on, and never play sound in place without their sound button; their buttons are named \"Turn the sound on\" / \"Turn the sound off\" (pressed), \"Play this panel\", \"Play this panel full screen\" and \"Play full screen\", each with a 44px press area. Full screen is a dialog that takes focus and gives it back on close. Under reduced motion no panel plays until asked, the row of pages fades in place of rising and goes page to page, and the bars only fade. The zoom is said once it settles, rounded to one decimal (\"Zoomed in 2×\", \"Whole page\").",
-    "gap": ""
-   },
-   "version": "2.0",
-   "used_on": [
-    "Web"
-   ]
-  },
-  {
    "name": "Comment",
    "title": "Comment",
    "library": "Core",
    "package": "@anicanon/sakuga/ui",
-   "summary": "One comment on an episode, a short or an issue: who wrote it, when, the words, and a like.",
-   "use": "in a list of comments under an episode, beside a short or at the end of an issue.",
-   "instead": [
-    {
-     "when": "a conversation with Maki",
-     "use": "ChatMessage"
-    },
-    {
-     "when": "a note on the creator's own work",
-     "use": "ProposalCard"
-    }
-   ],
+   "summary": "One comment on a post, a video or a page: who wrote it, when, the words, and a like.",
+   "use": "in a list of comments under a video, beside a post or at the end of an article.",
+   "instead": [],
    "url": "https://sakuga.design/components#Comment",
    "accessibility_declared": {
     "design": "An article named \"Comment by {name}\". The like is a toggle button with one name, \"Like {name}’s comment\" (\"Like this comment\" on your own), liked or not: `aria-pressed` says whether it is liked, so it is read as \"Like Ana’s comment, pressed\" and never renamed \"Unlike\"; the count beside it is hidden, since the button says it. Without `onLike` there is no button, and the likes read as \"12 likes\". The ⋯ is a button named \"More for {name}’s comment\" with a menu popup. Read more is a button; the hidden words are read in full by a screen reader.",
@@ -5572,12 +2548,7 @@
    "package": "@anicanon/sakuga/ui",
    "summary": "Where a viewer writes a comment: their face, a field that grows with the words, and Post.",
    "use": "above or below a list of `Comment`.",
-   "instead": [
-    {
-     "when": "a message to Maki",
-     "use": "MakiPanel"
-    }
-   ],
+   "instead": [],
    "url": "https://sakuga.design/components#CommentField",
    "accessibility_declared": {
     "design": "The field is named by its placeholder (\"Add a comment\"); Post is a submit button. Signed out, Sign in is a button after the words that ask for it.",
@@ -5588,33 +2559,6 @@
     "Web",
     "iOS",
     "Android"
-   ]
-  },
-  {
-   "name": "PeerPointer",
-   "title": "PeerPointer",
-   "library": "Kit",
-   "package": "@anicanon/sakuga/anicanonkit",
-   "summary": "PeerPointer is someone else working on the same page: an arrow in their ink, their first name on a tag, and their note under it while it lasts.",
-   "use": "the people on the same page as you, live: their pointers, and the short notes they send with / that last a few seconds and aren't saved.",
-   "instead": [
-    {
-     "when": "who is on the issue at all",
-     "use": "Presence"
-    },
-    {
-     "when": "a note that stays on a page or a take",
-     "use": "Comment"
-    }
-   ],
-   "url": "https://sakuga.design/components#PeerPointer",
-   "accessibility_declared": {
-    "design": "The arrow and the tag are hidden from screen readers; who is here is said by `Presence`. A note is a status, read once as \"Note from Ana\" and its words, politely. The field you write in is a normal TextField and takes focus when / opens it; Escape closes it. In forced colours the arrow and tag are CanvasText and the note has a border.",
-    "gap": ""
-   },
-   "version": "1.2",
-   "used_on": [
-    "Web"
    ]
   },
   {
@@ -5650,7 +2594,7 @@
    "library": "Core",
    "package": "@anicanon/sakuga/ui",
    "summary": "The picture whole, with a ring on the point that must stay in view: who the picture is of. Every crop of that picture (a banner, a card, a square) keeps the point, through Thumb's and MediaCard's `focus`.",
-   "use": "to set the subject's point of a picture used at several shapes: a series' art, a production's cover.",
+   "use": "to set the subject's point of a picture used at several shapes: a page's cover, a photo in a gallery.",
    "instead": [
     {
      "when": "cutting a picture to one shape (a face, a panel)",
@@ -5699,218 +2643,13 @@
    ]
   },
   {
-   "name": "CommentPin",
-   "title": "CommentPin",
-   "library": "Kit",
-   "package": "@anicanon/sakuga/anicanonkit",
-   "summary": "CommentPin is a comment left on one spot of a page or a frame: a pin in its writer's ink where it was left, with their initial or face, and the thread beside it while it is open. It sits inside a positioned page (`MangaPage`, a `Monitor`) at `x` and `y`, in percent.",
-   "use": "a note that stays on one spot of a page or a take until someone resolves it.",
-   "instead": [
-    {
-     "when": "a short live note that fades",
-     "use": "PeerPointer"
-    },
-    {
-     "when": "a note on a whole page or take, not one spot",
-     "use": "Comment"
-    },
-    {
-     "when": "a check to tick",
-     "use": "Slip"
-    }
-   ],
-   "url": "https://sakuga.design/components#CommentPin",
-   "accessibility_declared": {
-    "design": "The pin is a button named \"Comment from {name}\", with \"{count} replies\" when there are any, that says whether its thread is open. The thread is a dialog named \"Comments\" (or `title`); Escape closes it and gives focus back to the pin. The face and count on the pin are hidden; the pin keeps a 44px target. In forced colours the pin has a border.",
-    "gap": ""
-   },
-   "version": "1.0",
-   "used_on": [
-    "Web"
-   ]
-  },
-  {
-   "name": "MangaFigure",
-   "title": "MangaFigure",
-   "library": "Kit",
-   "package": "@anicanon/sakuga/anicanonkit",
-   "summary": "MangaFigure is a character drawn over the page's panels, not inside one: their figure stands across the frames, as a manga does for an entrance. It sits inside a positioned page, in percent of it.",
-   "use": "a character placed over the panels of a page in the manga editor.",
-   "instead": [
-    {
-     "when": "a cast member's picture in a list",
-     "use": "Thumb"
-    }
-   ],
-   "url": "https://sakuga.design/components#MangaFigure",
-   "accessibility_declared": {
-    "design": "Hidden from screen readers; the page's Layers list names it, and that is where it is reached by keyboard. In forced colours its selection is Highlight.",
-    "gap": ""
-   },
-   "version": "1.0",
-   "used_on": [
-    "Web"
-   ]
-  },
-  {
-   "name": "Presence",
-   "title": "Presence",
-   "library": "Kit",
-   "package": "@anicanon/sakuga/anicanonkit",
-   "summary": "Presence is who is working on the same issue right now: a dot for each person in their peer ink, with their initial or face, in the editor's header. Past `max` (default 3) the rest are a count, \"+2\".",
-   "use": "the people on the same issue as you, live, in the editor's header.",
-   "instead": [
-    {
-     "when": "where each of them is on the page",
-     "use": "PeerPointer"
-    },
-    {
-     "when": "a series' cast",
-     "use": "CastStack"
-    },
-    {
-     "when": "a comment someone left",
-     "use": "CommentPin"
-    }
-   ],
-   "url": "https://sakuga.design/components#Presence",
-   "accessibility_declared": {
-    "design": "A list named \"Who’s here\" (or `label`): each person reads \"{name} is here\", and the count \"2 more here\". The initials and faces are hidden; the dots are never focusable. In forced colours each dot has a border.",
-    "gap": ""
-   },
-   "version": "1.0",
-   "used_on": [
-    "Web"
-   ]
-  },
-  {
-   "name": "TemplatePicture",
-   "title": "TemplatePicture",
-   "library": "Kit",
-   "package": "@anicanon/sakuga/anicanonkit",
-   "summary": "TemplatePicture is a page template's picture alone: its frames on paper, the `focus` frame in screentone, an `inset` frame with its keyline. `TemplateTiles` draws one in each tile; use it alone where a template is shown elsewhere (the page's layout row in an inspector).",
-   "use": "to show a page template's layout as a small picture.",
-   "instead": [
-    {
-     "when": "choosing a template",
-     "use": "TemplateTiles"
-    },
-    {
-     "when": "the page itself",
-     "use": "MangaPage"
-    }
-   ],
-   "url": "https://sakuga.design/components#TemplatePicture",
-   "accessibility_declared": {
-    "design": "Hidden from screen readers; name the template in the words beside it.",
-    "gap": ""
-   },
-   "version": "1.0",
-   "used_on": [
-    "Web"
-   ]
-  },
-  {
-   "name": "TemplateTiles",
-   "title": "TemplateTiles",
-   "library": "Kit",
-   "package": "@anicanon/sakuga/anicanonkit",
-   "summary": "TemplateTiles is page templates to choose from: each a picture of the page's frames with its name under it. The page itself shows the choice with its own pictures before anything changes.",
-   "use": "choosing a page's layout from templates, in the manga editor's left panel so the page stays in view.",
-   "instead": [
-    {
-     "when": "choices that are clearer as icons",
-     "use": "OptionTiles"
-    },
-    {
-     "when": "a layout offered by the Director",
-     "use": "MangaPage"
-    }
-   ],
-   "url": "https://sakuga.design/components#TemplateTiles",
-   "accessibility_declared": {
-    "design": "A radio group named by `label` (else \"Templates\"): one Tab stop, on the chosen tile; the arrows move and choose, Home and End go to the ends. Each tile is read by its name; the pictures are hidden. `save` is a button before the group. A tile with `menu` keeps its own ⋯ after it, a Tab stop of its own named \"More for {name}\" (or `menu.label`), shown while the tile is under the pointer or has focus, and always on a screen without hover; it says it opens a menu, and Escape closes the menu and puts focus back on it. In forced colours the chosen picture has a Highlight outline.",
-    "gap": ""
-   },
-   "version": "1.2",
-   "used_on": [
-    "Web"
-   ]
-  },
-  {
-   "name": "ToolPreview",
-   "title": "ToolPreview",
-   "library": "Kit",
-   "package": "@anicanon/sakuga/anicanonkit",
-   "summary": "ToolPreview is what a tool is making, drawn on the page while it works and gone when it lets go: the box of a new panel with its size, or the line of a balloon's tail being dragged. It sits inside a positioned page, in percent of it.",
-   "use": "while a tool is drawing on a manga page: a panel, a balloon's tail, a sound effect's box.",
-   "instead": [
-    {
-     "when": "an item already made and selected",
-     "use": "MangaPage"
-    },
-    {
-     "when": "a layout offered to accept or decline",
-     "use": "MangaPage"
-    }
-   ],
-   "url": "https://sakuga.design/components#ToolPreview",
-   "accessibility_declared": {
-    "design": "Hidden from screen readers, since it follows the pointer; the tool says what it made when it lets go. In forced colours the outline is Highlight.",
-    "gap": ""
-   },
-   "version": "1.0",
-   "used_on": [
-    "Web"
-   ]
-  },
-  {
-   "name": "PagePicker",
-   "title": "PagePicker",
-   "library": "Kit",
-   "package": "@anicanon/sakuga/anicanonkit",
-   "summary": "PagePicker chooses one of an issue's drawn pages by its picture: each page its MangaPage, the chosen one ringed. The cover on Publish.",
-   "use": "choosing one drawn page by sight, as the issue's cover on Publish.",
-   "instead": [
-    {
-     "when": "page layouts from templates",
-     "use": "TemplateTiles"
-    },
-    {
-     "when": "a colour",
-     "use": "SwatchPicker"
-    },
-    {
-     "when": "every page with its stage, to open one",
-     "use": "PageWall"
-    },
-    {
-     "when": "a page on its own",
-     "use": "MangaPage"
-    }
-   ],
-   "url": "https://sakuga.design/components#PagePicker",
-   "accessibility_declared": {
-    "design": "A radio group named by `label` and one Tab stop, on the chosen page (the first when none is): the arrows move to a page and choose it, Home and End go to the first and last. Each page is a radio named by its label and \"checked\" when chosen; its picture is hidden. With `disabled` the pages take no press and leave the tab order. Each page is reached 44 px wide however narrow it is drawn. In forced colours the chosen page keeps MangaPage's Highlight outline.",
-    "gap": ""
-   },
-   "version": "1.0",
-   "used_on": [
-    "Web"
-   ]
-  },
-  {
    "name": "Inspector",
    "title": "Inspector",
    "library": "Core",
    "package": "@anicanon/sakuga/ui",
    "summary": "Inspector is the side panel of an editor: what is selected at the top, then its controls in sections, every row the same height and only what is typed in a field.",
-   "use": "the side panel beside a canvas that edits one selected thing: a panel, a page, a balloon, a sound effect.",
+   "use": "the side panel beside a canvas that edits one selected thing: a page, a picture, a text box, a shape.",
    "instead": [
-    {
-     "when": "a panel about a story or a character",
-     "use": "PanelHeader"
-    },
     {
      "when": "facts that aren't edited here",
      "use": "PropertyList"

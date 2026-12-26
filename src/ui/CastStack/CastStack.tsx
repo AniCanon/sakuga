@@ -28,8 +28,7 @@ function StackFace({ person: p, dim }: { person: CastStackProps['people'][number
  * Who is in a take, at a glance: their faces overlapping, up to four, then +N for the rest. Each face is ringed in the ground
  * it sits on, so the overlap reads; screen readers hear the names.
  *
- * Not for one person with their name and role (`CastAvatar`); choosing who is in something (`CastAvatar` with `selected`); who
- * or what a prompt binds, with its note (`MentionChip`).
+ * Not for one person with their name and role (`CastAvatar`); choosing who is in something (`CastAvatar` with `selected`).
  *
  * Accessibility: Not focusable; read as one image named by `label`, or by every person's name joined ("Aiko, Ren and Mio"),
  * including those past `max`. The faces and the "+N" are hidden behind that name.

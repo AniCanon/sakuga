@@ -7,7 +7,7 @@ export default { title: 'Sakuga / Content / PropertyList' } satisfies StoryDefau
 
 const direction: PropertyListProps['items'] = [
   { icon: 'camera', label: 'Shot type', value: 'Over the shoulder' },
-  { icon: 'angle-eye-level', label: 'Camera angle', value: 'Eye level' },
+  { icon: 'eye', label: 'Camera angle', value: 'Eye level' },
   { icon: 'bolt', label: 'Lighting', value: 'The phone’s glow' },
   { icon: 'aspect', label: 'Lens', value: 'Normal' },
 ];

@@ -19,14 +19,14 @@ export interface InspectorProps {
 }
 
 /**
- * Inspector is the side panel of an editor: what is selected at the top, then its controls in sections, every row the same height
- * and only what is typed in a field. The way out and the foot stay put while the body scrolls.
+ * Inspector is the side panel of an editor: what is selected at the top, then its controls in sections, every row the same
+ * height and only what is typed in a field. The way out and the foot stay put while the body scrolls.
  *
- * Not for a panel about a story or a character (`PanelHeader` and `PanelSection`); facts that aren't edited here (`PropertyList`,
- * `FactList`); a form saved as one (`Field`); a message about the whole page (`Notice`).
+ * Not for facts that aren't edited here (`PropertyList`, `FactList`); a form saved as one (`Field`); a message about the whole
+ * page (`Notice`).
  *
- * Accessibility: A group named by `label`; each section is a region named by its title, under a heading. The way out can still be
- * reached while it is off, and its reason is read.
+ * Accessibility: A group named by `label`; each section is a region named by its title, under a heading. The way out can still
+ * be reached while it is off, and its reason is read.
  *
  * @version 1.3
  * @see README.md for when to use it, its states and its accessibility in full.

@@ -4,7 +4,7 @@ import { Badge } from '../Badge/Badge';
 import { MediaCard } from './MediaCard';
 import { Sakuga } from '../Sakuga';
 
-/* The app's mark, as AniCanon's Mark draws it: hidden, at its size */
+/* The app's mark, as an app would draw it: hidden, at its size */
 const Mark = ({ size }: { size?: number | string }) => <span className="sk-mark" aria-hidden="true" style={{ width: size }} />;
 
 /* jsdom has no PointerEvent, and without one a pointer has no place on the page. Its time follows the tests' clock */

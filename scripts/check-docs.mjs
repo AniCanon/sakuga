@@ -9,7 +9,7 @@ import ts from 'typescript';
 import { components as readmeComponents, program as readmeProgram, propsSection, sections as readmeSections } from './readme-props.mjs';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
-const entries = ['src/ui/index.ts', 'src/anicanonkit/index.ts'].map((f) => join(root, f));
+const entries = [join(root, 'src/ui/index.ts')];
 const config = ts.getParsedCommandLineOfConfigFile(join(root, 'tsconfig.json'), {}, { ...ts.sys, onUnRecoverableConfigFileDiagnostic: () => {} });
 const program = ts.createProgram(entries, config.options);
 const checker = program.getTypeChecker();
@@ -91,7 +91,7 @@ for (const entry of entries) {
    then When to use, How it works, Props, Example and Accessibility, then the Used on and Version lines. The Props table is what
    `npm run docs:props` writes from the declarations above, and the Example compiles against the package as an app imports it. */
 const ORDER = ['When to use', 'How it works', 'Props', 'Example', 'Accessibility'];
-const PACKAGES = /^(react|@anicanon\/sakuga\/(ui|anicanonkit))$/;
+const PACKAGES = /^(react|@anicanon\/sakuga\/ui)$/;
 const readmeProg = readmeProgram();
 const examples = {};
 for (const c of readmeComponents(readmeProg)) {

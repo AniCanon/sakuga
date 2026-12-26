@@ -42,17 +42,29 @@ Style the app with Sakuga's roles (`--bg-surface`, `--text-secondary`, `--border
 sizes, so both themes and every later version keep working. A component's own tokens (`--button-gap`) belong to that component:
 don't set them from outside.
 
-## 6. Core or AniCanonKit
+## 6. Icons of your own
 
-- **`@anicanon/sakuga/ui`, the core:** controls any product could use. It knows nothing of AniCanon.
-- **`@anicanon/sakuga/anicanonkit`:** AniCanon's own parts, such as stories, cast, Maki, manga, the editor and fragments.
+Every `icon` prop, and `Icon` itself, takes Sakuga's icon names and the ones your app adds.
 
-A kit component is built only from the core's public parts, so AniCanonKit is never needed to use the core. When both libraries
-have a component for the same need, use the kit's in AniCanon: `SpendButton`, not `Button` with a price.
+1. Name them once, in any file your TypeScript project includes:
+
+   ```ts
+   import '@anicanon/sakuga/ui';
+
+   declare module '@anicanon/sakuga/ui' {
+     interface AppIcons { rocket: true; comet: true }
+   }
+   ```
+
+2. Draw them in one sprite with Sakuga's: copy `@anicanon/sakuga/icons` and add one `<symbol>` for each, its `id` the name. Draw
+   on a 24px grid, `fill="none" stroke="currentColor" stroke-width="2"`, so they take the colour of the words beside them.
+3. Give that file to `<Sakuga icons="/my-icons.svg">`.
+4. An icon far from square also gives its shape, `<Sakuga iconRatios={{ rocket: '40 / 100' }}>`, so it keeps it when it's sized
+   by percentage.
 
 ## 7. Versions
 
-- **The package** has a semantic version, like 2.21.0: patch versions fix, minor versions add, and major versions break.
+- **The package** has a semantic version, like 2.97.0. Read the release notes before you move: they name anything that left.
 - **Each component** has its own version, like Panel 1.3, which goes up when that component changes. You'll find it in three
   places, and a check keeps all three equal:
   - the `@version` line of its doc comment, which your editor shows on hover;

@@ -27,8 +27,7 @@ export interface FloatingToolbarProps {
 /**
  * FloatingToolbar sits over a selection and offers what can be done with it.
  *
- * Not for a menu opened from a control (`Popover`); the actions of a view (`ViewHeader`); the edit buttons under the editor's
- * picture (`MonitorBar`).
+ * Not for a menu opened from a control (`Popover`).
  *
  * Accessibility: A toolbar named by `label` (default "Selection") and its `count` ("Selected takes, 3 selected") that is one
  * Tab stop: arrows move between its buttons, Home and End go to either end, and Tab comes back to the one last focused.

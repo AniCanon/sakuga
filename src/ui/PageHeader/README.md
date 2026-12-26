@@ -4,12 +4,10 @@ PageHeader opens an app page: its `title`, the `lead` under it that says what th
 
 ## When to use
 
-Use it for the top of an app page beside the SideNav (Characters, Places, Library, Series settings, You, Create): its title, its lead, and its view switch and main action.
+Use it for the top of an app page beside the SideNav (Photos, Places, Library, Settings, You): its title, its lead, and its view switch and main action.
 
 - Not for opening a shelf or a section inside a page: use `SectionHeader`.
-- Not for the top of a production view, with its eyebrow and Maki: use `ViewHeader`.
 - Not for the top bar of a full-screen flow: use `FlowHeader`.
-- Not for the head of a side panel or an inspector: use `PanelHeader`.
 
 ## How it works
 

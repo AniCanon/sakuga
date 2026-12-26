@@ -7,10 +7,8 @@ ListRow is one row of a `List`: a title and a quiet line under it, with an optio
 Use it for one thing on one row of a `List`: a title and a quiet line, with what sits at the end (a switch, a button, a check); `loose` in settings lists.
 
 - Not for a quiet action inside a line of text: use `TextLink`.
-- Not for a row on Story with a picture, a state and the work that told it: use `EntityRow`.
 - Not for each kind of setting with its value, opening the full choice: use `PropertyList`.
 - Not for measured facts, a name and its value: use `FactList`.
-- Not for a cut on an ekonte sheet: use `CutRow`.
 
 ## How it works
 
@@ -30,8 +28,6 @@ Use it for one thing on one row of a `List`: a title and a quiet line, with what
 - `linkLabel` names the row link when its words alone don't say where it goes ("Continue Episode 2"). It replaces what the link reads, so it carries the state that matters too. `label` still names the box.
 - `chevron` adds a trailing chevron when the row opens a page. `List` with `surface` sets the rows in a surface, as a phone groups them.
 
-**Adds itself**, as Thumb does: `onInsert` puts Insert at the row's end (on hover, focus and when selected), inside the row: the hairline and the hover fill run under the row and its Insert as one, as on every other row, a double-click or Enter inserts at the playhead, and `dragData` drags it onto a `Timeline` with `onDrop`. A row that adds itself keeps its `action` (a take's More, with Use and Reject): it sits after Insert, its own Tab stop, and a double-click or Enter on it never inserts the row.
-
 **Reorders**, in a `List` with `onReorder`: the row gets a grip at its start (see `List`).
 
 ## Props
@@ -39,12 +35,7 @@ Use it for one thing on one row of a `List`: a title and a quiet line, with what
 | Prop | Type | Default | What it does |
 |---|---|---|---|
 | `title` | `ReactNode` | required | The row's title. |
-| `onInsert` | `() => void` |  | Adds it to the cut, as on Thumb: Insert at the row's end (on hover, focus and when selected), a double-click or Enter inserts at the playhead. |
-| `dragData` | `InsertData` |  | As on Thumb: the row drags onto a Timeline with onDrop. |
-| `dragData.kind` | `string` |  |  |
-| `dragData.length` | `number` |  |  |
-| `dragData.label` | `string` |  |  |
-| `insertInner` | `boolean` |  | Internal: the row InsertRow draws inside itself. |
+| `insertInner` | `boolean` |  | Internal: draws the row alone, for a part that is the list item around it. |
 | `sub` | `ReactNode` |  | The quiet line under it. |
 | `subLines` | `number` |  | Clamps the quiet line to this many lines, ending in an ellipsis: an episode's synopsis in More info takes 2. |
 | `icon` | `IconName` |  | An icon before the words. |
@@ -63,7 +54,7 @@ Use it for one thing on one row of a `List`: a title and a quiet line, with what
 | `onCheck` | `(checked: boolean) => void` |  | Called with the box's new value. |
 | `label` | `string` |  | Names the row's box ("Select …") when the title is markup; a text title names it by default. |
 | `linkLabel` | `string` |  | Names the row link when its words don't say where it goes ("Continue Episode 2"); it replaces what the link reads. |
-| `action` | `ReactNode` |  | An action of its own beside the link (Publish), its own Tab stop; also slot="action". A row that adds itself keeps it after Insert (a take's More, with Use and Reject), and a double-click or Enter on it never inserts the row. |
+| `action` | `ReactNode` |  | An action of its own beside the link (Publish), its own Tab stop; also slot="action". |
 | `chevron` | `boolean` |  | A trailing chevron: the row opens something. |
 | `href` | `string` |  | Makes the row a link to where it opens. |
 | `onClick` | `MouseEventHandler` |  | With href, for client-side navigation. |
@@ -84,7 +75,7 @@ export function ListRowExample() {
 
 ## Accessibility
 
-With `onInsert`, Enter or a double-click inserts (the item is described "Enter or a double-click inserts it at the playhead; drag it onto the timeline to place it") and Insert is its own button named "Insert" and the name, followed by the row's `action` when it has one. Inside List (a list named by its `label`) each row is a list item read as its title, quiet line, `meta` and what sits at the end, marked "current" when `selected` and "waiting for you" with `attention`; with `checked` or `onCheck` its box comes first, a checkbox named "Select" and the title (`label` names it when the title is markup); pictures, icons and the chevron are hidden. With `href` the row is a link, with only `onClick` a link-role row, and either way Tab reaches it and Enter follows it. An action beside the link is the next Tab stop, with its own ring; `linkLabel`, when set, is the link's name.
+Inside List (a list named by its `label`) each row is a list item read as its title, quiet line, `meta` and what sits at the end, marked "current" when `selected` and "waiting for you" with `attention`; with `checked` or `onCheck` its box comes first, a checkbox named "Select" and the title (`label` names it when the title is markup); pictures, icons and the chevron are hidden. With `href` the row is a link, with only `onClick` a link-role row, and either way Tab reaches it and Enter follows it. An action beside the link is the next Tab stop, with its own ring; `linkLabel`, when set, is the link's name.
 
 Used on: Web, iOS, Android
-Version: 1.9
+Version: 1.10

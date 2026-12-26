@@ -40,7 +40,7 @@ export const Action: Story = () => (
 
 export const Placeholder: Story = () => <div style={row}><Thumb placeholder="Board drawn when you approve the cut" width={220} height={124} /></div>;
 
-export const PlaceholderFigure: Story = () => <div style={row}><Thumb placeholder="No portrait yet" placeholderIcon="age-adult" width={144} height={256} radius="xl" /></div>;
+export const PlaceholderFigure: Story = () => <div style={row}><Thumb placeholder="No portrait yet" placeholderIcon="you" width={144} height={256} radius="xl" /></div>;
 
 export const Drawing: Story = () => <div style={{ maxWidth: 320 }}><Thumb placeholder="Drawing the banner" drawing radius="xl" /></div>;
 
@@ -70,17 +70,3 @@ export const Linked: Story = () => (
     </Thumb>
   </div>
 );
-
-export const Insertable: Story = () => {
-  const [on, setOn] = useState(0);
-  const [added, setAdded] = useState<string[]>([]);
-  return (
-    <div style={{ display: 'grid', gap: 10 }}>
-      <div style={row}>
-        {[0, 1, 2].map((i) => <Thumb key={i} image={art} width={128} height={72} selected={on === i} label={'Take ' + (i + 1)} onClick={() => setOn(i)}
-          onInsert={() => setAdded((a) => [...a, 'Take ' + (i + 1)])} dragData={{ kind: 'video', length: 4 }} />)}
-      </div>
-      <p style={{ margin: 0, color: 'var(--text-secondary)', font: '400 13px/18px var(--font-sans)' }}>{added.length ? 'Added ' + added.join(', ') : 'Nothing added yet'}</p>
-    </div>
-  );
-};

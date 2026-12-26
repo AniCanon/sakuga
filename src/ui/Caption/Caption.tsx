@@ -16,8 +16,7 @@ export interface CaptionProps {
 /**
  * Caption is one subtitle line drawn over video.
  *
- * Not for the quiet line that explains a heading or a field (`Text`); the caption tracks of a cut in the editor (`Timeline`); a
- * planned line with its speaker and translation (`DialogueLine`).
+ * Not for the quiet line that explains a heading or a field (`Text`).
  *
  * Accessibility: Not focusable; read as a paragraph of text where it sits. It isn't a live region, so a new line is not
  * announced as it changes.

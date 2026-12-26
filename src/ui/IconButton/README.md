@@ -8,7 +8,6 @@ Use it for an action that one glyph says better than a word: back, share, like, 
 
 - Not for an action whose meaning needs a word: use `Button`.
 - Not for a glyph that only decorates: use `Icon`.
-- Not for asking Maki: use `AskMaki`.
 
 ## How it works
 

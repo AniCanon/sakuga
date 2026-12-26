@@ -6,7 +6,7 @@ import { Menu, type MenuProps } from './Menu';
 export default { title: 'Sakuga / Containers / Menu' } satisfies StoryDefault;
 
 const items: MenuProps['items'] = [
-  { label: 'Face sheet and variants', icon: 'frame-portrait', href: '/smith/face' },
+  { label: 'Face sheet and variants', icon: 'aspect', href: '/smith/face' },
   { label: 'Delete Smith', icon: 'trash', tone: 'danger', separated: true, onClick: () => {} },
 ];
 

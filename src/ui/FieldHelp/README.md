@@ -4,7 +4,7 @@ FieldHelp is the ⓘ beside a field name.
 
 ## When to use
 
-Use it for the ⓘ beside a field's name that says what the field controls, in one bold line and examples: shot type, depth of field. With `examples`, for showing each case of a choice with its picture: how much a thing matters in a shot.
+Use it for the ⓘ beside a field's name that says what the field controls, in one bold line and examples: aperture, depth of field. With `examples`, for showing each case of a choice with its picture: how much of the background is sharp.
 
 - Not for context everyone should see, kept on the page: use `Notice`.
 - Not for a hover card on a mention or a small form: use `Popover`.

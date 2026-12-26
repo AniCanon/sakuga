@@ -9,8 +9,6 @@ Use it for words a person types, on one line or in a text area: a name, a descri
 - Not for one choice from a list: use `Select`.
 - Not for a number stepped a unit at a time: use `NumberField`.
 - Not for words kept as separate tags: use `TagList`.
-- Not for Studio's prompt, with who and where it binds: use `PromptComposer`.
-- Not for writing to Maki: use `MakiComposer`.
 
 ## How it works
 

@@ -1,10 +1,19 @@
-/* Full words: one tip for every part that cuts its text. The unit is the part (a cast tile, an entity row, a map card…); its lines
+/* Full words: one tip for every part that cuts its text. The unit is the part (a cast tile, a select, a panel row…); its lines
    are the cut texts inside it, read whole. The words are already the part's own, so a screen reader hears them in full; the tip is
    for eyes (aria-hidden). It shows after a short rest on hover and at once on keyboard focus, stays while the pointer moves onto
-   it, and leaves on Escape, a scroll, or the pointer and focus leaving both. */
-const FULL_UNIT = '.sk-cast,.sk-erow,.sk-map__node,.sk-select,.sk-tl__flag,.sk-tl__label,.sk-tl__name,.sk-panelrow,.sk-props__value,.sk-qrow,.sk-picker__title,.sk-pick,.sk-layers__item,.sk-activity-row,.sk-audio,.sk-voice,.sk-mk-file,.sk-pbar__sec,.sk-prodnav__head,.sk-prodnav__scene,.sk-scrub2__arcname,.sk-viewhead,.sk-prem,.sk-mchip';
+   it, and leaves on Escape, a scroll, or the pointer and focus leaving both. A part built outside Sakuga joins in with data-sk-full
+   on itself and data-sk-cut on each text that can be cut. */
+const FULL_UNIT = '.sk-cast,.sk-select,.sk-panelrow,.sk-props__value,.sk-picker__title,.sk-audio,[data-sk-full]';
 
-const FULL_CUT = '.sk-cast__name,.sk-cast__role,.sk-cast--row,.sk-erow__text,.sk-erow__chip,.sk-erow__source,.sk-map__text,.sk-map__rest,.sk-map__event,.sk-select__text,.sk-select__value,.sk-tl__flag,.sk-tl__label,.sk-tl__name,.sk-panelrow__value,.sk-props__value,.sk-qrow__event,.sk-picker__title,.sk-pick,.sk-layers__item,.sk-activity-row__text,.sk-audio__sub,.sk-voice__text,.sk-mk-file,.sk-pbar__sec,.sk-prodnav__head,.sk-prodnav__scene,.sk-scrub2__arcname,.sk-viewhead,.sk-prem__title,.sk-mchip__text';
+const FULL_CUT = '.sk-cast__name,.sk-cast__role,.sk-cast--row,.sk-select__text,.sk-select__value,.sk-panelrow__value,.sk-props__value,.sk-picker__title,.sk-audio__sub,[data-sk-cut]';
+
+/* A control showing the list or menu it opens: its words are already on show, and the tip would sit over the page above it.
+   A section that folds has no popup, so its tips stay */
+const POPUP_OPEN = '[aria-haspopup][aria-expanded="true"]';
+
+function popupOpen(el: Element): boolean {
+  return el.matches(POPUP_OPEN) || !!el.querySelector(POPUP_OPEN);
+}
 
 /** How long the pointer rests before the tip shows, in ms. */
 export const FULL_REST = 400;
@@ -54,6 +63,7 @@ export function installFullWords(): () => void {
     if (tip) { tip.remove(); tip = null; }
   };
   const show = (u: Element) => {
+    if (popupOpen(u)) return;
     const lines = linesOf(u);
     if (!lines) return;
     hide();
@@ -106,11 +116,15 @@ export function installFullWords(): () => void {
   };
   const focusOut = (e: FocusEvent) => { if (unit && !unit.contains(e.relatedTarget as Node | null)) hide(); };
   const key = (e: KeyboardEvent) => { if (e.key === 'Escape' && tip) hide(); };
+  /* A press opens the list after the event: read it in the next frame */
+  const pressed = () => { requestAnimationFrame(() => { if (unit && popupOpen(unit)) hide(); }); };
   document.addEventListener('pointerover', over);
   document.addEventListener('pointerout', out);
   document.addEventListener('focusin', focusIn);
   document.addEventListener('focusout', focusOut);
   document.addEventListener('keydown', key);
+  document.addEventListener('click', pressed, true);
+  document.addEventListener('keyup', pressed, true);
   window.addEventListener('scroll', hide, true);
   return () => {
     hide();
@@ -119,6 +133,8 @@ export function installFullWords(): () => void {
     document.removeEventListener('focusin', focusIn);
     document.removeEventListener('focusout', focusOut);
     document.removeEventListener('keydown', key);
+    document.removeEventListener('click', pressed, true);
+    document.removeEventListener('keyup', pressed, true);
     window.removeEventListener('scroll', hide, true);
   };
 }

@@ -7,22 +7,22 @@
 export const SOUND_KEY = 'sakuga-sound';
 
 type SoundName = 'press' | 'on' | 'off' | 'choose' | 'open' | 'close' | SoundMoment;
-export type SoundMoment = 'ready' | 'failed' | 'published' | 'fragments' | 'maki';
+export type SoundMoment = 'ready' | 'failed' | 'published';
 
 const SOUND_LEVEL: Record<SoundName, 'touch' | 'surface' | 'moment'> = {
   press: 'touch', on: 'touch', off: 'touch', choose: 'touch', open: 'surface', close: 'surface',
-  ready: 'moment', failed: 'moment', published: 'moment', fragments: 'moment', maki: 'moment',
+  ready: 'moment', failed: 'moment', published: 'moment',
 };
-const SOUND_MOMENTS: readonly string[] = ['ready', 'failed', 'published', 'fragments', 'maki'];
+const SOUND_MOMENTS: readonly string[] = ['ready', 'failed', 'published'];
 const PRESSABLE = '.sk-btn, .sk-ib, .sk-chip, a.sk-listrow, .sk-listrow[role="link"], .sk-panelrow, .sk-props__row, button.sk-thumb, .sk-tlink, .sk-audio__play';
 /* A chooser's own buttons (its arrows too) answer with the choice, never a press as well */
-const CHOOSERS = '.sk-pages, .sk-seg, .sk-tiles, .sk-swatches, .sk-voices';
+const CHOOSERS = '.sk-pages, .sk-seg, .sk-tiles, .sk-swatches';
 /* On phones the platform's haptics answer these */
 const PHONE_ONLY = '.sk-sheet, .sk-sheet-scrim, .sk-tabbar';
 const CHOSEN: Record<string, string> = {
   'aria-pressed': '.sk-seg button',
   'aria-current': '.sk-pages__n',
-  'aria-checked': '.sk-tile[role="radio"], .sk-swatch, .sk-voice',
+  'aria-checked': '.sk-tile[role="radio"], .sk-swatch, [data-sk-choice]',
   'aria-selected': '.sk-picker__opt, .sk-select__option',
 };
 const TOGGLES = '.sk-switch, .sk-check';

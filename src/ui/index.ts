@@ -7,8 +7,10 @@ export { usePageLock } from '../internal/pageLock';
 export { messages } from '../internal/allWords';
 export type { SakugaMessage, SakugaMessages, SakugaTranslate } from '../internal/words';
 
-export { Icon, type IconProps, type IconName } from './Icon/Icon';
-export { iconNames } from './Icon/names';
+export { Icon, type IconProps } from './Icon/Icon';
+/* A star, so an app's `interface AppIcons` in '@anicanon/sakuga/ui' reaches the one Icon reads */
+export * from './Icon/appIcons';
+export { iconNames, type SakugaIconName } from './Icon/names';
 export { rtlMirroredIcons, type RtlMirroredIcon } from './Icon/rtl';
 export { Text, type TextProps, type TextVariant } from './Text/Text';
 export { TextLink, type TextLinkProps } from './TextLink/TextLink';
@@ -99,4 +101,3 @@ export { Scrubber, type ScrubberProps } from './Scrubber/Scrubber';
 export { VideoPlayer, type VideoPlayerProps } from './VideoPlayer/VideoPlayer';
 export { Waveform, type WaveformProps } from './Waveform/Waveform';
 export { AudioPlayer, type AudioPlayerProps } from './AudioPlayer/AudioPlayer';
-export { Timeline, type TimelineProps } from './Timeline/Timeline';

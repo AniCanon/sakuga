@@ -8,7 +8,6 @@ Use it for one line of context inside a page: something to know, or something th
 
 - Not for confirming that something finished: use `Toast`.
 - Not for a failure where the content should be: use `EmptyState`.
-- Not for a correction pinned to work on a sheet: use `Slip`.
 
 ## How it works
 
@@ -52,4 +51,4 @@ export function NoticeExample() {
 Not focusable itself; the title and text read in place, the icon is hidden, and any action in it takes focus. With `tone` "attention" it says its title and text once, through the page’s one live region, when it appears, with a full stop between them when the title has none: a status role on words there from the start is rarely read. A loader passed as `media` keeps its name.
 
 Used on: Web, iOS, Android
-Version: 1.3
+Version: 1.4

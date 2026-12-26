@@ -9,7 +9,7 @@ import { applyTheme } from '../src/ui/theme';
 import { Sakuga } from '../src/ui/Sakuga';
 import { sound, type SoundMoment } from '../src/ui/sound/sound';
 
-const MOMENTS: SoundMoment[] = ['ready', 'failed', 'published', 'fragments', 'maki'];
+const MOMENTS: SoundMoment[] = ['ready', 'failed', 'published'];
 
 /* Sound is off in every product until a person turns it on, so the workbench has the same switch: on, every control answers as
    the design says, and the moments can be played by hand. It sits outside the story, and the story tests hide it. */

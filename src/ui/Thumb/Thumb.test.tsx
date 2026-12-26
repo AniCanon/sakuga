@@ -90,13 +90,13 @@ describe('Thumb', () => {
   });
 
   it('an empty frame can stand a silhouette above its words, hidden, on the canvas colour', () => {
-    const { container } = render(<Thumb placeholder="No portrait yet" placeholderIcon="age-adult" ratio="9 / 16" />);
+    const { container } = render(<Thumb placeholder="No portrait yet" placeholderIcon="you" ratio="9 / 16" />);
     const sil = container.querySelector('.sk-thumb__silhouette')!;
     expect(sil.getAttribute('aria-hidden')).toBe('true');
     expect(sil.nextElementSibling!.textContent).toBe('No portrait yet');
     expect(container.querySelector('.sk-thumb')!.className).toContain('is-placeholder');
     expect(css).toContain('.sk-thumb.is-placeholder:has(.sk-thumb__silhouette){flex-direction:column;gap:var(--thumb-silhouette-gap);background:var(--thumb-silhouette-bg)}');
-    expect(render(<Thumb image="/a.jpg" placeholder="x" placeholderIcon="age-adult" />).container.querySelector('.sk-thumb__silhouette')).toBeNull();
+    expect(render(<Thumb image="/a.jpg" placeholder="x" placeholderIcon="you" />).container.querySelector('.sk-thumb__silhouette')).toBeNull();
   });
 
   it('keeps a selected ring in forced colours, in Highlight', () => {
@@ -152,28 +152,5 @@ describe('Thumb', () => {
     const { container } = render(<Thumb placeholder="Drawing the banner" drawing image="/a.jpg" />);
     expect(container.querySelector('.is-drawing')).toBeNull();
     expect(container.querySelector('[role="status"]')).toBeNull();
-  });
-});
-
-describe('Thumb with onInsert', () => {
-  it('adds itself: its own Add button, Enter or a double-click on the card, while Space and a press still select', () => {
-    const insert = vi.fn(), pick = vi.fn();
-    const { container } = render(<Thumb title="Popcorn night" image="/p.jpg" onInsert={insert} onClick={pick} />);
-    fireEvent.click(screen.getByRole('button', { name: 'Add Popcorn night' }));
-    expect(insert).toHaveBeenCalledTimes(1);
-    const frame = screen.getByRole('button', { name: 'Popcorn night' });
-    fireEvent.keyDown(frame, { key: 'Enter' });
-    fireEvent.doubleClick(frame);
-    expect(insert).toHaveBeenCalledTimes(3);
-    fireEvent.click(frame);
-    expect(pick).toHaveBeenCalledTimes(1);
-    expect(container.querySelector('.sk-ins')!.getAttribute('aria-describedby')).toBe(container.querySelector('.sk-ins .sk-sr')!.id);
-    expect(container.querySelector('.sk-ins .sk-sr')!.textContent).toBe('Enter or a double-click adds it at the playhead; drag it onto the timeline to place it');
-  });
-
-  it('with dragData it drags, and without onInsert has no Add button', () => {
-    const { container } = render(<Thumb title="Popcorn night" dragData={{ kind: 'video', length: 2 }} />);
-    expect(container.querySelector('.sk-ins')!.getAttribute('draggable')).toBe('true');
-    expect(screen.queryByRole('button', { name: 'Add Popcorn night' })).toBeNull();
   });
 });

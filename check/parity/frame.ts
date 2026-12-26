@@ -23,8 +23,8 @@ if (!params.get('record')) {
   document.head.append(still);
 }
 
-/* With record, the page's audio is a recorder: a decoded buffer is named by its bytes, which are the same eleven MP3s on both
-   sides (press, on, off, choose, open, close, ready, failed, published, fragments, maki), so a side may decode them in any order
+/* With record, the page's audio is a recorder: a decoded buffer is named by its bytes, which are the same nine MP3s on both
+   sides (press, on, off, choose, open, close, ready, failed, published), so a side may decode them in any order
    or only when asked; every buffer started is written to window.__sounds. Links don't navigate, so a pair can be pressed end to end. */
 if (params.get('record')) {
   const played: string[] = [];
@@ -65,21 +65,24 @@ async function run() {
     const bundle = (await import('../../.design/bundle.js?raw')).default;
     new Function(bundle)();
   } else {
-    const [ui, kit, icons, setup, sprite] = await Promise.all([
+    const [ui, icons, setup, sprite, shapes, names] = await Promise.all([
       import('../../src/ui/index'),
-      import('../../src/anicanonkit/index'),
-      import('../../src/icons/icons.svg?url'),
+      import('virtual:reference-icons'),
       import('../../src/ui/install'),
       import('../../src/ui/Icon/sprite'),
+      import('virtual:reference-shapes'),
+      import('virtual:reference-names'),
     ]);
     /* The previews call the bundle's globals outside React, so the port's side runs what <Sakuga> runs, directly */
+    /* A preview may draw icons an app adds to Sakuga's own, so the port's side brings them as an app does: one sprite and their shapes */
     sprite.setIconSprite(icons.default);
+    sprite.setIconRatios(shapes.default);
     setup.install();
-    /* What is not ported yet draws as a labelled gap, so a preview that uses it still runs */
+    /* What this package doesn't have draws as a labelled gap, so a preview that uses it still runs */
     const missing = (lib: string) => (n: string) => (p: { children?: unknown }) =>
       React.createElement('span', { style: { outline: '1px dashed #d33', color: '#d33', font: '12px monospace', padding: 2 } }, `${lib}.${n} not ported`, p?.children as never);
     const space = (mod: object, lib: string) => new Proxy(mod, { get: (t, k: string) => (k in t ? (t as Record<string, unknown>)[k] : missing(lib)(k)) });
-    Object.assign(window, { Sakuga: space(ui, 'Sakuga'), AniCanonKit: space(kit, 'AniCanonKit') });
+    Object.assign(window, { Sakuga: space({ ...ui, iconNames: names.default }, 'Sakuga'), AniCanonKit: space({}, 'AniCanonKit') });
   }
   /* Both sides draw with the fonts already in, so neither measures text in the fallback first (a glide placed then keeps its width) */
   await Promise.all([...document.fonts].map((f) => f.load().catch(() => undefined)));

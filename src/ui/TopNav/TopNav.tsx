@@ -8,6 +8,7 @@ import { Icon } from '../Icon/Icon';
 import { IconButton } from '../IconButton/IconButton';
 import { Menu } from '../Menu/Menu';
 import { SearchField, type SearchFieldProps } from '../SearchField/SearchField';
+import { Skeleton } from '../Skeleton/Skeleton';
 import { useWords } from '../../internal/words';
 import { useImage, pictureNet } from '../../internal/picture';
 import { words as ownWords } from './words';
@@ -42,8 +43,8 @@ export interface TopNavProps {
   label?: string;
   /** Extra class on the root element. */
   className?: string;
-  /** The account button; onClick runs when it is pressed. */
-  account?: { name: string; image?: string; onClick?: MouseEventHandler };
+  /** The account button; onClick runs when it is pressed. `{ loading: true }` keeps the picture's place until you know who is signed in. */
+  account?: { loading?: false; name: string; image?: string; onClick?: MouseEventHandler } | { loading: true };
   /** With href the Create button is a link; without, a button that runs onClick. */
   create?: { label?: string; href?: string; onClick?: MouseEventHandler };
   /** false drops the Search button, which shows with an account or create. An object holds the bar's SearchField: Search calls
@@ -67,23 +68,23 @@ export interface TopNavProps {
  * TopNav is the desktop header: the product's mark and name (`brand`; nothing stands in for a missing name, so always pass it),
  * the main sections as text links, and search and account on the right.
  *
- * Not for navigation on a phone (`TabBar`); the creator's workspace sections (`SideNav`); the views inside a production
- * (`ProductionNav`); the top bar of a full-screen flow (`FlowHeader`).
+ * Not for navigation on a phone (`TabBar`); the creator's workspace sections (`SideNav`); the top bar of a full-screen flow
+ * (`FlowHeader`).
  *
  * Accessibility: A header whose brand link reads the name (the logo is hidden; without `brand.href` the brand is the name
  * alone, not a link), then a navigation named by `label` (default "Main") whose links mark the current page (a link without
- * `href` is a button running its `onClick`, never a link to #); Tab moves through them, then the `actions`, then, when there
- * is an account or Create, "Search" (running `onSearch`, or `search.onOpen`; while searching, the search landmark and "Close
+ * `href` is a button running its `onClick`, never a link to #); Tab moves through them, then the `actions`, then, when there is
+ * an account or Create, "Search" (running `onSearch`, or `search.onOpen`; while searching, the search landmark and "Close
  * search" take the links' place and Search is gone), then Create and the account button ("Your account, Aiko Mori", running
  * `account.onClick`). Links that don't fit fold into "More", a button that opens them as a menu; the current page never folds.
  *
- * @version 1.8
+ * @version 1.9
  * @see README.md for when to use it, its states and its accessibility in full.
  */
 export function TopNav(props: TopNavProps) {
   const tx = useWords(ownWords);
   const brand = props.brand || {};
-  const acct = props.account, actions = props.actions || slots(props.children).get('actions'), acctPic = useImage(acct && acct.image);
+  const waiting = !!props.account && !!props.account.loading, acct = props.account && !props.account.loading ? props.account : null, actions = props.actions || slots(props.children).get('actions'), acctPic = useImage(acct && acct.image);
   const links = useRef<HTMLElement>(null);
   const sf = props.search && typeof props.search === 'object' ? props.search : null, finding = !!(sf && sf.open), was = useRef(finding), acts = useRef<HTMLDivElement>(null);
   /* Closing the search unmounts the button that held focus: focus goes back to Search, unless it already moved elsewhere */
@@ -209,8 +210,9 @@ export function TopNav(props: TopNavProps) {
       </nav>
       <div ref={acts} className="sk-nav__actions">
         {actions}
-        {props.search !== false && !finding && (acct || props.create) && <IconButton className="sk-nav__find" variant="plain" icon="search" label={tx('search')} onClick={(sf && sf.onOpen) || props.onSearch} />}
+        {props.search !== false && !finding && (props.account || props.create) && <IconButton className="sk-nav__find" variant="plain" icon="search" label={tx('search')} onClick={(sf && sf.onOpen) || props.onSearch} />}
         {props.create && <Button variant="ghost" href={props.create.href} onClick={props.create.onClick}>{props.create.label || tx('create')}</Button>}
+        {waiting && <span className="sk-nav__account is-waiting" aria-hidden="true"><Skeleton round width="100%" height="100%" /></span>}
         {acct && (
           <button type="button" className="sk-nav__account" aria-label={acct.name ? tx('accountOf', { name: acct.name }) : tx('account')} onClick={acct.onClick}>
             {acctPic.src ? <img src={acctPic.src} alt="" onError={acctPic.fail} /> : <span>{(acct.name || '?').split(' ').map((w) => w[0]).join('').slice(0, 2)}</span>}

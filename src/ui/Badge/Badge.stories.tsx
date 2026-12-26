@@ -17,8 +17,8 @@ export const New: Story = () => <div style={art}><Badge variant="new">New</Badge
 
 export const Alert: Story = () => (
   <div style={art}>
-    <Badge variant="alert" icon="trait-fierce">Burning</Badge>
-    <Badge icon="mood-chaotic">Ransacked</Badge>
+    <Badge variant="alert" icon="bolt">Burning</Badge>
+    <Badge icon="weather-storm">Ransacked</Badge>
   </div>
 );
 

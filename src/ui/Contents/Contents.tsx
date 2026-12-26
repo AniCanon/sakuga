@@ -32,13 +32,13 @@ export interface ContentsProps {
  * Contents lists a document's sections in order, one press each: the open one reads in label weight, with no fill, marker or
  * underline. With `limit` the first sections show and "{count} more" opens the rest.
  *
- * Not for a page's main sections (`SideNav`, `TopNav`); rows with a picture, a second line or an action (`ListRow`); a link inside a
- * sentence (`TextLink`); the views inside a production (`ProductionNav`).
+ * Not for a page's main sections (`SideNav`, `TopNav`); rows with a picture, a second line or an action (`ListRow`); a link
+ * inside a sentence (`TextLink`).
  *
  * Accessibility: A navigation named by `label` ("Sections of World rules") holding an ordered list, so a screen reader says how
  * many sections there are. Each section is a link or a button Tab reaches, and the open one is marked current. "6 more" is a
- * button; pressing it puts focus on the first section it opened. In forced colours the open section is drawn in Highlight and focus
- * keeps its ring.
+ * button; pressing it puts focus on the first section it opened. In forced colours the open section is drawn in Highlight and
+ * focus keeps its ring.
  *
  * @version 1.0
  * @see README.md for when to use it, its states and its accessibility in full.

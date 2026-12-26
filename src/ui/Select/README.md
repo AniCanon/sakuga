@@ -4,7 +4,7 @@ A labelled single-choice control that opens a list.
 
 ## When to use
 
-Use it for one choice from a short list of plain values, in a labelled field that opens the list: a faction, with its icon.
+Use it for one choice from a short list of plain values, in a labelled field that opens the list: a country, with its icon.
 
 - Not for one thing among many, with search and groups: use `Picker`.
 - Not for two to four named values seen at once: use `SegmentedControl`.
@@ -59,7 +59,7 @@ import { Select } from '@anicanon/sakuga/ui';
 
 export function SelectExample() {
   return (
-    <Select label="Shot" value="Medium close-up" icon="shot-medium-closeup" />
+    <Select label="Shot" value="Medium close-up" icon="you" />
   );
 }
 ```
@@ -69,4 +69,4 @@ export function SelectExample() {
 A select-only combobox named by the words of `label` together with its value ("Faction Heros"), else by `placeholder`, and described by `hint`; Tab reaches it, and focus stays on it while its list is open. Down, Up, Enter or Space open the list, the arrows, Home, End and a first letter move the active option (read as the active descendant, "selected" on the chosen one), Enter or Space picks it, and Escape or Tab closes the list. The arrows still reach a `disabled` option, read as unavailable with its reason after its label, and it can't be picked. The active option is kept in view, and with no `options` the field is unavailable. A swatch is hidden from screen readers: the option's label names the colour. In forced colours the chip keeps its colour and takes a `CanvasText` edge. When the page changes `value` the name follows it, and a `value` not among the options is named by the placeholder, never by its key, with no option read as selected. With `error` the control is `aria-invalid` and described by the message (the hint is not shown); with `disabled` it is disabled and Tab skips it.
 
 Used on: Web, iOS, Android
-Version: 1.6
+Version: 1.7

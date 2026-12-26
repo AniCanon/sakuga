@@ -30,9 +30,8 @@ export interface SectionHeaderProps {
 /**
  * SectionHeader opens a shelf: a heading, the line that explains what is on it, and an optional See all link.
  *
- * Not for a labelled group of rows in a Story panel, with its count (`PanelSection`); the top of a side panel in Story
- * (`PanelHeader`); the top of an app page, with its title-1 and view switch (`PageHeader`); the top of a production view
- * (`ViewHeader`); the label over a single control in a form (`Field`).
+ * Not for the top of an app page, with its title-1 and view switch (`PageHeader`); the label over a single control in a form
+ * (`Field`).
  *
  * Accessibility: The title is a heading (`as`, default h2) with its count read inside it, then the subtitle as text, and Tab
  * reaches the See all link, named by `action.ariaLabel` or `action.label` (an action with only `onClick` is a button, never a

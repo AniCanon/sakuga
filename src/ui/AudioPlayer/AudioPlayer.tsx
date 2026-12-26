@@ -45,11 +45,10 @@ export interface AudioPlayerProps {
 
 /**
  * A voice line or sound clip: a round play button, a `Waveform` you can click, drag or arrow through to seek, and the time. Use
- * it wherever a character's voice or an audio take is heard. Listening only: voice settings live in casting, never next to the
- * player.
+ * it wherever a recording is heard. Listening only: its settings live elsewhere, never next to the player.
  *
- * Not for a sound drawn as bars alone, such as a track in the cut (`Waveform`); choosing a voice to cast (`VoiceTiles`); a
- * sound's level and mute (`VolumeControl`); the playhead of an episode or a short (`Scrubber`).
+ * Not for a sound drawn as bars alone, such as a track in the cut (`Waveform`); the playhead of an episode or a short
+ * (`Scrubber`).
  *
  * Accessibility: Tab reaches the play button, announced "Play" or "Pause" (from `playing` once it is given) followed by
  * `label`, else `title` (or "audio"), then the title's actions (`children`), then, with `onSeek`, the waveform: a slider named

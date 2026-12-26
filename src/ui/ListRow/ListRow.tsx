@@ -1,16 +1,13 @@
 import { useContext, useLayoutEffect, useRef, useState, type CSSProperties, type FocusEvent, type MouseEvent, type MouseEventHandler, type ReactNode } from 'react';
 import { cx } from '../../internal/cx';
-import { insertProps, type InsertData } from '../../internal/insert';
 import { lightRest } from '../../internal/light';
 import { pressProps } from '../../internal/press';
 import { slots } from '../../internal/slots';
 import { textOf } from '../../internal/text';
 import { Checkbox } from '../Checkbox/Checkbox';
 import { Icon, type IconName } from '../Icon/Icon';
-import { IconButton } from '../IconButton/IconButton';
 import { ListReorderContext } from '../List/reorder';
 import { Thumb } from '../Thumb/Thumb';
-import { useUid } from '../../internal/uid';
 import { useWords } from '../../internal/words';
 import { words as ownWords } from './words';
 import '../../base.css';
@@ -19,12 +16,7 @@ import './ListRow.css';
 export interface ListRowProps {
   /** The row's title. */
   title: ReactNode;
-  /** Adds it to the cut, as on Thumb: Insert at the row's end (on hover, focus and when selected), a double-click or Enter inserts at the
-      playhead. */
-  onInsert?: () => void;
-  /** As on Thumb: the row drags onto a Timeline with onDrop. */
-  dragData?: InsertData;
-  /** Internal: the row InsertRow draws inside itself. */
+  /** Internal: draws the row alone, for a part that is the list item around it. */
   insertInner?: boolean;
   /** The quiet line under it. */
   sub?: ReactNode;
@@ -62,8 +54,7 @@ export interface ListRowProps {
   label?: string;
   /** Names the row link when its words don't say where it goes ("Continue Episode 2"); it replaces what the link reads. */
   linkLabel?: string;
-  /** An action of its own beside the link (Publish), its own Tab stop; also slot="action". A row that adds itself keeps it after
-      Insert (a take's More, with Use and Reject), and a double-click or Enter on it never inserts the row. */
+  /** An action of its own beside the link (Publish), its own Tab stop; also slot="action". */
   action?: ReactNode;
   /** A trailing chevron: the row opens something. */
   chevron?: boolean;
@@ -80,29 +71,26 @@ export interface ListRowProps {
 /**
  * ListRow is one row of a `List`: a title and a quiet line under it, with an optional `icon` or `image` before it, a `meta`
  * column (a timecode) and whatever sits at the end (a switch, a button, a check). `selected` marks the current row the way
- * every list and nav does: its title in ink and bold while the other rows' titles go a step quieter, no dot, no fill and no edge;
- * `href` makes it a link; `loose` gives it more room (settings lists). Every row stands at least as tall as a row with a quiet line.
+ * every list and nav does: its title in ink and bold while the other rows' titles go a step quieter, no dot, no fill and no
+ * edge; `href` makes it a link; `loose` gives it more room (settings lists). Every row stands at least as tall as a row with a
+ * quiet line.
  *
- * Not for a quiet action inside a line of text (`TextLink`); a row on Story with a picture, a state and the work that told it
- * (`EntityRow`); each kind of setting with its value, opening the full choice (`PropertyList`); measured facts, a name and its
- * value (`FactList`); a cut on an ekonte sheet (`CutRow`).
+ * Not for a quiet action inside a line of text (`TextLink`); each kind of setting with its value, opening the full choice
+ * (`PropertyList`); measured facts, a name and its value (`FactList`).
  *
  * In a `List` with `onReorder` the row gets a grip at its start (see `List`).
  *
- * Accessibility: With `onInsert`, Enter or a double-click inserts (the item is described "Enter or a double-click inserts it
- * at the playhead; drag it onto the timeline to place it") and Insert is its own button named "Insert" and the name, followed
- * by the row's `action` when it has one. Inside
- * List (a list named by its `label`) each row is a list item read as its title, quiet line, `meta` and what sits at the end,
- * marked "current" when `selected` and "waiting for you" with `attention`; with `checked` or `onCheck` its box comes first, a
- * checkbox named "Select" and the title (`label` names it when the title is markup); pictures, icons and the chevron are
- * hidden. With `href` the row is a link, with only `onClick` a link-role row, and either way Tab reaches it and Enter follows
- * it. An action beside the link is the next Tab stop, with its own ring; `linkLabel`, when set, is the link's name.
+ * Accessibility: Inside List (a list named by its `label`) each row is a list item read as its title, quiet line, `meta` and
+ * what sits at the end, marked "current" when `selected` and "waiting for you" with `attention`; with `checked` or `onCheck`
+ * its box comes first, a checkbox named "Select" and the title (`label` names it when the title is markup); pictures, icons and
+ * the chevron are hidden. With `href` the row is a link, with only `onClick` a link-role row, and either way Tab reaches it and
+ * Enter follows it. An action beside the link is the next Tab stop, with its own ring; `linkLabel`, when set, is the link's
+ * name.
  *
- * @version 1.9
+ * @version 1.10
  * @see README.md for when to use it, its states and its accessibility in full.
  */
 export function ListRow(props: ListRowProps) {
-  if ((props.onInsert || props.dragData) && !props.insertInner) return <InsertRow {...props} />;
   const tx = useWords(ownWords);
   const sl = slots(props.children);
   const grip = useGrip(props);
@@ -151,22 +139,6 @@ export function ListRow(props: ListRowProps) {
     </Tag>
   );
   return wrap && !props.insertInner ? <div role="listitem" className={pick || side ? 'sk-listrow-pick' : 'sk-contents'}>{pick}{row}{side}</div> : row;
-}
-
-/* A row that adds itself, as InsertThumb: Insert at its end, a double-click or Enter inserts at the playhead, and it drags onto the timeline */
-function InsertRow(props: ListRowProps) {
-  const tx = useWords(ownWords), help = useUid('sk-ins') + '-help';
-  const name = props.label || (typeof props.title === 'string' ? props.title : textOf(props.title));
-  const act = slots(props.children).get('action') || props.action || null;
-  return (
-    <div role="listitem" className={cx('sk-ins', 'sk-ins--row', act && 'has-action', props.className)} {...insertProps(props, name, help)}>
-      <ListRow {...props} insertInner onInsert={undefined} dragData={undefined} action={undefined} onClick={props.onClick || (() => {})} label={name} />
-      {props.onInsert && <span className="sk-ins__btn"><IconButton variant="plain" icon="plus" onClick={props.onInsert} label={tx('insertName', { name })} /></span>}
-      {/* Its own Tab stop after Insert; dragging from it never drags the row */}
-      {act && <span className="sk-listrow__action" draggable={false} onDragStart={(e) => { e.preventDefault(); e.stopPropagation(); }}>{act}</span>}
-      {props.onInsert && <span id={help} className="sk-sr">{tx('insertHelp')}</span>}
-    </div>
-  );
 }
 
 /* In a reorderable List: a grip that drags the row or moves it with Up and Down, and the line where a dragged row lands */

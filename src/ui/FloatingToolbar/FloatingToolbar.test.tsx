@@ -11,7 +11,7 @@ function Bar() {
       <button type="button">Before</button>
       <FloatingToolbar>
         <Button variant="ghost" size="sm" icon="plus">Make it an event</Button>
-        <Button variant="ghost" size="sm">Ask Maki</Button>
+        <Button variant="ghost" size="sm">Add a comment</Button>
         <Button variant="ghost" size="sm">Copy</Button>
       </FloatingToolbar>
     </>
@@ -28,7 +28,7 @@ describe('FloatingToolbar', () => {
 
   it('is one Tab stop: arrows move between its buttons, Home and End go to either end', () => {
     render(<Bar />);
-    const [a, b, c] = ['Make it an event', 'Ask Maki', 'Copy'].map((n) => screen.getByRole('button', { name: n }));
+    const [a, b, c] = ['Make it an event', 'Add a comment', 'Copy'].map((n) => screen.getByRole('button', { name: n }));
     expect([a, b, c].map((x) => x.tabIndex)).toEqual([0, -1, -1]);
     a.focus();
     fireEvent.keyDown(a, { key: 'ArrowRight' });
@@ -45,7 +45,7 @@ describe('FloatingToolbar', () => {
 
   it('Tab comes back to the one last focused', () => {
     render(<Bar />);
-    const a = screen.getByRole('button', { name: 'Make it an event' }), b = screen.getByRole('button', { name: 'Ask Maki' });
+    const a = screen.getByRole('button', { name: 'Make it an event' }), b = screen.getByRole('button', { name: 'Add a comment' });
     a.focus();
     fireEvent.keyDown(a, { key: 'ArrowRight' });
     screen.getByRole('button', { name: 'Before' }).focus();

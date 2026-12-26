@@ -6,7 +6,7 @@ import '../../base.css';
 import './PanelRow.css';
 
 export interface PanelRowProps {
-  /** The section's AniCanon icon. */
+  /** The section's icon. */
   icon: IconName;
   /** The section's name. */
   title: string;
@@ -29,12 +29,12 @@ export interface PanelRowProps {
 }
 
 /**
- * PanelRow is Studio’s folded section: an icon, the section’s name and its current value, with the chevron that opens it, at
- * the row's end with or without a value. `open` turns the chevron on `motion-fast`; `onClick` toggles it; `href` makes it a
- * link to where the section is edited.
+ * PanelRow is a folded section: an icon, the section’s name and its current value, with the chevron that opens it, at the row's
+ * end with or without a value. `open` turns the chevron on `motion-fast`; `onClick` toggles it; `href` makes it a link to where
+ * the section is edited.
  *
- * Not for several kinds of setting listed together, each opening its full choice (`PropertyList`); a Studio card with its
- * controls showing (`Panel`); one thing on a row of a list (`ListRow`); one setting on or off (`Switch`).
+ * Not for several kinds of setting listed together, each opening its full choice (`PropertyList`); a card with its controls
+ * showing (`Panel`); one thing on a row of a list (`ListRow`); one setting on or off (`Switch`).
  *
  * Accessibility: A button (a link with `href`) that Tab reaches; Enter runs `onClick`, and Space does too on a button. A screen
  * reader hears its title and value, then, when `open` is given on a button, expanded or collapsed from it; the icon and chevron

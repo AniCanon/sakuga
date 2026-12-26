@@ -11,7 +11,7 @@ const list = JSON.parse(readFileSync(listPath, 'utf8'));
 const internal = Object.keys(JSON.parse(readFileSync(join(root, 'scripts/css-owners.json'), 'utf8')).internal || {});
 const write = process.argv.includes('--write');
 
-const libraries = { ui: { library: 'Core', package: '@anicanon/sakuga/ui' }, anicanonkit: { library: 'Kit', package: '@anicanon/sakuga/anicanonkit' } };
+const libraries = { ui: { library: 'Core', package: '@anicanon/sakuga/ui' } };
 const folders = Object.keys(libraries).flatMap((lib) =>
   readdirSync(join(root, 'src', lib), { withFileTypes: true })
     .filter((e) => e.isDirectory() && existsSync(join(root, 'src', lib, e.name, e.name + '.tsx')) && !internal.includes(e.name))
@@ -88,20 +88,17 @@ function whenToUse(c) {
 }
 /* llms.txt: the package in a paragraph, then one line per component: its name linked to its README, what it is, and when to use it */
 const llmsPath = join(root, 'llms.txt');
-const librariesOrder = [['Core', '@anicanon/sakuga/ui', 'ui'], ['Kit', '@anicanon/sakuga/anicanonkit', 'anicanonkit']];
 const llms = [
   '# Sakuga',
   '',
-  '> AniCanon\u2122\'s design system for the web: typed, tree-shakeable React components in two libraries, the core (`@anicanon/sakuga/ui`) and AniCanonKit (`@anicanon/sakuga/anicanonkit`), built on AniCanon\'s tokens. Each component\'s README says what it is, when to use it and when not, how it works, its props (generated from the shipped types), an example that compiles, and how it is reached and read.',
+  '> AniCanon\u2122\'s design system for the web: typed, tree-shakeable React components (`@anicanon/sakuga/ui`), built on Sakuga\'s tokens. Each component\'s README says what it is, when to use it and when not, how it works, its props (generated from the shipped types), an example that compiles, and how it is reached and read.',
   '',
-  'Import a component from its library, wrap the app in `<Sakuga>` (from `@anicanon/sakuga/ui`), and load `@anicanon/sakuga/tokens.css` and `@anicanon/sakuga/fonts.css` once.',
-  ...librariesOrder.flatMap(([library, pkg, dir]) => [
-    '',
-    `## ${library === 'Core' ? 'Core' : 'AniCanonKit'} (\`${pkg}\`)`,
-    '',
-    ...list.components.filter((c) => c.library === library).sort((a, b) => a.name.localeCompare(b.name))
-      .map((c) => `- [${c.name}](src/${dir}/${c.name}/README.md): ${c.summary}${whenToUse(c)}`),
-  ]),
+  'Import a component from `@anicanon/sakuga/ui`, wrap the app in `<Sakuga>`, and load `@anicanon/sakuga/tokens.css` and `@anicanon/sakuga/fonts.css` once.',
+  '',
+  '## Components',
+  '',
+  ...[...list.components].sort((a, b) => a.name.localeCompare(b.name))
+    .map((c) => `- [${c.name}](src/ui/${c.name}/README.md): ${c.summary}${whenToUse(c)}`),
   '',
 ].join('\n');
 

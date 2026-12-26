@@ -23,8 +23,7 @@ export interface StatusBarProps {
  * StatusBar is the slim bar at the foot of a working surface such as the writing room: where the work sits, whether it is
  * saved, how long it is.
  *
- * Not for actions on the work (`ViewHeader`); the transport and timecode under the editor's picture (`MonitorBar`); the foot of
- * a step in a full-screen flow (`FlowFooter`); confirming that something finished (`Toast`).
+ * Not for the foot of a step in a full-screen flow (`FlowFooter`); confirming that something finished (`Toast`).
  *
  * Accessibility: Not focusable itself; its items read as text in order and anything focusable in them takes focus. Only the
  * `slot="status"` child (or `status`) is read when it changes, through a status region that is always there.
