@@ -68,7 +68,7 @@ export interface OptionTilesProps {
   size?: 'lg';
   /** Tiles to a row. */
   columns?: number;
-  /** Large tiles with `image`: "fill" lays each option's picture across the top of its tile, edge to edge, cropped to 3:2 (a scene, such as who lives in a series); left out, the image is art on a stage (a Fragments pack). */
+  /** Large tiles with `image`: "fill" lays each option's picture across the top of its tile, edge to edge, cropped to 3:2 (a scene, such as who lives in a series); left out, the image is art on a stage. */
   art?: 'stage' | 'fill';
   /** Each tile's icon size in px. */
   iconSize?: number;

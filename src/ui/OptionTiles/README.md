@@ -78,7 +78,7 @@ Use it for a choice that is clearer seen than read: a shape, a layout or a style
 | `multiple` | `boolean` |  | Several can be chosen; `value` is then a list. |
 | `size` | `'lg'` |  | lg: choice cards with description, footnote and badge. |
 | `columns` | `number` |  | Tiles to a row. |
-| `art` | `'stage' \| 'fill'` |  | Large tiles with `image`: "fill" lays each option's picture across the top of its tile, edge to edge, cropped to 3:2 (a scene, such as who lives in a series); left out, the image is art on a stage (a Fragments pack). |
+| `art` | `'stage' \| 'fill'` |  | Large tiles with `image`: "fill" lays each option's picture across the top of its tile, edge to edge, cropped to 3:2 (a scene, such as who lives in a series); left out, the image is art on a stage. |
 | `iconSize` | `number` |  | Each tile's icon size in px. |
 | `note` | `string` |  | The chosen option's one-line description, under the tiles, so the creator learns what it does. |
 | `help` | `object` |  | An ⓘ beside the label that explains the choice (a FieldHelp). |
