@@ -20,7 +20,7 @@ export interface ThumbProps {
   placeholder?: string;
   /** With placeholder: its picture is being made; the app's loader at the frame's centre, the words under it. */
   drawing?: boolean;
-  /** With placeholder: a silhouette above the words, on the canvas colour: an icon of the app's own, never a body-* build. */
+  /** With placeholder: a silhouette above the words, on the canvas colour: an icon of the app's own. */
   placeholderIcon?: IconName;
   /** The frame's corner: none, md, lg, xl or full; the small corner (radius-xs) without it. */
   radius?: 'none' | 'md' | 'lg' | 'xl' | 'full';

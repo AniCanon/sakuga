@@ -40,7 +40,7 @@ Use it for a picture in a frame: a photo in a gallery (`selected`, or `muted` wh
 | `meta` | `string` |  | A quiet line under the title. |
 | `placeholder` | `string` |  | A frame not made yet, naming what will fill it. |
 | `drawing` | `boolean` |  | With placeholder: its picture is being made; the app's loader at the frame's centre, the words under it. |
-| `placeholderIcon` | `IconName` |  | With placeholder: a silhouette above the words, on the canvas colour: an icon of the app's own, never a body-* build. |
+| `placeholderIcon` | `IconName` |  | With placeholder: a silhouette above the words, on the canvas colour: an icon of the app's own. |
 | `radius` | `'none' \| 'md' \| 'lg' \| 'xl' \| 'full'` |  | The frame's corner: none, md, lg, xl or full; the small corner (radius-xs) without it. |
 | `fit` | `'cover' \| 'contain'` |  | contain: the whole picture, e.g. a sheet. |
 | `paper` | `boolean` |  | The white a character sheet is drawn on. |
