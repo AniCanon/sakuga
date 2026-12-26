@@ -1,9 +1,11 @@
 import { defineConfig } from '@playwright/test';
 import { existsSync } from 'node:fs';
-import { join, resolve } from 'node:path';
+import { join } from 'node:path';
+import { referenceDir } from './scripts/design.mjs';
 
-/* The folder SAKUGA_DESIGN_DIR names keeps the reference files and their baselines (snapshots/); unset, baselines live in .snapshots/ */
-const designBaselines = process.env.SAKUGA_DESIGN_DIR ? join(resolve(process.env.SAKUGA_DESIGN_DIR), 'snapshots') : null;
+/* The reference folder (SAKUGA_DESIGN_DIR, else reference/) keeps the reference files and their baselines (snapshots/); without
+   one, baselines live in .snapshots/ */
+const designBaselines = referenceDir ? join(referenceDir, 'snapshots') : null;
 
 /* The built workbench the story tests read; SAKUGA_STORY_PORT moves it when another Ladle holds 61001 */
 const storyPort = Number(process.env.SAKUGA_STORY_PORT) || 61001;

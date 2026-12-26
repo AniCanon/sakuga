@@ -8,9 +8,14 @@ import { fileURLToPath } from 'node:url';
 export const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 export const design = JSON.parse(readFileSync(join(root, 'design.json'), 'utf8'));
 export const designDir = join(root, '.design');
-/** Where the reference files of each version are kept (`v<version>/`), outside this repository: the folder SAKUGA_DESIGN_DIR names,
- *  or none, and then .design/ is used as it is. */
-export const referenceDir = process.env.SAKUGA_DESIGN_DIR ? resolve(process.env.SAKUGA_DESIGN_DIR) : null;
+/** Where the reference files of each version are kept (`v<version>/`, with their baselines in `snapshots/`): the folder
+ *  SAKUGA_DESIGN_DIR names, else the git-ignored reference/ in this checkout when it exists, else none, and then .design/ is used
+ *  as it is. */
+export const referenceDir = process.env.SAKUGA_DESIGN_DIR
+  ? resolve(process.env.SAKUGA_DESIGN_DIR)
+  : existsSync(join(root, 'reference'))
+    ? join(root, 'reference')
+    : null;
 
 /** Whether .design/ holds the files design.json pins (by presence; `npm run design:fetch` checks their hashes). */
 export const hasDesign = () => existsSync(join(designDir, 'bundle.js'));
