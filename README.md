@@ -54,15 +54,27 @@ export function App() {
 
 ### Theme
 
-Dark mode is the default. Use `useTheme()` to read or switch the theme:
+Dark mode is the default. Pass `defaultTheme` to start in light, or to follow the device:
 
 ```tsx
-const { theme, setTheme } = useTheme();
-
-setTheme('light'); // Switch to light
-setTheme('dark');  // Switch to dark
-setTheme(null);    // Reset to default
+<Sakuga icons={icons} defaultTheme="system">
 ```
+
+Use `useTheme()` to read or switch the theme:
+
+```tsx
+const { theme, choice, setTheme } = useTheme();
+
+theme;              // On screen: 'light' or 'dark'
+choice;             // Chosen: 'system', 'light' or 'dark'
+
+setTheme('system'); // Follow the device, as it changes
+setTheme('light');  // Switch to light
+setTheme('dark');   // Switch to dark
+setTheme(null);     // Clear the choice, back to defaultTheme
+```
+
+A choice is kept in `localStorage` under `sakuga-theme`, and every open tab follows it.
 
 You can also set `data-theme="light"` or `data-theme="dark"` on any HTML element to theme part of a page.
 

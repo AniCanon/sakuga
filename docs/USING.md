@@ -18,8 +18,8 @@ keep CSS imports from packages; Vite, webpack and esbuild all do. Never import a
 
 ## 3. Themes
 
-Sakuga is dark until a person chooses light. `useTheme()` reads the theme and switches it; the choice is kept and follows into
-every open tab.
+Sakuga is dark until a person chooses, unless `<Sakuga defaultTheme>` says `light`, or `system` to follow the device. `useTheme()`
+gives the `theme` on screen and the `choice` behind it, and switches it; the choice is kept and follows into every open tab.
 
 - `data-theme="light"` or `data-theme="dark"` on any element themes that part of the page alone.
 - Surfaces over video or artwork stay dark in both themes, so a picture never sits on a light ground. These are Button's `media`
