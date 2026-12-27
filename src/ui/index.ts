@@ -1,5 +1,5 @@
 export { Sakuga, useTheme, type SakugaProps, type ThemeControl } from './Sakuga';
-export type { Theme } from './theme';
+export type { Theme, ThemeChoice } from './theme';
 export { sound, type SoundMoment } from './sound/sound';
 export { transition, type TransitionOptions } from './transition';
 export { announce } from '../internal/live';
