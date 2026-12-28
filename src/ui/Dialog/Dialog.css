@@ -61,3 +61,31 @@
 :root{--dialog-media-min-height:min(var(--dialog-media-height),calc((100vw - 2 * var(--dialog-phone-inset)) * 9 / 16))}
 @media (max-width:767px){.sk-dialog__media:has(>img:first-child){height:auto;min-height:var(--dialog-media-min-height);max-height:var(--dialog-media-height)}}
 @media (max-width:767px){.sk-dialog__media>img:first-child{position:static;display:block;height:auto;aspect-ratio:auto 16/9;min-height:var(--dialog-media-min-height);max-height:var(--dialog-media-height)}}
+/* scene. The picture is the window and the words sit on its dark side, in both themes. The window rises and the picture settles
+   as it opens; reduced motion only fades. A window too narrow for the column takes the whole screen, the picture on top and the
+   words scrolling over it, with the buttons kept at the bottom */
+:root{--dialog-scene-width:1140px;--dialog-scene-height:760px;--dialog-scene-margin:var(--space-600);--dialog-scene-column-width:408px;--dialog-scene-inset:var(--space-800);--dialog-scene-gap:var(--space-400);--dialog-scene-title-font:var(--text-title-1);--dialog-scene-desc-font:var(--text-body);--dialog-scene-rise:46px;--dialog-scene-zoom:1.07;--dialog-scene-duration:600ms;--dialog-scene-phone-room:44%}
+.sk-dialog.sk-dialog--scene{position:relative;width:min(var(--dialog-scene-width),calc(100% - 2 * var(--dialog-scene-margin)));height:min(var(--dialog-scene-height),calc(100% - 2 * var(--dialog-scene-margin)));max-height:none;--dialog-body-padding-x:var(--dialog-scene-inset);--dialog-foot-padding-x:var(--dialog-scene-inset)}
+.sk-dialog__scene{position:absolute;inset:0;overflow:hidden}
+.sk-dialog__scene>*{position:absolute;inset:0;width:100%;height:100%}
+.sk-dialog__scene img{width:100%;height:100%;object-fit:cover}
+.sk-dialog__scene::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,var(--dialog-bg) 0%,var(--dialog-bg) 24%,color-mix(in srgb,var(--dialog-bg) 72%,transparent) 40%,transparent 56%)}
+.sk-dialog--scene>.sk-dialog__body{position:relative;z-index:1;display:flex;flex-direction:column;width:calc(var(--dialog-scene-column-width) + 2 * var(--dialog-scene-inset));max-width:100%;box-sizing:border-box;margin-top:0;padding-top:var(--dialog-scene-inset);padding-bottom:var(--dialog-scene-gap);gap:0}
+.sk-dialog--scene>.sk-dialog__body::before{content:"";flex:1 0 0}
+.sk-dialog__sheet{display:flex;flex-direction:column;gap:var(--dialog-scene-gap)}
+.sk-dialog--scene .sk-dialog__title{font:var(--dialog-scene-title-font);text-wrap:balance}
+.sk-dialog--scene .sk-dialog__desc{font:var(--dialog-scene-desc-font);color:var(--dialog-text-primary)}
+.sk-dialog--scene>.sk-dialog__foot{position:relative;z-index:1;flex-direction:column;justify-content:flex-start;align-items:stretch;width:calc(var(--dialog-scene-column-width) + 2 * var(--dialog-scene-inset));max-width:100%;box-sizing:border-box;padding-top:0;padding-bottom:var(--dialog-scene-inset);box-shadow:none}
+@media (max-height:768px){:root{--dialog-scene-height:672px;--dialog-scene-inset:var(--space-600);--dialog-scene-gap:var(--space-300);--dialog-scene-title-font:var(--text-title-2)}}
+@media (prefers-reduced-motion:no-preference){.sk-dialog.sk-dialog--scene{animation:sk-dialog-scene-rise var(--dialog-scene-duration) var(--ease-arrive) both}.sk-dialog__scene{animation:sk-dialog-scene-settle var(--dialog-scene-duration) var(--ease-arrive) both}}
+@keyframes sk-dialog-scene-rise{from{opacity:0;transform:translateY(var(--dialog-scene-rise))}}
+@keyframes sk-dialog-scene-settle{from{transform:scale(var(--dialog-scene-zoom))}}
+@media (max-width:719px){.sk-dialog-scrim.sk-dialog-scrim--scene{padding:0}
+.sk-dialog.sk-dialog--scene{width:100%;max-width:none;height:100%;max-height:none;border-radius:0}
+.sk-dialog__scene::after{background:linear-gradient(0deg,var(--dialog-bg) 0%,var(--dialog-bg) 40%,transparent 64%)}
+.sk-dialog--scene>.sk-dialog__close{right:auto;left:var(--dialog-media-close-inset);top:max(var(--dialog-media-close-inset),env(safe-area-inset-top,0px))}
+.sk-dialog--scene>.sk-dialog__body,.sk-dialog--scene>.sk-dialog__foot{width:100%}
+.sk-dialog--scene>.sk-dialog__body{padding-top:0}
+.sk-dialog--scene>.sk-dialog__body::before{flex-basis:var(--dialog-scene-phone-room)}
+.sk-dialog__sheet{background:linear-gradient(180deg,transparent 0,var(--dialog-bg) var(--space-800));padding-top:var(--space-800)}
+.sk-dialog--scene>.sk-dialog__foot{background:var(--dialog-bg);padding-bottom:max(var(--dialog-scene-inset),env(safe-area-inset-bottom,0px))}}

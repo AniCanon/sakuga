@@ -68,3 +68,16 @@ a.sk-tile{text-decoration:none;color:inherit;cursor:pointer}
 .sk-tiles--thumb .sk-tile__text{font:var(--option-tiles-thumb-text-font)}
 .sk-tile__tick{display:flex;flex:none;width:var(--option-tiles-thumb-tick-size);height:var(--option-tiles-thumb-tick-size);color:var(--option-card-selected-border)}
 @media (max-width:767px){.sk-tile__thumb{width:var(--option-tiles-thumb-width-phone)}}
+/* Rows with a value at the end (`end`): the picture, the amount over its name and lines, then the value */
+:root{--option-tiles-ends-gap:var(--gap-sm);--option-tiles-ends-tile-gap:var(--gap-lg);--option-tiles-ends-tile-padding-y:var(--inset-sm);--option-tiles-ends-tile-padding-x:var(--inset-md);--option-tiles-ends-pic-size:calc(var(--space-base) * 11);--option-tiles-ends-words-gap:var(--gap-2xs);--option-tiles-ends-amount-font:var(--text-title-3);--option-tiles-ends-title-font:var(--text-small);--option-tiles-ends-end-font:var(--text-label)}
+.sk-tiles--ends{gap:var(--option-tiles-ends-gap)}
+.sk-tiles--ends .sk-tile--lg{flex-direction:row;align-items:center;gap:var(--option-tiles-ends-tile-gap);padding:var(--option-tiles-ends-tile-padding-y) var(--option-tiles-ends-tile-padding-x);text-align:start}
+.sk-tiles--ends .sk-tile__pic{display:flex;flex:none;width:var(--option-tiles-ends-pic-size);height:var(--option-tiles-ends-pic-size)}
+.sk-tiles--ends .sk-tile__pic img{width:100%;height:100%;object-fit:contain}
+.sk-tiles--ends .sk-tile__pic:empty{display:none}
+.sk-tiles--ends .sk-tile__words{gap:var(--option-tiles-ends-words-gap)}
+.sk-tiles--ends .sk-tile__amount{order:-1;font:var(--option-tiles-ends-amount-font)}
+.sk-tiles--ends .sk-tile__title{font:var(--option-tiles-ends-title-font);color:var(--option-card-text)}
+.sk-tiles--ends .sk-tile__text{font:var(--option-tiles-ends-title-font)}
+.sk-tile__end{display:flex;flex:none;flex-direction:column;align-items:flex-end;font:var(--option-tiles-ends-end-font);font-variant-numeric:tabular-nums}
+.sk-tile__was{color:var(--option-card-foot);font:var(--option-tiles-ends-title-font)}

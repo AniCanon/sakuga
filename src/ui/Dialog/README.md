@@ -17,6 +17,13 @@ Use it for a task or a check that needs the page's whole attention on desktop: c
 - `media` (or children in `slot="media"`) is a picture that leads the window: something to open and look at, such as a film, a product or a place, before acting on it. It runs edge to edge, `dialog-media-height` (364) tall. Below 768 px it is at most 236 tall and follows the picture: a 16:9 one shows whole, a wider one is trimmed to 16:9 so a title at its foot has room, and a taller one is trimmed to 236. Say which part matters with the image's `object-position`. Its foot melts into the window's own colour in both themes. The image comes first; one thing more, such as a logo, sits at its foot. Close is on the picture and stays there while the picture scrolls away with the body.
 - With `media` the title is said and not drawn, so show the name yourself: a logo on the picture, or a heading first in the body when there is none. Never both.
 - Leave `media` out of a task, a form or a confirmation: there the drawn title leads.
+- `scene` is a picture that is the whole window, with the words on its dark side: a moment that is shown as much as said. It is always dark, `title` is drawn large over `description`, the body and the footer sit in a 408 column at the bottom left, and the footer's buttons stack. It is 1140 by 760 (672 high where the window is short), 24 px clear of the edges. Below 720 px it takes the whole screen: the picture on top, Close at the top left, the words scrolling over it and the footer kept at the bottom. The window rises and the picture settles as it opens (600 ms; a fade with reduced motion). Pass the pictures as children of `scene`: each fills the window, so two can cross-fade, and they are decoration. When the words change in place, the new title is announced and focus stays in the window. Not with `media`.
+
+```jsx
+<Dialog open={open} onClose={close} title="Your storage is full" description="Nothing was uploaded."
+  scene={<img src={shelves} alt="" />}
+  footer={<Button variant="primary" fullWidth>Make room</Button>} />
+```
 - The main action sits right in the footer, labelled with what it does ("Add 2 references", "Generate clip").
 - It settles in on `motion-slow` with `ease-enter` and leaves on `motion-base` with `ease-exit`.
 - Its scrim fades in over `motion-slow` and out over `motion-base`, both linear, so the fade reads as one.
@@ -40,6 +47,7 @@ Use it for a task or a check that needs the page's whole attention on desktop: c
 | `title` | `string` | required | The task, as its heading; names the dialog. With `media` it is said, not drawn. |
 | `description` | `string` |  | What happens and what it costs, if anything; describes the dialog. |
 | `media` | `ReactNode` |  | A picture that leads the window, edge to edge, with Close on it: an image first, then anything laid over its foot (a logo). Or children in slot="media". |
+| `scene` | `ReactNode` |  | A picture that fills the whole window, behind the words: always dark, with `title` drawn large and the words in a column at the bottom left (below the picture on a phone, scrolling over it). The nodes given are laid one over another and each fills the window, so two can cross-fade. It is decoration. Not with `media`. |
 | `footer` | `ReactNode` |  | Or children in slot="footer". |
 | `width` | `number \| string` |  | Its width from 768 px up, in px or CSS; below that it takes the screen's width. |
 | `onClose` | `() => void` |  | Runs on Escape, Close and a click on the scrim. |
@@ -79,4 +87,4 @@ export function DeleteScene({ onDelete }: { onDelete: () => void }) {
 A modal dialog named by `title`, drawn or not, and described by `description`; a picture in `media` is decoration unless it has its own alt: focus moves to the field a form leads with, else to the dialog itself, which draws no ring and is announced by its title and description; the first Tab reaches its first control, Tab and Shift+Tab stay inside it, a press on its words keeps focus inside, and Escape, "Close" or a click on the scrim run `onClose`. When it closes, focus goes back to what opened it. With the keyboard up, the field being typed in stays in view.
 
 Used on: Web (desktop and phone)
-Version: 1.12
+Version: 1.13

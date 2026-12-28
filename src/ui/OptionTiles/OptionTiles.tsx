@@ -45,6 +45,14 @@ export interface TileOption {
   badge?: string;
   /** Large tiles: a quiet line at the card's foot. */
   footnote?: string;
+  /** Large tiles: a value at the row's end, such as what it comes to. Any option with one lays the large tiles as compact rows, one to a line: the picture, then `amount` over `label` and `description`, then this. */
+  end?: string;
+  /** With `end`: the value it replaces, under it and struck through. */
+  endWas?: string;
+  /** With `endWas`: what a screen reader hears before it, since a line through words isn't heard, such as "instead of". */
+  endWasLabel?: string;
+  /** Large tiles: keeps `label` as the tile's name for a screen reader without drawing it, where the lines under `amount` say enough. */
+  labelHidden?: boolean;
 }
 
 /** The icon tile picker: one or many options, each with an icon. */
@@ -154,9 +162,10 @@ function TileMenu(props: OptionTilesProps) {
  * each tile is a toggle button: Tab focuses each one, and Enter or Space picks it. A screen reader hears the group, named by
  * the words of `label` (or `ariaLabel`), then each tile with its name, as a radio ("checked" when chosen) or with `multiple` a
  * toggle button ("pressed"), large tiles adding the badge, the amount or cost with its label ("24,990 credits"), the
- * description and the footnote, with icons, art, a stand-in letter and the tick hidden.
+ * description and the footnote, with icons, art, a stand-in letter and the tick hidden. A tile with `end` adds that value, and
+ * `endWas` after the words of `endWasLabel`.
  *
- * @version 1.6
+ * @version 1.7
  * @see README.md for when to use it, its states and its accessibility in full.
  */
 export function OptionTiles(props: OptionTilesProps) {
@@ -168,7 +177,8 @@ function Tiles(props: OptionTilesProps) {
   const values = multi ? ((props.value as string[]) || []) : [props.value as string];
   const isOn = (v: string) => values.indexOf(v) >= 0;
   const note = props.note !== undefined ? props.note : null;
-  const lg = props.size === 'lg', thumb = lg && props.art === 'thumb', columns = thumb ? 1 : props.columns;
+  const lg = props.size === 'lg', ends = lg && (props.options || []).some((o) => o.end !== undefined);
+  const thumb = lg && !ends && props.art === 'thumb', columns = thumb || ends ? 1 : props.columns;
   const grid = useRef<HTMLDivElement>(null), nameId = useUid('sk-tiles') + '-name';
   /* One choice is a radio group: one Tab stop on the chosen tile, the arrows moving to a tile and choosing it */
   const rove = useRoving(grid, { selector: '.sk-tile[role=radio]', select: true });
@@ -185,7 +195,7 @@ function Tiles(props: OptionTilesProps) {
           {props.help && <FieldHelp label={props.label} title={props.help.title} open={props.helpOpen}>{props.help.text}</FieldHelp>}
         </div>
       )}
-      <div ref={grid} className={cx('sk-tiles', lg && 'sk-tiles--lg', lg && columns === 1 && !thumb && 'sk-tiles--rows', lg && props.art === 'fill' && 'sk-tiles--fill', thumb && 'sk-tiles--thumb')} role={multi || ways ? 'group' : 'radiogroup'} onKeyDown={multi || ways ? undefined : rove}
+      <div ref={grid} className={cx('sk-tiles', lg && 'sk-tiles--lg', lg && columns === 1 && !thumb && !ends && 'sk-tiles--rows', lg && !ends && props.art === 'fill' && 'sk-tiles--fill', ends && 'sk-tiles--ends', thumb && 'sk-tiles--thumb')} role={multi || ways ? 'group' : 'radiogroup'} onKeyDown={multi || ways ? undefined : rove}
         aria-labelledby={props.label ? nameId : undefined} aria-label={props.label ? undefined : props.ariaLabel} aria-describedby={props.describedBy} style={{ gridTemplateColumns: 'repeat(' + (columns || (lg ? 3 : 4)) + ', minmax(0, 1fr))' }}>
         {multi ? null : <Glide />}
         {(props.options || []).map((o) => {
@@ -193,14 +203,26 @@ function Tiles(props: OptionTilesProps) {
           if (lg) {
             const words = (
               <>
-                <span className="sk-tile__title">{o.label}{o.badge && <span className="sk-sr">{', ' + o.badge}</span>}</span>
+                <span className={o.labelHidden ? 'sk-sr' : 'sk-tile__title'}>{o.label}{o.badge && <span className="sk-sr">{', ' + o.badge}</span>}</span>
                 {o.amount && price(o.amount, 'sk-tile__amount')}
                 {o.description && <span className="sk-tile__text">{o.description}</span>}
                 {o.cost && price(o.cost, 'sk-tile__cost')}
                 {o.footnote && <span className="sk-tile__foot">{o.footnote}</span>}
               </>
             );
-            const card = thumb ? (
+            const card = ends ? (
+              <>
+                <span className="sk-tile__pic" aria-hidden="true">{o.image && <img {...pictureNet} src={o.image} alt="" style={o.imagePosition ? { objectPosition: o.imagePosition } : undefined} />}</span>
+                <span className="sk-tile__words">{words}</span>
+                {o.end !== undefined && (
+                  <span className="sk-tile__end">
+                    <span>{o.end}</span>
+                    {o.endWas && <span className="sk-tile__was">{o.endWasLabel && <span className="sk-sr">{o.endWasLabel + ' '}</span>}<s>{o.endWas}</s></span>}
+                  </span>
+                )}
+                {o.badge && <span aria-hidden="true"><Badge>{o.badge}</Badge></span>}
+              </>
+            ) : thumb ? (
               <>
                 <span className="sk-tile__thumb" aria-hidden="true"><Thumb image={o.image} placeholder={o.placeholder || ''} imageStyle={o.imagePosition && 'object-position:' + o.imagePosition} /></span>
                 <span className="sk-tile__words">{words}</span>
@@ -214,8 +236,8 @@ function Tiles(props: OptionTilesProps) {
                 {words}
               </>
             );
-            if (ways) return <GoLink key={o.value || o.label} href={o.href} onClick={o.onClick} className={cx('sk-tile sk-tile--lg', o.image && !thumb && 'has-image')}>{card}</GoLink>;
-            return <button key={o.value} type="button" className={cx('sk-tile sk-tile--lg', o.image && !thumb && 'has-image')} disabled={o.disabled} onClick={click} {...state(o)}>{card}</button>;
+            if (ways) return <GoLink key={o.value || o.label} href={o.href} onClick={o.onClick} className={cx('sk-tile sk-tile--lg', o.image && !thumb && !ends && 'has-image')}>{card}</GoLink>;
+            return <button key={o.value} type="button" className={cx('sk-tile sk-tile--lg', o.image && !thumb && !ends && 'has-image')} disabled={o.disabled} onClick={click} {...state(o)}>{card}</button>;
           }
           return (
             <button key={o.value} type="button" className="sk-tile" disabled={o.disabled} onClick={click} {...state(o)}>

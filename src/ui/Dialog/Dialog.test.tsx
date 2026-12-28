@@ -179,3 +179,21 @@ describe('Dialog in a phone browser', () => {
     expect(dialog.classList.contains('is-scrolled')).toBe(false);
   });
 });
+
+describe('Dialog with a scene', () => {
+  it('is one dark window that draws its title, and keeps focus when its words change', () => {
+    const onClose = vi.fn();
+    const scene = <img src="scene.webp" alt="" />;
+    const { rerender } = render(<Dialog open title="Full" description="Nothing was uploaded." scene={scene} onClose={onClose} footer={<button type="button">Make room</button>} />);
+    const dialog = screen.getByRole('dialog', { name: 'Full' });
+    expect(dialog.getAttribute('data-theme')).toBe('dark');
+    expect(screen.getByRole('heading', { name: 'Full' })).toBeTruthy();
+    expect(screen.queryByRole('img')).toBeNull();
+    fireEvent.keyDown(dialog, { key: 'Escape' });
+    expect(onClose).toHaveBeenCalledOnce();
+
+    rerender(<Dialog open title="Added" scene={scene} onClose={onClose} />);
+    expect(screen.getByRole('dialog', { name: 'Added' })).toBeTruthy();
+    expect(screen.getByRole('heading', { name: 'Added' }).parentElement?.getAttribute('aria-live')).toBe('polite');
+  });
+});
