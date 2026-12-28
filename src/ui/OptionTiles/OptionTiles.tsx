@@ -216,8 +216,8 @@ function Tiles(props: OptionTilesProps) {
                 <span className="sk-tile__words">{words}</span>
                 {o.end !== undefined && (
                   <span className="sk-tile__end">
-                    <span>{o.end}</span>
                     {o.endWas && <span className="sk-tile__was">{o.endWasLabel && <span className="sk-sr">{o.endWasLabel + ' '}</span>}<s>{o.endWas}</s></span>}
+                    <span>{o.end}</span>
                   </span>
                 )}
                 {o.badge && <span aria-hidden="true"><Badge>{o.badge}</Badge></span>}
