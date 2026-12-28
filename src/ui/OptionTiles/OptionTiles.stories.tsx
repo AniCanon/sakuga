@@ -46,6 +46,25 @@ export const LargeFill: Story = () => <div style={{ maxWidth: 720 }}><One label=
 
 export const LargeFillRows: Story = () => <div style={{ maxWidth: 360 }}><One label="Who lives in it" size="lg" art="fill" columns={1} start="people" options={scenes} /></div>;
 
+const albums: TileOption[] = [
+  { value: 'coast', label: 'Coast', image: scene('#4a6fa5', '#2e3b4e'), description: 'Last opened on 26 Jan' },
+  { value: 'hills', label: 'Hills', image: scene('#a5674a', '#4e382e'), description: 'Last opened on 12 Jan' },
+  { value: 'islands', label: 'The Long Way Round the Northern Islands', placeholder: 'T', description: 'Last opened on 3 Nov' },
+];
+
+export const LargeThumb: Story = () => <div style={{ maxWidth: 512 }}><One ariaLabel="Album" size="lg" art="thumb" start="islands" options={albums} /></div>;
+
+/* Two at most: with two chosen, the others wait until one is unticked */
+export const LargeThumbMultiple: Story = () => {
+  const [v, set] = useState(['coast', 'hills']);
+  return (
+    <div style={{ maxWidth: 512 }}>
+      <OptionTiles ariaLabel="Albums" size="lg" art="thumb" multiple value={v} onChange={(x) => set(v.includes(x) ? v.filter((y) => y !== x) : [...v, x])}
+        options={albums.map((a) => ({ ...a, disabled: v.length === 2 && !v.includes(a.value) }))} />
+    </div>
+  );
+};
+
 const create: TileOption[] = [
   { value: 'episode', label: 'Episode', icon: 'play', description: 'Widescreen story, scene by scene', href: '#episode' },
   { value: 'short', label: 'Short', icon: 'video', description: 'Vertical, under a minute', href: '#short' },

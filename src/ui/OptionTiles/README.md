@@ -46,6 +46,9 @@ Use it for a choice that is clearer seen than read: a shape, a layout or a style
 **Packs and plans** pass `image` (the pack's or plan's own art) and `amount` (what it gives, "24,990"), which is the card's headline. `cost` stays what an option charges, never what it gives. The art stands on its own stage above the name, and the chosen card's art comes forward a little. With `columns={1}` (a phone's sheet) the art sits beside the words. Put the price in `description` ("$24.99 · never expires") and on the action ("Buy Bloom · $24.99").
 
 **A scene picture** fills the top of the tile instead: pass `art="fill"` with each option's `image`, and the picture runs edge to edge above the name, cropped to 3:2, its top corners following the tile's. The chosen ring is drawn over the picture, so the choice still reads. Use it when the picture shows what the choice means, such as who lives in a series (people, animal people, creatures), and only with pictures the creator has approved, never stand-ins. With `columns={1}` the picture stays on top, cropped to 2:1. When a picture's subject sits off centre, give that option `imagePosition` (CSS object-position, as on `Thumb`, such as `"30% 0%"`) so both crops keep it.
+
+**Rows of things a person made** (their albums, their projects) pass `art="thumb"`: one column, each option a row with a small 16:9 `image`, its name and `description` beside it, and a tick at the end of each chosen row. Give every option a `placeholder`, such as the first letter of its name: it stands in the frame when there is no picture or it can't load. With `multiple` and a limit, set `disabled` on the rest once the limit is reached, and say above the rows how many are chosen.
+
 - `describedBy` is the id of words under the tiles that describe the choice ("Colour, this panel only"), so they are heard with the group.
 - A `badge` is drawn above the title and read after it ("Colour, The issue's"), so voice control and screen readers start with the title.
 
@@ -64,6 +67,7 @@ Use it for a choice that is clearer seen than read: a shape, a layout or a style
 | `options[].icon` | `IconName` |  | The icon over its name. |
 | `options[].description` | `string` |  | Large tiles: a line on what it is or does. |
 | `options[].image` | `string` |  | Large tiles: the thing's own art on a stage above its name (a pack or a plan). |
+| `options[].placeholder` | `string` |  | With `art="thumb"`: stands in the picture's frame when there is no image or it can't load, such as the first letter of the name. |
 | `options[].imagePosition` | `string` |  | Where the picture's subject sits, as CSS object-position ("30% 0%"), so the crop keeps it; the centre when left out. The same as Thumb's imagePosition. |
 | `options[].amount` | `string \| ButtonTrailing` |  | Large tiles: what it gives, set as the headline, e.g. "24,990"; as a ButtonTrailing it takes a mark before it and words read after it. |
 | `options[].cost` | `string \| ButtonTrailing` |  | Large tiles: what choosing it charges, under the description, e.g. "~10 a second"; the same shape as amount. |
@@ -78,7 +82,7 @@ Use it for a choice that is clearer seen than read: a shape, a layout or a style
 | `multiple` | `boolean` |  | Several can be chosen; `value` is then a list. |
 | `size` | `'lg'` |  | lg: choice cards with description, footnote and badge. |
 | `columns` | `number` |  | Tiles to a row. |
-| `art` | `'stage' \| 'fill'` |  | Large tiles with `image`: "fill" lays each option's picture across the top of its tile, edge to edge, cropped to 3:2 (a scene, such as who lives in a series); left out, the image is art on a stage. |
+| `art` | `'stage' \| 'fill' \| 'thumb'` |  | Large tiles with `image`: "fill" lays each option's picture across the top of its tile, edge to edge, cropped to 3:2 (a scene, such as who lives in a series); left out, the image is art on a stage. "thumb" lays each option as a row: a small 16:9 picture, the words beside it and a tick at the end of each chosen one (things a person made, such as albums); one column. |
 | `iconSize` | `number` |  | Each tile's icon size in px. |
 | `note` | `string` |  | The chosen option's one-line description, under the tiles, so the creator learns what it does. |
 | `help` | `object` |  | An ⓘ beside the label that explains the choice (a FieldHelp). |
@@ -116,7 +120,7 @@ export function ShotType() {
 
 ## Accessibility
 
-With `menu` the tiles are a menu named by `label`, each a menu item radio ("checked" when chosen); the arrows move along it and choose, Home and End go to the ends, and Escape closes it. Ways in (options with `href`) are a group named by `label`, each tile a link (a button with `onClick` alone) read as its name and description. With one choice the tiles are a radio group: one Tab stop, on the chosen tile (the first when none is), so a Dialog opens on the chosen tile; the arrows move to a tile and choose it, Home and End go to the first and last, and an option's `disabled` is skipped. With `multiple` each tile is a toggle button: Tab focuses each one, and Enter or Space picks it. A screen reader hears the group, named by the words of `label` (or `ariaLabel`), then each tile with its name, as a radio ("checked" when chosen) or with `multiple` a toggle button ("pressed"), large tiles adding the badge, the amount or cost with its label ("24,990 credits"), the description and the footnote, with icons and art hidden.
+With `menu` the tiles are a menu named by `label`, each a menu item radio ("checked" when chosen); the arrows move along it and choose, Home and End go to the ends, and Escape closes it. Ways in (options with `href`) are a group named by `label`, each tile a link (a button with `onClick` alone) read as its name and description. With one choice the tiles are a radio group: one Tab stop, on the chosen tile (the first when none is), so a Dialog opens on the chosen tile; the arrows move to a tile and choose it, Home and End go to the first and last, and an option's `disabled` is skipped. With `multiple` each tile is a toggle button: Tab focuses each one, and Enter or Space picks it. A screen reader hears the group, named by the words of `label` (or `ariaLabel`), then each tile with its name, as a radio ("checked" when chosen) or with `multiple` a toggle button ("pressed"), large tiles adding the badge, the amount or cost with its label ("24,990 credits"), the description and the footnote, with icons, art, a stand-in letter and the tick hidden.
 
 Used on: Web, iOS, Android
-Version: 1.5
+Version: 1.6
