@@ -120,6 +120,22 @@ describe('OptionTiles', () => {
     expect(g.querySelectorAll('[role="radio"]')).toHaveLength(0);
   });
 
+  it('as thumb rows, stands a letter in for a missing or broken picture and ticks each chosen row, both hidden from the name', () => {
+    const rows: TileOption[] = [{ value: 'coast', label: 'Coast', image: 'coast.png', placeholder: 'C', description: 'Opened 26 Jan' }, { value: 'hills', label: 'Hills', placeholder: 'H' }];
+    const { rerender } = render(<OptionTiles size="lg" art="thumb" ariaLabel="Album" value="hills" options={rows} />);
+    const g = screen.getByRole('radiogroup', { name: 'Album' });
+    expect(g.className).toBe('sk-tiles sk-tiles--lg sk-tiles--thumb');
+    expect(g.style.gridTemplateColumns).toBe('repeat(1, minmax(0, 1fr))');
+    const coast = screen.getByRole('radio', { name: /^Coast\s*Opened 26 Jan$/ }), hills = screen.getByRole('radio', { name: 'Hills', checked: true });
+    expect(hills.querySelector('.sk-tile__thumb')!.textContent).toBe('H');
+    expect([coast, hills].map((r) => r.querySelectorAll('.sk-tile__tick svg').length)).toEqual([0, 1]);
+    expect(coast.querySelector('.sk-tile__thumb')!.textContent).toBe('');
+    fireEvent.error(coast.querySelector('img')!);
+    expect(coast.querySelector('.sk-tile__thumb')!.textContent).toBe('C');
+    rerender(<OptionTiles size="lg" art="thumb" ariaLabel="Albums" multiple value={['coast', 'hills']} options={rows} />);
+    expect(screen.getAllByRole('button', { pressed: true }).map((r) => r.querySelectorAll('.sk-tile__tick svg').length)).toEqual([1, 1]);
+  });
+
   it('is described by describedBy, and a badge is read once after the title', () => {
     render(<OptionTiles size="lg" label="Plan" describedBy="plan-note" value="creator" options={[{ value: 'creator', label: 'Creator', badge: 'Popular' }]} />);
     expect(screen.getByRole('radiogroup').getAttribute('aria-describedby')).toBe('plan-note');
