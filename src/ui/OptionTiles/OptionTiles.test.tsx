@@ -189,7 +189,7 @@ describe('OptionTiles rows with a value at the end', () => {
       { value: 'b', label: 'Large', labelHidden: true, amount: '5,000', description: 'Enough for more', end: '30' },
     ]} />);
     expect(screen.getByRole('radiogroup').className).toContain('sk-tiles--ends');
-    expect(screen.getByRole('radio', { name: /Small.*1,000.*8.*instead of 10/ })).toBeTruthy();
+    expect(screen.getByRole('radio', { name: /Small.*1,000.*instead of 10.*8/ })).toBeTruthy();
     fireEvent.click(screen.getByRole('radio', { name: /Large/ }));
     expect(onChange).toHaveBeenCalledWith('b');
   });

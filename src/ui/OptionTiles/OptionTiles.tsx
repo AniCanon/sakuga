@@ -47,7 +47,7 @@ export interface TileOption {
   footnote?: string;
   /** Large tiles: a value at the row's end, such as what it comes to. Any option with one lays the large tiles as compact rows, one to a line: the picture, then `amount` over `label` and `description`, then this. */
   end?: string;
-  /** With `end`: the value it replaces, under it and struck through. */
+  /** With `end`: the value it replaces, above it and struck through. */
   endWas?: string;
   /** With `endWas`: what a screen reader hears before it, since a line through words isn't heard, such as "instead of". */
   endWasLabel?: string;
