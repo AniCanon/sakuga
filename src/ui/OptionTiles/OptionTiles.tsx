@@ -215,13 +215,13 @@ function Tiles(props: OptionTilesProps) {
               <>
                 <span className="sk-tile__pic" aria-hidden="true">{o.image && <img {...pictureNet} src={o.image} alt="" style={o.imagePosition ? { objectPosition: o.imagePosition } : undefined} />}</span>
                 <span className="sk-tile__words">{words}</span>
+                {o.badge && <span aria-hidden="true"><Badge>{o.badge}</Badge></span>}
                 {o.end !== undefined && (
                   <span className="sk-tile__end">
                     {o.endWas && <span className="sk-tile__was" aria-hidden={o.endWasLabel ? undefined : true}>{o.endWasLabel && <span className="sk-sr">{o.endWasLabel + ' '}</span>}<s>{o.endWas}</s></span>}
                     <span>{o.end}</span>
                   </span>
                 )}
-                {o.badge && <span aria-hidden="true"><Badge>{o.badge}</Badge></span>}
               </>
             ) : thumb ? (
               <>

@@ -84,7 +84,9 @@
 @keyframes sk-dialog-scene-rise{from{opacity:0;transform:translateY(var(--dialog-scene-rise))}}
 @keyframes sk-dialog-scene-settle{from{transform:scale(var(--dialog-scene-zoom))}}
 @media (max-width:719px){.sk-dialog.sk-dialog--scene{width:100%;height:100%;border-radius:0;--dialog-scene-inset:var(--space-500);--dialog-scene-gap:var(--space-300);--dialog-scene-title-font:var(--text-title-2)}
-.sk-dialog--scene>.sk-dialog__close{right:auto;left:var(--dialog-media-close-inset);top:max(var(--dialog-media-close-inset),env(safe-area-inset-top,0px))}}
+.sk-dialog--scene>.sk-dialog__close{right:auto;left:var(--dialog-media-close-inset);top:max(var(--dialog-media-close-inset),env(safe-area-inset-top,0px))}
+/* What is scrolled into view stops below Close */
+.sk-dialog--scene>.sk-dialog__body{scroll-padding-top:calc(max(var(--dialog-media-close-inset),env(safe-area-inset-top,0px)) + var(--size-target))}}
 /* By the window's own width, so a narrow `width` stacks too */
 @container (max-width:719px){.sk-dialog__scene::after{background:linear-gradient(0deg,var(--dialog-bg) 0%,var(--dialog-bg) 40%,transparent 64%)}
 .sk-dialog--scene>.sk-dialog__body,.sk-dialog--scene>.sk-dialog__foot{width:100%}
