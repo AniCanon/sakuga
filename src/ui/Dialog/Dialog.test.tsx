@@ -179,3 +179,69 @@ describe('Dialog in a phone browser', () => {
     expect(dialog.classList.contains('is-scrolled')).toBe(false);
   });
 });
+
+describe('Dialog with a scene', () => {
+  it('is one dark window that draws its title, and keeps focus when its words change', () => {
+    const onClose = vi.fn();
+    const scene = <img src="scene.webp" alt="" />;
+    const { rerender } = render(<Dialog open title="Full" description="Nothing was uploaded." scene={scene} onClose={onClose} footer={<button type="button">Make room</button>} />);
+    const dialog = screen.getByRole('dialog', { name: 'Full' });
+    expect(dialog.getAttribute('data-theme')).toBe('dark');
+    expect(screen.getByRole('heading', { name: 'Full' })).toBeTruthy();
+    expect(screen.queryByRole('img')).toBeNull();
+    fireEvent.keyDown(dialog, { key: 'Escape' });
+    expect(onClose).toHaveBeenCalledOnce();
+
+    rerender(<Dialog open title="Added" scene={scene} onClose={onClose} />);
+    expect(screen.getByRole('dialog', { name: 'Added' })).toBeTruthy();
+    expect(screen.getByRole('heading', { name: 'Added' }).parentElement?.getAttribute('aria-live')).toBe('polite');
+  });
+
+  it('keeps what the scene holds out of reach of Tab', () => {
+    render(<Dialog open title="Full" scene={<a href="/more">More</a>} />);
+    expect(screen.getByRole('dialog').querySelector('a')?.closest('[inert]')?.getAttribute('aria-hidden')).toBe('true');
+  });
+
+  it('brings the field it opens on into view, and starts a new step at its top', () => {
+    const into = vi.fn();
+    Element.prototype.scrollIntoView = into;
+    vi.spyOn(document, 'hasFocus').mockReturnValue(true);
+    vi.spyOn(Element.prototype, 'getClientRects').mockReturnValue([{}] as unknown as DOMRectList);
+    const scene = <img src="scene.webp" alt="" />;
+    const { rerender } = render(<Dialog open title="Name it" scene={scene}><input aria-label="Name" /></Dialog>);
+    expect(into).toHaveBeenCalledWith({ block: 'nearest' });
+    const body = screen.getByRole('dialog').querySelector('.sk-dialog__body') as HTMLElement;
+    body.scrollTop = 120;
+    rerender(<Dialog open title="Name it" scene={scene}><p>Same step</p></Dialog>);
+    expect(body.scrollTop).toBe(120);
+    rerender(<Dialog open title="Added" scene={scene} />);
+    expect(body.scrollTop).toBe(0);
+    vi.restoreAllMocks();
+    delete (Element.prototype as Partial<Element>).scrollIntoView;
+  });
+
+  it('takes focus back when a part of it removes the focused control by itself', async () => {
+    vi.spyOn(document, 'hasFocus').mockReturnValue(true);
+    let next = () => {};
+    function Step() {
+      const [done, setDone] = useState(false);
+      next = () => setDone(true);
+      return done ? <p>Done</p> : <button type="button">Pay</button>;
+    }
+    render(<Dialog open title="Pay" scene={<img src="scene.webp" alt="" />}><Step /></Dialog>);
+    screen.getByRole('button', { name: 'Pay' }).focus();
+    act(() => next());
+    await vi.waitFor(() => expect(document.activeElement).toBe(screen.getByRole('dialog')));
+    vi.restoreAllMocks();
+  });
+
+  it('starts a new step\'s buttons at their top too', () => {
+    const scene = <img src="scene.webp" alt="" />, footer = <button type="button">Next</button>;
+    const { rerender } = render(<Dialog open title="One" scene={scene} footer={footer} />);
+    const foot = screen.getByRole('dialog').querySelector('.sk-dialog__foot') as HTMLElement;
+    foot.scrollTop = 80;
+    rerender(<Dialog open title="Two" scene={scene} footer={footer} />);
+    expect(foot.scrollTop).toBe(0);
+  });
+});
+

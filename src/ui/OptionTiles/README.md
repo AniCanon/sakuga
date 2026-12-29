@@ -45,6 +45,13 @@ Use it for a choice that is clearer seen than read: a shape, a layout or a style
 
 **Packs and plans** pass `image` (the pack's or plan's own art) and `amount` (what it gives, "24,990"), which is the card's headline. `cost` stays what an option charges, never what it gives. The art stands on its own stage above the name, and the chosen card's art comes forward a little. With `columns={1}` (a phone's sheet) the art sits beside the words. Put the price in `description` ("$24.99 · never expires") and on the action ("Buy Bloom · $24.99").
 
+**Rows with a value at the end.** Give an option `end` and every large tile becomes a compact row, one to a line: its `image`, then `amount` as the headline over `label` and `description`, then `end`. Use it where a short window has to show a few things with what each comes to. `endWas` is the value it replaces, struck through above it; since a line through words isn't heard, pass `endWasLabel` ("instead of"). `labelHidden` keeps the name for a screen reader without drawing it, where the lines under `amount` say enough. The values are plain words: the core knows no unit and no currency.
+
+```jsx
+<OptionTiles size="lg" ariaLabel="Sizes" value={size} onChange={setSize}
+  options={[{ value: 'small', label: 'Small', amount: '1,000', image: small, end: '8', endWas: '10', endWasLabel: 'instead of' }]} />
+```
+
 **A scene picture** fills the top of the tile instead: pass `art="fill"` with each option's `image`, and the picture runs edge to edge above the name, cropped to 3:2, its top corners following the tile's. The chosen ring is drawn over the picture, so the choice still reads. Use it when the picture shows what the choice means, such as who lives in a series (people, animal people, creatures), and only with pictures the creator has approved, never stand-ins. With `columns={1}` the picture stays on top, cropped to 2:1. When a picture's subject sits off centre, give that option `imagePosition` (CSS object-position, as on `Thumb`, such as `"30% 0%"`) so both crops keep it.
 
 **Rows of things a person made** (their albums, their projects) pass `art="thumb"`: one column, each option a row with a small 16:9 `image`, its name and `description` beside it, and a tick at the end of each chosen row. Give every option a `placeholder`, such as the first letter of its name: it stands in the frame when there is no picture or it can't load. With `multiple` and a limit, set `disabled` on the rest once the limit is reached, and say above the rows how many are chosen.
@@ -59,21 +66,6 @@ Use it for a choice that is clearer seen than read: a shape, a layout or a style
 | `label` | `string` |  | The choice's label, over the tiles; it names the group. |
 | `id` | `string` |  | The label's id, which names the tiles. |
 | `options` | `TileOption[]` | required | The tiles, in order. |
-| `options[].value` | `string` | required | What choosing it returns through `onChange`. |
-| `options[].label` | `string` | required | Its name, under its icon or on its card. |
-| `options[].href` | `string` |  | Large tiles: where it goes. With `href` or `onClick` on the options the tiles are ways in (links to pages), not a choice: no chosen state, and `value` on the tiles is not needed. |
-| `options[].onClick` | `MouseEventHandler<HTMLElement>` |  | With ways in: runs on a press, for a tile with no `href`. |
-| `options[].art` | `ReactNode` |  | Small tiles: a picture that is the choice (a balloon's shape, a pose), drawn where the icon goes. |
-| `options[].icon` | `IconName` |  | The icon over its name. |
-| `options[].description` | `string` |  | Large tiles: a line on what it is or does. |
-| `options[].image` | `string` |  | Large tiles: the thing's own art on a stage above its name (a pack or a plan). |
-| `options[].placeholder` | `string` |  | With `art="thumb"`: stands in the picture's frame when there is no image or it can't load, such as the first letter of the name. |
-| `options[].imagePosition` | `string` |  | Where the picture's subject sits, as CSS object-position ("30% 0%"), so the crop keeps it; the centre when left out. The same as Thumb's imagePosition. |
-| `options[].amount` | `string \| ButtonTrailing` |  | Large tiles: what it gives, set as the headline, e.g. "24,990"; as a ButtonTrailing it takes a mark before it and words read after it. |
-| `options[].cost` | `string \| ButtonTrailing` |  | Large tiles: what choosing it charges, under the description, e.g. "~10 a second"; the same shape as amount. |
-| `options[].disabled` | `boolean` |  | Shown dimmed and cannot be chosen (a plan not open yet). |
-| `options[].badge` | `string` |  | Large tiles: a short label in the card's corner ("Most chosen"). |
-| `options[].footnote` | `string` |  | Large tiles: a quiet line at the card's foot. |
 | `menu` | `boolean` |  | A tool's menu: one row of tiles, a menu of radios, its own anchored surface (never inside a Popover); choosing one closes it. |
 | `open` | `boolean` |  | With `menu`: false plays its exit, then it unmounts. Default true. |
 | `onClose` | `() => void` |  | With `menu`: Escape, a press outside or a choice runs it, and focus goes back. |
@@ -123,4 +115,4 @@ export function ShotType() {
 With `menu` the tiles are a menu named by `label`, each a menu item radio ("checked" when chosen); the arrows move along it and choose, Home and End go to the ends, and Escape closes it. Ways in (options with `href`) are a group named by `label`, each tile a link (a button with `onClick` alone) read as its name and description. With one choice the tiles are a radio group: one Tab stop, on the chosen tile (the first when none is), so a Dialog opens on the chosen tile; the arrows move to a tile and choose it, Home and End go to the first and last, and an option's `disabled` is skipped. With `multiple` each tile is a toggle button: Tab focuses each one, and Enter or Space picks it. A screen reader hears the group, named by the words of `label` (or `ariaLabel`), then each tile with its name, as a radio ("checked" when chosen) or with `multiple` a toggle button ("pressed"), large tiles adding the badge, the amount or cost with its label ("24,990 credits"), the description and the footnote, with icons, art, a stand-in letter and the tick hidden.
 
 Used on: Web, iOS, Android
-Version: 1.6
+Version: 1.7

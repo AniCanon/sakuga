@@ -180,3 +180,22 @@ describe('OptionTiles', () => {
   });
 });
 
+
+describe('OptionTiles rows with a value at the end', () => {
+  it('lays one to a line, reads the replaced value with its words, and keeps a hidden name', () => {
+    const onChange = vi.fn();
+    render(<OptionTiles size="lg" ariaLabel="Sizes" value="a" onChange={onChange} options={[
+      { value: 'a', label: 'Small', amount: '1,000', end: '8', endWas: '10', endWasLabel: 'instead of' },
+      { value: 'b', label: 'Large', labelHidden: true, amount: '5,000', description: 'Enough for more', end: '30' },
+    ]} />);
+    expect(screen.getByRole('radiogroup').className).toContain('sk-tiles--ends');
+    expect(screen.getByRole('radio', { name: /Small.*1,000.*instead of 10.*8/ })).toBeTruthy();
+    fireEvent.click(screen.getByRole('radio', { name: /Large/ }));
+    expect(onChange).toHaveBeenCalledWith('b');
+  });
+
+  it('leaves a replaced value unread when nothing says it was replaced', () => {
+    render(<OptionTiles size="lg" ariaLabel="Packs" value="a" options={[{ value: 'a', label: 'Small', end: '8', endWas: '10' }]} />);
+    expect(screen.getByRole('radio').querySelector('.sk-tile__was')?.getAttribute('aria-hidden')).toBe('true');
+  });
+});
