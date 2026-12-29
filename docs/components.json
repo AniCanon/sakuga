@@ -256,7 +256,7 @@
     "iOS",
     "Android"
    ],
-   "version": "1.6",
+   "version": "1.7",
    "url": "https://sakuga.design/components#OptionTiles",
    "accessibility": {
     "standard": "WCAG 2.2 A and AA",
@@ -2039,7 +2039,7 @@
    "used_on": [
     "Web (desktop and phone)"
    ],
-   "version": "1.12",
+   "version": "1.13",
    "url": "https://sakuga.design/components#Dialog",
    "accessibility": {
     "standard": "WCAG 2.2 A and AA",
