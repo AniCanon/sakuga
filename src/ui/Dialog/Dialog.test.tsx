@@ -201,4 +201,22 @@ describe('Dialog with a scene', () => {
     render(<Dialog open title="Full" scene={<a href="/more">More</a>} />);
     expect(screen.getByRole('dialog').querySelector('a')?.closest('[inert]')?.getAttribute('aria-hidden')).toBe('true');
   });
+
+  it('brings the field it opens on into view, and starts a new step at its top', () => {
+    const into = vi.fn();
+    Element.prototype.scrollIntoView = into;
+    vi.spyOn(document, 'hasFocus').mockReturnValue(true);
+    vi.spyOn(Element.prototype, 'getClientRects').mockReturnValue([{}] as unknown as DOMRectList);
+    const scene = <img src="scene.webp" alt="" />;
+    const { rerender } = render(<Dialog open title="Name it" scene={scene}><input aria-label="Name" /></Dialog>);
+    expect(into).toHaveBeenCalledWith({ block: 'nearest' });
+    const body = screen.getByRole('dialog').querySelector('.sk-dialog__body') as HTMLElement;
+    body.scrollTop = 120;
+    rerender(<Dialog open title="Name it" scene={scene}><p>Same step</p></Dialog>);
+    expect(body.scrollTop).toBe(120);
+    rerender(<Dialog open title="Added" scene={scene} />);
+    expect(body.scrollTop).toBe(0);
+    vi.restoreAllMocks();
+    delete (Element.prototype as Partial<Element>).scrollIntoView;
+  });
 });

@@ -93,6 +93,16 @@ export function Dialog({ open, title, description, media, scene, footer, width, 
   useEffect(() => {
     if (scene && open && box.current && document.activeElement === document.body && document.hasFocus()) box.current.focus({ preventScroll: true });
   });
+  /* A scene scrolls where it is short: the field focus opens on is brought into view, and a new step starts at its top */
+  const words = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    const at = document.activeElement;
+    if (open && at && words.current?.contains(at)) at.scrollIntoView?.({ block: 'nearest' });
+  }, [open]);
+  useEffect(() => {
+    const body = words.current;
+    if (body && !body.contains(document.activeElement)) body.scrollTop = 0;
+  }, [title]);
   if (!p.mounted) return null;
   const close = () => <IconButton variant="media" icon="close" label={tx('close')} onClick={onClose} />;
   if (scene) {
@@ -101,7 +111,7 @@ export function Dialog({ open, title, description, media, scene, footer, width, 
         <div ref={box} role="dialog" aria-modal="true" aria-label={title} aria-describedby={description ? desc : undefined} onKeyDown={keys} data-theme="dark" className={cx('sk-dialog sk-dialog--scene', className)} style={width ? ({ '--dialog-scene-width': typeof width === 'number' ? width + 'px' : width } as CSSProperties) : undefined}>
           <div ref={makeInert} className="sk-dialog__scene" aria-hidden="true">{scene}</div>
           <div className="sk-dialog__close">{close()}</div>
-          <div className="sk-dialog__body">
+          <div ref={words} className="sk-dialog__body">
             <div className="sk-dialog__sheet">
               <div aria-live="polite">
                 <h2 className="sk-dialog__title">{title}</h2>
