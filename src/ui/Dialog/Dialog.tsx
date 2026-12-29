@@ -103,6 +103,17 @@ export function Dialog({ open, title, description, media, scene, footer, width, 
     const body = words.current;
     if (body && !body.contains(document.activeElement)) body.scrollTop = 0;
   }, [title]);
+  /* A part of the scene can change step by itself, without the dialog rendering again */
+  const inScene = !!scene;
+  useEffect(() => {
+    const el = box.current;
+    if (!inScene || !open || !el) return undefined;
+    const seen = new MutationObserver(() => {
+      if (document.activeElement === document.body && document.hasFocus()) el.focus({ preventScroll: true });
+    });
+    seen.observe(el, { childList: true, subtree: true });
+    return () => seen.disconnect();
+  }, [inScene, open, p.mounted]);
   if (!p.mounted) return null;
   const close = () => <IconButton variant="media" icon="close" label={tx('close')} onClick={onClose} />;
   if (scene) {

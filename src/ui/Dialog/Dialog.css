@@ -78,7 +78,7 @@
 .sk-dialog__sheet{display:flex;flex-direction:column;gap:var(--dialog-scene-gap)}
 .sk-dialog--scene .sk-dialog__title{font:var(--dialog-scene-title-font);text-wrap:balance}
 .sk-dialog--scene .sk-dialog__desc{font:var(--dialog-scene-desc-font);color:var(--dialog-text-primary)}
-.sk-dialog--scene>.sk-dialog__foot{position:relative;z-index:1;flex-direction:column;justify-content:flex-start;align-items:stretch;width:calc(var(--dialog-scene-column-width) + 2 * var(--dialog-scene-inset));max-width:100%;box-sizing:border-box;padding-top:0;padding-bottom:var(--dialog-scene-inset);box-shadow:none}
+.sk-dialog--scene>.sk-dialog__foot{position:relative;z-index:1;flex-direction:column;flex-wrap:nowrap;min-height:0;overflow-y:auto;justify-content:flex-start;align-items:stretch;width:calc(var(--dialog-scene-column-width) + 2 * var(--dialog-scene-inset));max-width:100%;box-sizing:border-box;padding-top:0;padding-bottom:var(--dialog-scene-inset);box-shadow:none}
 @media (max-height:768px){:root{--dialog-scene-height:672px;--dialog-scene-inset:var(--space-600);--dialog-scene-gap:var(--space-300);--dialog-scene-title-font:var(--text-title-2)}}
 @media (prefers-reduced-motion:no-preference){.sk-dialog.sk-dialog--scene{animation:sk-dialog-scene-rise var(--dialog-scene-duration) var(--ease-arrive) both}.sk-dialog__scene{animation:sk-dialog-scene-settle var(--dialog-scene-duration) var(--ease-arrive) both}}
 @keyframes sk-dialog-scene-rise{from{opacity:0;transform:translateY(var(--dialog-scene-rise))}}

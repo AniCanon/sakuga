@@ -219,4 +219,20 @@ describe('Dialog with a scene', () => {
     vi.restoreAllMocks();
     delete (Element.prototype as Partial<Element>).scrollIntoView;
   });
+
+  it('takes focus back when a part of it removes the focused control by itself', async () => {
+    vi.spyOn(document, 'hasFocus').mockReturnValue(true);
+    let next = () => {};
+    function Step() {
+      const [done, setDone] = useState(false);
+      next = () => setDone(true);
+      return done ? <p>Done</p> : <button type="button">Pay</button>;
+    }
+    render(<Dialog open title="Pay" scene={<img src="scene.webp" alt="" />}><Step /></Dialog>);
+    screen.getByRole('button', { name: 'Pay' }).focus();
+    act(() => next());
+    await vi.waitFor(() => expect(document.activeElement).toBe(screen.getByRole('dialog')));
+    vi.restoreAllMocks();
+  });
 });
+
