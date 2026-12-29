@@ -193,4 +193,9 @@ describe('OptionTiles rows with a value at the end', () => {
     fireEvent.click(screen.getByRole('radio', { name: /Large/ }));
     expect(onChange).toHaveBeenCalledWith('b');
   });
+
+  it('leaves a replaced value unread when nothing says it was replaced', () => {
+    render(<OptionTiles size="lg" ariaLabel="Packs" value="a" options={[{ value: 'a', label: 'Small', end: '8', endWas: '10' }]} />);
+    expect(screen.getByRole('radio').querySelector('.sk-tile__was')?.getAttribute('aria-hidden')).toBe('true');
+  });
 });

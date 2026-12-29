@@ -66,7 +66,8 @@
    the window, never less than where the words are. A window too narrow for the column beside the picture stacks them, the
    picture on top and the words scrolling over it, with the buttons kept at the bottom; on a phone it takes the whole screen */
 :root{--dialog-scene-width:1140px;--dialog-scene-height:760px;--dialog-scene-margin:var(--space-600);--dialog-scene-column-width:408px;--dialog-scene-inset:var(--space-800);--dialog-scene-gap:var(--space-400);--dialog-scene-title-font:var(--text-title-1);--dialog-scene-desc-font:var(--text-body);--dialog-scene-rise:46px;--dialog-scene-zoom:1.07;--dialog-scene-duration:600ms;--dialog-scene-phone-room:44%}
-.sk-dialog.sk-dialog--scene{position:relative;width:min(var(--dialog-scene-width),calc(100% - 2 * var(--dialog-scene-margin)));height:min(var(--dialog-scene-height),calc(100% - 2 * var(--dialog-scene-margin)));max-height:none;--dialog-body-padding-x:var(--dialog-scene-inset);--dialog-foot-padding-x:var(--dialog-scene-inset)}
+.sk-dialog.sk-dialog--scene{position:relative;width:min(var(--dialog-scene-width),calc(100% - 2 * var(--dialog-scene-margin)));height:min(var(--dialog-scene-height),calc(100% - 2 * var(--dialog-scene-margin)));max-width:none;max-height:none;--dialog-body-padding-x:var(--dialog-scene-inset);--dialog-foot-padding-x:var(--dialog-scene-inset)}
+.sk-dialog-scrim.sk-dialog-scrim--scene{padding:0}
 .sk-dialog__scene{position:absolute;inset:0;overflow:hidden}
 .sk-dialog__scene>*{position:absolute;inset:0;width:100%;height:100%}
 .sk-dialog__scene img{width:100%;height:100%;object-fit:cover}
@@ -82,8 +83,7 @@
 @media (prefers-reduced-motion:no-preference){.sk-dialog.sk-dialog--scene{animation:sk-dialog-scene-rise var(--dialog-scene-duration) var(--ease-arrive) both}.sk-dialog__scene{animation:sk-dialog-scene-settle var(--dialog-scene-duration) var(--ease-arrive) both}}
 @keyframes sk-dialog-scene-rise{from{opacity:0;transform:translateY(var(--dialog-scene-rise))}}
 @keyframes sk-dialog-scene-settle{from{transform:scale(var(--dialog-scene-zoom))}}
-@media (max-width:719px){.sk-dialog-scrim.sk-dialog-scrim--scene{padding:0}
-.sk-dialog.sk-dialog--scene{width:100%;max-width:none;height:100%;max-height:none;border-radius:0;--dialog-scene-inset:var(--space-500);--dialog-scene-gap:var(--space-300);--dialog-scene-title-font:var(--text-title-2)}
+@media (max-width:719px){.sk-dialog.sk-dialog--scene{width:100%;height:100%;border-radius:0;--dialog-scene-inset:var(--space-500);--dialog-scene-gap:var(--space-300);--dialog-scene-title-font:var(--text-title-2)}
 .sk-dialog--scene>.sk-dialog__close{right:auto;left:var(--dialog-media-close-inset);top:max(var(--dialog-media-close-inset),env(safe-area-inset-top,0px))}}
 /* By the window's own width, so a narrow `width` stacks too */
 @container (max-width:719px){.sk-dialog__scene::after{background:linear-gradient(0deg,var(--dialog-bg) 0%,var(--dialog-bg) 40%,transparent 64%)}

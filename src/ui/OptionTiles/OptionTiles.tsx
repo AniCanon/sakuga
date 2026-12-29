@@ -49,7 +49,8 @@ export interface TileOption {
   end?: string;
   /** With `end`: the value it replaces, above it and struck through. */
   endWas?: string;
-  /** With `endWas`: what a screen reader hears before it, since a line through words isn't heard, such as "instead of". */
+  /** With `endWas`: what a screen reader hears before it, since a line through words isn't heard, such as "instead of". Without
+   *  it the replaced value is left unread. */
   endWasLabel?: string;
   /** Large tiles: keeps `label` as the tile's name for a screen reader without drawing it, where the lines under `amount` say enough. */
   labelHidden?: boolean;
@@ -216,7 +217,7 @@ function Tiles(props: OptionTilesProps) {
                 <span className="sk-tile__words">{words}</span>
                 {o.end !== undefined && (
                   <span className="sk-tile__end">
-                    {o.endWas && <span className="sk-tile__was">{o.endWasLabel && <span className="sk-sr">{o.endWasLabel + ' '}</span>}<s>{o.endWas}</s></span>}
+                    {o.endWas && <span className="sk-tile__was" aria-hidden={o.endWasLabel ? undefined : true}>{o.endWasLabel && <span className="sk-sr">{o.endWasLabel + ' '}</span>}<s>{o.endWas}</s></span>}
                     <span>{o.end}</span>
                   </span>
                 )}
