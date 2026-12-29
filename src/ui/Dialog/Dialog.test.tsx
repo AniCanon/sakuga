@@ -196,4 +196,9 @@ describe('Dialog with a scene', () => {
     expect(screen.getByRole('dialog', { name: 'Added' })).toBeTruthy();
     expect(screen.getByRole('heading', { name: 'Added' }).parentElement?.getAttribute('aria-live')).toBe('polite');
   });
+
+  it('keeps what the scene holds out of reach of Tab', () => {
+    render(<Dialog open title="Full" scene={<a href="/more">More</a>} />);
+    expect(screen.getByRole('dialog').querySelector('a')?.closest('[inert]')?.getAttribute('aria-hidden')).toBe('true');
+  });
 });

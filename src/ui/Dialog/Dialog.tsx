@@ -56,6 +56,10 @@ function useKeyboardRoom(ref: { current: HTMLElement | null }, on: boolean) {
   }, [on]);
 }
 
+/* A scene is decoration: whatever it holds, a link or a video with controls too, is out of Tab's reach. Set on the element, as
+   React 18 has no `inert` prop */
+const makeInert = (el: HTMLElement | null) => el?.setAttribute('inert', '');
+
 /**
  * Dialog is a window over the page on the web: pickers (photos, a place, a plan), confirmations (unsaved changes) and last
  * checks (what will be sent).
@@ -95,7 +99,7 @@ export function Dialog({ open, title, description, media, scene, footer, width, 
     return (
       <div ref={scrim} className={cx('sk-dialog-scrim sk-dialog-scrim--scene', p.leaving && 'is-leaving')} onClick={(e) => { if (e.target === e.currentTarget && onClose) onClose(); }}>
         <div ref={box} role="dialog" aria-modal="true" aria-label={title} aria-describedby={description ? desc : undefined} onKeyDown={keys} data-theme="dark" className={cx('sk-dialog sk-dialog--scene', className)} style={width ? ({ '--dialog-scene-width': typeof width === 'number' ? width + 'px' : width } as CSSProperties) : undefined}>
-          <div className="sk-dialog__scene" aria-hidden="true">{scene}</div>
+          <div ref={makeInert} className="sk-dialog__scene" aria-hidden="true">{scene}</div>
           <div className="sk-dialog__close">{close()}</div>
           <div className="sk-dialog__body">
             <div className="sk-dialog__sheet">

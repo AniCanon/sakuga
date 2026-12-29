@@ -62,14 +62,16 @@
 @media (max-width:767px){.sk-dialog__media:has(>img:first-child){height:auto;min-height:var(--dialog-media-min-height);max-height:var(--dialog-media-height)}}
 @media (max-width:767px){.sk-dialog__media>img:first-child{position:static;display:block;height:auto;aspect-ratio:auto 16/9;min-height:var(--dialog-media-min-height);max-height:var(--dialog-media-height)}}
 /* scene. The picture is the window and the words sit on its dark side, in both themes. The window rises and the picture settles
-   as it opens; reduced motion only fades. A window too narrow for the column takes the whole screen, the picture on top and the
-   words scrolling over it, with the buttons kept at the bottom */
+   as it opens; reduced motion only fades. The dark reaches past the column however narrow the window is: each stop is a share of
+   the window, never less than where the words are. A window too narrow for the column beside the picture stacks them, the
+   picture on top and the words scrolling over it, with the buttons kept at the bottom; on a phone it takes the whole screen */
 :root{--dialog-scene-width:1140px;--dialog-scene-height:760px;--dialog-scene-margin:var(--space-600);--dialog-scene-column-width:408px;--dialog-scene-inset:var(--space-800);--dialog-scene-gap:var(--space-400);--dialog-scene-title-font:var(--text-title-1);--dialog-scene-desc-font:var(--text-body);--dialog-scene-rise:46px;--dialog-scene-zoom:1.07;--dialog-scene-duration:600ms;--dialog-scene-phone-room:44%}
 .sk-dialog.sk-dialog--scene{position:relative;width:min(var(--dialog-scene-width),calc(100% - 2 * var(--dialog-scene-margin)));height:min(var(--dialog-scene-height),calc(100% - 2 * var(--dialog-scene-margin)));max-height:none;--dialog-body-padding-x:var(--dialog-scene-inset);--dialog-foot-padding-x:var(--dialog-scene-inset)}
 .sk-dialog__scene{position:absolute;inset:0;overflow:hidden}
 .sk-dialog__scene>*{position:absolute;inset:0;width:100%;height:100%}
 .sk-dialog__scene img{width:100%;height:100%;object-fit:cover}
-.sk-dialog__scene::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,var(--dialog-bg) 0%,var(--dialog-bg) 24%,color-mix(in srgb,var(--dialog-bg) 72%,transparent) 40%,transparent 56%)}
+.sk-dialog.sk-dialog--scene{container-type:inline-size;--dialog-scene-words-end:calc(var(--dialog-scene-inset) + var(--dialog-scene-column-width))}
+.sk-dialog__scene::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,var(--dialog-bg) 0%,var(--dialog-bg) max(24%,calc(var(--dialog-scene-words-end) * .6)),color-mix(in srgb,var(--dialog-bg) 72%,transparent) max(40%,var(--dialog-scene-words-end)),transparent max(56%,calc(var(--dialog-scene-words-end) + 5 * var(--dialog-scene-inset) / 2)))}
 .sk-dialog--scene>.sk-dialog__body{position:relative;z-index:1;display:flex;flex-direction:column;width:calc(var(--dialog-scene-column-width) + 2 * var(--dialog-scene-inset));max-width:100%;box-sizing:border-box;margin-top:0;padding-top:var(--dialog-scene-inset);padding-bottom:var(--dialog-scene-gap);gap:0}
 .sk-dialog--scene>.sk-dialog__body::before{content:"";flex:1 0 0}
 .sk-dialog__sheet{display:flex;flex-direction:column;gap:var(--dialog-scene-gap)}
@@ -82,8 +84,9 @@
 @keyframes sk-dialog-scene-settle{from{transform:scale(var(--dialog-scene-zoom))}}
 @media (max-width:719px){.sk-dialog-scrim.sk-dialog-scrim--scene{padding:0}
 .sk-dialog.sk-dialog--scene{width:100%;max-width:none;height:100%;max-height:none;border-radius:0;--dialog-scene-inset:var(--space-500);--dialog-scene-gap:var(--space-300);--dialog-scene-title-font:var(--text-title-2)}
-.sk-dialog__scene::after{background:linear-gradient(0deg,var(--dialog-bg) 0%,var(--dialog-bg) 40%,transparent 64%)}
-.sk-dialog--scene>.sk-dialog__close{right:auto;left:var(--dialog-media-close-inset);top:max(var(--dialog-media-close-inset),env(safe-area-inset-top,0px))}
+.sk-dialog--scene>.sk-dialog__close{right:auto;left:var(--dialog-media-close-inset);top:max(var(--dialog-media-close-inset),env(safe-area-inset-top,0px))}}
+/* By the window's own width, so a narrow `width` stacks too */
+@container (max-width:719px){.sk-dialog__scene::after{background:linear-gradient(0deg,var(--dialog-bg) 0%,var(--dialog-bg) 40%,transparent 64%)}
 .sk-dialog--scene>.sk-dialog__body,.sk-dialog--scene>.sk-dialog__foot{width:100%}
 .sk-dialog--scene>.sk-dialog__body{padding-top:0}
 .sk-dialog--scene>.sk-dialog__body::before{flex-basis:var(--dialog-scene-phone-room)}
