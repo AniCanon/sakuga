@@ -85,13 +85,13 @@
 @keyframes sk-dialog-scene-rise{from{opacity:0;transform:translateY(var(--dialog-scene-rise))}}
 @keyframes sk-dialog-scene-settle{from{transform:scale(var(--dialog-scene-zoom))}}
 @media (max-width:719px){.sk-dialog.sk-dialog--scene{width:100%;height:100%;border-radius:0;--dialog-scene-inset:var(--space-500);--dialog-scene-gap:var(--space-300);--dialog-scene-title-font:var(--text-title-2)}
-.sk-dialog--scene>.sk-dialog__close{right:auto;left:var(--dialog-media-close-inset);top:max(var(--dialog-media-close-inset),env(safe-area-inset-top,0px))}
-/* What is scrolled into view stops below Close */
-.sk-dialog--scene>.sk-dialog__body{scroll-padding-top:calc(max(var(--dialog-media-close-inset),env(safe-area-inset-top,0px)) + var(--size-target))}}
+.sk-dialog--scene>.sk-dialog__close{right:auto;left:var(--dialog-media-close-inset);top:max(var(--dialog-media-close-inset),env(safe-area-inset-top,0px))}}
 /* By the window's own width, so a narrow `width` stacks too */
 @container (max-width:719px){.sk-dialog__scene::after{background:linear-gradient(0deg,var(--dialog-bg) 0%,var(--dialog-bg) 40%,transparent 64%)}
 .sk-dialog--scene>.sk-dialog__body,.sk-dialog--scene>.sk-dialog__foot{width:100%}
 .sk-dialog--scene>.sk-dialog__body{padding-top:0}
+/* Close is over the words here: what is scrolled into view stops below it */
+.sk-dialog--scene>.sk-dialog__body{scroll-padding-top:calc(max(var(--dialog-media-close-inset),env(safe-area-inset-top,0px)) + var(--size-target))}
 .sk-dialog--scene>.sk-dialog__body::before{flex-basis:var(--dialog-scene-phone-room)}
 .sk-dialog__sheet{background:linear-gradient(180deg,transparent 0,var(--dialog-bg) var(--space-800));margin:0 calc(-1 * var(--dialog-body-padding-x));padding:var(--space-800) var(--dialog-body-padding-x) 0}
 .sk-dialog--scene>.sk-dialog__foot{background:var(--dialog-bg);padding-bottom:max(var(--dialog-scene-inset),env(safe-area-inset-bottom,0px))}}

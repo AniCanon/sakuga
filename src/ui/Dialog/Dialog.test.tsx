@@ -234,5 +234,14 @@ describe('Dialog with a scene', () => {
     await vi.waitFor(() => expect(document.activeElement).toBe(screen.getByRole('dialog')));
     vi.restoreAllMocks();
   });
+
+  it('starts a new step\'s buttons at their top too', () => {
+    const scene = <img src="scene.webp" alt="" />, footer = <button type="button">Next</button>;
+    const { rerender } = render(<Dialog open title="One" scene={scene} footer={footer} />);
+    const foot = screen.getByRole('dialog').querySelector('.sk-dialog__foot') as HTMLElement;
+    foot.scrollTop = 80;
+    rerender(<Dialog open title="Two" scene={scene} footer={footer} />);
+    expect(foot.scrollTop).toBe(0);
+  });
 });
 

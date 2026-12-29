@@ -94,14 +94,18 @@ export function Dialog({ open, title, description, media, scene, footer, width, 
     if (scene && open && box.current && document.activeElement === document.body && document.hasFocus()) box.current.focus({ preventScroll: true });
   });
   /* A scene scrolls where it is short: the field focus opens on is brought into view, and a new step starts at its top */
-  const words = useRef<HTMLDivElement>(null);
+  const words = useRef<HTMLDivElement>(null), actions = useRef<HTMLDivElement>(null);
   useEffect(() => {
     const at = document.activeElement;
     if (open && at && words.current?.contains(at)) at.scrollIntoView?.({ block: 'nearest' });
   }, [open]);
   useEffect(() => {
-    const body = words.current;
-    if (body && !body.contains(document.activeElement)) body.scrollTop = 0;
+    const at = document.activeElement;
+    for (const part of [words.current, actions.current]) {
+      if (!part) continue;
+      part.scrollTop = 0;
+      if (at && part !== at && part.contains(at)) at.scrollIntoView?.({ block: 'nearest' });
+    }
   }, [title]);
   /* A part of the scene can change step by itself, without the dialog rendering again */
   const inScene = !!scene;
@@ -131,7 +135,7 @@ export function Dialog({ open, title, description, media, scene, footer, width, 
               {sl.body}
             </div>
           </div>
-          {foot && <div className="sk-dialog__foot">{foot}</div>}
+          {foot && <div ref={actions} className="sk-dialog__foot">{foot}</div>}
         </div>
       </div>
     );
