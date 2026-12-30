@@ -314,3 +314,87 @@ describe('VideoPlayer, an episode', () => {
     expect(document.querySelector('.sk-video__start')!.textContent).toBe('Minimise player');
   });
 });
+
+describe('VideoPlayer, paused by the viewer', () => {
+  const note = <button type="button">About this moment</button>;
+  const shows = () => screen.queryByRole('button', { name: 'About this moment' });
+  const film = (more: object = {}) => <VideoPlayer name="Red Line fight" src="/fight.mp4" step={10} paused={note} {...more} />;
+  const at = (video: HTMLVideoElement, time: number, paused = true) => {
+    Object.defineProperty(video, 'currentTime', { configurable: true, writable: true, value: time });
+    Object.defineProperty(video, 'paused', { configurable: true, value: paused });
+  };
+
+  it('shows what the app gives only once a video that played is paused, and not once it ended or failed', () => {
+    render(film({ startAt: 120 }));
+    const video = document.querySelector('video')!;
+    fireEvent.loadedMetadata(video);
+    fireEvent.seeked(video);
+    expect(shows()).toBeNull();
+    fireEvent.play(video);
+    expect(shows()).toBeNull();
+    fireEvent.pause(video);
+    expect(shows()!.closest('[data-theme="dark"]')).toBeTruthy();
+    fireEvent.waiting(video);
+    expect(shows()).toBeNull();
+    fireEvent.canPlay(video);
+    expect(shows()).toBeTruthy();
+    fireEvent.play(video);
+    Object.defineProperty(video, 'ended', { configurable: true, value: true });
+    fireEvent.pause(video);
+    fireEvent.ended(video);
+    expect(shows()).toBeNull();
+    Object.defineProperty(video, 'ended', { configurable: true, value: false });
+    fireEvent.play(video);
+    fireEvent.pause(video);
+    expect(shows()).toBeTruthy();
+    fireEvent.error(video);
+    expect(shows()).toBeNull();
+  });
+
+  it('comes back when the video is loaded again and stands where it was paused, not before', () => {
+    render(film());
+    const video = document.querySelector('video')!;
+    fireEvent.play(video);
+    at(video, 40);
+    fireEvent.pause(video);
+    fireEvent.emptied(video);
+    expect(shows()).toBeNull();
+    at(video, 0);
+    fireEvent.loadedData(video);
+    expect(shows()).toBeNull();
+    at(video, 40);
+    fireEvent.seeked(video);
+    expect(shows()).toBeTruthy();
+  });
+
+  it('comes after the controls, its button keeps Space, the other keys work from it, and focus moves to play as it goes', () => {
+    const onToggle = vi.fn(), onSeek = vi.fn(), onMute = vi.fn();
+    const { rerender } = render(<VideoPlayer {...episode} time={100} paused={note} onToggle={onToggle} onSeek={onSeek} onMute={onMute} />);
+    const button = shows()!;
+    expect(document.querySelector('.sk-video__controls')!.compareDocumentPosition(button) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+    button.focus();
+    fireEvent.keyDown(button, { key: ' ' });
+    expect(onToggle).not.toHaveBeenCalled();
+    fireEvent.keyDown(button, { key: 'ArrowRight' });
+    expect(onSeek).toHaveBeenLastCalledWith(105);
+    fireEvent.keyDown(button, { key: 'm' });
+    expect(onMute).toHaveBeenCalledWith(true);
+    fireEvent.keyDown(button, { key: 'k' });
+    expect(onToggle).toHaveBeenCalledWith(true);
+    rerender(<VideoPlayer {...episode} time={100} playing paused={note} />);
+    expect(shows()).toBeNull();
+    expect(document.activeElement).toBe(screen.getByRole('button', { name: 'Pause The Legacy of Blood' }));
+  });
+
+  it('takes the large play\'s place on a clip, is not in the phone form, and without it a paused clip is as before', () => {
+    const { rerender } = render(<VideoPlayer {...clip} time={3} paused={note} />);
+    expect(document.querySelector('.sk-video__big')).toBeNull();
+    rerender(<VideoPlayer {...clip} time={0} paused={note} />);
+    expect(shows()).toBeNull();
+    rerender(<VideoPlayer {...episode} time={100} compact paused={note} />);
+    expect(shows()).toBeNull();
+    rerender(<VideoPlayer {...clip} time={3} />);
+    expect(document.querySelector('.sk-video__big')).not.toBeNull();
+    expect(document.querySelector('.sk-video__paused')).toBeNull();
+  });
+});

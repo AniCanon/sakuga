@@ -46,6 +46,10 @@ export interface VideoPlayerProps {
   /** Shown once it has ended (Up next, Watch again): over the dimmed picture, inside the player, so it stays in full screen; the
    *  controls, captions, Skip intro, the overlay and the keys go while it shows. Or a child with slot="end". */
   end?: ReactNode;
+  /** Shown while the viewer has it paused partway: over the picture, clear of the controls, the caption and Skip intro, taking
+   *  presses, inside the player, so it stays in full screen. Never before it first plays, while it waits for frames, once it has
+   *  ended or failed, or in the phone form. */
+  paused?: ReactNode;
   /** The frame shown before it plays, and the picture without `src`. */
   poster?: string;
   /** Names it in every control: "Play {name}". */
@@ -122,7 +126,7 @@ export interface VideoPlayerProps {
 
 const VIDEO_IDLE_MS = 2500, VIDEO_COMPACT = 600;
 
-interface VideoState { playing: boolean; time: number; dur: number; buf: number; loading: boolean; ended: boolean; muted: boolean; full: boolean; shown: boolean; cc: boolean; menu: boolean; w: number; h: number; nat: number; err: boolean }
+interface VideoState { playing: boolean; time: number; dur: number; buf: number; loading: boolean; ended: boolean; muted: boolean; full: boolean; shown: boolean; cc: boolean; menu: boolean; w: number; h: number; nat: number; err: boolean; halted: boolean; foot: number }
 
 type TrackOption = PickerOption & { value: string; kind: 'audio' | 'subtitles' };
 
@@ -154,10 +158,11 @@ function videoAt<T>(list: T[] | undefined, t: number, at: (item: T) => number): 
  * C turns captions on and off, J and L step, Left and Right move; keyboard focus inside keeps the controls shown (a pointer's
  * focus lets them fade); the large play hands its focus to play or pause. The loader is named "Loading {name}". Failed, the
  * message is an alert and its action the one thing Tab reaches. Ended with `end`, it is a group named "{name} has ended"; focus
- * inside the player moves to its first button. Gaps: the time is read through the slider only, with no live update while it
+ * inside the player moves to its first button. What `paused` holds comes after the controls in Tab order, its buttons keep Space and
+ * Enter, and the player's other keys work from it; as it goes, focus inside it moves to play or pause. Gaps: the time is read through the slider only, with no live update while it
  * plays; captions are drawn text, not a text track a screen reader's own captions can read.
  *
- * @version 2.5
+ * @version 2.6
  * @see README.md for when to use it, its states and its accessibility in full.
  */
 export function VideoPlayer(props: VideoPlayerProps) {
@@ -165,7 +170,7 @@ export function VideoPlayer(props: VideoPlayerProps) {
   const tx = useWords(ownWords);
   const root = useRef<HTMLDivElement>(null), vid = useRef<HTMLVideoElement>(null), idle = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
   const langBtn = useRef<HTMLButtonElement & HTMLAnchorElement>(null);
-  const [s, setS] = useState<VideoState>({ playing: false, time: props.time || 0, dur: props.duration || 0, buf: 0, loading: false, ended: false, muted: !!props.muted, full: false, shown: true, cc: true, menu: false, w: 0, h: 0, nat: 0, err: false });
+  const [s, setS] = useState<VideoState>({ playing: false, time: props.time || 0, dur: props.duration || 0, buf: 0, loading: false, ended: false, muted: !!props.muted, full: false, shown: true, cc: true, menu: false, w: 0, h: 0, nat: 0, err: false, halted: false, foot: 0 });
   const set = (o: Partial<VideoState>) => setS((p) => ({ ...p, ...o }));
   /* Its own video: `src`, or a source the app attaches to the element onMedia hands it (hls.js, a MediaSource) */
   const own = !!props.onMedia, src = !!props.src || own, name = props.name || props.title || props.alt || '';
@@ -179,6 +184,8 @@ export function VideoPlayer(props: VideoPlayerProps) {
   }, []);
   /* `startAt` is where each source begins, once: a seek or a replay afterwards is the viewer's */
   const begun = useRef(false);
+  /* Where the viewer paused it: the same video loaded again there (a fresh address) is still the one they paused */
+  const rest = useRef<number | null>(null);
   const playing = props.playing !== undefined ? !!props.playing : s.playing;
   const loading = props.loading !== undefined ? !!props.loading : s.loading;
   const ended = props.ended !== undefined ? !!props.ended : s.ended;
@@ -187,13 +194,14 @@ export function VideoPlayer(props: VideoPlayerProps) {
   const episode = !!(props.step || props.title || props.chapters || props.cues || props.caption || props.tracks);
   /* The app's own layers over the picture: `overlay`, and the lines renderCue draws */
   const overlay = props.overlay || slots(props.children).get('overlay'), drawn = !!props.renderCue, layer = !!overlay || drawn;
+  const holds = props.paused != null && props.paused !== false;
   useLayoutEffect(() => {
     const el = root.current;
-    if (!el || !(episode || layer) || typeof ResizeObserver === 'undefined') return undefined;
+    if (!el || !(episode || layer || holds) || typeof ResizeObserver === 'undefined') return undefined;
     const ro = new ResizeObserver(() => set({ w: el.clientWidth, h: el.clientHeight }));
     ro.observe(el);
     return () => ro.disconnect();
-  }, [episode, layer]);
+  }, [episode, layer, holds]);
   const compact = episode && (props.compact !== undefined ? !!props.compact : s.w > 0 && s.w < VIDEO_COMPACT);
   /* The controls stay while the pointer moves, keyboard focus is inside or Audio and subtitles is open, and go after it rests */
   function wake() {
@@ -248,6 +256,8 @@ export function VideoPlayer(props: VideoPlayerProps) {
   /* Ended, with the app's end screen: it replaces everything that answers a press, as failed does */
   const endNode = props.end !== undefined ? props.end : slots(props.children).get('end');
   const ending = !failed && ended && endNode != null && endNode !== false, off = !!failed || ending;
+  /* Paused partway by the viewer, with something of the app's to show. The phone form's own controls take its place */
+  const pausing = holds && !off && !compact && !playing && !loading && !ended && (src ? s.halted : time > 0);
   const cc = props.captions !== undefined ? !!props.captions : s.cc, hasCc = !!(props.cues || props.caption);
   function captions() { set({ cc: !cc }); if (props.onCaptions) props.onCaptions(!cc); wake(); }
   const menu = props.tracksOpen !== undefined ? !!props.tracksOpen : s.menu;
@@ -292,16 +302,25 @@ export function VideoPlayer(props: VideoPlayerProps) {
     const at = props.startAt && props.startAt > 0 ? (d ? Math.min(props.startAt, d) : props.startAt) : 0;
     if (at) { v.currentTime = at; set({ time: at }); }
   }
+  /* It moved while it stood still: the viewer's own pause goes on from there, or comes back to where it was before a reload */
+  function moved(e: SyntheticEvent<HTMLVideoElement>) {
+    const v = el(e);
+    if (rest.current === null || !v.paused || v.ended) return;
+    if (s.halted) rest.current = v.currentTime;
+    else if (rest.current > 0 && Math.abs(v.currentTime - rest.current) < 1) set({ halted: true });
+  }
   const picture = src
     ? <video ref={media} className="sk-video__media" src={own ? undefined : props.src} poster={props.poster} playsInline preload="metadata" muted={muted} loop={!!props.loop} aria-label={props.alt}
-        onPlay={() => { set({ playing: true, ended: false }); wake(); }} onPause={() => set({ playing: false })}
+        onPlay={() => { rest.current = null; set({ playing: true, ended: false, halted: false }); wake(); }}
+        onPause={(e) => { const v = el(e); if (!v.ended) rest.current = v.currentTime; set({ playing: false, halted: !v.ended }); }}
+        onSeeked={moved} onLoadedData={moved}
         onTimeUpdate={(e) => { const v = el(e), b = v.buffered; set({ time: v.currentTime, buf: b && b.length ? b.end(b.length - 1) : 0 }); if (props.onTime) props.onTime(v.currentTime); }}
         onLoadedMetadata={loaded} onDurationChange={(e) => set({ dur: videoLength(el(e)) })}
         onResize={(e) => { const v = el(e); if (v.videoWidth && v.videoHeight) set({ nat: v.videoWidth / v.videoHeight }); }}
-        onEmptied={() => { begun.current = false; set({ playing: false, time: 0, dur: 0, buf: 0, loading: false, ended: false, nat: 0 }); }}
+        onEmptied={() => { begun.current = false; set({ playing: false, time: 0, dur: 0, buf: 0, loading: false, ended: false, nat: 0, halted: false }); }}
         onLoadStart={() => set({ err: false })} onError={() => set({ err: true, loading: false, playing: false })}
         onWaiting={() => set({ loading: true })} onPlaying={() => set({ loading: false })} onCanPlay={() => set({ loading: false })}
-        onEnded={() => { set({ playing: false, ended: true }); if (props.onEnded) props.onEnded(); }}
+        onEnded={() => { rest.current = null; set({ playing: false, ended: true, halted: false }); if (props.onEnded) props.onEnded(); }}
         onProgress={(e) => { const b = el(e).buffered; if (b && b.length) set({ buf: b.end(b.length - 1) }); }} />
     : props.poster
       ? <img {...pictureNet} className="sk-video__media" src={props.poster} alt={props.alt || ''}
@@ -313,7 +332,7 @@ export function VideoPlayer(props: VideoPlayerProps) {
   /* The picture inside the player: object-fit contain's rect, from the video's (or the poster's) own shape, else `ratio` */
   const shape = s.nat || props.ratio || 16 / 9;
   let box: Record<string, string> | null = null;
-  if (layer && s.w > 0 && s.h > 0) {
+  if ((layer || pausing) && s.w > 0 && s.h > 0) {
     const bw = s.w / s.h > shape ? s.h * shape : s.w, bh = bw / shape;
     box = { '--video-picture-x': (s.w - bw) / 2 + 'px', '--video-picture-y': (s.h - bh) / 2 + 'px', '--video-picture-width': bw + 'px', '--video-picture-height': bh + 'px' };
   }
@@ -361,12 +380,12 @@ export function VideoPlayer(props: VideoPlayerProps) {
         <div className="sk-video__row">{playBtn}{back}{fwd}{episode && muteBtn}{named}<span className="sk-video__gap" />{ccBtn}{langB}{!episode && muteBtn}{fullBtn}</div>
       </div>
     );
-  /* An episode shows the large play before it starts and when it has ended; a clip whenever it is paused */
-  const showBig = !off && !compact && !playing && (!episode || ended || time === 0);
+  /* An episode shows the large play before it starts and when it has ended; a clip whenever it is paused with nothing of the app's */
+  const showBig = !off && !compact && !playing && !pausing && (!episode || ended || time === 0);
   const pick = !off && menu && groups && (compact
     ? <Dialog open title={tx('audioAndSubtitles')} onClose={() => tracks(false)} className="sk-video__tracks sk-video__tracks--sheet"><Picker label={tx('audioAndSubtitles')} groups={groups} anchored={false} onSelect={chose} /></Dialog>
     : <div className="sk-video__tracks" data-theme="dark"><Picker label={tx('audioAndSubtitles')} groups={groups} anchored={false} onSelect={chose} onClose={() => tracks(false)} /></div>);
-  const style = { ...(props.ratio ? { '--video-ratio': props.ratio } : {}), ...box, ...props.style } as CSSProperties;
+  const style = { ...(props.ratio ? { '--video-ratio': props.ratio } : {}), ...box, ...(pausing && s.foot ? { '--video-paused-foot': s.foot + 'px' } : {}), ...props.style } as CSSProperties;
   /* The end screen takes focus from inside the player, so a keyboard viewer lands on Up next, not on a control that went. Read as
      it renders, while the control that had focus is still in the page */
   const endFocus = useRef(false), wasEnding = useRef(false);
@@ -380,6 +399,25 @@ export function VideoPlayer(props: VideoPlayerProps) {
     const f = r.querySelector<HTMLElement>('.sk-video__end button, .sk-video__end a[href], .sk-video__end [tabindex]:not([tabindex="-1"])');
     (f || r).focus({ preventScroll: true });
   }, [ending]);
+  /* What stands over the controls, a caption of any length or Skip intro, is measured, so the app's part ends above it */
+  useLayoutEffect(() => {
+    const r = root.current;
+    if (!pausing || !r) return;
+    const foot = Math.max(0, ...Array.from(r.querySelectorAll<HTMLElement>('.sk-video__cap,.sk-video__skipwrap'), (e) => e.offsetHeight));
+    if (foot !== s.foot) set({ foot });
+  });
+  /* As it goes, focus inside it moves to play or pause (the end screen takes its own), so the keys go on working */
+  const pausedBox = useRef<HTMLDivElement>(null), pausedFocus = useRef(false), wasPausing = useRef(false);
+  if (pausing !== wasPausing.current) {
+    pausedFocus.current = !pausing && !!pausedBox.current && pausedBox.current.contains(document.activeElement);
+    wasPausing.current = pausing;
+  }
+  useEffect(() => {
+    const r = root.current;
+    if (pausing || ending || !r || !pausedFocus.current) return;
+    pausedFocus.current = false;
+    (r.querySelector<HTMLElement>('.sk-video__play') || r).focus({ preventScroll: true });
+  }, [pausing, ending]);
   const player = (
     <div ref={root} className={cx('sk-video', episode && 'sk-video--episode', compact && 'is-compact', playing && 'is-playing', shown && !off && 'is-shown', failed && 'is-failed', ending && 'is-ending', s.full && 'is-full', props.className)} role="group" aria-label={tx('videoNamed', { name })}
       style={style} tabIndex={-1} onKeyDown={keys} onPointerMove={wake} onFocus={wake}>
@@ -413,6 +451,7 @@ export function VideoPlayer(props: VideoPlayerProps) {
           ? <div className="sk-video__wait"><AppLoader size="var(--video-loader-size)" label={tx('loadingItem', { name })} /></div>
           : showBig && <div className="sk-video__mid">{big}</div>}
       {!off && controls}
+      {pausing && <div ref={pausedBox} className="sk-video__paused" data-theme="dark">{props.paused}</div>}
       {pick}
     </div>
   );
