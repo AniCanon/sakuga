@@ -587,6 +587,21 @@ describe('VideoPlayer, paused by the viewer', () => {
     expect(document.activeElement).toBe(screen.getByRole('button', { name: 'Pause The Legacy of Blood' }));
   });
 
+  it('gone to the end screen with focus in what it opened elsewhere, focus moves to the end screen', () => {
+    const more = { ...episode, paused: <>{createPortal(<input aria-label="Find" />, document.body)}</>, end: <button type="button">Next one</button> };
+    const { rerender } = render(<VideoPlayer {...more} time={100} />);
+    act(() => screen.getByRole('textbox', { name: 'Find' }).focus());
+    rerender(<VideoPlayer {...more} time={600} ended />);
+    expect(document.activeElement).toBe(screen.getByRole('button', { name: 'Next one' }));
+  });
+
+  it('gone to a failure with focus inside, focus moves to what the failure offers', () => {
+    const { rerender } = render(<VideoPlayer {...episode} time={100} paused={note} />);
+    shows()!.focus();
+    rerender(<VideoPlayer {...episode} time={100} paused={note} failed={{ action: { label: 'Load again' } }} />);
+    expect(document.activeElement).toBe(screen.getByRole('button', { name: 'Load again' }));
+  });
+
   it('a player inside it keeps its own keys', () => {
     const outer = vi.fn(), inner = vi.fn();
     render(<VideoPlayer {...episode} time={100} onToggle={outer} paused={<VideoPlayer {...clip} time={3} onToggle={inner} />} />);

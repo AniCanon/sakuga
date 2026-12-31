@@ -462,15 +462,16 @@ export function VideoPlayer(props: VideoPlayerProps) {
   }, [pausing, said, skips, props.paused]);
   /* A `style` or `className` can change the least height with no box changing */
   useLayoutEffect(() => { measured.current?.(); });
-  /* As it goes, focus inside it moves to play or pause, as does the large play's when it comes and takes its place (the end screen
-     takes its own), so the keys go on working */
+  /* As it goes, focus inside it moves to play or pause, or to what a failure offers, as does the large play's when it comes and takes its place (the end screen
+     takes its own, and what was open elsewhere counts), so the keys go on working */
   const leftFocus = useRef(''), pausedLast = useRef<EventTarget | null>(null);
   useLayoutEffect(() => {
     const r = root.current, now = document.activeElement, from = leftFocus.current;
     const lost = (from === '.sk-video__paused' || (from && holds)) && (!now || now === document.body);
     leftFocus.current = '';
-    if (!r || ending) return;
-    if (lost || (s.tight && pausedBox.current?.contains(now))) (r.querySelector<HTMLElement>('.sk-video__play') || r).focus({ preventScroll: true });
+    if (!r) return;
+    if (ending) { if (lost) endFocus.current = true; return; }
+    if (lost || (s.tight && pausedBox.current?.contains(now))) (r.querySelector<HTMLElement>('.sk-video__play,.sk-video__failed button') || r).focus({ preventScroll: true });
   });
   const player = (
     <div ref={root} className={cx('sk-video', episode && 'sk-video--episode', compact && 'is-compact', playing && 'is-playing', shown && !off && 'is-shown', failed && 'is-failed', ending && 'is-ending', s.full && 'is-full', props.className)} role="group" aria-label={tx('videoNamed', { name })}
