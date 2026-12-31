@@ -65,7 +65,8 @@
    as it opens; reduced motion only fades. The dark reaches past the column however narrow the window is: each stop is a share of
    the window, never less than where the words are. A window too narrow for the column beside the picture stacks them, the
    picture on top and the words scrolling over it, with the buttons kept at the bottom; on a phone it takes the whole screen */
-:root{--dialog-scene-width:1140px;--dialog-scene-height:760px;--dialog-scene-margin:var(--space-600);--dialog-scene-column-width:408px;--dialog-scene-inset:var(--space-800);--dialog-scene-gap:var(--space-400);--dialog-scene-title-font:var(--text-title-1);--dialog-scene-desc-font:var(--text-body);--dialog-scene-rise:46px;--dialog-scene-zoom:1.07;--dialog-scene-duration:600ms;--dialog-scene-phone-room:44%}
+/* In a stack the picture starts at phone-room and can give way down to phone-min-room. */
+:root{--dialog-scene-width:1140px;--dialog-scene-height:760px;--dialog-scene-margin:var(--space-600);--dialog-scene-column-width:408px;--dialog-scene-inset:var(--space-800);--dialog-scene-gap:var(--space-400);--dialog-scene-title-font:var(--text-title-1);--dialog-scene-desc-font:var(--text-body);--dialog-scene-rise:46px;--dialog-scene-zoom:1.07;--dialog-scene-duration:600ms;--dialog-scene-phone-room:44%;--dialog-scene-phone-min-room:160px}
 .sk-dialog.sk-dialog--scene{position:relative;width:min(var(--dialog-scene-width),calc(100% - 2 * var(--dialog-scene-margin)));height:min(var(--dialog-scene-height),calc(100% - 2 * var(--dialog-scene-margin)));max-width:none;max-height:none;--dialog-body-padding-x:var(--dialog-scene-inset);--dialog-foot-padding-x:var(--dialog-scene-inset)}
 .sk-dialog-scrim.sk-dialog-scrim--scene{padding:0}
 .sk-dialog__scene{position:absolute;inset:0;overflow:hidden}
@@ -85,13 +86,17 @@
 @keyframes sk-dialog-scene-rise{from{opacity:0;transform:translateY(var(--dialog-scene-rise))}}
 @keyframes sk-dialog-scene-settle{from{transform:scale(var(--dialog-scene-zoom))}}
 @media (max-width:719px){.sk-dialog.sk-dialog--scene{width:100%;height:100%;border-radius:0;--dialog-scene-inset:var(--space-500);--dialog-scene-gap:var(--space-300);--dialog-scene-title-font:var(--text-title-2)}
-.sk-dialog--scene>.sk-dialog__close{right:auto;left:var(--dialog-media-close-inset);top:max(var(--dialog-media-close-inset),env(safe-area-inset-top,0px))}}
+.sk-dialog--scene>.sk-dialog__close{right:auto;left:max(var(--dialog-media-close-inset),env(safe-area-inset-left,0px));top:max(var(--dialog-media-close-inset),env(safe-area-inset-top,0px))}}
 /* By the window's own width, so a narrow `width` stacks too */
 @container (max-width:719px){.sk-dialog__scene::after{background:linear-gradient(0deg,var(--dialog-bg) 0%,var(--dialog-bg) 40%,transparent 64%)}
 .sk-dialog--scene>.sk-dialog__body,.sk-dialog--scene>.sk-dialog__foot{width:100%}
-.sk-dialog--scene>.sk-dialog__body{padding-top:0}
-/* Close is over the words here: what is scrolled into view stops below it */
-.sk-dialog--scene>.sk-dialog__body{scroll-padding-top:calc(max(var(--dialog-media-close-inset),env(safe-area-inset-top,0px)) + var(--size-target))}
-.sk-dialog--scene>.sk-dialog__body::before{flex-basis:var(--dialog-scene-phone-room)}
-.sk-dialog__sheet{background:linear-gradient(180deg,transparent 0,var(--dialog-bg) var(--space-800));margin:0 calc(-1 * var(--dialog-body-padding-x));padding:var(--space-800) var(--dialog-body-padding-x) 0}
-.sk-dialog--scene>.sk-dialog__foot{background:var(--dialog-bg);padding-bottom:max(var(--dialog-scene-inset),env(safe-area-inset-bottom,0px))}}
+/* A field scrolled into view stays between Close and the footer. */
+.sk-dialog--scene>.sk-dialog__body{padding-top:0;scroll-padding-top:calc(max(var(--dialog-media-close-inset),env(safe-area-inset-top,0px)) + var(--size-target));scroll-padding-bottom:var(--dialog-scene-gap)}
+.sk-dialog--scene>.sk-dialog__body:is(:last-child,:has(+ .sk-dialog__foot:empty)){padding-bottom:max(var(--dialog-scene-gap),env(safe-area-inset-bottom,0px))}
+/* Only the space above the sheet shrinks. The picture keeps its crop and its own fade.
+   If the sheet rises above that fade, its top padding fades to solid before the first line. */
+.sk-dialog--scene>.sk-dialog__body::before{flex:1 1 var(--dialog-scene-phone-room);min-height:var(--dialog-scene-phone-min-room)}
+.sk-dialog__sheet{flex:none;background:linear-gradient(180deg,transparent 0,var(--dialog-bg) var(--space-800));margin:0 calc(-1 * var(--dialog-body-padding-x));padding:var(--space-800) var(--dialog-body-padding-x) 0}
+.sk-dialog--scene>.sk-dialog__foot{background:var(--dialog-bg);padding-bottom:max(var(--dialog-scene-inset),env(safe-area-inset-bottom,0px))}
+/* Only a focused footer needs to borrow the top of the gap for its ring. Keep the buttons in place either way. */
+.sk-dialog--scene>.sk-dialog__foot:not(:focus-within){margin-top:0;padding-top:0;max-height:calc(50% - var(--dialog-body-ring-room))}}

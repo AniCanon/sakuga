@@ -49,6 +49,17 @@ export const Media: Story = () => {
   );
 };
 
+export const Scene: Story = () => {
+  const [open, setOpen] = useState(true), close = () => setOpen(false);
+  return (
+    <div style={stage}>
+      <Button variant="secondary" onClick={() => setOpen(true)}>Show details</Button>
+      <Dialog open={open} onClose={close} width={480} title="Storage is full" description="Nothing was uploaded."
+        scene={<img src={episode} alt="" />} footer={<Button onClick={close}>Got it</Button>} />
+    </div>
+  );
+};
+
 export const Closed: Story = () => {
   const [open, setOpen] = useState(false), close = () => setOpen(false);
   return (

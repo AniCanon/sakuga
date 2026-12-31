@@ -157,3 +157,98 @@ for (const theme of ['light', 'dark']) {
     await expect(rows.nth(2).locator('.sk-tile__end-note')).toHaveCSS('color', nested.note);
   });
 }
+
+function sceneLayout() {
+  const dialog = document.querySelector('.sk-dialog--scene')!;
+  const body = dialog.querySelector<HTMLElement>('.sk-dialog__body')!;
+  const sheet = body.querySelector('.sk-dialog__sheet')!;
+  const words = sheet.querySelector('.sk-dialog__desc')!.getBoundingClientRect();
+  const foot = dialog.querySelector('.sk-dialog__foot')!.getBoundingClientRect();
+  const gap = parseFloat(getComputedStyle(sheet).rowGap);
+  return {
+    art: sheet.getBoundingClientRect().top - body.getBoundingClientRect().top + body.scrollTop,
+    available: body.clientHeight - gap, sheet: sheet.getBoundingClientRect().height,
+    words: words.height, clearance: foot.top - words.bottom, gap, footer: foot.top,
+    overflow: body.scrollHeight - body.clientHeight, scroll: body.scrollTop,
+  };
+}
+
+function setSceneLines(lines: number) {
+  const description = document.querySelector<HTMLElement>('.sk-dialog--scene .sk-dialog__desc')!;
+  description.style.whiteSpace = 'pre-line';
+  description.textContent = Array(lines).fill('Nothing was uploaded.').join('\n');
+}
+
+for (const width of [390, 1024]) {
+  test.describe(`stacked scene on a ${width} px screen`, () => {
+    test.use({ viewport: { width, height: 800 }, reducedMotion: 'reduce' });
+
+    test.beforeEach(async ({ page }) => {
+      const { stories } = await (await page.request.get('/meta.json')).json();
+      const story = Object.keys(stories).find((id) => id.endsWith('--dialog--scene'));
+      expect(story).toBeDefined();
+      await page.goto(`/?story=${story}&mode=preview`);
+      await page.waitForSelector('html[data-storyloaded]', { state: 'attached' });
+      await page.evaluate(() => document.fonts.ready);
+    });
+
+    test('short words leave all spare height to the picture', async ({ page }) => {
+      const short = await page.evaluate(sceneLayout);
+      expect(short.art).toBeGreaterThan(short.available * 0.44);
+      expect(short.art).toBeCloseTo(short.available - short.sheet, 0);
+      expect(short.clearance).toBeCloseTo(short.gap, 0);
+      expect(short.overflow).toBe(0);
+    });
+
+    test('longer words use the bottom of the picture before scrolling', async ({ page }) => {
+      const short = await page.evaluate(sceneLayout);
+      const picture = page.locator('.sk-dialog__scene img');
+      const crop = await picture.boundingBox();
+      // Add whole lines while open, aiming halfway between the usual room and the minimum.
+      const lines = 1 + Math.round((short.art - (short.available * 0.44 + 160) / 2) / short.words);
+      await page.evaluate(setSceneLines, lines);
+      const longer = await page.evaluate(sceneLayout);
+      expect(longer.art).toBeLessThan(short.available * 0.44);
+      expect(longer.art).toBeGreaterThan(160);
+      expect(longer.words).toBeCloseTo(short.words * lines, 0);
+      expect(longer.clearance).toBeCloseTo(short.gap, 0);
+      expect(longer.footer).toBe(short.footer);
+      expect(longer.overflow).toBe(0);
+      expect(longer.scroll).toBe(0);
+      await expect(picture).toHaveCSS('object-fit', 'cover');
+      expect(await picture.boundingBox()).toEqual(crop);
+      await page.evaluate(setSceneLines, 1);
+      expect(await page.evaluate(sceneLayout)).toEqual(short);
+    });
+
+    test('the picture stops at 160 px and the last line scrolls clear of the footer', async ({ page }) => {
+      await page.evaluate(setSceneLines, 50);
+      const long = await page.evaluate(sceneLayout);
+      expect(long.art).toBe(160);
+      expect(long.overflow).toBeGreaterThan(0);
+      await page.locator('.sk-dialog__body').evaluate((body) => { body.scrollTop = body.scrollHeight; });
+      const end = await page.evaluate(sceneLayout);
+      expect(end.scroll).toBeGreaterThan(0);
+      expect(end.footer).toBe(long.footer);
+      expect(end.clearance).toBeCloseTo(long.gap, 0);
+    });
+
+    test('a viewport change brings the focused field above the footer', async ({ page }) => {
+      await page.evaluate(setSceneLines, 50);
+      const field = page.locator('.sk-dialog__sheet input');
+      await page.locator('.sk-dialog__sheet').evaluate((sheet) => {
+        const input = document.createElement('input');
+        sheet.append(input);
+        input.focus({ preventScroll: true });
+      });
+      await expect(field).not.toBeInViewport();
+      await page.evaluate(() => window.visualViewport!.dispatchEvent(new Event('resize')));
+      await expect(field).toBeFocused();
+      await expect(field).toBeInViewport({ ratio: 1 });
+      const bounds = await field.boundingBox();
+      const layout = await page.evaluate(sceneLayout);
+      expect(layout.scroll).toBeGreaterThan(0);
+      expect(bounds!.y + bounds!.height).toBeLessThanOrEqual(layout.footer - layout.gap + 1);
+    });
+  });
+}
