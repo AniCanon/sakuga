@@ -859,6 +859,8 @@ describe('VideoPlayer, paused by the viewer', () => {
     render(<VideoPlayer {...episode} time={100} paused={<VideoPlayer {...clip} time={3} caption="A line" />} />);
     expect(document.querySelectorAll('.sk-video__cap')).toHaveLength(1);
     expect(document.querySelector<HTMLElement>('.sk-video')!.style.getPropertyValue('--video-paused-foot')).toBe('');
+    // Nor does it get this one's
+    expect(readFileSync('src/ui/VideoPlayer/VideoPlayer.css', 'utf8')).toContain('.sk-video__paused .sk-video{--video-paused-foot:0px;');
   });
 
   it('focus put in it while an update that ends it waits still moves to play', async () => {
