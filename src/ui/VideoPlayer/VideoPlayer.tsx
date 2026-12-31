@@ -311,8 +311,8 @@ export function VideoPlayer(props: VideoPlayerProps) {
     if (pausedKey.current === e.nativeEvent) {
       /* What is typed in the app's part, or answered there, is the app's */
       if (e.defaultPrevented || target.closest('input,textarea,select,audio,video,[contenteditable]')) return;
-      /* On the part itself, Space scrolls it, and Left and Right too where it is wider than its space */
-      if (target === area && (e.key === ' ' || ((e.key === 'ArrowLeft' || e.key === 'ArrowRight') && area.scrollWidth > area.clientWidth + 1))) return;
+      /* On the part itself, Space scrolls it while there is more of it, and Left and Right too where it is wider than its space */
+      if (area && target === area && ((e.key === ' ' && area.scrollHeight > area.clientHeight + 1) || ((e.key === 'ArrowLeft' || e.key === 'ArrowRight') && area.scrollWidth > area.clientWidth + 1))) return;
     }
     if (target.closest('input,textarea,[role="slider"]') && e.key !== 'k' && e.key !== 'm' && e.key !== 'f') return;
     const k = e.key.toLowerCase();
@@ -357,6 +357,7 @@ export function VideoPlayer(props: VideoPlayerProps) {
     const was = rest.current;
     if (!was || !v.paused || v.ended) return;
     if (s.halted) was.at = v.currentTime;
+    else if (was.name !== name) rest.current = null;
     else if (v.currentTime > 0 && Math.abs(v.currentTime - was.at) < SAME_MOMENT_S) { ran.current = true; rest.current = { at: v.currentTime, name }; set({ halted: true, time: v.currentTime }); }
     else if (!was.waits) rest.current = null;
   }

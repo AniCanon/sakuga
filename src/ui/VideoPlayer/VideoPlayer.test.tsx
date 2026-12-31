@@ -662,6 +662,22 @@ describe('VideoPlayer, paused by the viewer', () => {
     expect(shows()).toBeTruthy();
   });
 
+  it('put there only once it is another video, by its name, it is not that pause', () => {
+    const its = { src: undefined, onMedia: () => {} };
+    const { rerender } = render(film(its));
+    const video = document.querySelector('video')!;
+    played(video);
+    at(video, 40);
+    fireEvent.pause(video);
+    at(video, 0);
+    fireEvent.emptied(video);
+    fireEvent.loadedMetadata(video);
+    rerender(film({ ...its, name: 'The last train' }));
+    at(video, 40);
+    fireEvent.seeked(video);
+    expect(shows()).toBeNull();
+  });
+
   it('the viewer\'s seek before a reloaded video is known is not that pause', () => {
     render(film({ src: undefined, onMedia: () => {} }));
     const video = document.querySelector('video')!;
@@ -908,14 +924,20 @@ describe('VideoPlayer, paused by the viewer', () => {
 
   it('more than fits, words alone too, scrolls by pointer and keyboard', () => {
     vi.spyOn(HTMLElement.prototype, 'clientHeight', 'get').mockReturnValue(200);
-    vi.spyOn(HTMLElement.prototype, 'scrollHeight', 'get').mockReturnValue(900);
-    render(<VideoPlayer {...episode} time={100} paused="A long note" />);
+    let more = 900;
+    const onToggle = vi.fn();
+    vi.spyOn(HTMLElement.prototype, 'scrollHeight', 'get').mockImplementation(() => more);
+    render(<VideoPlayer {...episode} time={100} onToggle={onToggle} paused="A long note" />);
     const area = document.querySelector<HTMLElement>('.sk-video__paused')!;
     expect(area.tabIndex).toBe(0);
     expect(area.classList.contains('is-over')).toBe(true);
     const space = createEvent.keyDown(area, { key: ' ' });
     fireEvent(area, space);
     expect(space.defaultPrevented).toBe(false);
+    expect(onToggle).not.toHaveBeenCalled();
+    more = 200;
+    fireEvent.keyDown(area, { key: ' ' });
+    expect(onToggle).toHaveBeenCalledTimes(1);
   });
 
   it('comes after the controls, its button keeps Space, the other keys work from it, and focus moves to play as it goes', () => {
