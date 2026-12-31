@@ -1,4 +1,4 @@
-import { Children, Fragment, useCallback, useEffect, useLayoutEffect, useRef, useState, type CSSProperties, type KeyboardEvent, type MouseEvent, type ReactNode, type SyntheticEvent } from 'react';
+import { Children, Fragment, isValidElement, useCallback, useEffect, useLayoutEffect, useRef, useState, type CSSProperties, type KeyboardEvent, type MouseEvent, type ReactNode, type SyntheticEvent } from 'react';
 import { cx } from '../../internal/cx';
 import { cssLength } from '../../internal/cssLength';
 import { useWords } from '../../internal/words';
@@ -126,6 +126,17 @@ export interface VideoPlayerProps {
 }
 
 const VIDEO_IDLE_MS = 2500, VIDEO_COMPACT = 600;
+/* What `paused` really holds, null for nothing. Words alone, in a fragment too, get an element of their own, so a press on them is
+   not one on the video */
+function pausedParts(node: ReactNode): ReactNode {
+  const parts = Children.toArray(node).map((part, i) => {
+    if (typeof part === 'string' || typeof part === 'number') return part === '' ? null : <span key={'words-' + i}>{part}</span>;
+    if (!isValidElement<{ children?: ReactNode }>(part) || part.type !== Fragment) return part;
+    const inner = pausedParts(part.props.children);
+    return inner && <Fragment key={part.key}>{inner}</Fragment>;
+  }).filter(Boolean);
+  return parts.length ? parts : null;
+}
 
 interface VideoState { playing: boolean; time: number; dur: number; buf: number; loading: boolean; ended: boolean; muted: boolean; full: boolean; shown: boolean; cc: boolean; menu: boolean; w: number; h: number; nat: number; err: boolean; halted: boolean; foot: number; tight: boolean; over: boolean }
 
@@ -197,7 +208,7 @@ export function VideoPlayer(props: VideoPlayerProps) {
   const episode = !!(props.step || props.title || props.chapters || props.cues || props.caption || props.tracks);
   /* The app's own layers over the picture: `overlay`, and the lines renderCue draws */
   const overlay = props.overlay || slots(props.children).get('overlay'), drawn = !!props.renderCue, layer = !!overlay || drawn;
-  const holds = props.paused != null && props.paused !== false;
+  const pausedPart = pausedParts(props.paused), holds = pausedPart !== null;
   useLayoutEffect(() => {
     const el = root.current;
     if (!el || !(episode || layer || holds) || typeof ResizeObserver === 'undefined') return undefined;
@@ -481,8 +492,7 @@ export function VideoPlayer(props: VideoPlayerProps) {
           ? <div className="sk-video__wait"><AppLoader size="var(--video-loader-size)" label={tx('loadingItem', { name })} /></div>
           : showBig && <div className="sk-video__mid">{big}</div>}
       {!off && controls}
-      {/* Words alone get an element of their own, so a press on them is not one on the video */}
-      {pausing && <div ref={pausedBox} className={cx('sk-video__paused', s.tight && 'is-tight', s.over && 'is-over', s.over && 'sk-focus')} data-theme="dark" tabIndex={s.over ? 0 : undefined}>{Children.map(props.paused, (part) => (typeof part === 'string' || typeof part === 'number' ? <span>{part}</span> : part))}</div>}
+      {pausing && <div ref={pausedBox} className={cx('sk-video__paused', s.tight && 'is-tight', s.over && 'is-over', s.over && 'sk-focus')} data-theme="dark" tabIndex={s.over ? 0 : undefined}>{pausedPart}</div>}
       {pick}
     </div>
   );

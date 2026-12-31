@@ -1,3 +1,4 @@
+import { Fragment } from 'react';
 import { readFileSync } from 'node:fs';
 import { createEvent, act, cleanup, fireEvent, render, screen } from '@testing-library/react';
 import { afterEach, describe, expect, it, vi } from 'vitest';
@@ -535,6 +536,15 @@ describe('VideoPlayer, paused by the viewer', () => {
   it('words alone stand in an element of their own, which takes the press', () => {
     render(<VideoPlayer {...episode} time={100} paused="About this moment" />);
     expect(screen.getByText('About this moment').parentElement!.classList.contains('sk-video__paused')).toBe(true);
+    cleanup();
+    render(<VideoPlayer {...episode} time={100} paused={<><>In a fragment</><b>and more</b></>} />);
+    expect(screen.getByText('In a fragment').parentElement!.classList.contains('sk-video__paused')).toBe(true);
+  });
+
+  it.each([[true], [[]], [[null, false]], [''], [<Fragment key="f">{null}</Fragment>]])('nothing in it (%#) is no slot: a paused clip keeps its large play', (nothing) => {
+    render(<VideoPlayer {...clip} time={3} paused={nothing} />);
+    expect(document.querySelector('.sk-video__paused')).toBeNull();
+    expect(document.querySelector('.sk-video__big')).not.toBeNull();
   });
 
   it('wider than its space, Left and Right on it scroll it and never move the video', () => {
