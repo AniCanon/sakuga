@@ -309,8 +309,8 @@ export function VideoPlayer(props: VideoPlayerProps) {
     if (target.closest('.sk-video') !== e.currentTarget) return;
     const area = pausedBox.current;
     if (pausedKey.current === e.nativeEvent) {
-      /* What is typed in the app's part, or answered there, is the app's */
-      if (e.defaultPrevented || target.closest('input,textarea,select,audio,video,[contenteditable]')) return;
+      /* What is typed in the app's part, or answered there, is the app's; the browser's own shortcuts stay its own */
+      if (e.defaultPrevented || e.ctrlKey || e.metaKey || e.altKey || target.closest('input,textarea,select,audio,video,[contenteditable]')) return;
       /* On the part itself, Space scrolls it while there is more of it, and Left and Right too where it is wider than its space */
       if (area && target === area && ((e.key === ' ' && area.scrollHeight > area.clientHeight + 1) || ((e.key === 'ArrowLeft' || e.key === 'ArrowRight') && area.scrollWidth > area.clientWidth + 1))) return;
     }

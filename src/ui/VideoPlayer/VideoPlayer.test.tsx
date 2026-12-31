@@ -497,6 +497,18 @@ describe('VideoPlayer, paused by the viewer', () => {
     expect(onMute).not.toHaveBeenCalled();
   });
 
+  it('from it the browser keeps its own shortcuts', () => {
+    const onMute = vi.fn(), onSeek = vi.fn();
+    render(<VideoPlayer {...episode} time={100} paused={note} onMute={onMute} onSeek={onSeek} />);
+    for (const press of [{ key: 'm', metaKey: true }, { key: 'm', ctrlKey: true }, { key: 'ArrowLeft', altKey: true }]) {
+      const down = createEvent.keyDown(shows()!, press);
+      fireEvent(shows()!, down);
+      expect(down.defaultPrevented).toBe(false);
+    }
+    expect(onMute).not.toHaveBeenCalled();
+    expect(onSeek).not.toHaveBeenCalled();
+  });
+
   it('a key the app\'s part has answered is not the player\'s too', () => {
     const onSeek = vi.fn();
     render(<VideoPlayer {...episode} time={100} onSeek={onSeek} paused={<button type="button" onKeyDown={(e) => { if (e.key === 'ArrowRight') e.preventDefault(); }}>Tabs</button>} />);
