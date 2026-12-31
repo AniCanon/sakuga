@@ -330,6 +330,7 @@ describe('VideoPlayer, paused by the viewer', () => {
     fireEvent.loadedMetadata(video);
     fireEvent.seeked(video);
     expect(shows()).toBeNull();
+    at(video, 120);
     fireEvent.play(video);
     expect(shows()).toBeNull();
     fireEvent.pause(video);
@@ -378,6 +379,45 @@ describe('VideoPlayer, paused by the viewer', () => {
     fireEvent.loadedMetadata(video);
     fireEvent.seeked(video);
     expect(shows()).toBeNull();
+  });
+
+  it('nor when neither video has a name to know it by', () => {
+    const { rerender } = render(film({ name: undefined }));
+    const video = document.querySelector('video')!;
+    fireEvent.play(video);
+    at(video, 40);
+    fireEvent.pause(video);
+    fireEvent.emptied(video);
+    rerender(film({ name: undefined, src: '/train.mp4' }));
+    fireEvent.seeked(video);
+    expect(shows()).toBeNull();
+  });
+
+  it('back at the very start, the video is as before its first play', () => {
+    render(film());
+    const video = document.querySelector('video')!;
+    fireEvent.play(video);
+    at(video, 40);
+    fireEvent.pause(video);
+    expect(shows()).toBeTruthy();
+    at(video, 0);
+    fireEvent.timeUpdate(video);
+    fireEvent.seeked(video);
+    expect(shows()).toBeNull();
+    expect(document.querySelector('.sk-video__big')).not.toBeNull();
+  });
+
+  it('gone to the end screen, it never takes focus back later', () => {
+    const more = { ...episode, paused: note, end: <button type="button">Next one</button> };
+    const { rerender } = render(<VideoPlayer {...more} time={100} />);
+    shows()!.focus();
+    rerender(<VideoPlayer {...more} time={600} ended />);
+    expect(document.activeElement).toBe(screen.getByRole('button', { name: 'Next one' }));
+    const outside = document.body.appendChild(document.createElement('button'));
+    outside.focus();
+    rerender(<VideoPlayer {...more} time={600} ended end={undefined} />);
+    expect(document.activeElement).toBe(outside);
+    outside.remove();
   });
 
   it('what is typed in a field of the app\'s is never one of the player\'s keys', () => {

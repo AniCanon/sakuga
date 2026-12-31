@@ -257,7 +257,7 @@ export function VideoPlayer(props: VideoPlayerProps) {
   const endNode = props.end !== undefined ? props.end : slots(props.children).get('end');
   const ending = !failed && ended && endNode != null && endNode !== false, off = !!failed || ending;
   /* Paused partway by the viewer, with something of the app's to show. The phone form's own controls take its place */
-  const pausing = holds && !off && !compact && !playing && !loading && !ended && (src ? s.halted : time > 0);
+  const pausing = holds && !off && !compact && !playing && !loading && !ended && time > 0 && (!src || s.halted);
   const cc = props.captions !== undefined ? !!props.captions : s.cc, hasCc = !!(props.cues || props.caption);
   function captions() { set({ cc: !cc }); if (props.onCaptions) props.onCaptions(!cc); wake(); }
   const menu = props.tracksOpen !== undefined ? !!props.tracksOpen : s.menu;
@@ -310,12 +310,12 @@ export function VideoPlayer(props: VideoPlayerProps) {
     const was = rest.current;
     if (!was || !v.paused || v.ended) return;
     if (s.halted) was.at = v.currentTime;
-    else if (was.name === name && was.at > 0 && Math.abs(v.currentTime - was.at) < 1) set({ halted: true });
+    else if (name && was.name === name && was.at > 0 && Math.abs(v.currentTime - was.at) < 1) set({ halted: true, time: v.currentTime });
   }
   const picture = src
     ? <video ref={media} className="sk-video__media" src={own ? undefined : props.src} poster={props.poster} playsInline preload="metadata" muted={muted} loop={!!props.loop} aria-label={props.alt}
         onPlay={() => { rest.current = null; set({ playing: true, ended: false, halted: false }); wake(); }}
-        onPause={(e) => { const v = el(e); if (!v.ended) rest.current = { at: v.currentTime, name }; set({ playing: false, halted: !v.ended }); }}
+        onPause={(e) => { const v = el(e); if (!v.ended) rest.current = { at: v.currentTime, name }; set({ playing: false, halted: !v.ended, time: v.currentTime }); }}
         onSeeked={moved} onLoadedData={moved}
         onTimeUpdate={(e) => { const v = el(e), b = v.buffered; set({ time: v.currentTime, buf: b && b.length ? b.end(b.length - 1) : 0 }); if (props.onTime) props.onTime(v.currentTime); }}
         onLoadedMetadata={loaded} onDurationChange={(e) => set({ dur: videoLength(el(e)) })}
@@ -416,10 +416,9 @@ export function VideoPlayer(props: VideoPlayerProps) {
     wasPausing.current = pausing;
   }
   useEffect(() => {
-    const r = root.current;
-    if (pausing || ending || !r || !pausedFocus.current) return;
+    const r = root.current, had = pausedFocus.current;
     pausedFocus.current = false;
-    (r.querySelector<HTMLElement>('.sk-video__play') || r).focus({ preventScroll: true });
+    if (had && r && !pausing && !ending) (r.querySelector<HTMLElement>('.sk-video__play') || r).focus({ preventScroll: true });
   }, [pausing, ending]);
   const player = (
     <div ref={root} className={cx('sk-video', episode && 'sk-video--episode', compact && 'is-compact', playing && 'is-playing', shown && !off && 'is-shown', failed && 'is-failed', ending && 'is-ending', s.full && 'is-full', props.className)} role="group" aria-label={tx('videoNamed', { name })}
