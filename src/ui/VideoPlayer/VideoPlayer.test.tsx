@@ -576,6 +576,21 @@ describe('VideoPlayer, paused by the viewer', () => {
     expect(shows()).toBeTruthy();
   });
 
+  it('a video taken away while a seek waits holds nothing back after', () => {
+    vi.useFakeTimers();
+    const { rerender } = render(film());
+    const video = document.querySelector('video')!;
+    Object.defineProperty(video, 'seeking', { configurable: true, get: () => true });
+    fireEvent.play(video);
+    at(video, 40);
+    fireEvent.pause(video);
+    fireEvent.seeking(video);
+    act(() => { vi.advanceTimersByTime(1000); });
+    expect(shows()).toBeNull();
+    rerender(film({ src: undefined, poster: '/first.jpg', time: 40 }));
+    expect(shows()).toBeTruthy();
+  });
+
   it('settles while another update waits', () => {
     vi.spyOn(HTMLElement.prototype, 'clientHeight', 'get').mockReturnValue(400);
     vi.spyOn(HTMLElement.prototype, 'offsetHeight', 'get').mockReturnValue(60);

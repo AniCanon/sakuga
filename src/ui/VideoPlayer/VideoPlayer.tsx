@@ -196,12 +196,14 @@ export function VideoPlayer(props: VideoPlayerProps) {
   const own = !!props.onMedia, src = !!props.src || own, name = props.name || props.title || props.alt || '';
   const onMedia = useRef(props.onMedia);
   onMedia.current = props.onMedia;
+  /* Stopped, a seek to what has not loaded waits without the video saying so (`waiting` is for one that plays) */
+  const seekWait = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
   /* Called once as the element arrives and with null as it leaves, never again on a new onMedia, so an inline function does not
      tear down and attach the source on every render */
   const media = useCallback((el: HTMLVideoElement | null) => {
     (vid as { current: HTMLVideoElement | null }).current = el;
     /* The pause was that element's: the next one shows it only once `moved` knows the video again */
-    if (!el) { begun.current = false; setS((p) => (p.halted ? { ...p, halted: false } : p)); }
+    if (!el) { begun.current = false; clearTimeout(seekWait.current); seekWait.current = undefined; setS((p) => (p.halted || p.late ? { ...p, halted: false, late: false } : p)); }
     if (onMedia.current) onMedia.current(el);
   }, []);
   /* `startAt` is where each source begins, once: a seek or a replay afterwards is the viewer's */
@@ -231,8 +233,6 @@ export function VideoPlayer(props: VideoPlayerProps) {
     if (!s.shown) set({ shown: true });
     idle.current = setTimeout(() => { const r = root.current; if (r && !r.querySelector(':focus-visible') && !r.querySelector('.sk-video__tracks')) set({ shown: false }); }, VIDEO_IDLE_MS);
   }
-  /* Stopped, a seek to what has not loaded waits without the video saying so (`waiting` is for one that plays) */
-  const seekWait = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
   function sought() { clearTimeout(seekWait.current); seekWait.current = undefined; if (s.late) set({ late: false }); }
   useEffect(() => () => { clearTimeout(idle.current); clearTimeout(seekWait.current); }, []);
   useEffect(() => {
