@@ -534,6 +534,16 @@ describe('VideoPlayer, paused by the viewer', () => {
     at(byApp.video, 40);
     fireEvent.seeked(byApp.video);
     expect(shows()).toBeTruthy();
+    // Moved while still paused, then loaded again there
+    fireEvent.keyDown(byApp.video, { key: 'l' });
+    at(byApp.video, 50);
+    fireEvent.seeked(byApp.video);
+    at(byApp.video, 0);
+    fireEvent.emptied(byApp.video);
+    fireEvent.loadedMetadata(byApp.video);
+    at(byApp.video, 50);
+    fireEvent.seeked(byApp.video);
+    expect(shows()).toBeTruthy();
     byApp.unmount();
     const byViewer = again();
     fireEvent.keyDown(byViewer.video, { key: 'l' });
