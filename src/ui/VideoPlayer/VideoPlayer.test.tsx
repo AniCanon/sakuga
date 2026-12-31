@@ -367,6 +367,27 @@ describe('VideoPlayer, paused by the viewer', () => {
     expect(shows()).toBeTruthy();
   });
 
+  it('never comes back over another video that starts at the same moment', () => {
+    const { rerender } = render(film());
+    const video = document.querySelector('video')!;
+    fireEvent.play(video);
+    at(video, 40);
+    fireEvent.pause(video);
+    fireEvent.emptied(video);
+    rerender(film({ name: 'The last train', src: '/train.mp4', startAt: 40 }));
+    fireEvent.loadedMetadata(video);
+    fireEvent.seeked(video);
+    expect(shows()).toBeNull();
+  });
+
+  it('what is typed in a field of the app\'s is never one of the player\'s keys', () => {
+    const onToggle = vi.fn(), onMute = vi.fn();
+    render(<VideoPlayer {...episode} time={100} paused={<input aria-label="Note" />} onToggle={onToggle} onMute={onMute} />);
+    for (const key of ['k', 'm', ' ', 'ArrowLeft']) fireEvent.keyDown(screen.getByRole('textbox', { name: 'Note' }), { key });
+    expect(onToggle).not.toHaveBeenCalled();
+    expect(onMute).not.toHaveBeenCalled();
+  });
+
   it('comes after the controls, its button keeps Space, the other keys work from it, and focus moves to play as it goes', () => {
     const onToggle = vi.fn(), onSeek = vi.fn(), onMute = vi.fn();
     const { rerender } = render(<VideoPlayer {...episode} time={100} paused={note} onToggle={onToggle} onSeek={onSeek} onMute={onMute} />);

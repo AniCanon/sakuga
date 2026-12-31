@@ -184,8 +184,8 @@ export function VideoPlayer(props: VideoPlayerProps) {
   }, []);
   /* `startAt` is where each source begins, once: a seek or a replay afterwards is the viewer's */
   const begun = useRef(false);
-  /* Where the viewer paused it: the same video loaded again there (a fresh address) is still the one they paused */
-  const rest = useRef<number | null>(null);
+  /* Where the viewer paused it, and which video, by its name: that one loaded again there (a fresh address) is still paused by them */
+  const rest = useRef<{ at: number; name: string } | null>(null);
   const playing = props.playing !== undefined ? !!props.playing : s.playing;
   const loading = props.loading !== undefined ? !!props.loading : s.loading;
   const ended = props.ended !== undefined ? !!props.ended : s.ended;
@@ -271,6 +271,8 @@ export function VideoPlayer(props: VideoPlayerProps) {
   function keys(e: KeyboardEvent<HTMLDivElement>) {
     const target = e.target as HTMLElement;
     if (off || target.closest('.sk-video__tracks')) return;
+    /* What is typed in the app's part is the app's */
+    if (target.closest('.sk-video__paused') && target.closest('input,textarea,select,[contenteditable]')) return;
     if (target.closest('input,textarea,[role="slider"]') && e.key !== 'k' && e.key !== 'm' && e.key !== 'f') return;
     const k = e.key.toLowerCase();
     if ((k === ' ' && !target.closest('button')) || k === 'k') { e.preventDefault(); toggle(); }
@@ -305,14 +307,15 @@ export function VideoPlayer(props: VideoPlayerProps) {
   /* It moved while it stood still: the viewer's own pause goes on from there, or comes back to where it was before a reload */
   function moved(e: SyntheticEvent<HTMLVideoElement>) {
     const v = el(e);
-    if (rest.current === null || !v.paused || v.ended) return;
-    if (s.halted) rest.current = v.currentTime;
-    else if (rest.current > 0 && Math.abs(v.currentTime - rest.current) < 1) set({ halted: true });
+    const was = rest.current;
+    if (!was || !v.paused || v.ended) return;
+    if (s.halted) was.at = v.currentTime;
+    else if (was.name === name && was.at > 0 && Math.abs(v.currentTime - was.at) < 1) set({ halted: true });
   }
   const picture = src
     ? <video ref={media} className="sk-video__media" src={own ? undefined : props.src} poster={props.poster} playsInline preload="metadata" muted={muted} loop={!!props.loop} aria-label={props.alt}
         onPlay={() => { rest.current = null; set({ playing: true, ended: false, halted: false }); wake(); }}
-        onPause={(e) => { const v = el(e); if (!v.ended) rest.current = v.currentTime; set({ playing: false, halted: !v.ended }); }}
+        onPause={(e) => { const v = el(e); if (!v.ended) rest.current = { at: v.currentTime, name }; set({ playing: false, halted: !v.ended }); }}
         onSeeked={moved} onLoadedData={moved}
         onTimeUpdate={(e) => { const v = el(e), b = v.buffered; set({ time: v.currentTime, buf: b && b.length ? b.end(b.length - 1) : 0 }); if (props.onTime) props.onTime(v.currentTime); }}
         onLoadedMetadata={loaded} onDurationChange={(e) => set({ dur: videoLength(el(e)) })}
