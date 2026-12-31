@@ -52,18 +52,41 @@ test('a button reason keeps its line breaks, and a one-line reason keeps its siz
   expect(one.drawn).toEqual(one.before);
 });
 
-test('OptionTiles grows only as needed for a note under the current and replaced values', async ({ page }) => {
+test('OptionTiles keeps the original value sizes in a list without notes', async ({ page }) => {
+  await page.goto('/?story=sakuga--actions--optiontiles--without-end-notes&mode=preview');
+  await page.waitForSelector('html[data-storyloaded]', { state: 'attached' });
+  await page.evaluate(() => document.fonts.ready);
+  const rows = page.getByRole('radio');
+  const end = rows.nth(2).locator('.sk-tile__end');
+  await expect(end).toHaveCSS('font-size', '14px');
+  await expect(end).toHaveCSS('line-height', '20px');
+  await expect(end.locator('s')).toHaveCSS('font-size', '12px');
+  expect(await rows.evaluateAll((tiles) => tiles.map((tile) => tile.getBoundingClientRect().height))).toEqual([60, 60, 60, 60]);
+});
+
+test('OptionTiles shares the value size across mixed rows and grows to fit three lines', async ({ page }) => {
   await page.goto('/?story=sakuga--actions--optiontiles--end-note&mode=preview');
   await page.waitForSelector('html[data-storyloaded]', { state: 'attached' });
   await page.evaluate(() => document.fonts.ready);
   const rows = page.getByRole('radio');
-  const note = rows.nth(2).locator('.sk-tile__end-note');
+  const ends = rows.locator('.sk-tile__end');
+  for (const end of await ends.all()) {
+    await expect(end).toHaveCSS('font-size', '16px');
+    await expect(end).toHaveCSS('font-weight', '600');
+  }
+  await expect(ends.first()).toHaveCSS('line-height', '20px');
+  const stack = ends.nth(2);
+  await expect(stack).toHaveCSS('line-height', '22px');
+  await expect(stack.locator('s')).toHaveCSS('font-size', '14px');
+  await expect(stack.locator('s')).toHaveCSS('line-height', '20px');
+  const note = stack.locator('.sk-tile__end-note');
   await expect(note).toHaveCSS('font-size', '14px');
   await expect(note).toHaveCSS('line-height', '18px');
+  await expect(note).toHaveCSS('font-weight', '500');
   await expect(note).toHaveCSS('font-variant-numeric', 'tabular-nums');
   await expect(note).toHaveCSS('white-space', 'nowrap');
   const heights = await rows.evaluateAll((tiles) => tiles.map((tile) => tile.getBoundingClientRect().height));
-  expect(heights).toEqual([60, 60, 70, 60]);
+  expect(heights).toEqual([60, 60, 76, 60]);
   const insets = await note.evaluate((el) => {
     const row = el.closest('.sk-tile')!.getBoundingClientRect(), end = el.parentElement!.getBoundingClientRect();
     return [end.top - row.top, row.bottom - end.bottom];
@@ -72,7 +95,11 @@ test('OptionTiles grows only as needed for a note under the current and replaced
 
   // At twice the text size the value can move below the words, but the note stays whole.
   await page.setViewportSize({ width: 320, height: 640 });
-  await page.addStyleTag({ content: '.sk-tile__end, .sk-tile__end-note { font-size: 28px; line-height: 36px }' });
+  await page.addStyleTag({ content: `
+    .sk-tile__end { font-size: 32px !important; line-height: 44px !important }
+    .sk-tile__was { font-size: 28px !important; line-height: 40px !important }
+    .sk-tile__end-note { font-size: 28px; line-height: 36px }
+  ` });
   for (const dir of ['ltr', 'rtl']) {
     await page.getByRole('radiogroup').evaluate((group, direction) => group.setAttribute('dir', direction), dir);
     const fits = await page.locator('.sk-tile__end-note').evaluateAll((notes, direction) => notes.map((el) => {
@@ -86,17 +113,47 @@ test('OptionTiles grows only as needed for a note under the current and replaced
 });
 
 for (const theme of ['light', 'dark']) {
-  test(`OptionTiles keeps the note in secondary text on hover, focus, selection and disabled rows in ${theme}`, async ({ page }) => {
+  test(`OptionTiles keeps the note at 72% of primary on hover, focus, selection and disabled rows in ${theme}`, async ({ page }) => {
     await page.goto(`/?story=sakuga--actions--optiontiles--end-note&mode=preview&theme=${theme}`);
     await page.waitForSelector('html[data-storyloaded]', { state: 'attached' });
     await page.waitForFunction((t) => (document.documentElement.getAttribute('data-theme') ?? 'dark') === t, theme);
     const rows = page.getByRole('radio');
-    const secondary = await rows.first().locator('.sk-tile__title').evaluate((title) => getComputedStyle(title).color);
+    const expectedColors = () => rows.first().evaluate((row) => {
+      const probe = document.createElement('span');
+      row.append(probe);
+      const resolve = (color: string) => {
+        probe.style.color = color;
+        return getComputedStyle(probe).color;
+      };
+      const primary = resolve('var(--text-primary)');
+      const secondary = resolve('var(--tile-text-secondary)');
+      const note = resolve('color-mix(in srgb, var(--text-primary) 72%, transparent)');
+      const was = resolve('var(--option-card-foot)');
+      probe.remove();
+      return { primary, secondary, note, was };
+    });
+    const colors = await expectedColors();
     await rows.nth(1).hover();
     await page.getByRole('radio', { checked: true }).focus();
-    for (const row of [rows.nth(1), rows.nth(2), rows.last()]) {
-      await expect(row).toHaveCSS('opacity', '1');
-      await expect(row.locator('.sk-tile__end-note')).toHaveCSS('color', secondary);
+    await expect(rows.nth(2).locator('s')).toHaveCSS('color', colors.was);
+    const disabled = page.getByRole('radio', { disabled: true });
+    await expect(disabled.locator('.sk-tile__amount')).toHaveCSS('color', colors.secondary);
+    await expect(disabled.locator('.sk-tile__end')).toHaveCSS('color', colors.secondary);
+    const enabled = [rows.nth(1), rows.nth(2)];
+    for (const row of enabled) {
+      await expect(row.locator('.sk-tile__end')).toHaveCSS('color', colors.primary);
     }
+    for (const row of [...enabled, disabled]) {
+      await expect(row).toHaveCSS('opacity', '1');
+      await expect(row.locator('.sk-tile__end-note')).toHaveCSS('color', colors.note);
+    }
+
+    await page.getByRole('radiogroup').evaluate((group, nested) => {
+      group.setAttribute('data-theme', nested);
+    }, theme === 'light' ? 'dark' : 'light');
+    const nested = await expectedColors();
+    expect(nested.note).not.toBe(colors.note);
+    await expect(rows.nth(2).locator('.sk-tile__end')).toHaveCSS('color', nested.primary);
+    await expect(rows.nth(2).locator('.sk-tile__end-note')).toHaveCSS('color', nested.note);
   });
 }

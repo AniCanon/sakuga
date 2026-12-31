@@ -47,7 +47,11 @@ Use it for a choice that is clearer seen than read: a shape, a layout or a style
 
 **Rows with a value at the end.** Give an option `end` and every large tile becomes a compact row, one to a line: its `image`, then `amount` as the headline over `label` and `description`, then `end`. Use it where a short window has to show a few things with what each comes to. `endWas` is the value it replaces, struck through above it; since a line through words isn't heard, pass `endWasLabel` ("instead of"). `labelHidden` keeps the name for a screen reader without drawing it, where the lines under `amount` say enough. The values are plain words: the core knows no unit and no currency.
 
-Use `endNote` for a second reading of `end`, such as an estimate in the reader's currency. Supply the whole line, including a word like “about”. It stays on one line below the current value, aligned with it even when `endWas` appears above. The row grows to fit, with 8 px above and below its content. An option without `end` ignores `endNote`.
+Use `endNote` for a second reading of `end`. Supply the whole line, including a word like “about”. An option without `end` ignores `endNote`.
+
+When any row shows a note, every `end` in that list uses 16 px semi-bold type. That size is the only change for rows without a note. In a list with no notes, `end` stays at 14 px.
+
+On a row with a note, the three lines align at the right edge. The struck-through `endWas` keeps its muted colour at 14/20 px. The current `end` uses the primary text colour at 16/22 px. Below it, `endNote` stays on one line in 14/18 px medium type, with the primary text colour at 72% opacity in both themes, chosen or unchosen. With 8 px above and below the content, a three-line row is 76 px tall and grows if the words need more room.
 
 ```jsx
 <OptionTiles size="lg" ariaLabel="Print size" value={size} onChange={setSize}
