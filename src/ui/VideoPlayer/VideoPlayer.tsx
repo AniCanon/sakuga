@@ -289,15 +289,19 @@ export function VideoPlayer(props: VideoPlayerProps) {
     if (!open && langBtn.current) langBtn.current.focus({ preventScroll: true });
   }
   const step = props.step || 0;
+  const pausedBox = useRef<HTMLDivElement>(null);
   function keys(e: KeyboardEvent<HTMLDivElement>) {
     const target = e.target as HTMLElement;
     if (off || target.closest('.sk-video__tracks')) return;
-    /* A menu or field the app opens from its part, drawn elsewhere in the page, still sends its keys here */
-    if (!e.currentTarget.contains(target)) return;
-    /* What is typed in the app's part, or answered there, is the app's */
-    if (target.closest('.sk-video__paused') && (e.defaultPrevented || target.closest('input,textarea,select,audio,video,[contenteditable]'))) return;
-    /* On the part itself, Space scrolls it, and Left and Right too where it is wider than its space */
-    if (target.matches('.sk-video__paused') && (e.key === ' ' || ((e.key === 'ArrowLeft' || e.key === 'ArrowRight') && target.scrollWidth > target.clientWidth + 1))) return;
+    /* A menu or field the app opens from its part, drawn elsewhere in the page, still sends its keys here, as does a player in it */
+    if (target.closest('.sk-video') !== e.currentTarget) return;
+    const area = pausedBox.current;
+    if (area?.contains(target)) {
+      /* What is typed in the app's part, or answered there, is the app's */
+      if (e.defaultPrevented || target.closest('input,textarea,select,audio,video,[contenteditable]')) return;
+      /* On the part itself, Space scrolls it, and Left and Right too where it is wider than its space */
+      if (target === area && (e.key === ' ' || ((e.key === 'ArrowLeft' || e.key === 'ArrowRight') && area.scrollWidth > area.clientWidth + 1))) return;
+    }
     if (target.closest('input,textarea,[role="slider"]') && e.key !== 'k' && e.key !== 'm' && e.key !== 'f') return;
     const k = e.key.toLowerCase();
     if ((k === ' ' && !target.closest('button,summary')) || k === 'k') { e.preventDefault(); toggle(); }
@@ -434,7 +438,7 @@ export function VideoPlayer(props: VideoPlayerProps) {
   }, [ending]);
   /* What stands over the controls, a caption of any length or Skip intro, is measured as it changes, so the app's part ends above
      it; with no room left for one control it is taken out, with anything it opened elsewhere in the page, and what doesn't fit is scrolled, by the keyboard too */
-  const pausedBox = useRef<HTMLDivElement>(null), said = cc && hasCc && !drawn ? cue : '', skips = !!skip;
+  const measured = useRef<(() => void) | null>(null), said = cc && hasCc && !drawn ? cue : '', skips = !!skip;
   useLayoutEffect(() => {
     const r = root.current, area = pausedBox.current;
     if (!pausing || !r || !area) return undefined;
@@ -445,8 +449,8 @@ export function VideoPlayer(props: VideoPlayerProps) {
       const more = area.scrollHeight > area.clientHeight + 1 || area.scrollWidth > area.clientWidth + 1;
       setS((p) => (p.foot === foot && p.tight === tight && p.over === more ? p : { ...p, foot, tight, over: more }));
     };
-    measure();
-    if (typeof ResizeObserver === 'undefined') return undefined;
+    measured.current = measure;
+    if (typeof ResizeObserver === 'undefined') return () => { measured.current = null; };
     const ro = new ResizeObserver(measure);
     const watch = () => [area, ...Array.from(area.children), ...parts].forEach((e) => ro.observe(e));
     watch();
@@ -454,8 +458,10 @@ export function VideoPlayer(props: VideoPlayerProps) {
     const mo = new MutationObserver(() => { watch(); measure(); });
     mo.observe(area, { childList: true, subtree: true, characterData: true, attributes: true, attributeFilter: ['class', 'style', 'hidden', 'open'] });
     area.addEventListener('load', measure, true);
-    return () => { ro.disconnect(); mo.disconnect(); area.removeEventListener('load', measure, true); };
+    return () => { measured.current = null; ro.disconnect(); mo.disconnect(); area.removeEventListener('load', measure, true); };
   }, [pausing, said, skips, props.paused]);
+  /* A `style` or `className` can change the least height with no box changing */
+  useLayoutEffect(() => { measured.current?.(); });
   /* As it goes, focus inside it moves to play or pause, as does the large play's when it comes and takes its place (the end screen
      takes its own), so the keys go on working */
   const leftFocus = useRef(''), pausedLast = useRef<EventTarget | null>(null);

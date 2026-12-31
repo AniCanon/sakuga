@@ -587,6 +587,29 @@ describe('VideoPlayer, paused by the viewer', () => {
     expect(document.activeElement).toBe(screen.getByRole('button', { name: 'Pause The Legacy of Blood' }));
   });
 
+  it('a player inside it keeps its own keys', () => {
+    const outer = vi.fn(), inner = vi.fn();
+    render(<VideoPlayer {...episode} time={100} onToggle={outer} paused={<VideoPlayer {...clip} time={3} onToggle={inner} />} />);
+    fireEvent.keyDown(document.querySelector('.sk-video__paused .sk-video__play')!, { key: 'k' });
+    expect(inner).toHaveBeenCalledTimes(1);
+    expect(outer).not.toHaveBeenCalled();
+  });
+
+  it('a new least height counts at once', () => {
+    let least = 44;
+    vi.spyOn(HTMLElement.prototype, 'getBoundingClientRect').mockImplementation(() => new DOMRect(0, 0, least, 0));
+    vi.spyOn(HTMLElement.prototype, 'clientHeight', 'get').mockReturnValue(400);
+    vi.spyOn(HTMLElement.prototype, 'offsetHeight', 'get').mockReturnValue(60);
+    const { rerender } = render(<VideoPlayer {...episode} time={100} paused={note} />);
+    expect(shows()).toBeTruthy();
+    least = 80;
+    rerender(<VideoPlayer {...episode} time={100} paused={note} className="tall" />);
+    expect(shows()).toBeNull();
+    least = 44;
+    rerender(<VideoPlayer {...episode} time={100} paused={note} />);
+    expect(shows()).toBeTruthy();
+  });
+
   it('a summary in it keeps Space', () => {
     const onToggle = vi.fn();
     render(<VideoPlayer {...episode} time={100} onToggle={onToggle} paused={<details><summary>More</summary>Here</details>} />);
