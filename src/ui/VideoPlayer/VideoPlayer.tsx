@@ -358,6 +358,8 @@ export function VideoPlayer(props: VideoPlayerProps) {
     if (!was || !v.paused || v.ended) return;
     if (s.halted) was.at = v.currentTime;
     else if (was.name !== name) rest.current = null;
+    /* The time is the new one before its frame is there */
+    else if (v.seeking) return;
     else if (v.currentTime > 0 && Math.abs(v.currentTime - was.at) < SAME_MOMENT_S) { ran.current = true; rest.current = { at: v.currentTime, name }; set({ halted: true, time: v.currentTime }); }
     else if (!was.waits) rest.current = null;
   }

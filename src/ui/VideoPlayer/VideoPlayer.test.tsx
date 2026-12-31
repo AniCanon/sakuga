@@ -373,6 +373,25 @@ describe('VideoPlayer, paused by the viewer', () => {
     expect(shows()).toBeTruthy();
   });
 
+  it('and only once its frame is there', () => {
+    const { rerender } = render(film());
+    const video = document.querySelector('video')!;
+    let seeking = false;
+    Object.defineProperty(video, 'seeking', { configurable: true, get: () => seeking });
+    played(video);
+    at(video, 40);
+    fireEvent.pause(video);
+    fireEvent.emptied(video);
+    rerender(film({ src: '/again.mp4', startAt: 40 }));
+    seeking = true;
+    fireEvent.loadedMetadata(video);
+    fireEvent.loadedData(video);
+    expect(shows()).toBeNull();
+    seeking = false;
+    fireEvent.seeked(video);
+    expect(shows()).toBeTruthy();
+  });
+
   it('nor does it when loaded again a little further on', () => {
     const { rerender } = render(film());
     const video = document.querySelector('video')!;
