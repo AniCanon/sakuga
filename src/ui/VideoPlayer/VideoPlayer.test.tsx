@@ -560,6 +560,14 @@ describe('VideoPlayer, paused by the viewer', () => {
     expect(onSeek).toHaveBeenCalledWith(105);
   });
 
+  it('put in while the large play has focus, focus moves to play', () => {
+    const { rerender } = render(<VideoPlayer {...clip} time={3} />);
+    document.querySelector<HTMLElement>('.sk-video__big')!.focus();
+    rerender(<VideoPlayer {...clip} time={3} paused={note} />);
+    expect(document.querySelector('.sk-video__big')).toBeNull();
+    expect(document.activeElement).toBe(document.querySelector('.sk-video__play'));
+  });
+
   it('out of room while focus is in it, focus moves to play', () => {
     let room = 200;
     vi.spyOn(HTMLElement.prototype, 'getBoundingClientRect').mockReturnValue(new DOMRect(0, 0, 44, 0));

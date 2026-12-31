@@ -448,16 +448,17 @@ export function VideoPlayer(props: VideoPlayerProps) {
     area.addEventListener('load', measure, true);
     return () => { ro.disconnect(); mo.disconnect(); area.removeEventListener('load', measure, true); };
   }, [pausing, said, skips, props.paused]);
-  /* As it goes, focus inside it moves to play or pause (the end screen takes its own), so the keys go on working */
+  /* As it goes, focus inside it moves to play or pause, as does the large play's when it comes and takes its place (the end screen takes its own), so the keys go on working */
   const pausedFocus = useRef(false), wasInSight = useRef(false);
   if (inSight !== wasInSight.current) {
-    pausedFocus.current = !inSight && !!pausedBox.current && pausedBox.current.contains(document.activeElement);
+    const from = inSight ? root.current?.querySelector('.sk-video__big') : pausedBox.current;
+    pausedFocus.current = !!from && from.contains(document.activeElement);
     wasInSight.current = inSight;
   }
   useEffect(() => {
     const r = root.current, had = pausedFocus.current;
     pausedFocus.current = false;
-    if (had && r && !inSight && !ending) (r.querySelector<HTMLElement>('.sk-video__play') || r).focus({ preventScroll: true });
+    if (had && r && !ending) (r.querySelector<HTMLElement>('.sk-video__play') || r).focus({ preventScroll: true });
   }, [inSight, ending]);
   const player = (
     <div ref={root} className={cx('sk-video', episode && 'sk-video--episode', compact && 'is-compact', playing && 'is-playing', shown && !off && 'is-shown', failed && 'is-failed', ending && 'is-ending', s.full && 'is-full', props.className)} role="group" aria-label={tx('videoNamed', { name })}
