@@ -317,7 +317,7 @@ export function VideoPlayer(props: VideoPlayerProps) {
     const was = rest.current;
     if (!was || !v.paused || v.ended) return;
     if (s.halted) was.at = v.currentTime;
-    else if (name && was.name === name && was.at > 0 && Math.abs(v.currentTime - was.at) < 1) set({ halted: true, time: v.currentTime });
+    else if (name && was.name === name && was.at > 0 && v.currentTime > 0 && Math.abs(v.currentTime - was.at) < 1) set({ halted: true, time: v.currentTime });
     else rest.current = null;
   }
   const picture = src

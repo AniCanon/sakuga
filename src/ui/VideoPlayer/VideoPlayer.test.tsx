@@ -443,7 +443,7 @@ describe('VideoPlayer, paused by the viewer', () => {
     render(<VideoPlayer {...clip} time={3} paused={note} />);
     expect(document.querySelector('.sk-video__paused')!.classList.contains('is-tight')).toBe(true);
     expect(document.querySelector('.sk-video__big')).not.toBeNull();
-    expect(readFileSync('src/ui/VideoPlayer/VideoPlayer.css', 'utf8')).toContain('.sk-video__paused.is-tight{visibility:hidden}');
+    expect(readFileSync('src/ui/VideoPlayer/VideoPlayer.css', 'utf8')).toContain('.sk-video__paused.is-tight{visibility:hidden;content-visibility:hidden}');
   });
 
   it('a video put in after the first was taken out does not come with its pause', () => {
@@ -475,6 +475,23 @@ describe('VideoPlayer, paused by the viewer', () => {
     fireEvent.loadedData(video);
     at(video, 40);
     fireEvent.seeked(video);
+    expect(shows()).toBeNull();
+  });
+
+  it('paused in its first second and loaded again from its start, it stays away after a seek', () => {
+    const { rerender } = render(film());
+    const video = document.querySelector('video')!;
+    fireEvent.play(video);
+    at(video, 0.5);
+    fireEvent.pause(video);
+    at(video, 0);
+    fireEvent.emptied(video);
+    rerender(film({ src: '/again.mp4', startAt: 0 }));
+    fireEvent.loadedMetadata(video);
+    fireEvent.loadedData(video);
+    at(video, 40);
+    fireEvent.seeked(video);
+    fireEvent.timeUpdate(video);
     expect(shows()).toBeNull();
   });
 
