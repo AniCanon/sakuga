@@ -271,7 +271,7 @@ export function VideoPlayer(props: VideoPlayerProps) {
   const endNode = props.end !== undefined ? props.end : slots(props.children).get('end');
   const ending = !failed && ended && endNode != null && endNode !== false, off = !!failed || ending;
   /* Paused partway by the viewer, with something of the app's to show. The phone form's own controls take its place */
-  const pausing = holds && !off && !compact && !playing && !loading && !ended && time > 0 && (!src || s.halted);
+  const pausing = holds && !off && !(src && s.err) && !compact && !playing && !loading && !ended && time > 0 && (!src || s.halted);
   const inSight = pausing && !s.tight;
   const cc = props.captions !== undefined ? !!props.captions : s.cc, hasCc = !!(props.cues || props.caption);
   function captions() { set({ cc: !cc }); if (props.onCaptions) props.onCaptions(!cc); wake(); }
@@ -433,7 +433,7 @@ export function VideoPlayer(props: VideoPlayerProps) {
     const parts = Array.from(r.querySelectorAll<HTMLElement>('.sk-video__cap,.sk-video__skipwrap'));
     const least = cssLength(r, '--video-paused-min');
     const measure = () => {
-      const foot = Math.max(0, ...parts.map((e) => e.offsetHeight)), tight = r.clientHeight > 0 && area.clientHeight < least;
+      const foot = Math.max(0, ...parts.map((e) => e.offsetHeight)), tight = r.clientHeight > 0 && area.offsetHeight < least;
       const more = area.scrollHeight > area.clientHeight + 1 || area.scrollWidth > area.clientWidth + 1;
       setS((p) => (p.foot === foot && p.tight === tight && p.over === more ? p : { ...p, foot, tight, over: more }));
     };
