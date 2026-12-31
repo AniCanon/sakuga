@@ -205,7 +205,7 @@ export function VideoPlayer(props: VideoPlayerProps) {
   /* `startAt` is where each source begins, once: a seek or a replay afterwards is the viewer's */
   const begun = useRef(false);
   /* Where the viewer paused it, and which video, by its name: that one loaded again there (a fresh address) is still paused by them */
-  const rest = useRef<{ at: number; name: string } | null>(null);
+  const rest = useRef<{ at: number; name: string; waits?: boolean } | null>(null);
   const playing = props.playing !== undefined ? !!props.playing : s.playing;
   const loading = props.loading !== undefined ? !!props.loading : s.loading;
   const ended = props.ended !== undefined ? !!props.ended : s.ended;
@@ -245,6 +245,7 @@ export function VideoPlayer(props: VideoPlayerProps) {
   function seek(t: number) {
     t = Math.max(0, Math.min(dur, t));
     const v = vid.current;
+    if (rest.current?.waits) rest.current = null;
     if (v) v.currentTime = t; else set({ time: t });
     if (t < dur) set({ ended: false });
     if (props.onSeek) props.onSeek(t);
@@ -332,9 +333,11 @@ export function VideoPlayer(props: VideoPlayerProps) {
     begun.current = true;
     const at = props.startAt && props.startAt > 0 ? (d ? Math.min(props.startAt, d) : props.startAt) : 0;
     if (at) { v.currentTime = at; set({ time: at }); }
-    /* A pause comes back only to the same video that starts where it was, so a later seek there is not that pause */
-    const was = rest.current;
-    if (was && !(name && was.name === name && was.at > 0 && at > 0 && Math.abs(at - was.at) < 1)) rest.current = null;
+    /* A pause comes back only to the same video that starts where it was, so a later seek there is not that pause.
+       A source the app attaches can be put there by the app a moment later, so it waits for that, and the viewer's own seek ends the wait */
+    const was = rest.current, same = !!was && !!name && was.name === name && was.at > 0, waits = own && props.startAt === undefined;
+    if (was && same && waits) was.waits = true;
+    else if (was && !(same && at > 0 && Math.abs(at - was.at) < 1)) rest.current = null;
   }
   /* It moved while it stood still: the viewer's own pause goes on from there, or comes back with the first frame of a reload that
      starts there (`loaded`) */
@@ -343,6 +346,7 @@ export function VideoPlayer(props: VideoPlayerProps) {
     const was = rest.current;
     if (!was || !v.paused || v.ended) return;
     if (s.halted) was.at = v.currentTime;
+    else if (was.waits && e.type === 'loadeddata' && !v.currentTime) return;
     else if (v.currentTime > 0 && Math.abs(v.currentTime - was.at) < 1) set({ halted: true, time: v.currentTime });
     else rest.current = null;
   }
@@ -452,7 +456,7 @@ export function VideoPlayer(props: VideoPlayerProps) {
     measured.current = measure;
     if (typeof ResizeObserver === 'undefined') return () => { measured.current = null; };
     const ro = new ResizeObserver(measure);
-    const watch = () => [area, ...Array.from(area.children), ...parts].forEach((e) => ro.observe(e));
+    const watch = () => [area, ...Array.from(area.querySelectorAll('*')), ...parts].forEach((e) => ro.observe(e));
     watch();
     /* What is inside can outgrow it without any of those boxes changing, and can be put in later */
     const mo = new MutationObserver(() => { watch(); measure(); });

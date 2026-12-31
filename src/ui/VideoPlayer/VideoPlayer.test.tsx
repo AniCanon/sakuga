@@ -516,6 +516,32 @@ describe('VideoPlayer, paused by the viewer', () => {
     expect(shows()).toBeNull();
   });
 
+  it('loaded again by the app, it comes back once the app has put it where it was paused, and not by the viewer\'s seek', () => {
+    const again = () => {
+      const { unmount } = render(film({ src: undefined, onMedia: () => {} }));
+      const video = document.querySelector('video')!;
+      fireEvent.play(video);
+      at(video, 40);
+      fireEvent.pause(video);
+      at(video, 0);
+      fireEvent.emptied(video);
+      fireEvent.loadedMetadata(video);
+      fireEvent.loadedData(video);
+      expect(shows()).toBeNull();
+      return { video, unmount };
+    };
+    const byApp = again();
+    at(byApp.video, 40);
+    fireEvent.seeked(byApp.video);
+    expect(shows()).toBeTruthy();
+    byApp.unmount();
+    const byViewer = again();
+    fireEvent.keyDown(byViewer.video, { key: 'l' });
+    at(byViewer.video, 40);
+    fireEvent.seeked(byViewer.video);
+    expect(shows()).toBeNull();
+  });
+
   it('what grows inside it later is measured again', async () => {
     let more = 200;
     const watched: Element[] = [];
@@ -531,6 +557,9 @@ describe('VideoPlayer, paused by the viewer', () => {
     const late = document.createElement('p');
     await act(async () => { area.append(late); });
     expect(watched).toContain(late);
+    const inner = document.createElement('span');
+    await act(async () => { late.append(inner); });
+    expect(watched).toContain(inner);
     late.remove();
     vi.unstubAllGlobals();
   });
