@@ -277,6 +277,8 @@ export function VideoPlayer(props: VideoPlayerProps) {
     if (off || target.closest('.sk-video__tracks')) return;
     /* What is typed in the app's part, or answered there, is the app's */
     if (target.closest('.sk-video__paused') && (e.defaultPrevented || target.closest('input,textarea,select,[contenteditable]'))) return;
+    /* Space on the part itself scrolls it */
+    if (e.key === ' ' && target.matches('.sk-video__paused')) return;
     if (target.closest('input,textarea,[role="slider"]') && e.key !== 'k' && e.key !== 'm' && e.key !== 'f') return;
     const k = e.key.toLowerCase();
     if ((k === ' ' && !target.closest('button')) || k === 'k') { e.preventDefault(); toggle(); }
@@ -308,13 +310,15 @@ export function VideoPlayer(props: VideoPlayerProps) {
     const at = props.startAt && props.startAt > 0 ? (d ? Math.min(props.startAt, d) : props.startAt) : 0;
     if (at) { v.currentTime = at; set({ time: at }); }
   }
-  /* It moved while it stood still: the viewer's own pause goes on from there, or comes back to where it was before a reload */
+  /* It moved while it stood still: the viewer's own pause goes on from there, or comes back when a reload starts where it was. Only where
+     it starts counts, so a later seek there is not that pause */
   function moved(e: SyntheticEvent<HTMLVideoElement>) {
     const v = el(e);
     const was = rest.current;
     if (!was || !v.paused || v.ended) return;
     if (s.halted) was.at = v.currentTime;
     else if (name && was.name === name && was.at > 0 && Math.abs(v.currentTime - was.at) < 1) set({ halted: true, time: v.currentTime });
+    else rest.current = null;
   }
   const picture = src
     ? <video ref={media} className="sk-video__media" src={own ? undefined : props.src} poster={props.poster} playsInline preload="metadata" muted={muted} loop={!!props.loop} aria-label={props.alt}

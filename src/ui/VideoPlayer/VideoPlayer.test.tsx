@@ -1,5 +1,5 @@
 import { readFileSync } from 'node:fs';
-import { act, cleanup, fireEvent, render, screen } from '@testing-library/react';
+import { createEvent, act, cleanup, fireEvent, render, screen } from '@testing-library/react';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { VideoPlayer } from './VideoPlayer';
 
@@ -352,8 +352,8 @@ describe('VideoPlayer, paused by the viewer', () => {
     expect(shows()).toBeNull();
   });
 
-  it('comes back when the video is loaded again and stands where it was paused, not before', () => {
-    render(film());
+  it('comes back when the video is loaded again and starts where it was paused, not before', () => {
+    const { rerender } = render(film());
     const video = document.querySelector('video')!;
     fireEvent.play(video);
     at(video, 40);
@@ -361,10 +361,11 @@ describe('VideoPlayer, paused by the viewer', () => {
     fireEvent.emptied(video);
     expect(shows()).toBeNull();
     at(video, 0);
-    fireEvent.loadedData(video);
+    rerender(film({ src: '/again.mp4', startAt: 40 }));
     expect(shows()).toBeNull();
-    at(video, 40);
-    fireEvent.seeked(video);
+    fireEvent.loadedMetadata(video);
+    fireEvent.loadedData(video);
+    expect(video.currentTime).toBe(40);
     expect(shows()).toBeTruthy();
   });
 
@@ -461,6 +462,22 @@ describe('VideoPlayer, paused by the viewer', () => {
     expect(shows()).toBeNull();
   });
 
+  it('loaded again from its start, a seek to where it was paused is not that pause', () => {
+    const { rerender } = render(film());
+    const video = document.querySelector('video')!;
+    fireEvent.play(video);
+    at(video, 40);
+    fireEvent.pause(video);
+    at(video, 0);
+    fireEvent.emptied(video);
+    rerender(film({ src: '/again.mp4', startAt: 0 }));
+    fireEvent.loadedMetadata(video);
+    fireEvent.loadedData(video);
+    at(video, 40);
+    fireEvent.seeked(video);
+    expect(shows()).toBeNull();
+  });
+
   it('out of room while focus is in it, focus moves to play', () => {
     let room = 200;
     vi.spyOn(HTMLElement.prototype, 'clientHeight', 'get').mockImplementation(function (this: HTMLElement) { return this.classList.contains('sk-video__paused') ? room : 400; });
@@ -478,6 +495,9 @@ describe('VideoPlayer, paused by the viewer', () => {
     const area = document.querySelector<HTMLElement>('.sk-video__paused')!;
     expect(area.tabIndex).toBe(0);
     expect(area.classList.contains('is-over')).toBe(true);
+    const space = createEvent.keyDown(area, { key: ' ' });
+    fireEvent(area, space);
+    expect(space.defaultPrevented).toBe(false);
   });
 
   it('comes after the controls, its button keeps Space, the other keys work from it, and focus moves to play as it goes', () => {
