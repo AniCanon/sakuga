@@ -644,6 +644,40 @@ describe('VideoPlayer, paused by the viewer', () => {
     expect(shows()).toBeTruthy();
   });
 
+  it('given while a seek already waits, it stays away until the frame comes', () => {
+    vi.useFakeTimers();
+    const { rerender } = render(film({ paused: undefined }));
+    const video = document.querySelector('video')!;
+    let seeking = true;
+    Object.defineProperty(video, 'seeking', { configurable: true, get: () => seeking });
+    played(video);
+    at(video, 40);
+    fireEvent.pause(video);
+    fireEvent.seeking(video);
+    rerender(film());
+    act(() => { vi.advanceTimersByTime(1000); });
+    expect(shows()).toBeNull();
+    seeking = false;
+    fireEvent.seeked(video);
+    expect(shows()).toBeTruthy();
+  });
+
+  it('the viewer\'s seek before a reloaded video is known is not that pause', () => {
+    render(film({ src: undefined, onMedia: () => {} }));
+    const video = document.querySelector('video')!;
+    played(video);
+    at(video, 40);
+    fireEvent.pause(video);
+    at(video, 0);
+    fireEvent.emptied(video);
+    fireEvent.keyDown(video, { key: 'l' });
+    at(video, 40);
+    fireEvent.loadedMetadata(video);
+    fireEvent.loadedData(video);
+    fireEvent.seeked(video);
+    expect(shows()).toBeNull();
+  });
+
   it('a video taken away while a seek waits holds nothing back after', () => {
     vi.useFakeTimers();
     const { rerender } = render(film());

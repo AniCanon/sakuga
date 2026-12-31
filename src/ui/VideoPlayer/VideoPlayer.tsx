@@ -254,7 +254,7 @@ export function VideoPlayer(props: VideoPlayerProps) {
   function seek(t: number) {
     t = Math.max(0, Math.min(dur, t));
     const v = vid.current;
-    if (rest.current?.waits) rest.current = null;
+    if (!s.halted) rest.current = null;
     if (v) v.currentTime = t; else set({ time: t });
     if (t < dur) set({ ended: false });
     if (props.onSeek) props.onSeek(t);
@@ -364,7 +364,7 @@ export function VideoPlayer(props: VideoPlayerProps) {
     ? <video ref={media} className="sk-video__media" src={own ? undefined : props.src} poster={props.poster} playsInline preload="metadata" muted={muted} loop={!!props.loop} aria-label={props.alt}
         onPlay={() => { rest.current = null; set({ playing: true, ended: false, halted: false }); wake(); }}
         onPause={(e) => { const v = el(e), by = !v.ended && ran.current; if (by) rest.current = { at: v.currentTime, name }; set({ playing: false, halted: by, time: v.currentTime }); }}
-        onSeeking={(e) => { const v = el(e); if (holds && v.paused && !seekWait.current) seekWait.current = setTimeout(() => { if (v.seeking) set({ late: true }); }, VIDEO_SEEK_WAIT_MS); }}
+        onSeeking={(e) => { const v = el(e); if (v.paused && !seekWait.current) seekWait.current = setTimeout(() => { if (v.seeking) set({ late: true }); }, VIDEO_SEEK_WAIT_MS); }}
         onSeeked={(e) => { sought(); moved(e); }} onLoadedData={moved}
         onTimeUpdate={(e) => { const v = el(e), b = v.buffered; set({ time: v.currentTime, buf: b && b.length ? b.end(b.length - 1) : 0 }); if (props.onTime) props.onTime(v.currentTime); }}
         onLoadedMetadata={loaded} onDurationChange={(e) => set({ dur: videoLength(el(e)) })}
