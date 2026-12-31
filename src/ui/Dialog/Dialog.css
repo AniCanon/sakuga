@@ -65,8 +65,9 @@
    as it opens; reduced motion only fades. The dark reaches past the column however narrow the window is: each stop is a share of
    the window, never less than where the words are. A window too narrow for the column beside the picture stacks them, the
    picture on top and the words scrolling over it, with the buttons kept at the bottom; on a phone it takes the whole screen */
-/* In a stack the picture starts at phone-room and can give way down to phone-min-room. */
+/* In a stack the picture can give way to 160px, or 96px below 700px of viewport height. */
 :root{--dialog-scene-width:1140px;--dialog-scene-height:760px;--dialog-scene-margin:var(--space-600);--dialog-scene-column-width:408px;--dialog-scene-inset:var(--space-800);--dialog-scene-gap:var(--space-400);--dialog-scene-title-font:var(--text-title-1);--dialog-scene-desc-font:var(--text-body);--dialog-scene-rise:46px;--dialog-scene-zoom:1.07;--dialog-scene-duration:600ms;--dialog-scene-phone-room:44%;--dialog-scene-phone-min-room:160px}
+@media (height < 700px){:root{--dialog-scene-phone-min-room:96px}}
 .sk-dialog.sk-dialog--scene{position:relative;width:min(var(--dialog-scene-width),calc(100% - 2 * var(--dialog-scene-margin)));height:min(var(--dialog-scene-height),calc(100% - 2 * var(--dialog-scene-margin)));max-width:none;max-height:none;--dialog-body-padding-x:var(--dialog-scene-inset);--dialog-foot-padding-x:var(--dialog-scene-inset)}
 .sk-dialog-scrim.sk-dialog-scrim--scene{padding:0}
 .sk-dialog__scene{position:absolute;inset:0;overflow:hidden}
@@ -97,6 +98,5 @@
    If the sheet rises above that fade, its top padding fades to solid before the first line. */
 .sk-dialog--scene>.sk-dialog__body::before{flex:1 1 var(--dialog-scene-phone-room);min-height:var(--dialog-scene-phone-min-room)}
 .sk-dialog__sheet{flex:none;background:linear-gradient(180deg,transparent 0,var(--dialog-bg) var(--space-800));margin:0 calc(-1 * var(--dialog-body-padding-x));padding:var(--space-800) var(--dialog-body-padding-x) 0}
-.sk-dialog--scene>.sk-dialog__foot{background:var(--dialog-bg);padding-bottom:max(var(--dialog-scene-inset),env(safe-area-inset-bottom,0px))}
-/* Only a focused footer needs to borrow the top of the gap for its ring. Keep the buttons in place either way. */
-.sk-dialog--scene>.sk-dialog__foot:not(:focus-within){margin-top:0;padding-top:0;max-height:calc(50% - var(--dialog-body-ring-room))}}
+/* Paint over the last 12px of the gap, including room for the focus ring. Keep the same height available to the buttons. */
+.sk-dialog--scene>.sk-dialog__foot{background:var(--dialog-bg);margin-top:calc(-1 * var(--space-300));padding-top:var(--space-300);max-height:calc(50% - var(--dialog-body-ring-room) + var(--space-300));padding-bottom:max(var(--dialog-scene-inset),env(safe-area-inset-bottom,0px))}}

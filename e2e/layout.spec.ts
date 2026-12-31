@@ -163,12 +163,15 @@ function sceneLayout() {
   const body = dialog.querySelector<HTMLElement>('.sk-dialog__body')!;
   const sheet = body.querySelector('.sk-dialog__sheet')!;
   const words = sheet.querySelector('.sk-dialog__desc')!.getBoundingClientRect();
-  const foot = dialog.querySelector('.sk-dialog__foot')!.getBoundingClientRect();
+  const foot = dialog.querySelector('.sk-dialog__foot')!;
+  const footer = foot.getBoundingClientRect().top;
+  const button = foot.querySelector('button')!.getBoundingClientRect().top;
   const gap = parseFloat(getComputedStyle(sheet).rowGap);
   return {
     art: sheet.getBoundingClientRect().top - body.getBoundingClientRect().top + body.scrollTop,
     available: body.clientHeight - gap, sheet: sheet.getBoundingClientRect().height,
-    words: words.height, clearance: foot.top - words.bottom, gap, footer: foot.top,
+    words: words.height, clearance: button - words.bottom, gap, footer, button,
+    room: button - footer, overlap: body.getBoundingClientRect().bottom - footer,
     overflow: body.scrollHeight - body.clientHeight, scroll: body.scrollTop,
   };
 }
@@ -179,9 +182,14 @@ function setSceneLines(lines: number) {
   description.textContent = Array(lines).fill('Nothing was uploaded.').join('\n');
 }
 
-for (const width of [390, 1024]) {
-  test.describe(`stacked scene on a ${width} px screen`, () => {
-    test.use({ viewport: { width, height: 800 }, reducedMotion: 'reduce' });
+for (const { width, height, minRoom } of [
+  { width: 375, height: 667, minRoom: 96 },
+  { width: 375, height: 700, minRoom: 160 },
+  { width: 390, height: 800, minRoom: 160 },
+  { width: 1024, height: 800, minRoom: 160 },
+]) {
+  test.describe(`stacked scene on a ${width} by ${height} px screen`, () => {
+    test.use({ viewport: { width, height }, reducedMotion: 'reduce' });
 
     test.beforeEach(async ({ page }) => {
       const { stories } = await (await page.request.get('/meta.json')).json();
@@ -205,11 +213,11 @@ for (const width of [390, 1024]) {
       const picture = page.locator('.sk-dialog__scene img');
       const crop = await picture.boundingBox();
       // Add whole lines while open, aiming halfway between the usual room and the minimum.
-      const lines = 1 + Math.round((short.art - (short.available * 0.44 + 160) / 2) / short.words);
+      const lines = 1 + Math.round((short.art - (short.available * 0.44 + minRoom) / 2) / short.words);
       await page.evaluate(setSceneLines, lines);
       const longer = await page.evaluate(sceneLayout);
       expect(longer.art).toBeLessThan(short.available * 0.44);
-      expect(longer.art).toBeGreaterThan(160);
+      expect(longer.art).toBeGreaterThan(minRoom);
       expect(longer.words).toBeCloseTo(short.words * lines, 0);
       expect(longer.clearance).toBeCloseTo(short.gap, 0);
       expect(longer.footer).toBe(short.footer);
@@ -221,11 +229,21 @@ for (const width of [390, 1024]) {
       expect(await page.evaluate(sceneLayout)).toEqual(short);
     });
 
-    test('the picture stops at 160 px and the last line scrolls clear of the footer', async ({ page }) => {
+    test(`the picture stops at ${minRoom} px and the last line scrolls clear of the footer`, async ({ page }) => {
       await page.evaluate(setSceneLines, 50);
       const long = await page.evaluate(sceneLayout);
-      expect(long.art).toBe(160);
+      expect(long.art).toBe(minRoom);
       expect(long.overflow).toBeGreaterThan(0);
+      expect(long.room).toBe(12);
+      expect(long.overlap).toBe(12);
+      const dialog = page.locator('.sk-dialog--scene');
+      const background = await dialog.evaluate((el) => getComputedStyle(el).backgroundColor);
+      const footer = dialog.locator('.sk-dialog__foot');
+      await expect(footer).toHaveCSS('background-color', background);
+      await footer.getByRole('button').first().focus();
+      const focused = await page.evaluate(sceneLayout);
+      expect(focused.room).toBe(12);
+      expect(focused.button).toBe(long.button);
       await page.locator('.sk-dialog__body').evaluate((body) => { body.scrollTop = body.scrollHeight; });
       const end = await page.evaluate(sceneLayout);
       expect(end.scroll).toBeGreaterThan(0);
@@ -248,7 +266,7 @@ for (const width of [390, 1024]) {
       const bounds = await field.boundingBox();
       const layout = await page.evaluate(sceneLayout);
       expect(layout.scroll).toBeGreaterThan(0);
-      expect(bounds!.y + bounds!.height).toBeLessThanOrEqual(layout.footer - layout.gap + 1);
+      expect(bounds!.y + bounds!.height).toBeLessThanOrEqual(layout.button - layout.gap + 1);
     });
   });
 }
