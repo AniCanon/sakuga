@@ -1,5 +1,6 @@
 import type { Story, StoryDefault } from '@ladle/react';
 import still from '@design/blobs/70a79c6a67f31e4250d80f3e68d60502.jpg';
+import { Button } from '../Button/Button';
 import { VideoPlayer, type VideoPlayerProps } from './VideoPlayer';
 
 export default { title: 'Sakuga / Media / VideoPlayer' } satisfies StoryDefault;
@@ -29,6 +30,13 @@ const episode = { title: 'The Legacy of Blood', alt: 'Kiko on the platform befor
 
 /* An episode paused partway: play in the bar, the chapter named, captions on */
 export const Episode: Story = () => <div style={page}><VideoPlayer {...episode} time={420} /></div>;
+
+/* Paused partway with something of the app's: a note on the picture that takes a press, clear of the caption and the controls */
+export const EpisodePausedNote: Story = () => (
+  <div style={{ ...page, maxWidth: 880 }}>
+    <VideoPlayer {...episode} time={420} paused={<div style={{ position: 'absolute', left: 20, top: 20 }}><Button variant="media-secondary" shape="pill">About this moment</Button></div>} />
+  </div>
+);
 
 export const EpisodeSkipIntro: Story = () => <div style={page}><VideoPlayer {...episode} time={20} skip={{ label: 'Skip intro', from: 5, to: 90 }} /></div>;
 

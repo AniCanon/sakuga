@@ -51,3 +51,12 @@
 .sk-video.is-failed .sk-video__dim,.sk-video.is-ending .sk-video__dim{opacity:1;background:var(--video-end-dim)}
 .sk-video__end{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:var(--gap-sm);padding:var(--inset-md);overflow:auto;color:var(--video-fg)}
 .sk-video.is-compact .sk-video__end{padding:max(var(--video-compact-gutter), env(safe-area-inset-top, 0px)) max(var(--video-compact-gutter), env(safe-area-inset-right, 0px)) max(var(--video-compact-gutter), env(safe-area-inset-bottom, 0px)) max(var(--video-compact-gutter), env(safe-area-inset-left, 0px))}.sk-video__failed{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:var(--gap-sm);padding:var(--inset-md);text-align:center}.sk-video__failmsg{margin:0;font:var(--txt-body-font);color:var(--video-fg)}
+/* What the app shows while it is paused: on the picture, ending above the controls and what stands over them. What doesn't fit scrolls. Only its own parts take a press */
+:root{--video-paused-gap:var(--gap-md);--video-paused-min:var(--size-target)}
+.sk-video__paused{position:absolute;left:var(--video-picture-x,0px);right:var(--video-picture-x,0px);top:var(--video-picture-y,0px);bottom:max(var(--video-picture-y,0px),calc(var(--video-cap-offset) + var(--video-paused-foot,0px) + var(--video-paused-gap)));overflow:auto;color:var(--video-fg);pointer-events:none}
+/* A player inside it measures its own picture and captions */
+.sk-video__paused .sk-video{--video-paused-foot:0px;--video-picture-x:0px;--video-picture-y:0px;--video-picture-width:100%;--video-picture-height:100%}
+.sk-video__paused.is-over{pointer-events:auto;outline-offset:calc(var(--focus-ring-width) * -1)}
+/* content-visibility too: a part's own `visibility` can't bring it back into sight, presses or Tab */
+.sk-video__paused.is-tight{visibility:hidden;content-visibility:hidden}
+:where(.sk-video__paused>*){pointer-events:auto}
