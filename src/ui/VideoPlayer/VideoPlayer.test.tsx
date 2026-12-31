@@ -389,7 +389,8 @@ describe('VideoPlayer, paused by the viewer', () => {
     at(video, 40);
     fireEvent.pause(video);
     fireEvent.emptied(video);
-    rerender(film({ name: undefined, src: '/train.mp4' }));
+    rerender(film({ name: undefined, src: '/train.mp4', startAt: 40 }));
+    fireEvent.loadedMetadata(video);
     fireEvent.seeked(video);
     expect(shows()).toBeNull();
   });
@@ -493,6 +494,49 @@ describe('VideoPlayer, paused by the viewer', () => {
     fireEvent.seeked(video);
     fireEvent.timeUpdate(video);
     expect(shows()).toBeNull();
+  });
+
+  it('loaded again from its start with no first frame yet, the first seek is not that pause', () => {
+    const { rerender } = render(film());
+    const video = document.querySelector('video')!;
+    fireEvent.play(video);
+    at(video, 40);
+    fireEvent.pause(video);
+    at(video, 0);
+    fireEvent.emptied(video);
+    rerender(film({ src: '/again.mp4', startAt: 0 }));
+    fireEvent.loadedMetadata(video);
+    at(video, 40);
+    fireEvent.seeked(video);
+    fireEvent.loadedData(video);
+    expect(shows()).toBeNull();
+  });
+
+  it('what grows inside it later is measured again', async () => {
+    let more = 200;
+    vi.stubGlobal('ResizeObserver', class { observe() {} unobserve() {} disconnect() {} });
+    vi.spyOn(HTMLElement.prototype, 'clientHeight', 'get').mockReturnValue(200);
+    vi.spyOn(HTMLElement.prototype, 'scrollHeight', 'get').mockImplementation(() => more);
+    render(<VideoPlayer {...episode} time={100} paused={<p>A note</p>} />);
+    const area = document.querySelector<HTMLElement>('.sk-video__paused')!;
+    expect(area.classList.contains('is-over')).toBe(false);
+    more = 900;
+    await act(async () => { area.querySelector('p')!.append('and much more of it'); });
+    expect(area.classList.contains('is-over')).toBe(true);
+    vi.unstubAllGlobals();
+  });
+
+  it('wider than its space, Left and Right on it scroll it and never move the video', () => {
+    const onSeek = vi.fn();
+    vi.spyOn(HTMLElement.prototype, 'clientWidth', 'get').mockReturnValue(700);
+    const wide = vi.spyOn(HTMLElement.prototype, 'scrollWidth', 'get').mockReturnValue(1400);
+    render(<VideoPlayer {...episode} time={100} onSeek={onSeek} paused="A wide note" />);
+    const area = document.querySelector<HTMLElement>('.sk-video__paused')!;
+    fireEvent.keyDown(area, { key: 'ArrowRight' });
+    expect(onSeek).not.toHaveBeenCalled();
+    wide.mockReturnValue(700);
+    fireEvent.keyDown(area, { key: 'ArrowRight' });
+    expect(onSeek).toHaveBeenCalledWith(105);
   });
 
   it('out of room while focus is in it, focus moves to play', () => {

@@ -182,7 +182,7 @@ export function VideoPlayer(props: VideoPlayerProps) {
   const media = useCallback((el: HTMLVideoElement | null) => {
     (vid as { current: HTMLVideoElement | null }).current = el;
     /* The pause was that element's: the next one shows it only once `moved` knows the video again */
-    if (!el) setS((p) => (p.halted ? { ...p, halted: false } : p));
+    if (!el) { begun.current = false; setS((p) => (p.halted ? { ...p, halted: false } : p)); }
     if (onMedia.current) onMedia.current(el);
   }, []);
   /* `startAt` is where each source begins, once: a seek or a replay afterwards is the viewer's */
@@ -277,8 +277,8 @@ export function VideoPlayer(props: VideoPlayerProps) {
     if (off || target.closest('.sk-video__tracks')) return;
     /* What is typed in the app's part, or answered there, is the app's */
     if (target.closest('.sk-video__paused') && (e.defaultPrevented || target.closest('input,textarea,select,[contenteditable]'))) return;
-    /* Space on the part itself scrolls it */
-    if (e.key === ' ' && target.matches('.sk-video__paused')) return;
+    /* On the part itself, Space scrolls it, and Left and Right too where it is wider than its space */
+    if (target.matches('.sk-video__paused') && (e.key === ' ' || ((e.key === 'ArrowLeft' || e.key === 'ArrowRight') && target.scrollWidth > target.clientWidth + 1))) return;
     if (target.closest('input,textarea,[role="slider"]') && e.key !== 'k' && e.key !== 'm' && e.key !== 'f') return;
     const k = e.key.toLowerCase();
     if ((k === ' ' && !target.closest('button')) || k === 'k') { e.preventDefault(); toggle(); }
@@ -309,15 +309,18 @@ export function VideoPlayer(props: VideoPlayerProps) {
     begun.current = true;
     const at = props.startAt && props.startAt > 0 ? (d ? Math.min(props.startAt, d) : props.startAt) : 0;
     if (at) { v.currentTime = at; set({ time: at }); }
+    /* A pause comes back only to the same video that starts where it was, so a later seek there is not that pause */
+    const was = rest.current;
+    if (was && !(name && was.name === name && was.at > 0 && at > 0 && Math.abs(at - was.at) < 1)) rest.current = null;
   }
-  /* It moved while it stood still: the viewer's own pause goes on from there, or comes back when a reload starts where it was. Only where
-     it starts counts, so a later seek there is not that pause */
+  /* It moved while it stood still: the viewer's own pause goes on from there, or comes back with the first frame of a reload that
+     starts there (`loaded`) */
   function moved(e: SyntheticEvent<HTMLVideoElement>) {
     const v = el(e);
     const was = rest.current;
     if (!was || !v.paused || v.ended) return;
     if (s.halted) was.at = v.currentTime;
-    else if (name && was.name === name && was.at > 0 && v.currentTime > 0 && Math.abs(v.currentTime - was.at) < 1) set({ halted: true, time: v.currentTime });
+    else if (v.currentTime > 0 && Math.abs(v.currentTime - was.at) < 1) set({ halted: true, time: v.currentTime });
     else rest.current = null;
   }
   const picture = src
@@ -426,7 +429,11 @@ export function VideoPlayer(props: VideoPlayerProps) {
     if (typeof ResizeObserver === 'undefined') return undefined;
     const ro = new ResizeObserver(measure);
     [area, ...Array.from(area.children), ...parts].forEach((e) => ro.observe(e));
-    return () => ro.disconnect();
+    /* What is inside can outgrow it without any of those boxes changing */
+    const mo = new MutationObserver(measure);
+    mo.observe(area, { childList: true, subtree: true, characterData: true, attributes: true, attributeFilter: ['class', 'style', 'hidden', 'open'] });
+    area.addEventListener('load', measure, true);
+    return () => { ro.disconnect(); mo.disconnect(); area.removeEventListener('load', measure, true); };
   }, [pausing, said, skips, props.paused]);
   /* As it goes, focus inside it moves to play or pause (the end screen takes its own), so the keys go on working */
   const pausedFocus = useRef(false), wasInSight = useRef(false);
