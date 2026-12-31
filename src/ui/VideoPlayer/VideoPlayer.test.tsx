@@ -442,13 +442,22 @@ describe('VideoPlayer, paused by the viewer', () => {
   });
 
   it('with no room above the controls it is out of sight and reach, and a clip keeps its large play', () => {
-    vi.spyOn(HTMLElement.prototype, 'getBoundingClientRect').mockReturnValue(new DOMRect(0, 0, 44, 0));
+    vi.spyOn(HTMLElement.prototype, 'offsetWidth', 'get').mockReturnValue(44);
     vi.spyOn(HTMLElement.prototype, 'clientHeight', 'get').mockReturnValue(120);
     vi.spyOn(HTMLElement.prototype, 'offsetHeight', 'get').mockReturnValue(10);
     render(<VideoPlayer {...clip} time={3} paused={note} />);
     expect(document.querySelector('.sk-video__paused')!.classList.contains('is-tight')).toBe(true);
     expect(document.querySelector('.sk-video__big')).not.toBeNull();
     expect(readFileSync('src/ui/VideoPlayer/VideoPlayer.css', 'utf8')).toContain('.sk-video__paused.is-tight{visibility:hidden;content-visibility:hidden}');
+  });
+
+  it('a scaled page does not change whether it has room', () => {
+    vi.spyOn(HTMLElement.prototype, 'offsetWidth', 'get').mockReturnValue(44);
+    vi.spyOn(HTMLElement.prototype, 'getBoundingClientRect').mockReturnValue(new DOMRect(0, 0, 110, 150));
+    vi.spyOn(HTMLElement.prototype, 'clientHeight', 'get').mockReturnValue(120);
+    vi.spyOn(HTMLElement.prototype, 'offsetHeight', 'get').mockReturnValue(60);
+    render(<VideoPlayer {...episode} time={100} paused={note} />);
+    expect(document.querySelector('.sk-video__paused')!.classList.contains('is-tight')).toBe(false);
   });
 
   it('a video put in after the first was taken out does not come with its pause', () => {
@@ -517,13 +526,13 @@ describe('VideoPlayer, paused by the viewer', () => {
   });
 
   it('loaded again by the app, it comes back once the app has put it where it was paused, and not by the viewer\'s seek', () => {
-    const again = () => {
+    const again = (from = 0) => {
       const { unmount } = render(film({ src: undefined, onMedia: () => {} }));
       const video = document.querySelector('video')!;
       fireEvent.play(video);
       at(video, 40);
       fireEvent.pause(video);
-      at(video, 0);
+      at(video, from);
       fireEvent.emptied(video);
       fireEvent.loadedMetadata(video);
       fireEvent.loadedData(video);
@@ -545,6 +554,12 @@ describe('VideoPlayer, paused by the viewer', () => {
     fireEvent.seeked(byApp.video);
     expect(shows()).toBeTruthy();
     byApp.unmount();
+    // A stream whose first frame is not at zero
+    const later = again(10);
+    at(later.video, 40);
+    fireEvent.seeked(later.video);
+    expect(shows()).toBeTruthy();
+    later.unmount();
     const byViewer = again();
     fireEvent.keyDown(byViewer.video, { key: 'l' });
     at(byViewer.video, 40);
@@ -710,7 +725,7 @@ describe('VideoPlayer, paused by the viewer', () => {
 
   it('a new least height counts at once', () => {
     let least = 44;
-    vi.spyOn(HTMLElement.prototype, 'getBoundingClientRect').mockImplementation(() => new DOMRect(0, 0, least, 0));
+    vi.spyOn(HTMLElement.prototype, 'offsetWidth', 'get').mockImplementation(() => least);
     vi.spyOn(HTMLElement.prototype, 'clientHeight', 'get').mockReturnValue(400);
     vi.spyOn(HTMLElement.prototype, 'offsetHeight', 'get').mockReturnValue(60);
     const { rerender } = render(<VideoPlayer {...episode} time={100} paused={note} />);
@@ -770,7 +785,7 @@ describe('VideoPlayer, paused by the viewer', () => {
   });
 
   it('its own scrollbar never counts as lost room', () => {
-    vi.spyOn(HTMLElement.prototype, 'getBoundingClientRect').mockReturnValue(new DOMRect(0, 0, 44, 0));
+    vi.spyOn(HTMLElement.prototype, 'offsetWidth', 'get').mockReturnValue(44);
     vi.spyOn(HTMLElement.prototype, 'clientHeight', 'get').mockReturnValue(35);
     vi.spyOn(HTMLElement.prototype, 'offsetHeight', 'get').mockReturnValue(50);
     render(<VideoPlayer {...episode} time={100} paused={note} />);
@@ -779,7 +794,7 @@ describe('VideoPlayer, paused by the viewer', () => {
 
   it('out of room while focus is in it, focus moves to play', () => {
     let room = 200;
-    vi.spyOn(HTMLElement.prototype, 'getBoundingClientRect').mockReturnValue(new DOMRect(0, 0, 44, 0));
+    vi.spyOn(HTMLElement.prototype, 'offsetWidth', 'get').mockReturnValue(44);
     vi.spyOn(HTMLElement.prototype, 'clientHeight', 'get').mockReturnValue(400);
     vi.spyOn(HTMLElement.prototype, 'offsetHeight', 'get').mockImplementation(function (this: HTMLElement) { return this.classList.contains('sk-video__paused') ? room : 0; });
     const { rerender } = render(<VideoPlayer {...episode} time={100} paused={note} />);
@@ -791,7 +806,7 @@ describe('VideoPlayer, paused by the viewer', () => {
 
   it('out of room, what it opened elsewhere goes with it, by the least height as it is now', () => {
     let least = 44;
-    vi.spyOn(HTMLElement.prototype, 'getBoundingClientRect').mockImplementation(() => new DOMRect(0, 0, least, 0));
+    vi.spyOn(HTMLElement.prototype, 'offsetWidth', 'get').mockImplementation(() => least);
     vi.spyOn(HTMLElement.prototype, 'clientHeight', 'get').mockReturnValue(400);
     vi.spyOn(HTMLElement.prototype, 'offsetHeight', 'get').mockReturnValue(60);
     const resized: (() => void)[] = [];

@@ -351,8 +351,8 @@ export function VideoPlayer(props: VideoPlayerProps) {
     const was = rest.current;
     if (!was || !v.paused || v.ended) return;
     if (s.halted) was.at = v.currentTime;
-    else if (was.waits && e.type === 'loadeddata' && !v.currentTime) return;
     else if (v.currentTime > 0 && Math.abs(v.currentTime - was.at) < 1) { rest.current = { at: v.currentTime, name }; set({ halted: true, time: v.currentTime }); }
+    else if (was.waits && e.type === 'loadeddata') return;
     else rest.current = null;
   }
   const picture = src
@@ -455,7 +455,7 @@ export function VideoPlayer(props: VideoPlayerProps) {
     if (!pausing || !r || !area) return undefined;
     const parts = Array.from(r.querySelectorAll<HTMLElement>(':scope > .sk-video__cap,:scope > .sk-video__skipwrap'));
     const measure = () => {
-      const least = cssLength(r, '--video-paused-min');
+      const least = cssLength(r, '--video-paused-min', true);
       const foot = Math.max(0, ...parts.map((e) => e.offsetHeight)), tight = r.clientHeight > 0 && area.offsetHeight < least;
       const more = area.scrollHeight > area.clientHeight + 1 || area.scrollWidth > area.clientWidth + 1;
       /* Told only when it differs from what is shown: with another update still waiting, one that says the same makes a new state
