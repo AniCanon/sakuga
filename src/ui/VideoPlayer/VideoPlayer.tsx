@@ -143,9 +143,9 @@ interface VideoState { playing: boolean; time: number; dur: number; buf: number;
 type TrackOption = PickerOption & { value: string; kind: 'audio' | 'subtitles' };
 
 /* A length the track can use: a live or not-yet-known stream reports Infinity or NaN */
-/* Says in `left` that focus was in `from`, the part it stands in, as that part goes: its cleanup runs with the part still in the page */
-function LeavesFocus({ from, left }: { from: string; left: MutableRefObject<boolean> }) {
-  useLayoutEffect(() => () => { if (document.activeElement?.closest(from)) left.current = true; }, [from, left]);
+/* Names `from` in `left` when focus was in it, the part it stands in, as that part goes: its cleanup runs with the part still in the page */
+function LeavesFocus({ from, left }: { from: string; left: MutableRefObject<string> }) {
+  useLayoutEffect(() => () => { if (document.activeElement?.closest(from)) left.current = from; }, [from, left]);
   return null;
 }
 function videoLength(v: HTMLVideoElement): number {
@@ -437,7 +437,7 @@ export function VideoPlayer(props: VideoPlayerProps) {
   useLayoutEffect(() => {
     const r = root.current, area = pausedBox.current;
     if (!pausing || !r || !area) return undefined;
-    const parts = Array.from(r.querySelectorAll<HTMLElement>('.sk-video__cap,.sk-video__skipwrap'));
+    const parts = Array.from(r.querySelectorAll<HTMLElement>(':scope > .sk-video__cap,:scope > .sk-video__skipwrap'));
     const least = cssLength(r, '--video-paused-min');
     const measure = () => {
       const foot = Math.max(0, ...parts.map((e) => e.offsetHeight)), tight = r.clientHeight > 0 && area.offsetHeight < least;
@@ -457,11 +457,12 @@ export function VideoPlayer(props: VideoPlayerProps) {
   }, [pausing, said, skips, props.paused]);
   /* As it goes, focus inside it moves to play or pause, as does the large play's when it comes and takes its place (the end screen
      takes its own), so the keys go on working */
-  const leftFocus = useRef(false);
+  const leftFocus = useRef('');
   useLayoutEffect(() => {
-    const r = root.current, now = document.activeElement, lost = leftFocus.current && (!now || now === document.body);
-    leftFocus.current = false;
-    if (!holds || !r || ending) return;
+    const r = root.current, now = document.activeElement, from = leftFocus.current;
+    const lost = (from === '.sk-video__paused' || (from && holds)) && (!now || now === document.body);
+    leftFocus.current = '';
+    if (!r || ending) return;
     if (lost || (s.tight && pausedBox.current?.contains(now))) (r.querySelector<HTMLElement>('.sk-video__play') || r).focus({ preventScroll: true });
   });
   const player = (

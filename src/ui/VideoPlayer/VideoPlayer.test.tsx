@@ -579,6 +579,20 @@ describe('VideoPlayer, paused by the viewer', () => {
     expect(onMute).toHaveBeenCalledWith(true);
   });
 
+  it('taken away with focus inside, focus moves to play', () => {
+    const { rerender } = render(<VideoPlayer {...episode} time={100} paused={note} />);
+    shows()!.focus();
+    rerender(<VideoPlayer {...episode} time={100} />);
+    expect(document.activeElement).toBe(screen.getByRole('button', { name: 'Play The Legacy of Blood' }));
+  });
+
+  it('a player inside it takes no room from it', () => {
+    vi.spyOn(HTMLElement.prototype, 'offsetHeight', 'get').mockImplementation(function (this: HTMLElement) { return this.classList.contains('sk-video__cap') ? 90 : 0; });
+    render(<VideoPlayer {...episode} time={100} paused={<VideoPlayer {...clip} time={3} caption="A line" />} />);
+    expect(document.querySelectorAll('.sk-video__cap')).toHaveLength(1);
+    expect(document.querySelector<HTMLElement>('.sk-video')!.style.getPropertyValue('--video-paused-foot')).toBe('');
+  });
+
   it('focus put in it while an update that ends it waits still moves to play', async () => {
     let ready = false, go = () => {};
     const wait = new Promise<void>((done) => { go = () => { ready = true; done(); }; });
