@@ -579,6 +579,23 @@ describe('VideoPlayer, paused by the viewer', () => {
     expect(onMute).toHaveBeenCalledWith(true);
   });
 
+  it('gone with focus in what it opened elsewhere in the page, focus moves to play', () => {
+    const find = <>{createPortal(<input aria-label="Find" />, document.body)}</>;
+    const { rerender } = render(<VideoPlayer {...episode} time={100} paused={find} />);
+    act(() => screen.getByRole('textbox', { name: 'Find' }).focus());
+    rerender(<VideoPlayer {...episode} time={100} playing paused={find} />);
+    expect(document.activeElement).toBe(screen.getByRole('button', { name: 'Pause The Legacy of Blood' }));
+  });
+
+  it('a summary in it keeps Space', () => {
+    const onToggle = vi.fn();
+    render(<VideoPlayer {...episode} time={100} onToggle={onToggle} paused={<details><summary>More</summary>Here</details>} />);
+    const space = createEvent.keyDown(screen.getByText('More'), { key: ' ' });
+    fireEvent(screen.getByText('More'), space);
+    expect(space.defaultPrevented).toBe(false);
+    expect(onToggle).not.toHaveBeenCalled();
+  });
+
   it('taken away with focus inside, focus moves to play', () => {
     const { rerender } = render(<VideoPlayer {...episode} time={100} paused={note} />);
     shows()!.focus();

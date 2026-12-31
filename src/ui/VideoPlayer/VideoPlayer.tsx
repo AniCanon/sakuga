@@ -143,9 +143,10 @@ interface VideoState { playing: boolean; time: number; dur: number; buf: number;
 type TrackOption = PickerOption & { value: string; kind: 'audio' | 'subtitles' };
 
 /* A length the track can use: a live or not-yet-known stream reports Infinity or NaN */
-/* Names `from` in `left` when focus was in it, the part it stands in, as that part goes: it stands first there, so its cleanup runs with the rest still in the page */
-function LeavesFocus({ from, left }: { from: string; left: MutableRefObject<string> }) {
-  useLayoutEffect(() => () => { if (document.activeElement?.closest(from)) left.current = from; }, [from, left]);
+/* Names `from` in `left` when focus was in it, the part it stands in, as that part goes: it stands first there, so its cleanup runs with the rest still in the page.
+   `last` is what had focus last in anything it opened elsewhere in the page */
+function LeavesFocus({ from, left, last }: { from: string; left: MutableRefObject<string>; last?: MutableRefObject<EventTarget | null> }) {
+  useLayoutEffect(() => () => { const now = document.activeElement; if (now && (now.closest(from) || now === last?.current)) left.current = from; }, [from, left, last]);
   return null;
 }
 function videoLength(v: HTMLVideoElement): number {
@@ -294,12 +295,12 @@ export function VideoPlayer(props: VideoPlayerProps) {
     /* A menu or field the app opens from its part, drawn elsewhere in the page, still sends its keys here */
     if (!e.currentTarget.contains(target)) return;
     /* What is typed in the app's part, or answered there, is the app's */
-    if (target.closest('.sk-video__paused') && (e.defaultPrevented || target.closest('input,textarea,select,[contenteditable]'))) return;
+    if (target.closest('.sk-video__paused') && (e.defaultPrevented || target.closest('input,textarea,select,audio,video,[contenteditable]'))) return;
     /* On the part itself, Space scrolls it, and Left and Right too where it is wider than its space */
     if (target.matches('.sk-video__paused') && (e.key === ' ' || ((e.key === 'ArrowLeft' || e.key === 'ArrowRight') && target.scrollWidth > target.clientWidth + 1))) return;
     if (target.closest('input,textarea,[role="slider"]') && e.key !== 'k' && e.key !== 'm' && e.key !== 'f') return;
     const k = e.key.toLowerCase();
-    if ((k === ' ' && !target.closest('button')) || k === 'k') { e.preventDefault(); toggle(); }
+    if ((k === ' ' && !target.closest('button,summary')) || k === 'k') { e.preventDefault(); toggle(); }
     else if (k === 'm') { e.preventDefault(); mute(); }
     else if (k === 'f') { e.preventDefault(); full(); }
     else if (k === 'c' && hasCc) { e.preventDefault(); captions(); }
@@ -457,7 +458,7 @@ export function VideoPlayer(props: VideoPlayerProps) {
   }, [pausing, said, skips, props.paused]);
   /* As it goes, focus inside it moves to play or pause, as does the large play's when it comes and takes its place (the end screen
      takes its own), so the keys go on working */
-  const leftFocus = useRef('');
+  const leftFocus = useRef(''), pausedLast = useRef<EventTarget | null>(null);
   useLayoutEffect(() => {
     const r = root.current, now = document.activeElement, from = leftFocus.current;
     const lost = (from === '.sk-video__paused' || (from && holds)) && (!now || now === document.body);
@@ -498,7 +499,7 @@ export function VideoPlayer(props: VideoPlayerProps) {
           ? <div className="sk-video__wait"><AppLoader size="var(--video-loader-size)" label={tx('loadingItem', { name })} /></div>
           : showBig && <div className="sk-video__mid"><LeavesFocus from=".sk-video__big" left={leftFocus} />{big}</div>}
       {!off && controls}
-      {pausing && <div ref={pausedBox} className={cx('sk-video__paused', s.tight && 'is-tight', s.over && 'is-over', s.over && 'sk-focus')} data-theme="dark" tabIndex={s.over ? 0 : undefined}>{!s.tight && <><LeavesFocus from=".sk-video__paused" left={leftFocus} />{pausedPart}</>}</div>}
+      {pausing && <div ref={pausedBox} onFocus={(e) => { pausedLast.current = e.target; }} className={cx('sk-video__paused', s.tight && 'is-tight', s.over && 'is-over', s.over && 'sk-focus')} data-theme="dark" tabIndex={s.over ? 0 : undefined}>{!s.tight && <><LeavesFocus from=".sk-video__paused" left={leftFocus} last={pausedLast} />{pausedPart}</>}</div>}
       {pick}
     </div>
   );
