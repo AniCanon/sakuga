@@ -42,6 +42,17 @@ export const Large: Story = () => <div style={{ maxWidth: 720 }}><One label="How
 
 export const LargeRows: Story = () => <div style={{ maxWidth: 360 }}><One label="How to make it" size="lg" columns={1} start="photo" options={ways} /></div>;
 
+export const EndNote: Story = () => (
+  <div style={{ maxWidth: 360 }}>
+    <One size="lg" ariaLabel="Print size" start="large" options={[
+      { value: 'mini', label: 'Mini', image: scenes[0].image, amount: '8 × 10 cm', end: '€8' },
+      { value: 'small', label: 'Small', image: scenes[1].image, amount: '10 × 15 cm', end: '€12', endNote: 'about £10' },
+      { value: 'large', label: 'Large', image: scenes[2].image, amount: '20 × 30 cm', endWas: '€25', endWasLabel: 'instead of', end: '€20', endNote: 'about £16' },
+      { value: 'wide', label: 'Panorama', image: scenes[0].image, amount: '30 × 90 cm', end: '€125', endNote: 'about £100.50', disabled: true },
+    ]} />
+  </div>
+);
+
 export const LargeFill: Story = () => <div style={{ maxWidth: 720 }}><One label="Who lives in it" size="lg" art="fill" start="people" options={scenes} /></div>;
 
 export const LargeFillRows: Story = () => <div style={{ maxWidth: 360 }}><One label="Who lives in it" size="lg" art="fill" columns={1} start="people" options={scenes} /></div>;

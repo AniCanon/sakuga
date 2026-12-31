@@ -47,9 +47,14 @@ Use it for a choice that is clearer seen than read: a shape, a layout or a style
 
 **Rows with a value at the end.** Give an option `end` and every large tile becomes a compact row, one to a line: its `image`, then `amount` as the headline over `label` and `description`, then `end`. Use it where a short window has to show a few things with what each comes to. `endWas` is the value it replaces, struck through above it; since a line through words isn't heard, pass `endWasLabel` ("instead of"). `labelHidden` keeps the name for a screen reader without drawing it, where the lines under `amount` say enough. The values are plain words: the core knows no unit and no currency.
 
+Use `endNote` for a second reading of `end`, such as an estimate in the reader's currency. Supply the whole line, including a word like “about”. It stays on one line below the current value, aligned with it even when `endWas` appears above. The row grows to fit, with 8 px above and below its content. An option without `end` ignores `endNote`.
+
 ```jsx
-<OptionTiles size="lg" ariaLabel="Sizes" value={size} onChange={setSize}
-  options={[{ value: 'small', label: 'Small', amount: '1,000', image: small, end: '8', endWas: '10', endWasLabel: 'instead of' }]} />
+<OptionTiles size="lg" ariaLabel="Print size" value={size} onChange={setSize}
+  options={[
+    { value: 'small', label: 'Small', image: small, end: '€12', endNote: 'about £10' },
+    { value: 'large', label: 'Large', image: large, end: '€20', endWas: '€25', endWasLabel: 'instead of', endNote: 'about £16' },
+  ]} />
 ```
 
 **A scene picture** fills the top of the tile instead: pass `art="fill"` with each option's `image`, and the picture runs edge to edge above the name, cropped to 3:2, its top corners following the tile's. The chosen ring is drawn over the picture, so the choice still reads. Use it when the picture shows what the choice means, such as who lives in a series (people, animal people, creatures), and only with pictures the creator has approved, never stand-ins. With `columns={1}` the picture stays on top, cropped to 2:1. When a picture's subject sits off centre, give that option `imagePosition` (CSS object-position, as on `Thumb`, such as `"30% 0%"`) so both crops keep it.
@@ -114,5 +119,7 @@ export function ShotType() {
 
 With `menu` the tiles are a menu named by `label`, each a menu item radio ("checked" when chosen); the arrows move along it and choose, Home and End go to the ends, and Escape closes it. Ways in (options with `href`) are a group named by `label`, each tile a link (a button with `onClick` alone) read as its name and description. With one choice the tiles are a radio group: one Tab stop, on the chosen tile (the first when none is), so a Dialog opens on the chosen tile; the arrows move to a tile and choose it, Home and End go to the first and last, and an option's `disabled` is skipped. With `multiple` each tile is a toggle button: Tab focuses each one, and Enter or Space picks it. A screen reader hears the group, named by the words of `label` (or `ariaLabel`), then each tile with its name, as a radio ("checked" when chosen) or with `multiple` a toggle button ("pressed"), large tiles adding the badge, the amount or cost with its label ("24,990 credits"), the description and the footnote, with icons, art, a stand-in letter and the tick hidden.
 
+In a row, a screen reader hears `endWasLabel` and `endWas` when both are present, then `end` followed by `endNote` as part of the same option.
+
 Used on: Web, iOS, Android
-Version: 1.7
+Version: 1.8

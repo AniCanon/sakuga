@@ -256,7 +256,7 @@
     "iOS",
     "Android"
    ],
-   "version": "1.7",
+   "version": "1.8",
    "url": "https://sakuga.design/components#OptionTiles",
    "accessibility": {
     "standard": "WCAG 2.2 A and AA",
@@ -266,7 +266,7 @@
     "reviewed": []
    },
    "accessibility_declared": {
-    "design": "With `menu` the tiles are a menu named by `label`, each a menu item radio (\"checked\" when chosen); the arrows move along it and choose, Home and End go to the ends, and Escape closes it. Ways in (options with `href`) are a group named by `label`, each tile a link (a button with `onClick` alone) read as its name and description. With one choice the tiles are a radio group: one Tab stop, on the chosen tile (the first when none is), so a Dialog opens on the chosen tile; the arrows move to a tile and choose it, Home and End go to the first and last, and an option's `disabled` is skipped. With `multiple` each tile is a toggle button: Tab focuses each one, and Enter or Space picks it. A screen reader hears the group, named by the words of `label` (or `ariaLabel`), then each tile with its name, as a radio (\"checked\" when chosen) or with `multiple` a toggle button (\"pressed\"), large tiles adding the badge, the amount or cost with its label (\"24,990 credits\"), the description and the footnote, with icons, art, a stand-in letter and the tick hidden.",
+    "design": "With `menu` the tiles are a menu named by `label`, each a menu item radio (\"checked\" when chosen); the arrows move along it and choose, Home and End go to the ends, and Escape closes it. Ways in (options with `href`) are a group named by `label`, each tile a link (a button with `onClick` alone) read as its name and description. With one choice the tiles are a radio group: one Tab stop, on the chosen tile (the first when none is), so a Dialog opens on the chosen tile; the arrows move to a tile and choose it, Home and End go to the first and last, and an option's `disabled` is skipped. With `multiple` each tile is a toggle button: Tab focuses each one, and Enter or Space picks it. A screen reader hears the group, named by the words of `label` (or `ariaLabel`), then each tile with its name, as a radio (\"checked\" when chosen) or with `multiple` a toggle button (\"pressed\"), large tiles adding the badge, the amount or cost with its label (\"24,990 credits\"), the description and the footnote, with icons, art, a stand-in letter and the tick hidden. In a row, a screen reader hears `endWasLabel` and `endWas` when both are present, then `end` followed by `endNote` as part of the same option.",
     "gap": ""
    }
   },

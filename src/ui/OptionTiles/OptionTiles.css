@@ -81,3 +81,12 @@ a.sk-tile{text-decoration:none;color:inherit;cursor:pointer}
 .sk-tiles--ends .sk-tile__text{font:var(--option-tiles-ends-title-font)}
 .sk-tile__end{display:flex;flex:none;flex-direction:column;align-items:flex-end;font:var(--option-tiles-ends-end-font);font-variant-numeric:tabular-nums}
 .sk-tile__was{color:var(--option-card-foot);font:var(--option-tiles-ends-title-font)}
+/* When space runs out, move the whole value below the words and keep it at the inline end. */
+:root{--option-tiles-ends-note-font:var(--weight-medium) var(--text-body-size)/var(--text-caption-line-height) var(--font-body)}
+.sk-tile--lg.has-end-note{flex-wrap:wrap;row-gap:var(--option-tiles-ends-words-gap)}
+.sk-tile--lg.has-end-note .sk-tile__words{flex-basis:min-content;overflow-wrap:break-word}
+.sk-tile--lg.has-end-note .sk-tile__end{margin-inline-start:auto;max-inline-size:100%;overflow-wrap:anywhere}
+.sk-tile__end-note{font:var(--option-tiles-ends-note-font);font-variant-numeric:tabular-nums;color:var(--tile-text-secondary);white-space:nowrap;max-inline-size:100%;overflow:hidden;text-overflow:ellipsis}
+/* Dim the picture and soften the headline without fading the note into the card. */
+.sk-tile--lg.has-end-note:disabled{opacity:1;--tile-text-primary:var(--tile-text-secondary);color:var(--tile-text-secondary)}
+.sk-tile--lg.has-end-note:disabled .sk-tile__pic{opacity:var(--option-tile-disabled-opacity-lg)}

@@ -51,3 +51,52 @@ test('a button reason keeps its line breaks, and a one-line reason keeps its siz
   expect(two.second!.top).toBeGreaterThan(two.first!.bottom - 1);
   expect(one.drawn).toEqual(one.before);
 });
+
+test('OptionTiles grows only as needed for a note under the current and replaced values', async ({ page }) => {
+  await page.goto('/?story=sakuga--actions--optiontiles--end-note&mode=preview');
+  await page.waitForSelector('html[data-storyloaded]', { state: 'attached' });
+  await page.evaluate(() => document.fonts.ready);
+  const rows = page.getByRole('radio');
+  const note = rows.nth(2).locator('.sk-tile__end-note');
+  await expect(note).toHaveCSS('font-size', '14px');
+  await expect(note).toHaveCSS('line-height', '18px');
+  await expect(note).toHaveCSS('font-variant-numeric', 'tabular-nums');
+  await expect(note).toHaveCSS('white-space', 'nowrap');
+  const heights = await rows.evaluateAll((tiles) => tiles.map((tile) => tile.getBoundingClientRect().height));
+  expect(heights).toEqual([60, 60, 70, 60]);
+  const insets = await note.evaluate((el) => {
+    const row = el.closest('.sk-tile')!.getBoundingClientRect(), end = el.parentElement!.getBoundingClientRect();
+    return [end.top - row.top, row.bottom - end.bottom];
+  });
+  expect(insets).toEqual([8, 8]);
+
+  // At twice the text size the value can move below the words, but the note stays whole.
+  await page.setViewportSize({ width: 320, height: 640 });
+  await page.addStyleTag({ content: '.sk-tile__end, .sk-tile__end-note { font-size: 28px; line-height: 36px }' });
+  for (const dir of ['ltr', 'rtl']) {
+    await page.getByRole('radiogroup').evaluate((group, direction) => group.setAttribute('dir', direction), dir);
+    const fits = await page.locator('.sk-tile__end-note').evaluateAll((notes, direction) => notes.map((el) => {
+      const row = el.closest('.sk-tile')!.getBoundingClientRect(), value = el.previousElementSibling!.getBoundingClientRect();
+      const line = el.getBoundingClientRect(), edge = direction === 'rtl' ? 'left' : 'right';
+      return line[edge] === value[edge] && line.top === value.bottom && line.height === 36 &&
+        line.left >= row.left && line.right <= row.right && el.scrollWidth <= el.clientWidth;
+    }), dir);
+    expect(fits).toEqual([true, true, true]);
+  }
+});
+
+for (const theme of ['light', 'dark']) {
+  test(`OptionTiles keeps the note in secondary text on hover, focus, selection and disabled rows in ${theme}`, async ({ page }) => {
+    await page.goto(`/?story=sakuga--actions--optiontiles--end-note&mode=preview&theme=${theme}`);
+    await page.waitForSelector('html[data-storyloaded]', { state: 'attached' });
+    await page.waitForFunction((t) => (document.documentElement.getAttribute('data-theme') ?? 'dark') === t, theme);
+    const rows = page.getByRole('radio');
+    const secondary = await rows.first().locator('.sk-tile__title').evaluate((title) => getComputedStyle(title).color);
+    await rows.nth(1).hover();
+    await page.getByRole('radio', { checked: true }).focus();
+    for (const row of [rows.nth(1), rows.nth(2), rows.last()]) {
+      await expect(row).toHaveCSS('opacity', '1');
+      await expect(row.locator('.sk-tile__end-note')).toHaveCSS('color', secondary);
+    }
+  });
+}
