@@ -552,6 +552,44 @@ describe('VideoPlayer, paused by the viewer', () => {
     expect(shows()).toBeNull();
   });
 
+  it('gives way while a seek waits for its frame, and comes back with it', () => {
+    vi.useFakeTimers();
+    render(film());
+    const video = document.querySelector('video')!;
+    let seeking = false;
+    Object.defineProperty(video, 'seeking', { configurable: true, get: () => seeking });
+    fireEvent.play(video);
+    at(video, 40);
+    fireEvent.pause(video);
+    const seek = (to: number) => { seeking = true; at(video, to); fireEvent.seeking(video); };
+    const land = () => { seeking = false; fireEvent.seeked(video); };
+    seek(50);
+    act(() => { vi.advanceTimersByTime(100); });
+    expect(shows()).toBeTruthy();
+    land();
+    act(() => { vi.advanceTimersByTime(1000); });
+    expect(shows()).toBeTruthy();
+    seek(60);
+    act(() => { vi.advanceTimersByTime(1000); });
+    expect(shows()).toBeNull();
+    land();
+    expect(shows()).toBeTruthy();
+  });
+
+  it('settles while another update waits', () => {
+    vi.spyOn(HTMLElement.prototype, 'clientHeight', 'get').mockReturnValue(400);
+    vi.spyOn(HTMLElement.prototype, 'offsetHeight', 'get').mockReturnValue(60);
+    render(film({ cues: [{ start: 0, end: 90, text: 'A line' }] }));
+    const video = document.querySelector('video')!;
+    fireEvent.play(video);
+    at(video, 40);
+    act(() => {
+      startTransition(() => { video.dispatchEvent(new Event('timeupdate')); });
+      video.dispatchEvent(new Event('pause'));
+    });
+    expect(shows()).toBeTruthy();
+  });
+
   it('what grows inside it later is measured again', async () => {
     let more = 200;
     const watched: Element[] = [];

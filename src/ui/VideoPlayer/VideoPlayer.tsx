@@ -126,6 +126,8 @@ export interface VideoPlayerProps {
 }
 
 const VIDEO_IDLE_MS = 2500, VIDEO_COMPACT = 600;
+/* How long a seek may take before what is shown while paused gives way */
+const VIDEO_SEEK_WAIT_MS = 250;
 /* What `paused` really holds, null for nothing. Words alone, in a fragment too, get an element of their own, so a press on them is
    not one on the video */
 function pausedParts(node: ReactNode): ReactNode {
@@ -138,7 +140,7 @@ function pausedParts(node: ReactNode): ReactNode {
   return parts.length ? parts : null;
 }
 
-interface VideoState { playing: boolean; time: number; dur: number; buf: number; loading: boolean; ended: boolean; muted: boolean; full: boolean; shown: boolean; cc: boolean; menu: boolean; w: number; h: number; nat: number; err: boolean; halted: boolean; foot: number; tight: boolean; over: boolean }
+interface VideoState { playing: boolean; time: number; dur: number; buf: number; loading: boolean; ended: boolean; muted: boolean; full: boolean; shown: boolean; cc: boolean; menu: boolean; w: number; h: number; nat: number; err: boolean; halted: boolean; foot: number; tight: boolean; over: boolean; late: boolean }
 
 type TrackOption = PickerOption & { value: string; kind: 'audio' | 'subtitles' };
 
@@ -188,7 +190,7 @@ export function VideoPlayer(props: VideoPlayerProps) {
   const tx = useWords(ownWords);
   const root = useRef<HTMLDivElement>(null), vid = useRef<HTMLVideoElement>(null), idle = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
   const langBtn = useRef<HTMLButtonElement & HTMLAnchorElement>(null);
-  const [s, setS] = useState<VideoState>({ playing: false, time: props.time || 0, dur: props.duration || 0, buf: 0, loading: false, ended: false, muted: !!props.muted, full: false, shown: true, cc: true, menu: false, w: 0, h: 0, nat: 0, err: false, halted: false, foot: 0, tight: false, over: false });
+  const [s, setS] = useState<VideoState>({ playing: false, time: props.time || 0, dur: props.duration || 0, buf: 0, loading: false, ended: false, muted: !!props.muted, full: false, shown: true, cc: true, menu: false, w: 0, h: 0, nat: 0, err: false, halted: false, foot: 0, tight: false, over: false, late: false });
   const set = (o: Partial<VideoState>) => setS((p) => ({ ...p, ...o }));
   /* Its own video: `src`, or a source the app attaches to the element onMedia hands it (hls.js, a MediaSource) */
   const own = !!props.onMedia, src = !!props.src || own, name = props.name || props.title || props.alt || '';
@@ -229,7 +231,10 @@ export function VideoPlayer(props: VideoPlayerProps) {
     if (!s.shown) set({ shown: true });
     idle.current = setTimeout(() => { const r = root.current; if (r && !r.querySelector(':focus-visible') && !r.querySelector('.sk-video__tracks')) set({ shown: false }); }, VIDEO_IDLE_MS);
   }
-  useEffect(() => () => clearTimeout(idle.current), []);
+  /* Stopped, a seek to what has not loaded waits without the video saying so (`waiting` is for one that plays) */
+  const seekWait = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
+  function sought() { clearTimeout(seekWait.current); seekWait.current = undefined; if (s.late) set({ late: false }); }
+  useEffect(() => () => { clearTimeout(idle.current); clearTimeout(seekWait.current); }, []);
   useEffect(() => {
     const onFull = () => set({ full: document.fullscreenElement === root.current });
     document.addEventListener('fullscreenchange', onFull);
@@ -278,7 +283,7 @@ export function VideoPlayer(props: VideoPlayerProps) {
   const endNode = props.end !== undefined ? props.end : slots(props.children).get('end');
   const ending = !failed && ended && endNode != null && endNode !== false, off = !!failed || ending;
   /* Paused partway by the viewer, with something of the app's to show. The phone form's own controls take its place */
-  const pausing = holds && !off && !(src && s.err) && !compact && !playing && !loading && !ended && time > 0 && (!src || s.halted);
+  const pausing = holds && !off && !(src && s.err) && !compact && !playing && !loading && !s.late && !ended && time > 0 && (!src || s.halted);
   const inSight = pausing && !s.tight;
   const cc = props.captions !== undefined ? !!props.captions : s.cc, hasCc = !!(props.cues || props.caption);
   function captions() { set({ cc: !cc }); if (props.onCaptions) props.onCaptions(!cc); wake(); }
@@ -354,11 +359,12 @@ export function VideoPlayer(props: VideoPlayerProps) {
     ? <video ref={media} className="sk-video__media" src={own ? undefined : props.src} poster={props.poster} playsInline preload="metadata" muted={muted} loop={!!props.loop} aria-label={props.alt}
         onPlay={() => { rest.current = null; set({ playing: true, ended: false, halted: false }); wake(); }}
         onPause={(e) => { const v = el(e); if (!v.ended) rest.current = { at: v.currentTime, name }; set({ playing: false, halted: !v.ended, time: v.currentTime }); }}
-        onSeeked={moved} onLoadedData={moved}
+        onSeeking={(e) => { const v = el(e); if (holds && v.paused && !seekWait.current) seekWait.current = setTimeout(() => { if (v.seeking) set({ late: true }); }, VIDEO_SEEK_WAIT_MS); }}
+        onSeeked={(e) => { sought(); moved(e); }} onLoadedData={moved}
         onTimeUpdate={(e) => { const v = el(e), b = v.buffered; set({ time: v.currentTime, buf: b && b.length ? b.end(b.length - 1) : 0 }); if (props.onTime) props.onTime(v.currentTime); }}
         onLoadedMetadata={loaded} onDurationChange={(e) => set({ dur: videoLength(el(e)) })}
         onResize={(e) => { const v = el(e); if (v.videoWidth && v.videoHeight) set({ nat: v.videoWidth / v.videoHeight }); }}
-        onEmptied={() => { begun.current = false; set({ playing: false, time: 0, dur: 0, buf: 0, loading: false, ended: false, nat: 0, halted: false }); }}
+        onEmptied={() => { begun.current = false; sought(); set({ playing: false, time: 0, dur: 0, buf: 0, loading: false, ended: false, nat: 0, halted: false }); }}
         onLoadStart={() => set({ err: false })} onError={() => set({ err: true, loading: false, playing: false })}
         onWaiting={() => set({ loading: true })} onPlaying={() => set({ loading: false })} onCanPlay={() => set({ loading: false })}
         onEnded={() => { rest.current = null; set({ playing: false, ended: true, halted: false }); if (props.onEnded) props.onEnded(); }}
@@ -442,7 +448,8 @@ export function VideoPlayer(props: VideoPlayerProps) {
   }, [ending]);
   /* What stands over the controls, a caption of any length or Skip intro, is measured as it changes, so the app's part ends above
      it; with no room left for one control it is taken out, with anything it opened elsewhere in the page, and what doesn't fit is scrolled, by the keyboard too */
-  const measured = useRef<(() => void) | null>(null), said = cc && hasCc && !drawn ? cue : '', skips = !!skip;
+  const room = useRef({ foot: 0, tight: false, over: false }), measured = useRef<(() => void) | null>(null), said = cc && hasCc && !drawn ? cue : '', skips = !!skip;
+  useLayoutEffect(() => { room.current = { foot: s.foot, tight: s.tight, over: s.over }; });
   useLayoutEffect(() => {
     const r = root.current, area = pausedBox.current;
     if (!pausing || !r || !area) return undefined;
@@ -451,7 +458,10 @@ export function VideoPlayer(props: VideoPlayerProps) {
       const least = cssLength(r, '--video-paused-min');
       const foot = Math.max(0, ...parts.map((e) => e.offsetHeight)), tight = r.clientHeight > 0 && area.offsetHeight < least;
       const more = area.scrollHeight > area.clientHeight + 1 || area.scrollWidth > area.clientWidth + 1;
-      setS((p) => (p.foot === foot && p.tight === tight && p.over === more ? p : { ...p, foot, tight, over: more }));
+      /* Told only when it differs from what is shown: with another update still waiting, one that says the same makes a new state
+         each time, and this runs again on every one */
+      const now = room.current;
+      if (now.foot !== foot || now.tight !== tight || now.over !== more) set({ foot, tight, over: more });
     };
     measured.current = measure;
     if (typeof ResizeObserver === 'undefined') return () => { measured.current = null; };
