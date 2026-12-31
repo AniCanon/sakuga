@@ -1,4 +1,5 @@
-import { Fragment } from 'react';
+import { Fragment, startTransition } from 'react';
+import { createPortal } from 'react-dom';
 import { readFileSync } from 'node:fs';
 import { createEvent, act, cleanup, fireEvent, render, screen } from '@testing-library/react';
 import { afterEach, describe, expect, it, vi } from 'vitest';
@@ -567,6 +568,27 @@ describe('VideoPlayer, paused by the viewer', () => {
     rerender(<VideoPlayer {...clip} time={3} paused={note} />);
     expect(document.querySelector('.sk-video__big')).toBeNull();
     expect(document.activeElement).toBe(document.querySelector('.sk-video__play'));
+  });
+
+  it('what the app opens from it elsewhere in the page keeps its keys', () => {
+    const onMute = vi.fn();
+    render(<VideoPlayer {...episode} time={100} onMute={onMute} paused={<>{createPortal(<input aria-label="Find" />, document.body)}<button type="button">More</button></>} />);
+    fireEvent.keyDown(screen.getByRole('textbox', { name: 'Find' }), { key: 'm' });
+    expect(onMute).not.toHaveBeenCalled();
+    fireEvent.keyDown(screen.getByRole('button', { name: 'More' }), { key: 'm' });
+    expect(onMute).toHaveBeenCalledWith(true);
+  });
+
+  it('focus put in it while an update that ends it waits still moves to play', async () => {
+    let ready = false, go = () => {};
+    const wait = new Promise<void>((done) => { go = () => { ready = true; done(); }; });
+    const Late = () => { if (!ready) throw wait; return null; };
+    const { rerender } = render(<VideoPlayer {...episode} time={100} paused={note} />);
+    act(() => startTransition(() => rerender(<VideoPlayer {...episode} time={100} playing paused={note} overlay={<Late />} />)));
+    shows()!.focus();
+    await act(async () => { go(); await wait; });
+    expect(shows()).toBeNull();
+    expect(document.activeElement).toBe(screen.getByRole('button', { name: 'Pause The Legacy of Blood' }));
   });
 
   it('goes when the video fails, also where the app shows that itself', () => {

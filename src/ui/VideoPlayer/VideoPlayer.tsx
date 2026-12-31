@@ -1,4 +1,4 @@
-import { Children, Fragment, isValidElement, useCallback, useEffect, useLayoutEffect, useRef, useState, type CSSProperties, type KeyboardEvent, type MouseEvent, type ReactNode, type SyntheticEvent } from 'react';
+import { Children, Fragment, isValidElement, useCallback, useEffect, useLayoutEffect, useRef, useState, type CSSProperties, type KeyboardEvent, type MouseEvent, type MutableRefObject, type ReactNode, type SyntheticEvent } from 'react';
 import { cx } from '../../internal/cx';
 import { cssLength } from '../../internal/cssLength';
 import { useWords } from '../../internal/words';
@@ -143,6 +143,11 @@ interface VideoState { playing: boolean; time: number; dur: number; buf: number;
 type TrackOption = PickerOption & { value: string; kind: 'audio' | 'subtitles' };
 
 /* A length the track can use: a live or not-yet-known stream reports Infinity or NaN */
+/* Says in `left` that focus was in `from`, the part it stands in, as that part goes: its cleanup runs with the part still in the page */
+function LeavesFocus({ from, left }: { from: string; left: MutableRefObject<boolean> }) {
+  useLayoutEffect(() => () => { if (document.activeElement?.closest(from)) left.current = true; }, [from, left]);
+  return null;
+}
 function videoLength(v: HTMLVideoElement): number {
   const d = v.duration;
   return isFinite(d) && d > 0 ? d : 0;
@@ -286,6 +291,8 @@ export function VideoPlayer(props: VideoPlayerProps) {
   function keys(e: KeyboardEvent<HTMLDivElement>) {
     const target = e.target as HTMLElement;
     if (off || target.closest('.sk-video__tracks')) return;
+    /* A menu or field the app opens from its part, drawn elsewhere in the page, still sends its keys here */
+    if (!e.currentTarget.contains(target)) return;
     /* What is typed in the app's part, or answered there, is the app's */
     if (target.closest('.sk-video__paused') && (e.defaultPrevented || target.closest('input,textarea,select,[contenteditable]'))) return;
     /* On the part itself, Space scrolls it, and Left and Right too where it is wider than its space */
@@ -448,18 +455,15 @@ export function VideoPlayer(props: VideoPlayerProps) {
     area.addEventListener('load', measure, true);
     return () => { ro.disconnect(); mo.disconnect(); area.removeEventListener('load', measure, true); };
   }, [pausing, said, skips, props.paused]);
-  /* As it goes, focus inside it moves to play or pause, as does the large play's when it comes and takes its place (the end screen takes its own), so the keys go on working */
-  const pausedFocus = useRef(false), wasInSight = useRef(false);
-  if (inSight !== wasInSight.current) {
-    const from = inSight ? root.current?.querySelector('.sk-video__big') : pausedBox.current;
-    pausedFocus.current = !!from && from.contains(document.activeElement);
-    wasInSight.current = inSight;
-  }
-  useEffect(() => {
-    const r = root.current, had = pausedFocus.current;
-    pausedFocus.current = false;
-    if (had && r && !ending) (r.querySelector<HTMLElement>('.sk-video__play') || r).focus({ preventScroll: true });
-  }, [inSight, ending]);
+  /* As it goes, focus inside it moves to play or pause, as does the large play's when it comes and takes its place (the end screen
+     takes its own), so the keys go on working */
+  const leftFocus = useRef(false);
+  useLayoutEffect(() => {
+    const r = root.current, now = document.activeElement, lost = leftFocus.current && (!now || now === document.body);
+    leftFocus.current = false;
+    if (!holds || !r || ending) return;
+    if (lost || (s.tight && pausedBox.current?.contains(now))) (r.querySelector<HTMLElement>('.sk-video__play') || r).focus({ preventScroll: true });
+  });
   const player = (
     <div ref={root} className={cx('sk-video', episode && 'sk-video--episode', compact && 'is-compact', playing && 'is-playing', shown && !off && 'is-shown', failed && 'is-failed', ending && 'is-ending', s.full && 'is-full', props.className)} role="group" aria-label={tx('videoNamed', { name })}
       style={style} tabIndex={-1} onKeyDown={keys} onPointerMove={wake} onFocus={wake}>
@@ -491,9 +495,9 @@ export function VideoPlayer(props: VideoPlayerProps) {
           ? <div className="sk-video__end" role="group" aria-label={tx('videoEnded', { name })} data-theme="dark">{endNode}</div>
           : loading
           ? <div className="sk-video__wait"><AppLoader size="var(--video-loader-size)" label={tx('loadingItem', { name })} /></div>
-          : showBig && <div className="sk-video__mid">{big}</div>}
+          : showBig && <div className="sk-video__mid">{big}<LeavesFocus from=".sk-video__big" left={leftFocus} /></div>}
       {!off && controls}
-      {pausing && <div ref={pausedBox} className={cx('sk-video__paused', s.tight && 'is-tight', s.over && 'is-over', s.over && 'sk-focus')} data-theme="dark" tabIndex={s.over ? 0 : undefined}>{pausedPart}</div>}
+      {pausing && <div ref={pausedBox} className={cx('sk-video__paused', s.tight && 'is-tight', s.over && 'is-over', s.over && 'sk-focus')} data-theme="dark" tabIndex={s.over ? 0 : undefined}>{pausedPart}<LeavesFocus from=".sk-video__paused" left={leftFocus} /></div>}
       {pick}
     </div>
   );
