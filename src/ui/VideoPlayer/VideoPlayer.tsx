@@ -300,13 +300,15 @@ export function VideoPlayer(props: VideoPlayerProps) {
   }
   const step = props.step || 0;
   const pausedBox = useRef<HTMLDivElement>(null);
+  /* The last key that came through the app's part: what it draws elsewhere in the player sends its keys here through it too */
+  const pausedKey = useRef<Event | null>(null);
   function keys(e: KeyboardEvent<HTMLDivElement>) {
     const target = e.target as HTMLElement;
     if (off || target.closest('.sk-video__tracks')) return;
     /* A menu or field the app opens from its part, drawn elsewhere in the page, still sends its keys here, as does a player in it */
     if (target.closest('.sk-video') !== e.currentTarget) return;
     const area = pausedBox.current;
-    if (area?.contains(target)) {
+    if (pausedKey.current === e.nativeEvent) {
       /* What is typed in the app's part, or answered there, is the app's */
       if (e.defaultPrevented || target.closest('input,textarea,select,audio,video,[contenteditable]')) return;
       /* On the part itself, Space scrolls it, and Left and Right too where it is wider than its space */
@@ -356,8 +358,7 @@ export function VideoPlayer(props: VideoPlayerProps) {
     if (!was || !v.paused || v.ended) return;
     if (s.halted) was.at = v.currentTime;
     else if (v.currentTime > 0 && Math.abs(v.currentTime - was.at) < SAME_MOMENT_S) { ran.current = true; rest.current = { at: v.currentTime, name }; set({ halted: true, time: v.currentTime }); }
-    else if (was.waits && e.type === 'loadeddata') return;
-    else rest.current = null;
+    else if (!was.waits) rest.current = null;
   }
   const picture = src
     ? <video ref={media} className="sk-video__media" src={own ? undefined : props.src} poster={props.poster} playsInline preload="metadata" muted={muted} loop={!!props.loop} aria-label={props.alt}
@@ -530,7 +531,7 @@ export function VideoPlayer(props: VideoPlayerProps) {
           ? <div className="sk-video__wait"><AppLoader size="var(--video-loader-size)" label={tx('loadingItem', { name })} /></div>
           : showBig && <div className="sk-video__mid"><LeavesFocus from=".sk-video__big" left={leftFocus} />{big}</div>}
       {!off && controls}
-      {pausing && <div ref={pausedBox} onFocus={(e) => { pausedLast.current = e.target; }} className={cx('sk-video__paused', s.tight && 'is-tight', s.over && 'is-over', s.over && 'sk-focus')} data-theme="dark" tabIndex={s.over ? 0 : undefined}>{!s.tight && <><LeavesFocus from=".sk-video__paused" left={leftFocus} last={pausedLast} />{pausedPart}</>}</div>}
+      {pausing && <div ref={pausedBox} onKeyDown={(e) => { pausedKey.current = e.nativeEvent; }} onFocus={(e) => { pausedLast.current = e.target; }} className={cx('sk-video__paused', s.tight && 'is-tight', s.over && 'is-over', s.over && 'sk-focus')} data-theme="dark" tabIndex={s.over ? 0 : undefined}>{!s.tight && <><LeavesFocus from=".sk-video__paused" left={leftFocus} last={pausedLast} />{pausedPart}</>}</div>}
       {pick}
     </div>
   );

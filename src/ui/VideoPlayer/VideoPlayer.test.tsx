@@ -1,4 +1,4 @@
-import { Fragment, startTransition } from 'react';
+import { Fragment, startTransition, useState } from 'react';
 import { createPortal } from 'react-dom';
 import { readFileSync } from 'node:fs';
 import { createEvent, act, cleanup, fireEvent, render, screen } from '@testing-library/react';
@@ -466,6 +466,18 @@ describe('VideoPlayer, paused by the viewer', () => {
     expect(onMute).not.toHaveBeenCalled();
   });
 
+  it('nor what is typed in a field it draws elsewhere in the player', () => {
+    const onToggle = vi.fn(), onMute = vi.fn();
+    const InPlayer = () => {
+      const [player, setPlayer] = useState<Element | null>(null);
+      return <><span ref={(e) => { if (e) setPlayer(e.closest('.sk-video')); }}>More</span>{player && createPortal(<input aria-label="Find" />, player)}</>;
+    };
+    render(<VideoPlayer {...episode} time={100} paused={<InPlayer />} onToggle={onToggle} onMute={onMute} />);
+    for (const key of ['k', 'm']) fireEvent.keyDown(screen.getByRole('textbox', { name: 'Find' }), { key });
+    expect(onToggle).not.toHaveBeenCalled();
+    expect(onMute).not.toHaveBeenCalled();
+  });
+
   it('a key the app\'s part has answered is not the player\'s too', () => {
     const onSeek = vi.fn();
     render(<VideoPlayer {...episode} time={100} onSeek={onSeek} paused={<button type="button" onKeyDown={(e) => { if (e.key === 'ArrowRight') e.preventDefault(); }}>Tabs</button>} />);
@@ -590,6 +602,10 @@ describe('VideoPlayer, paused by the viewer', () => {
     byApp.unmount();
     // A stream whose first frame is not at zero
     const later = again(10);
+    // Put somewhere it can play from first
+    at(later.video, 35);
+    fireEvent.seeked(later.video);
+    expect(shows()).toBeNull();
     at(later.video, 40);
     fireEvent.seeked(later.video);
     expect(shows()).toBeTruthy();
