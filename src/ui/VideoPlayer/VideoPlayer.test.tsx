@@ -440,6 +440,7 @@ describe('VideoPlayer, paused by the viewer', () => {
   });
 
   it('with no room above the controls it is out of sight and reach, and a clip keeps its large play', () => {
+    vi.spyOn(HTMLElement.prototype, 'getBoundingClientRect').mockReturnValue(new DOMRect(0, 0, 44, 0));
     vi.spyOn(HTMLElement.prototype, 'clientHeight', 'get').mockImplementation(function (this: HTMLElement) { return this.classList.contains('sk-video') ? 120 : 10; });
     render(<VideoPlayer {...clip} time={3} paused={note} />);
     expect(document.querySelector('.sk-video__paused')!.classList.contains('is-tight')).toBe(true);
@@ -514,7 +515,8 @@ describe('VideoPlayer, paused by the viewer', () => {
 
   it('what grows inside it later is measured again', async () => {
     let more = 200;
-    vi.stubGlobal('ResizeObserver', class { observe() {} unobserve() {} disconnect() {} });
+    const watched: Element[] = [];
+    vi.stubGlobal('ResizeObserver', class { observe(e: Element) { watched.push(e); } unobserve() {} disconnect() {} });
     vi.spyOn(HTMLElement.prototype, 'clientHeight', 'get').mockReturnValue(200);
     vi.spyOn(HTMLElement.prototype, 'scrollHeight', 'get').mockImplementation(() => more);
     render(<VideoPlayer {...episode} time={100} paused={<p>A note</p>} />);
@@ -523,7 +525,16 @@ describe('VideoPlayer, paused by the viewer', () => {
     more = 900;
     await act(async () => { area.querySelector('p')!.append('and much more of it'); });
     expect(area.classList.contains('is-over')).toBe(true);
+    const late = document.createElement('p');
+    await act(async () => { area.append(late); });
+    expect(watched).toContain(late);
+    late.remove();
     vi.unstubAllGlobals();
+  });
+
+  it('words alone stand in an element of their own, which takes the press', () => {
+    render(<VideoPlayer {...episode} time={100} paused="About this moment" />);
+    expect(screen.getByText('About this moment').parentElement!.classList.contains('sk-video__paused')).toBe(true);
   });
 
   it('wider than its space, Left and Right on it scroll it and never move the video', () => {
@@ -541,6 +552,7 @@ describe('VideoPlayer, paused by the viewer', () => {
 
   it('out of room while focus is in it, focus moves to play', () => {
     let room = 200;
+    vi.spyOn(HTMLElement.prototype, 'getBoundingClientRect').mockReturnValue(new DOMRect(0, 0, 44, 0));
     vi.spyOn(HTMLElement.prototype, 'clientHeight', 'get').mockImplementation(function (this: HTMLElement) { return this.classList.contains('sk-video__paused') ? room : 400; });
     const { rerender } = render(<VideoPlayer {...episode} time={100} paused={note} />);
     shows()!.focus();

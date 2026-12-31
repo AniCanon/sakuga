@@ -1,5 +1,6 @@
-import { Fragment, useCallback, useEffect, useLayoutEffect, useRef, useState, type CSSProperties, type KeyboardEvent, type MouseEvent, type ReactNode, type SyntheticEvent } from 'react';
+import { Children, Fragment, useCallback, useEffect, useLayoutEffect, useRef, useState, type CSSProperties, type KeyboardEvent, type MouseEvent, type ReactNode, type SyntheticEvent } from 'react';
 import { cx } from '../../internal/cx';
+import { cssLength } from '../../internal/cssLength';
 import { useWords } from '../../internal/words';
 import { words as ownWords } from './words';
 import { Button } from '../Button/Button';
@@ -124,8 +125,7 @@ export interface VideoPlayerProps {
   style?: CSSProperties;
 }
 
-/* The least height `paused` is shown in: one control */
-const VIDEO_IDLE_MS = 2500, VIDEO_COMPACT = 600, VIDEO_PAUSED_MIN = 44;
+const VIDEO_IDLE_MS = 2500, VIDEO_COMPACT = 600;
 
 interface VideoState { playing: boolean; time: number; dur: number; buf: number; loading: boolean; ended: boolean; muted: boolean; full: boolean; shown: boolean; cc: boolean; menu: boolean; w: number; h: number; nat: number; err: boolean; halted: boolean; foot: number; tight: boolean; over: boolean }
 
@@ -420,17 +420,19 @@ export function VideoPlayer(props: VideoPlayerProps) {
     const r = root.current, area = pausedBox.current;
     if (!pausing || !r || !area) return undefined;
     const parts = Array.from(r.querySelectorAll<HTMLElement>('.sk-video__cap,.sk-video__skipwrap'));
+    const least = cssLength(r, '--video-paused-min');
     const measure = () => {
-      const foot = Math.max(0, ...parts.map((e) => e.offsetHeight)), tight = r.clientHeight > 0 && area.clientHeight < VIDEO_PAUSED_MIN;
+      const foot = Math.max(0, ...parts.map((e) => e.offsetHeight)), tight = r.clientHeight > 0 && area.clientHeight < least;
       const more = area.scrollHeight > area.clientHeight + 1 || area.scrollWidth > area.clientWidth + 1;
       setS((p) => (p.foot === foot && p.tight === tight && p.over === more ? p : { ...p, foot, tight, over: more }));
     };
     measure();
     if (typeof ResizeObserver === 'undefined') return undefined;
     const ro = new ResizeObserver(measure);
-    [area, ...Array.from(area.children), ...parts].forEach((e) => ro.observe(e));
-    /* What is inside can outgrow it without any of those boxes changing */
-    const mo = new MutationObserver(measure);
+    const watch = () => [area, ...Array.from(area.children), ...parts].forEach((e) => ro.observe(e));
+    watch();
+    /* What is inside can outgrow it without any of those boxes changing, and can be put in later */
+    const mo = new MutationObserver(() => { watch(); measure(); });
     mo.observe(area, { childList: true, subtree: true, characterData: true, attributes: true, attributeFilter: ['class', 'style', 'hidden', 'open'] });
     area.addEventListener('load', measure, true);
     return () => { ro.disconnect(); mo.disconnect(); area.removeEventListener('load', measure, true); };
@@ -479,7 +481,8 @@ export function VideoPlayer(props: VideoPlayerProps) {
           ? <div className="sk-video__wait"><AppLoader size="var(--video-loader-size)" label={tx('loadingItem', { name })} /></div>
           : showBig && <div className="sk-video__mid">{big}</div>}
       {!off && controls}
-      {pausing && <div ref={pausedBox} className={cx('sk-video__paused', s.tight && 'is-tight', s.over && 'is-over', s.over && 'sk-focus')} data-theme="dark" tabIndex={s.over ? 0 : undefined}>{props.paused}</div>}
+      {/* Words alone get an element of their own, so a press on them is not one on the video */}
+      {pausing && <div ref={pausedBox} className={cx('sk-video__paused', s.tight && 'is-tight', s.over && 'is-over', s.over && 'sk-focus')} data-theme="dark" tabIndex={s.over ? 0 : undefined}>{Children.map(props.paused, (part) => (typeof part === 'string' || typeof part === 'number' ? <span>{part}</span> : part))}</div>}
       {pick}
     </div>
   );
