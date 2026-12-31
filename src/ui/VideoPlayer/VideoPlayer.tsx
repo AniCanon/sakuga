@@ -454,17 +454,19 @@ export function VideoPlayer(props: VideoPlayerProps) {
     const f = r.querySelector<HTMLElement>('.sk-video__end button, .sk-video__end a[href], .sk-video__end [tabindex]:not([tabindex="-1"])');
     (f || r).focus({ preventScroll: true });
   }, [ending]);
-  /* What stands over the controls, a caption of any length or Skip intro, is measured as it changes, so the app's part ends above
-     it; with no room left for one control it is taken out, with anything it opened elsewhere in the page, and what doesn't fit is scrolled, by the keyboard too */
+  /* The controls, where they reach higher than what stands over them starts, and that, a caption of any length or Skip intro, are measured as they change, so the app's part ends above
+     them; with no room left for one control it is taken out, with anything it opened elsewhere in the page, and what doesn't fit is scrolled, by the keyboard too */
   const room = useRef({ foot: 0, tight: false, over: false }), measured = useRef<(() => void) | null>(null), said = cc && hasCc && !drawn ? cue : '', skips = !!skip;
   useLayoutEffect(() => { room.current = { foot: s.foot, tight: s.tight, over: s.over }; });
   useLayoutEffect(() => {
     const r = root.current, area = pausedBox.current;
     if (!pausing || !r || !area) return undefined;
     const parts = Array.from(r.querySelectorAll<HTMLElement>(':scope > .sk-video__cap,:scope > .sk-video__skipwrap'));
+    const bar = r.querySelector<HTMLElement>(':scope > .sk-video__controls'), first = bar?.firstElementChild as HTMLElement | null | undefined;
     const measure = () => {
       const least = cssLength(r, '--video-paused-min', true);
-      const foot = Math.max(0, ...parts.map((e) => e.offsetHeight)), tight = r.clientHeight > 0 && area.offsetHeight < least;
+      const higher = bar && first ? bar.offsetHeight - first.offsetTop - cssLength(r, '--video-cap-offset', true) : 0;
+      const foot = Math.max(0, higher, ...parts.map((e) => e.offsetHeight)), tight = r.clientHeight > 0 && area.offsetHeight < least;
       const more = area.scrollHeight > area.clientHeight + 1 || area.scrollWidth > area.clientWidth + 1;
       /* Told only when it differs from what is shown: with another update still waiting, one that says the same makes a new state
          each time, and this runs again on every one */
@@ -476,7 +478,7 @@ export function VideoPlayer(props: VideoPlayerProps) {
     const ro = new ResizeObserver(measure);
     let watched = new Set<Element>();
     const watch = () => {
-      const now = new Set<Element>([area, ...Array.from(area.querySelectorAll('*')), ...parts]);
+      const now = new Set<Element>([area, ...Array.from(area.querySelectorAll('*')), ...parts, ...(bar ? [bar] : [])]);
       watched.forEach((e) => { if (!now.has(e)) ro.unobserve(e); });
       now.forEach((e) => { if (!watched.has(e)) ro.observe(e); });
       watched = now;
