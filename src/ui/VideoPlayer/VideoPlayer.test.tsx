@@ -326,6 +326,8 @@ describe('VideoPlayer, paused by the viewer', () => {
     Object.defineProperty(video, 'paused', { configurable: true, value: paused });
   };
 
+  const played = (video: HTMLVideoElement) => { fireEvent.play(video); fireEvent.playing(video); };
+
   it('shows what the app gives only once a video that played is paused, and not once it ended or failed', () => {
     render(film({ startAt: 120 }));
     const video = document.querySelector('video')!;
@@ -333,7 +335,7 @@ describe('VideoPlayer, paused by the viewer', () => {
     fireEvent.seeked(video);
     expect(shows()).toBeNull();
     at(video, 120);
-    fireEvent.play(video);
+    played(video);
     expect(shows()).toBeNull();
     fireEvent.pause(video);
     expect(shows()!.closest('[data-theme="dark"]')).toBeTruthy();
@@ -341,13 +343,13 @@ describe('VideoPlayer, paused by the viewer', () => {
     expect(shows()).toBeNull();
     fireEvent.canPlay(video);
     expect(shows()).toBeTruthy();
-    fireEvent.play(video);
+    played(video);
     Object.defineProperty(video, 'ended', { configurable: true, value: true });
     fireEvent.pause(video);
     fireEvent.ended(video);
     expect(shows()).toBeNull();
     Object.defineProperty(video, 'ended', { configurable: true, value: false });
-    fireEvent.play(video);
+    played(video);
     fireEvent.pause(video);
     expect(shows()).toBeTruthy();
     fireEvent.error(video);
@@ -357,7 +359,7 @@ describe('VideoPlayer, paused by the viewer', () => {
   it('comes back when the video is loaded again and starts where it was paused, not before', () => {
     const { rerender } = render(film());
     const video = document.querySelector('video')!;
-    fireEvent.play(video);
+    played(video);
     at(video, 40);
     fireEvent.pause(video);
     fireEvent.emptied(video);
@@ -371,10 +373,42 @@ describe('VideoPlayer, paused by the viewer', () => {
     expect(shows()).toBeTruthy();
   });
 
+  it('nor does it when loaded again a little further on', () => {
+    const { rerender } = render(film());
+    const video = document.querySelector('video')!;
+    played(video);
+    at(video, 40.2);
+    fireEvent.pause(video);
+    fireEvent.emptied(video);
+    rerender(film({ src: '/again.mp4', startAt: 41 }));
+    fireEvent.loadedMetadata(video);
+    fireEvent.loadedData(video);
+    fireEvent.seeked(video);
+    expect(shows()).toBeNull();
+  });
+
+  it('paused again before any of it has played, it is as before its first play', () => {
+    render(film({ startAt: 120 }));
+    const video = document.querySelector('video')!;
+    fireEvent.loadedMetadata(video);
+    fireEvent.play(video);
+    fireEvent.waiting(video);
+    at(video, 120);
+    fireEvent.pause(video);
+    fireEvent.canPlay(video);
+    expect(shows()).toBeNull();
+    played(video);
+    fireEvent.pause(video);
+    expect(shows()).toBeTruthy();
+    fireEvent.play(video);
+    fireEvent.pause(video);
+    expect(shows()).toBeTruthy();
+  });
+
   it('never comes back over another video that starts at the same moment', () => {
     const { rerender } = render(film());
     const video = document.querySelector('video')!;
-    fireEvent.play(video);
+    played(video);
     at(video, 40);
     fireEvent.pause(video);
     fireEvent.emptied(video);
@@ -387,7 +421,7 @@ describe('VideoPlayer, paused by the viewer', () => {
   it('nor when neither video has a name to know it by', () => {
     const { rerender } = render(film({ name: undefined }));
     const video = document.querySelector('video')!;
-    fireEvent.play(video);
+    played(video);
     at(video, 40);
     fireEvent.pause(video);
     fireEvent.emptied(video);
@@ -400,7 +434,7 @@ describe('VideoPlayer, paused by the viewer', () => {
   it('back at the very start, the video is as before its first play', () => {
     render(film());
     const video = document.querySelector('video')!;
-    fireEvent.play(video);
+    played(video);
     at(video, 40);
     fireEvent.pause(video);
     expect(shows()).toBeTruthy();
@@ -463,7 +497,7 @@ describe('VideoPlayer, paused by the viewer', () => {
   it('a video put in after the first was taken out does not come with its pause', () => {
     const { rerender } = render(film());
     const video = document.querySelector('video')!;
-    fireEvent.play(video);
+    played(video);
     at(video, 40);
     fireEvent.pause(video);
     expect(shows()).toBeTruthy();
@@ -479,7 +513,7 @@ describe('VideoPlayer, paused by the viewer', () => {
   it('loaded again from its start, a seek to where it was paused is not that pause', () => {
     const { rerender } = render(film());
     const video = document.querySelector('video')!;
-    fireEvent.play(video);
+    played(video);
     at(video, 40);
     fireEvent.pause(video);
     at(video, 0);
@@ -495,7 +529,7 @@ describe('VideoPlayer, paused by the viewer', () => {
   it('paused in its first second and loaded again from its start, it stays away after a seek', () => {
     const { rerender } = render(film());
     const video = document.querySelector('video')!;
-    fireEvent.play(video);
+    played(video);
     at(video, 0.5);
     fireEvent.pause(video);
     at(video, 0);
@@ -512,7 +546,7 @@ describe('VideoPlayer, paused by the viewer', () => {
   it('loaded again from its start with no first frame yet, the first seek is not that pause', () => {
     const { rerender } = render(film());
     const video = document.querySelector('video')!;
-    fireEvent.play(video);
+    played(video);
     at(video, 40);
     fireEvent.pause(video);
     at(video, 0);
@@ -529,7 +563,7 @@ describe('VideoPlayer, paused by the viewer', () => {
     const again = (from = 0) => {
       const { unmount } = render(film({ src: undefined, onMedia: () => {} }));
       const video = document.querySelector('video')!;
-      fireEvent.play(video);
+      played(video);
       at(video, 40);
       fireEvent.pause(video);
       at(video, from);
@@ -573,7 +607,7 @@ describe('VideoPlayer, paused by the viewer', () => {
     const video = document.querySelector('video')!;
     let seeking = false;
     Object.defineProperty(video, 'seeking', { configurable: true, get: () => seeking });
-    fireEvent.play(video);
+    played(video);
     at(video, 40);
     fireEvent.pause(video);
     const seek = (to: number) => { seeking = true; at(video, to); fireEvent.seeking(video); };
@@ -599,7 +633,7 @@ describe('VideoPlayer, paused by the viewer', () => {
     const { rerender } = render(film());
     const video = document.querySelector('video')!;
     Object.defineProperty(video, 'seeking', { configurable: true, get: () => true });
-    fireEvent.play(video);
+    played(video);
     at(video, 40);
     fireEvent.pause(video);
     fireEvent.seeking(video);
@@ -614,7 +648,7 @@ describe('VideoPlayer, paused by the viewer', () => {
     vi.spyOn(HTMLElement.prototype, 'offsetHeight', 'get').mockReturnValue(60);
     render(film({ cues: [{ start: 0, end: 90, text: 'A line' }] }));
     const video = document.querySelector('video')!;
-    fireEvent.play(video);
+    played(video);
     at(video, 40);
     act(() => {
       startTransition(() => { video.dispatchEvent(new Event('timeupdate')); });
@@ -776,7 +810,7 @@ describe('VideoPlayer, paused by the viewer', () => {
   it('goes when the video fails, also where the app shows that itself', () => {
     render(film({ failed: null }));
     const video = document.querySelector('video')!;
-    fireEvent.play(video);
+    played(video);
     at(video, 40);
     fireEvent.pause(video);
     expect(shows()).toBeTruthy();

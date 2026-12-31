@@ -128,6 +128,8 @@ export interface VideoPlayerProps {
 const VIDEO_IDLE_MS = 2500, VIDEO_COMPACT = 600;
 /* How long a seek may take before what is shown while paused gives way */
 const VIDEO_SEEK_WAIT_MS = 250;
+/* How far apart two reads of one moment can be: a video put back lands on a frame near it, and an app hears the time four times a second */
+const SAME_MOMENT_S = 0.25;
 /* What `paused` really holds, null for nothing. Words alone, in a fragment too, get an element of their own, so a press on them is
    not one on the video */
 function pausedParts(node: ReactNode): ReactNode {
@@ -203,13 +205,15 @@ export function VideoPlayer(props: VideoPlayerProps) {
   const media = useCallback((el: HTMLVideoElement | null) => {
     (vid as { current: HTMLVideoElement | null }).current = el;
     /* The pause was that element's: the next one shows it only once `moved` knows the video again */
-    if (!el) { begun.current = false; clearTimeout(seekWait.current); seekWait.current = undefined; setS((p) => (p.halted || p.late ? { ...p, halted: false, late: false } : p)); }
+    if (!el) { begun.current = false; ran.current = false; clearTimeout(seekWait.current); seekWait.current = undefined; setS((p) => (p.halted || p.late ? { ...p, halted: false, late: false } : p)); }
     if (onMedia.current) onMedia.current(el);
   }, []);
   /* `startAt` is where each source begins, once: a seek or a replay afterwards is the viewer's */
   const begun = useRef(false);
   /* Where the viewer paused it, and which video, by its name: that one loaded again there (a fresh address) is still paused by them */
   const rest = useRef<{ at: number; name: string; waits?: boolean } | null>(null);
+  /* Whether this source has played: `play` is only the press, and one paused again before any of it came was never watched */
+  const ran = useRef(false);
   const playing = props.playing !== undefined ? !!props.playing : s.playing;
   const loading = props.loading !== undefined ? !!props.loading : s.loading;
   const ended = props.ended !== undefined ? !!props.ended : s.ended;
@@ -342,7 +346,7 @@ export function VideoPlayer(props: VideoPlayerProps) {
        A source the app attaches can be put there by the app a moment later, so it waits for that, and the viewer's own seek ends the wait */
     const was = rest.current, same = !!was && !!name && was.name === name && was.at > 0, waits = own && props.startAt === undefined;
     if (was && same && waits) was.waits = true;
-    else if (was && !(same && at > 0 && Math.abs(at - was.at) < 1)) rest.current = null;
+    else if (was && !(same && at > 0 && Math.abs(at - was.at) < SAME_MOMENT_S)) rest.current = null;
   }
   /* It moved while it stood still: the viewer's own pause goes on from there, or comes back with the first frame of a reload that
      starts there (`loaded`) */
@@ -351,22 +355,22 @@ export function VideoPlayer(props: VideoPlayerProps) {
     const was = rest.current;
     if (!was || !v.paused || v.ended) return;
     if (s.halted) was.at = v.currentTime;
-    else if (v.currentTime > 0 && Math.abs(v.currentTime - was.at) < 1) { rest.current = { at: v.currentTime, name }; set({ halted: true, time: v.currentTime }); }
+    else if (v.currentTime > 0 && Math.abs(v.currentTime - was.at) < SAME_MOMENT_S) { ran.current = true; rest.current = { at: v.currentTime, name }; set({ halted: true, time: v.currentTime }); }
     else if (was.waits && e.type === 'loadeddata') return;
     else rest.current = null;
   }
   const picture = src
     ? <video ref={media} className="sk-video__media" src={own ? undefined : props.src} poster={props.poster} playsInline preload="metadata" muted={muted} loop={!!props.loop} aria-label={props.alt}
         onPlay={() => { rest.current = null; set({ playing: true, ended: false, halted: false }); wake(); }}
-        onPause={(e) => { const v = el(e); if (!v.ended) rest.current = { at: v.currentTime, name }; set({ playing: false, halted: !v.ended, time: v.currentTime }); }}
+        onPause={(e) => { const v = el(e), by = !v.ended && ran.current; if (by) rest.current = { at: v.currentTime, name }; set({ playing: false, halted: by, time: v.currentTime }); }}
         onSeeking={(e) => { const v = el(e); if (holds && v.paused && !seekWait.current) seekWait.current = setTimeout(() => { if (v.seeking) set({ late: true }); }, VIDEO_SEEK_WAIT_MS); }}
         onSeeked={(e) => { sought(); moved(e); }} onLoadedData={moved}
         onTimeUpdate={(e) => { const v = el(e), b = v.buffered; set({ time: v.currentTime, buf: b && b.length ? b.end(b.length - 1) : 0 }); if (props.onTime) props.onTime(v.currentTime); }}
         onLoadedMetadata={loaded} onDurationChange={(e) => set({ dur: videoLength(el(e)) })}
         onResize={(e) => { const v = el(e); if (v.videoWidth && v.videoHeight) set({ nat: v.videoWidth / v.videoHeight }); }}
-        onEmptied={() => { begun.current = false; sought(); set({ playing: false, time: 0, dur: 0, buf: 0, loading: false, ended: false, nat: 0, halted: false }); }}
+        onEmptied={() => { begun.current = false; ran.current = false; sought(); set({ playing: false, time: 0, dur: 0, buf: 0, loading: false, ended: false, nat: 0, halted: false }); }}
         onLoadStart={() => set({ err: false })} onError={() => set({ err: true, loading: false, playing: false })}
-        onWaiting={() => set({ loading: true })} onPlaying={() => set({ loading: false })} onCanPlay={() => set({ loading: false })}
+        onWaiting={() => set({ loading: true })} onPlaying={() => { ran.current = true; set({ loading: false }); }} onCanPlay={() => set({ loading: false })}
         onEnded={() => { rest.current = null; set({ playing: false, ended: true, halted: false }); if (props.onEnded) props.onEnded(); }}
         onProgress={(e) => { const b = el(e).buffered; if (b && b.length) set({ buf: b.end(b.length - 1) }); }} />
     : props.poster
