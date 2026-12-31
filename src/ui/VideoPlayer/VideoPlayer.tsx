@@ -143,7 +143,7 @@ interface VideoState { playing: boolean; time: number; dur: number; buf: number;
 type TrackOption = PickerOption & { value: string; kind: 'audio' | 'subtitles' };
 
 /* A length the track can use: a live or not-yet-known stream reports Infinity or NaN */
-/* Names `from` in `left` when focus was in it, the part it stands in, as that part goes: its cleanup runs with the part still in the page */
+/* Names `from` in `left` when focus was in it, the part it stands in, as that part goes: it stands first there, so its cleanup runs with the rest still in the page */
 function LeavesFocus({ from, left }: { from: string; left: MutableRefObject<string> }) {
   useLayoutEffect(() => () => { if (document.activeElement?.closest(from)) left.current = from; }, [from, left]);
   return null;
@@ -432,14 +432,14 @@ export function VideoPlayer(props: VideoPlayerProps) {
     (f || r).focus({ preventScroll: true });
   }, [ending]);
   /* What stands over the controls, a caption of any length or Skip intro, is measured as it changes, so the app's part ends above
-     it; with no room left for one control it is out of sight and reach, and what doesn't fit is scrolled, by the keyboard too */
+     it; with no room left for one control it is taken out, with anything it opened elsewhere in the page, and what doesn't fit is scrolled, by the keyboard too */
   const pausedBox = useRef<HTMLDivElement>(null), said = cc && hasCc && !drawn ? cue : '', skips = !!skip;
   useLayoutEffect(() => {
     const r = root.current, area = pausedBox.current;
     if (!pausing || !r || !area) return undefined;
     const parts = Array.from(r.querySelectorAll<HTMLElement>(':scope > .sk-video__cap,:scope > .sk-video__skipwrap'));
-    const least = cssLength(r, '--video-paused-min');
     const measure = () => {
+      const least = cssLength(r, '--video-paused-min');
       const foot = Math.max(0, ...parts.map((e) => e.offsetHeight)), tight = r.clientHeight > 0 && area.offsetHeight < least;
       const more = area.scrollHeight > area.clientHeight + 1 || area.scrollWidth > area.clientWidth + 1;
       setS((p) => (p.foot === foot && p.tight === tight && p.over === more ? p : { ...p, foot, tight, over: more }));
@@ -496,9 +496,9 @@ export function VideoPlayer(props: VideoPlayerProps) {
           ? <div className="sk-video__end" role="group" aria-label={tx('videoEnded', { name })} data-theme="dark">{endNode}</div>
           : loading
           ? <div className="sk-video__wait"><AppLoader size="var(--video-loader-size)" label={tx('loadingItem', { name })} /></div>
-          : showBig && <div className="sk-video__mid">{big}<LeavesFocus from=".sk-video__big" left={leftFocus} /></div>}
+          : showBig && <div className="sk-video__mid"><LeavesFocus from=".sk-video__big" left={leftFocus} />{big}</div>}
       {!off && controls}
-      {pausing && <div ref={pausedBox} className={cx('sk-video__paused', s.tight && 'is-tight', s.over && 'is-over', s.over && 'sk-focus')} data-theme="dark" tabIndex={s.over ? 0 : undefined}>{pausedPart}<LeavesFocus from=".sk-video__paused" left={leftFocus} /></div>}
+      {pausing && <div ref={pausedBox} className={cx('sk-video__paused', s.tight && 'is-tight', s.over && 'is-over', s.over && 'sk-focus')} data-theme="dark" tabIndex={s.over ? 0 : undefined}>{!s.tight && <><LeavesFocus from=".sk-video__paused" left={leftFocus} />{pausedPart}</>}</div>}
       {pick}
     </div>
   );

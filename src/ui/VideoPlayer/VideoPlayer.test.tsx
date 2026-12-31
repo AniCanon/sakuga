@@ -636,6 +636,24 @@ describe('VideoPlayer, paused by the viewer', () => {
     expect(document.activeElement).toBe(screen.getByRole('button', { name: 'Play The Legacy of Blood' }));
   });
 
+  it('out of room, what it opened elsewhere goes with it, by the least height as it is now', () => {
+    let least = 44;
+    vi.spyOn(HTMLElement.prototype, 'getBoundingClientRect').mockImplementation(() => new DOMRect(0, 0, least, 0));
+    vi.spyOn(HTMLElement.prototype, 'clientHeight', 'get').mockReturnValue(400);
+    vi.spyOn(HTMLElement.prototype, 'offsetHeight', 'get').mockReturnValue(60);
+    const resized: (() => void)[] = [];
+    vi.stubGlobal('ResizeObserver', class { constructor(run: () => void) { resized.push(run); } observe() {} disconnect() {} });
+    render(<VideoPlayer {...episode} time={100} paused={<>{createPortal(<input aria-label="Find" />, document.body)}</>} />);
+    expect(screen.queryByRole('textbox', { name: 'Find' })).toBeTruthy();
+    least = 80;
+    act(() => resized.forEach((run) => run()));
+    expect(screen.queryByRole('textbox', { name: 'Find' })).toBeNull();
+    least = 44;
+    act(() => resized.forEach((run) => run()));
+    expect(screen.queryByRole('textbox', { name: 'Find' })).toBeTruthy();
+    vi.unstubAllGlobals();
+  });
+
   it('more than fits, words alone too, scrolls by pointer and keyboard', () => {
     vi.spyOn(HTMLElement.prototype, 'clientHeight', 'get').mockReturnValue(200);
     vi.spyOn(HTMLElement.prototype, 'scrollHeight', 'get').mockReturnValue(900);
