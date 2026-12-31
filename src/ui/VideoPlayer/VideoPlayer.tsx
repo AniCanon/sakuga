@@ -127,7 +127,7 @@ export interface VideoPlayerProps {
 /* The least height `paused` is shown in: one control */
 const VIDEO_IDLE_MS = 2500, VIDEO_COMPACT = 600, VIDEO_PAUSED_MIN = 44;
 
-interface VideoState { playing: boolean; time: number; dur: number; buf: number; loading: boolean; ended: boolean; muted: boolean; full: boolean; shown: boolean; cc: boolean; menu: boolean; w: number; h: number; nat: number; err: boolean; halted: boolean; foot: number; tight: boolean }
+interface VideoState { playing: boolean; time: number; dur: number; buf: number; loading: boolean; ended: boolean; muted: boolean; full: boolean; shown: boolean; cc: boolean; menu: boolean; w: number; h: number; nat: number; err: boolean; halted: boolean; foot: number; tight: boolean; over: boolean }
 
 type TrackOption = PickerOption & { value: string; kind: 'audio' | 'subtitles' };
 
@@ -171,7 +171,7 @@ export function VideoPlayer(props: VideoPlayerProps) {
   const tx = useWords(ownWords);
   const root = useRef<HTMLDivElement>(null), vid = useRef<HTMLVideoElement>(null), idle = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
   const langBtn = useRef<HTMLButtonElement & HTMLAnchorElement>(null);
-  const [s, setS] = useState<VideoState>({ playing: false, time: props.time || 0, dur: props.duration || 0, buf: 0, loading: false, ended: false, muted: !!props.muted, full: false, shown: true, cc: true, menu: false, w: 0, h: 0, nat: 0, err: false, halted: false, foot: 0, tight: false });
+  const [s, setS] = useState<VideoState>({ playing: false, time: props.time || 0, dur: props.duration || 0, buf: 0, loading: false, ended: false, muted: !!props.muted, full: false, shown: true, cc: true, menu: false, w: 0, h: 0, nat: 0, err: false, halted: false, foot: 0, tight: false, over: false });
   const set = (o: Partial<VideoState>) => setS((p) => ({ ...p, ...o }));
   /* Its own video: `src`, or a source the app attaches to the element onMedia hands it (hls.js, a MediaSource) */
   const own = !!props.onMedia, src = !!props.src || own, name = props.name || props.title || props.alt || '';
@@ -181,6 +181,8 @@ export function VideoPlayer(props: VideoPlayerProps) {
      tear down and attach the source on every render */
   const media = useCallback((el: HTMLVideoElement | null) => {
     (vid as { current: HTMLVideoElement | null }).current = el;
+    /* The pause was that element's: the next one shows it only once `moved` knows the video again */
+    if (!el) setS((p) => (p.halted ? { ...p, halted: false } : p));
     if (onMedia.current) onMedia.current(el);
   }, []);
   /* `startAt` is where each source begins, once: a seek or a replay afterwards is the viewer's */
@@ -259,6 +261,7 @@ export function VideoPlayer(props: VideoPlayerProps) {
   const ending = !failed && ended && endNode != null && endNode !== false, off = !!failed || ending;
   /* Paused partway by the viewer, with something of the app's to show. The phone form's own controls take its place */
   const pausing = holds && !off && !compact && !playing && !loading && !ended && time > 0 && (!src || s.halted);
+  const inSight = pausing && !s.tight;
   const cc = props.captions !== undefined ? !!props.captions : s.cc, hasCc = !!(props.cues || props.caption);
   function captions() { set({ cc: !cc }); if (props.onCaptions) props.onCaptions(!cc); wake(); }
   const menu = props.tracksOpen !== undefined ? !!props.tracksOpen : s.menu;
@@ -385,7 +388,7 @@ export function VideoPlayer(props: VideoPlayerProps) {
       </div>
     );
   /* An episode shows the large play before it starts and when it has ended; a clip whenever it is paused with nothing of the app's */
-  const showBig = !off && !compact && !playing && !(pausing && !s.tight) && (!episode || ended || time === 0);
+  const showBig = !off && !compact && !playing && !inSight && (!episode || ended || time === 0);
   const pick = !off && menu && groups && (compact
     ? <Dialog open title={tx('audioAndSubtitles')} onClose={() => tracks(false)} className="sk-video__tracks sk-video__tracks--sheet"><Picker label={tx('audioAndSubtitles')} groups={groups} anchored={false} onSelect={chose} /></Dialog>
     : <div className="sk-video__tracks" data-theme="dark"><Picker label={tx('audioAndSubtitles')} groups={groups} anchored={false} onSelect={chose} onClose={() => tracks(false)} /></div>);
@@ -404,33 +407,34 @@ export function VideoPlayer(props: VideoPlayerProps) {
     (f || r).focus({ preventScroll: true });
   }, [ending]);
   /* What stands over the controls, a caption of any length or Skip intro, is measured as it changes, so the app's part ends above
-     it; with no room left for one control it is out of sight and reach */
-  const pausedBox = useRef<HTMLDivElement>(null), over = cc && hasCc && !drawn ? cue : '', skips = !!skip;
+     it; with no room left for one control it is out of sight and reach, and what doesn't fit is scrolled, by the keyboard too */
+  const pausedBox = useRef<HTMLDivElement>(null), said = cc && hasCc && !drawn ? cue : '', skips = !!skip;
   useLayoutEffect(() => {
     const r = root.current, area = pausedBox.current;
     if (!pausing || !r || !area) return undefined;
     const parts = Array.from(r.querySelectorAll<HTMLElement>('.sk-video__cap,.sk-video__skipwrap'));
     const measure = () => {
       const foot = Math.max(0, ...parts.map((e) => e.offsetHeight)), tight = r.clientHeight > 0 && area.clientHeight < VIDEO_PAUSED_MIN;
-      setS((p) => (p.foot === foot && p.tight === tight ? p : { ...p, foot, tight }));
+      const more = area.scrollHeight > area.clientHeight + 1 || area.scrollWidth > area.clientWidth + 1;
+      setS((p) => (p.foot === foot && p.tight === tight && p.over === more ? p : { ...p, foot, tight, over: more }));
     };
     measure();
     if (typeof ResizeObserver === 'undefined') return undefined;
     const ro = new ResizeObserver(measure);
-    [area, ...parts].forEach((e) => ro.observe(e));
+    [area, ...Array.from(area.children), ...parts].forEach((e) => ro.observe(e));
     return () => ro.disconnect();
-  }, [pausing, over, skips]);
+  }, [pausing, said, skips, props.paused]);
   /* As it goes, focus inside it moves to play or pause (the end screen takes its own), so the keys go on working */
-  const pausedFocus = useRef(false), wasPausing = useRef(false);
-  if (pausing !== wasPausing.current) {
-    pausedFocus.current = !pausing && !!pausedBox.current && pausedBox.current.contains(document.activeElement);
-    wasPausing.current = pausing;
+  const pausedFocus = useRef(false), wasInSight = useRef(false);
+  if (inSight !== wasInSight.current) {
+    pausedFocus.current = !inSight && !!pausedBox.current && pausedBox.current.contains(document.activeElement);
+    wasInSight.current = inSight;
   }
   useEffect(() => {
     const r = root.current, had = pausedFocus.current;
     pausedFocus.current = false;
-    if (had && r && !pausing && !ending) (r.querySelector<HTMLElement>('.sk-video__play') || r).focus({ preventScroll: true });
-  }, [pausing, ending]);
+    if (had && r && !inSight && !ending) (r.querySelector<HTMLElement>('.sk-video__play') || r).focus({ preventScroll: true });
+  }, [inSight, ending]);
   const player = (
     <div ref={root} className={cx('sk-video', episode && 'sk-video--episode', compact && 'is-compact', playing && 'is-playing', shown && !off && 'is-shown', failed && 'is-failed', ending && 'is-ending', s.full && 'is-full', props.className)} role="group" aria-label={tx('videoNamed', { name })}
       style={style} tabIndex={-1} onKeyDown={keys} onPointerMove={wake} onFocus={wake}>
@@ -464,7 +468,7 @@ export function VideoPlayer(props: VideoPlayerProps) {
           ? <div className="sk-video__wait"><AppLoader size="var(--video-loader-size)" label={tx('loadingItem', { name })} /></div>
           : showBig && <div className="sk-video__mid">{big}</div>}
       {!off && controls}
-      {pausing && <div ref={pausedBox} className={cx('sk-video__paused', s.tight && 'is-tight')} data-theme="dark">{props.paused}</div>}
+      {pausing && <div ref={pausedBox} className={cx('sk-video__paused', s.tight && 'is-tight', s.over && 'is-over', s.over && 'sk-focus')} data-theme="dark" tabIndex={s.over ? 0 : undefined}>{props.paused}</div>}
       {pick}
     </div>
   );

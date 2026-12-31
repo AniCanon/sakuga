@@ -445,6 +445,41 @@ describe('VideoPlayer, paused by the viewer', () => {
     expect(readFileSync('src/ui/VideoPlayer/VideoPlayer.css', 'utf8')).toContain('.sk-video__paused.is-tight{visibility:hidden}');
   });
 
+  it('a video put in after the first was taken out does not come with its pause', () => {
+    const { rerender } = render(film());
+    const video = document.querySelector('video')!;
+    fireEvent.play(video);
+    at(video, 40);
+    fireEvent.pause(video);
+    expect(shows()).toBeTruthy();
+    rerender(film({ src: undefined, poster: '/first.jpg', time: 0 }));
+    rerender(film({ name: 'The last train', src: '/train.mp4', startAt: 40 }));
+    const next = document.querySelector('video')!;
+    at(next, 40);
+    fireEvent.loadedMetadata(next);
+    fireEvent.seeked(next);
+    expect(shows()).toBeNull();
+  });
+
+  it('out of room while focus is in it, focus moves to play', () => {
+    let room = 200;
+    vi.spyOn(HTMLElement.prototype, 'clientHeight', 'get').mockImplementation(function (this: HTMLElement) { return this.classList.contains('sk-video__paused') ? room : 400; });
+    const { rerender } = render(<VideoPlayer {...episode} time={100} paused={note} />);
+    shows()!.focus();
+    room = 10;
+    rerender(<VideoPlayer {...episode} time={100} caption="A longer line" paused={note} />);
+    expect(document.activeElement).toBe(screen.getByRole('button', { name: 'Play The Legacy of Blood' }));
+  });
+
+  it('more than fits, words alone too, scrolls by pointer and keyboard', () => {
+    vi.spyOn(HTMLElement.prototype, 'clientHeight', 'get').mockReturnValue(200);
+    vi.spyOn(HTMLElement.prototype, 'scrollHeight', 'get').mockReturnValue(900);
+    render(<VideoPlayer {...episode} time={100} paused="A long note" />);
+    const area = document.querySelector<HTMLElement>('.sk-video__paused')!;
+    expect(area.tabIndex).toBe(0);
+    expect(area.classList.contains('is-over')).toBe(true);
+  });
+
   it('comes after the controls, its button keeps Space, the other keys work from it, and focus moves to play as it goes', () => {
     const onToggle = vi.fn(), onSeek = vi.fn(), onMute = vi.fn();
     const { rerender } = render(<VideoPlayer {...episode} time={100} paused={note} onToggle={onToggle} onSeek={onSeek} onMute={onMute} />);

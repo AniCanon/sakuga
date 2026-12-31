@@ -54,5 +54,6 @@
 /* What the app shows while it is paused: on the picture, ending above the controls and what stands over them. What doesn't fit scrolls. Only its own parts take a press */
 :root{--video-paused-gap:var(--gap-md)}
 .sk-video__paused{position:absolute;left:var(--video-picture-x,0px);right:var(--video-picture-x,0px);top:var(--video-picture-y,0px);bottom:max(var(--video-picture-y,0px),calc(var(--video-cap-offset) + var(--video-paused-foot,0px) + var(--video-paused-gap)));overflow:auto;color:var(--video-fg);pointer-events:none}
+.sk-video__paused.is-over{pointer-events:auto;outline-offset:calc(var(--focus-ring-width) * -1)}
 .sk-video__paused.is-tight{visibility:hidden}
 :where(.sk-video__paused>*){pointer-events:auto}
