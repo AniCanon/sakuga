@@ -574,6 +574,9 @@ describe('VideoPlayer, paused by the viewer', () => {
     expect(shows()).toBeNull();
     land();
     expect(shows()).toBeTruthy();
+    seek(70);
+    act(() => { vi.advanceTimersByTime(1000); seeking = false; video.dispatchEvent(new Event('seeked')); });
+    expect(shows()).toBeTruthy();
   });
 
   it('a video taken away while a seek waits holds nothing back after', () => {
@@ -607,8 +610,8 @@ describe('VideoPlayer, paused by the viewer', () => {
 
   it('what grows inside it later is measured again', async () => {
     let more = 200;
-    const watched: Element[] = [];
-    vi.stubGlobal('ResizeObserver', class { observe(e: Element) { watched.push(e); } unobserve() {} disconnect() {} });
+    const watched = new Set<Element>();
+    vi.stubGlobal('ResizeObserver', class { observe(e: Element) { watched.add(e); } unobserve(e: Element) { watched.delete(e); } disconnect() {} });
     vi.spyOn(HTMLElement.prototype, 'clientHeight', 'get').mockReturnValue(200);
     vi.spyOn(HTMLElement.prototype, 'scrollHeight', 'get').mockImplementation(() => more);
     render(<VideoPlayer {...episode} time={100} paused={<p>A note</p>} />);
@@ -623,7 +626,10 @@ describe('VideoPlayer, paused by the viewer', () => {
     const inner = document.createElement('span');
     await act(async () => { late.append(inner); });
     expect(watched).toContain(inner);
-    late.remove();
+    await act(async () => { late.remove(); });
+    expect(watched).not.toContain(late);
+    expect(watched).not.toContain(inner);
+    expect(watched).toContain(area);
     vi.unstubAllGlobals();
   });
 

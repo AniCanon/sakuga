@@ -233,7 +233,7 @@ export function VideoPlayer(props: VideoPlayerProps) {
     if (!s.shown) set({ shown: true });
     idle.current = setTimeout(() => { const r = root.current; if (r && !r.querySelector(':focus-visible') && !r.querySelector('.sk-video__tracks')) set({ shown: false }); }, VIDEO_IDLE_MS);
   }
-  function sought() { clearTimeout(seekWait.current); seekWait.current = undefined; if (s.late) set({ late: false }); }
+  function sought() { clearTimeout(seekWait.current); seekWait.current = undefined; setS((p) => (p.late ? { ...p, late: false } : p)); }
   useEffect(() => () => { clearTimeout(idle.current); clearTimeout(seekWait.current); }, []);
   useEffect(() => {
     const onFull = () => set({ full: document.fullscreenElement === root.current });
@@ -466,7 +466,13 @@ export function VideoPlayer(props: VideoPlayerProps) {
     measured.current = measure;
     if (typeof ResizeObserver === 'undefined') return () => { measured.current = null; };
     const ro = new ResizeObserver(measure);
-    const watch = () => [area, ...Array.from(area.querySelectorAll('*')), ...parts].forEach((e) => ro.observe(e));
+    let watched = new Set<Element>();
+    const watch = () => {
+      const now = new Set<Element>([area, ...Array.from(area.querySelectorAll('*')), ...parts]);
+      watched.forEach((e) => { if (!now.has(e)) ro.unobserve(e); });
+      now.forEach((e) => { if (!watched.has(e)) ro.observe(e); });
+      watched = now;
+    };
     watch();
     /* What is inside can outgrow it without any of those boxes changing, and can be put in later */
     const mo = new MutationObserver(() => { watch(); measure(); });
