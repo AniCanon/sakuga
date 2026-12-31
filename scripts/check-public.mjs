@@ -1,7 +1,7 @@
 // Keeps private material out of the public repository. Fails on any tracked file that is
 //  - an image, audio or video outside an explicit allowlist (the icon sprite, the fonts, the Sakuga logo),
 //    or text that embeds one as a data: URI outside the same list (the sound files);
-//  - anything under .design/, .snapshots/ or the old e2e/__screenshots__/;
+//  - anything under .design/, .snapshots/, reference/ or the old e2e/__screenshots__/;
 //  - text that links to claude.ai, names an artifact id, or points at a private host (r2.dev, AniCanon's API, railway).
 // Needs no install: `node scripts/check-public.mjs`. Runs in `npm run check`, the pre-commit hook and CI.
 import { execFileSync } from 'node:child_process';
@@ -56,7 +56,7 @@ for (const f of tracked) {
 }
 
 const ignore = existsSync('.gitignore') ? readFileSync('.gitignore', 'utf8').split('\n').map(l => l.trim()) : [];
-for (const need of ['.design/', '.snapshots/']) if (!ignore.includes(need)) problems.push(`.gitignore: must list ${need}`);
+for (const need of ['.design/', '.snapshots/', 'reference/']) if (!ignore.includes(need)) problems.push(`.gitignore: must list ${need}`);
 
 if (problems.length) {
   console.error('This repository must stay free of private material. Found:\n' + problems.map(p => '  ' + p).join('\n'));

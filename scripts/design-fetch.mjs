@@ -1,5 +1,5 @@
 // Makes .design/ hold the reference version design.json pins, and checks it file by file against its hashes. The reference files are
-// not distributed with this repository: when the folder SAKUGA_DESIGN_DIR names holds them (<dir>/v<version>/) they are copied
+// not distributed with this repository: when the folder SAKUGA_DESIGN_DIR names, or the git-ignored reference/, holds them (<dir>/v<version>/) they are copied
 // into the git-ignored .design/; when neither exists, this says so and stops without failing, so everything else still runs.
 // Nothing is downloaded or uploaded. Run before anything that reads the reference files.
 import { createHash } from 'node:crypto';

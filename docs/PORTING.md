@@ -1,6 +1,6 @@
 # Porting a component
 
-Each component is written as a typed, tree-shakeable module that draws exactly what its README describes: behaviour, markup, class names and tokens. The reference files it is compared against are not distributed with this repository. When `SAKUGA_DESIGN_DIR` names a folder that holds them (`v<version>/` for each version, and `snapshots/` for the visual baselines), `npm run design:fetch` copies the pinned version into the git-ignored `.design/` and the visual tests read their baselines from there; without it, the files already in `.design/` are used, baselines live in the git-ignored `.snapshots/`, and the checks that need missing files skip with a message while everything else runs.
+Each component is written as a typed, tree-shakeable module that draws exactly what its README describes: behaviour, markup, class names and tokens. The reference files it is compared against are not distributed with this repository. When `SAKUGA_DESIGN_DIR` names a folder that holds them, or, unset, the git-ignored `reference/` in the checkout does (`v<version>/` for each version, and `snapshots/` for the visual baselines), `npm run design:fetch` copies the pinned version into the git-ignored `.design/` and the visual tests read their baselines from there; without it, the files already in `.design/` are used, baselines live in the git-ignored `.snapshots/`, and the checks that need missing files skip with a message while everything else runs.
 
 `Button`, `Icon` and `ProviderButton` are the worked examples. Read them before starting.
 
