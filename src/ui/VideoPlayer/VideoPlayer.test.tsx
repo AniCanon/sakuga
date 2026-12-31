@@ -428,6 +428,23 @@ describe('VideoPlayer, paused by the viewer', () => {
     expect(onMute).not.toHaveBeenCalled();
   });
 
+  it('a key the app\'s part has answered is not the player\'s too', () => {
+    const onSeek = vi.fn();
+    render(<VideoPlayer {...episode} time={100} onSeek={onSeek} paused={<button type="button" onKeyDown={(e) => { if (e.key === 'ArrowRight') e.preventDefault(); }}>Tabs</button>} />);
+    fireEvent.keyDown(screen.getByRole('button', { name: 'Tabs' }), { key: 'ArrowRight' });
+    expect(onSeek).not.toHaveBeenCalled();
+    fireEvent.keyDown(screen.getByRole('button', { name: 'Tabs' }), { key: 'ArrowLeft' });
+    expect(onSeek).toHaveBeenCalledWith(95);
+  });
+
+  it('with no room above the controls it is out of sight and reach, and a clip keeps its large play', () => {
+    vi.spyOn(HTMLElement.prototype, 'clientHeight', 'get').mockImplementation(function (this: HTMLElement) { return this.classList.contains('sk-video') ? 120 : 10; });
+    render(<VideoPlayer {...clip} time={3} paused={note} />);
+    expect(document.querySelector('.sk-video__paused')!.classList.contains('is-tight')).toBe(true);
+    expect(document.querySelector('.sk-video__big')).not.toBeNull();
+    expect(readFileSync('src/ui/VideoPlayer/VideoPlayer.css', 'utf8')).toContain('.sk-video__paused.is-tight{visibility:hidden}');
+  });
+
   it('comes after the controls, its button keeps Space, the other keys work from it, and focus moves to play as it goes', () => {
     const onToggle = vi.fn(), onSeek = vi.fn(), onMute = vi.fn();
     const { rerender } = render(<VideoPlayer {...episode} time={100} paused={note} onToggle={onToggle} onSeek={onSeek} onMute={onMute} />);
