@@ -21,6 +21,10 @@ Use it for the actions behind a ⋯: go somewhere (Settings), or do something (D
 - When some rows have an icon, a row without one keeps its label in line with theirs: an empty space the icon's size stands where its icon would be.
 - Never a Popover of ghost Buttons: a Button centres its label, and its keys are a Tab stop each.
 
+### Differs from the design
+
+- A row grows with its label, with space above and below a label that wraps.
+
 ## Props
 
 | Prop | Type | Default | What it does |

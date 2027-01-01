@@ -20,6 +20,10 @@ Use it for words kept as tags, each one removable and restorable: a photo's subj
 - `onPendingChange(pending)` says when the box holds words not yet added (true) and when they are added or cleared (false), so a page can count them as a change and ask before it is left.
 - Touch: on a touch screen (`pointer: coarse`) the text you type is 16 px, from `--field-touch-font-size`, so Safari on iPhone doesn't zoom the page when the field takes focus. Desk sizes don't change.
 
+### Differs from the design
+
+- The tags and entry field grow with the text. Each tag keeps its words on one line.
+
 ## Props
 
 | Prop | Type | Default | What it does |

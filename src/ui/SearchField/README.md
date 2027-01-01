@@ -16,6 +16,10 @@ Use it for finding something by its words: in a list, a library, a whole product
 - Motion: the results use Popover's drop-in and drop-out; the clear button fades with `motion-fast`.
 - Touch: on a touch screen (`pointer: coarse`) the text you type is 16 px, from `--field-touch-font-size`, so Safari on iPhone doesn't zoom the page when the field takes focus. Desk sizes don't change.
 
+### Differs from the design
+
+- The search box grows with the text. The clear button stays square and vertically centred.
+
 ## Props
 
 | Prop | Type | Default | What it does |

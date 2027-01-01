@@ -51,3 +51,222 @@ test('a button reason keeps its line breaks, and a one-line reason keeps its siz
   expect(two.second!.top).toBeGreaterThan(two.first!.bottom - 1);
   expect(one.drawn).toEqual(one.before);
 });
+
+test('OptionTiles keeps the original value sizes in a list without notes', async ({ page }) => {
+  await page.goto('/?story=sakuga--actions--optiontiles--without-end-notes&mode=preview');
+  await page.waitForSelector('html[data-storyloaded]', { state: 'attached' });
+  await page.evaluate(() => document.fonts.ready);
+  const rows = page.getByRole('radio');
+  const end = rows.nth(2).locator('.sk-tile__end');
+  await expect(end).toHaveCSS('font-size', '14px');
+  await expect(end).toHaveCSS('line-height', '20px');
+  await expect(end.locator('s')).toHaveCSS('font-size', '12px');
+  expect(await rows.evaluateAll((tiles) => tiles.map((tile) => tile.getBoundingClientRect().height))).toEqual([60, 60, 60, 60]);
+});
+
+test('OptionTiles shares the value size across mixed rows and grows to fit three lines', async ({ page }) => {
+  await page.goto('/?story=sakuga--actions--optiontiles--end-note&mode=preview');
+  await page.waitForSelector('html[data-storyloaded]', { state: 'attached' });
+  await page.evaluate(() => document.fonts.ready);
+  const rows = page.getByRole('radio');
+  const ends = rows.locator('.sk-tile__end');
+  for (const end of await ends.all()) {
+    await expect(end).toHaveCSS('font-size', '16px');
+    await expect(end).toHaveCSS('font-weight', '600');
+  }
+  await expect(ends.first()).toHaveCSS('line-height', '20px');
+  const stack = ends.nth(2);
+  await expect(stack).toHaveCSS('line-height', '22px');
+  await expect(stack.locator('s')).toHaveCSS('font-size', '14px');
+  await expect(stack.locator('s')).toHaveCSS('line-height', '20px');
+  const note = stack.locator('.sk-tile__end-note');
+  await expect(note).toHaveCSS('font-size', '14px');
+  await expect(note).toHaveCSS('line-height', '18px');
+  await expect(note).toHaveCSS('font-weight', '500');
+  await expect(note).toHaveCSS('font-variant-numeric', 'tabular-nums');
+  await expect(note).toHaveCSS('white-space', 'nowrap');
+  const heights = await rows.evaluateAll((tiles) => tiles.map((tile) => tile.getBoundingClientRect().height));
+  expect(heights).toEqual([60, 60, 76, 60]);
+  const insets = await note.evaluate((el) => {
+    const row = el.closest('.sk-tile')!.getBoundingClientRect(), end = el.parentElement!.getBoundingClientRect();
+    return [end.top - row.top, row.bottom - end.bottom];
+  });
+  expect(insets).toEqual([8, 8]);
+
+  // At twice the text size the value can move below the words, but the note stays whole.
+  await page.setViewportSize({ width: 320, height: 640 });
+  await page.addStyleTag({ content: `
+    .sk-tile__end { font-size: 32px !important; line-height: 44px !important }
+    .sk-tile__was { font-size: 28px !important; line-height: 40px !important }
+    .sk-tile__end-note { font-size: 28px; line-height: 36px }
+  ` });
+  for (const dir of ['ltr', 'rtl']) {
+    await page.getByRole('radiogroup').evaluate((group, direction) => group.setAttribute('dir', direction), dir);
+    const fits = await page.locator('.sk-tile__end-note').evaluateAll((notes, direction) => notes.map((el) => {
+      const row = el.closest('.sk-tile')!.getBoundingClientRect(), value = el.previousElementSibling!.getBoundingClientRect();
+      const line = el.getBoundingClientRect(), edge = direction === 'rtl' ? 'left' : 'right';
+      return line[edge] === value[edge] && line.top === value.bottom && line.height === 36 &&
+        line.left >= row.left && line.right <= row.right && el.scrollWidth <= el.clientWidth;
+    }), dir);
+    expect(fits).toEqual([true, true, true]);
+  }
+});
+
+for (const theme of ['light', 'dark']) {
+  test(`OptionTiles keeps the note at 72% of primary on hover, focus, selection and disabled rows in ${theme}`, async ({ page }) => {
+    await page.goto(`/?story=sakuga--actions--optiontiles--end-note&mode=preview&theme=${theme}`);
+    await page.waitForSelector('html[data-storyloaded]', { state: 'attached' });
+    await page.waitForFunction((t) => (document.documentElement.getAttribute('data-theme') ?? 'dark') === t, theme);
+    const rows = page.getByRole('radio');
+    const expectedColors = () => rows.first().evaluate((row) => {
+      const probe = document.createElement('span');
+      row.append(probe);
+      const resolve = (color: string) => {
+        probe.style.color = color;
+        return getComputedStyle(probe).color;
+      };
+      const primary = resolve('var(--text-primary)');
+      const secondary = resolve('var(--tile-text-secondary)');
+      const note = resolve('color-mix(in srgb, var(--text-primary) 72%, transparent)');
+      const was = resolve('var(--option-card-foot)');
+      probe.remove();
+      return { primary, secondary, note, was };
+    });
+    const colors = await expectedColors();
+    await rows.nth(1).hover();
+    await page.getByRole('radio', { checked: true }).focus();
+    await expect(rows.nth(2).locator('s')).toHaveCSS('color', colors.was);
+    const disabled = page.getByRole('radio', { disabled: true });
+    await expect(disabled.locator('.sk-tile__amount')).toHaveCSS('color', colors.secondary);
+    await expect(disabled.locator('.sk-tile__end')).toHaveCSS('color', colors.secondary);
+    const enabled = [rows.nth(1), rows.nth(2)];
+    for (const row of enabled) {
+      await expect(row.locator('.sk-tile__end')).toHaveCSS('color', colors.primary);
+    }
+    for (const row of [...enabled, disabled]) {
+      await expect(row).toHaveCSS('opacity', '1');
+      await expect(row.locator('.sk-tile__end-note')).toHaveCSS('color', colors.note);
+    }
+
+    await page.getByRole('radiogroup').evaluate((group, nested) => {
+      group.setAttribute('data-theme', nested);
+    }, theme === 'light' ? 'dark' : 'light');
+    const nested = await expectedColors();
+    expect(nested.note).not.toBe(colors.note);
+    await expect(rows.nth(2).locator('.sk-tile__end')).toHaveCSS('color', nested.primary);
+    await expect(rows.nth(2).locator('.sk-tile__end-note')).toHaveCSS('color', nested.note);
+  });
+}
+
+function sceneLayout() {
+  const dialog = document.querySelector('.sk-dialog--scene')!;
+  const body = dialog.querySelector<HTMLElement>('.sk-dialog__body')!;
+  const sheet = body.querySelector('.sk-dialog__sheet')!;
+  const words = sheet.querySelector('.sk-dialog__desc')!.getBoundingClientRect();
+  const foot = dialog.querySelector('.sk-dialog__foot')!;
+  const footer = foot.getBoundingClientRect().top;
+  const button = foot.querySelector('button')!.getBoundingClientRect().top;
+  const gap = parseFloat(getComputedStyle(sheet).rowGap);
+  return {
+    art: sheet.getBoundingClientRect().top - body.getBoundingClientRect().top + body.scrollTop,
+    available: body.clientHeight - gap, sheet: sheet.getBoundingClientRect().height,
+    words: words.height, clearance: button - words.bottom, gap, footer, button,
+    room: button - footer, overlap: body.getBoundingClientRect().bottom - footer,
+    overflow: body.scrollHeight - body.clientHeight, scroll: body.scrollTop,
+  };
+}
+
+function setSceneLines(lines: number) {
+  const description = document.querySelector<HTMLElement>('.sk-dialog--scene .sk-dialog__desc')!;
+  description.style.whiteSpace = 'pre-line';
+  description.textContent = Array(lines).fill('Nothing was uploaded.').join('\n');
+}
+
+for (const { width, height, minRoom } of [
+  { width: 375, height: 667, minRoom: 96 },
+  { width: 375, height: 700, minRoom: 160 },
+  { width: 390, height: 800, minRoom: 160 },
+  { width: 1024, height: 800, minRoom: 160 },
+]) {
+  test.describe(`stacked scene on a ${width} by ${height} px screen`, () => {
+    test.use({ viewport: { width, height }, reducedMotion: 'reduce' });
+
+    test.beforeEach(async ({ page }) => {
+      const { stories } = await (await page.request.get('/meta.json')).json();
+      const story = Object.keys(stories).find((id) => id.endsWith('--dialog--scene'));
+      expect(story).toBeDefined();
+      await page.goto(`/?story=${story}&mode=preview`);
+      await page.waitForSelector('html[data-storyloaded]', { state: 'attached' });
+      await page.evaluate(() => document.fonts.ready);
+    });
+
+    test('short words leave all spare height to the picture', async ({ page }) => {
+      const short = await page.evaluate(sceneLayout);
+      expect(short.art).toBeGreaterThan(short.available * 0.44);
+      expect(short.art).toBeCloseTo(short.available - short.sheet, 0);
+      expect(short.clearance).toBeCloseTo(short.gap, 0);
+      expect(short.overflow).toBe(0);
+    });
+
+    test('longer words use the bottom of the picture before scrolling', async ({ page }) => {
+      const short = await page.evaluate(sceneLayout);
+      const picture = page.locator('.sk-dialog__scene img');
+      const crop = await picture.boundingBox();
+      // Add whole lines while open, aiming halfway between the usual room and the minimum.
+      const lines = 1 + Math.round((short.art - (short.available * 0.44 + minRoom) / 2) / short.words);
+      await page.evaluate(setSceneLines, lines);
+      const longer = await page.evaluate(sceneLayout);
+      expect(longer.art).toBeLessThan(short.available * 0.44);
+      expect(longer.art).toBeGreaterThan(minRoom);
+      expect(longer.words).toBeCloseTo(short.words * lines, 0);
+      expect(longer.clearance).toBeCloseTo(short.gap, 0);
+      expect(longer.footer).toBe(short.footer);
+      expect(longer.overflow).toBe(0);
+      expect(longer.scroll).toBe(0);
+      await expect(picture).toHaveCSS('object-fit', 'cover');
+      expect(await picture.boundingBox()).toEqual(crop);
+      await page.evaluate(setSceneLines, 1);
+      expect(await page.evaluate(sceneLayout)).toEqual(short);
+    });
+
+    test(`the picture stops at ${minRoom} px and the last line scrolls clear of the footer`, async ({ page }) => {
+      await page.evaluate(setSceneLines, 50);
+      const long = await page.evaluate(sceneLayout);
+      expect(long.art).toBe(minRoom);
+      expect(long.overflow).toBeGreaterThan(0);
+      expect(long.room).toBe(12);
+      expect(long.overlap).toBe(12);
+      const dialog = page.locator('.sk-dialog--scene');
+      const background = await dialog.evaluate((el) => getComputedStyle(el).backgroundColor);
+      const footer = dialog.locator('.sk-dialog__foot');
+      await expect(footer).toHaveCSS('background-color', background);
+      await footer.getByRole('button').first().focus();
+      const focused = await page.evaluate(sceneLayout);
+      expect(focused.room).toBe(12);
+      expect(focused.button).toBe(long.button);
+      await page.locator('.sk-dialog__body').evaluate((body) => { body.scrollTop = body.scrollHeight; });
+      const end = await page.evaluate(sceneLayout);
+      expect(end.scroll).toBeGreaterThan(0);
+      expect(end.footer).toBe(long.footer);
+      expect(end.clearance).toBeCloseTo(long.gap, 0);
+    });
+
+    test('a viewport change brings the focused field above the footer', async ({ page }) => {
+      await page.evaluate(setSceneLines, 50);
+      const field = page.locator('.sk-dialog__sheet input');
+      await page.locator('.sk-dialog__sheet').evaluate((sheet) => {
+        const input = document.createElement('input');
+        sheet.append(input);
+        input.focus({ preventScroll: true });
+      });
+      await expect(field).not.toBeInViewport();
+      await page.evaluate(() => window.visualViewport!.dispatchEvent(new Event('resize')));
+      await expect(field).toBeFocused();
+      await expect(field).toBeInViewport({ ratio: 1 });
+      const bounds = await field.boundingBox();
+      const layout = await page.evaluate(sceneLayout);
+      expect(layout.scroll).toBeGreaterThan(0);
+      expect(bounds!.y + bounds!.height).toBeLessThanOrEqual(layout.button - layout.gap + 1);
+    });
+  });
+}

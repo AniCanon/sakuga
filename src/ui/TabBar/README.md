@@ -28,6 +28,10 @@ Use it for the phone's main navigation: four destinations (Home, Search, Library
 - Search and the account sit in the phone header above, never in the bar. You opens from the account button (`IconButton` icon `you`, "Your account"), which is pressed, as the current page, on You's own page; on You and its pages no tab is current.
 - While the page moves to another tab, or forward and back, the bar stays solid where it is: the pages never draw over it, and the current item's fill slides to the new one.
 
+### Differs from the design
+
+- The web bar and its selected pill grow to fit the icon and label, including a label that needs two lines.
+
 ## Props
 
 | Prop | Type | Default | What it does |

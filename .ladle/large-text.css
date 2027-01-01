@@ -1,0 +1,10 @@
+/* Exercise rem units on the real root, only while the example is mounted. */
+:root:has([data-sk-story] .large-text) { font-size: 200%; }
+.large-text {
+  display: flex;
+  align-items: flex-start;
+  flex-wrap: wrap;
+  gap: var(--gap-xl);
+}
+.large-text__column { width: min(100%, 13rem); }
+.large-text .sk-cast:not(.sk-cast--row) { width: 6rem; }

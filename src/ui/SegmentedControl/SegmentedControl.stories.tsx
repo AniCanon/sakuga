@@ -23,5 +23,12 @@ export const Values: Story = () => (
 
 export const Disabled: Story = () => <SegmentedControl label="Reading" options={[{ label: 'Left to right' }, { label: 'Right to left' }]} value="Right to left" onChange={() => {}} disabled />;
 
+export const LargeText: Story = () => (
+  <div className="large-text">
+    <Live label="Feed" start="All" options={[{ label: 'All' }, { label: 'Recently added' }]} />
+    <div lang="pt"><Live label="Biblioteca" start="Séries" options={[{ label: 'Séries' }, { label: 'Episódios' }]} /></div>
+  </div>
+);
+
 export const Playground: Story<SegmentedControlProps> = (args) => <SegmentedControl {...args} />;
 Playground.args = { label: 'Series sections', value: 'Shorts', options: sections, fullWidth: false };

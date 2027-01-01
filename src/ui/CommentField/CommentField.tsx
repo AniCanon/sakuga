@@ -55,6 +55,8 @@ export function CommentField(props: CommentFieldProps) {
   const [val, setVal] = useState(props.value || '');
   const area = useRef<HTMLTextAreaElement>(null), id = useUid('sk-cfield');
   useLayoutEffect(() => {
+    // Native sizing also follows font changes between keystrokes.
+    if (globalThis.CSS?.supports?.('field-sizing', 'content')) return;
     const el = area.current;
     if (el) { el.style.height = 'auto'; el.style.height = el.scrollHeight + 'px'; }
   }, [val]);

@@ -19,6 +19,10 @@ Use it when the colour can be any colour: a brand colour, a design's own colour.
 - For a compact form, open it in a `Popover` from a swatch or a field.
 - Touch: on a touch screen (`pointer: coarse`) the text you type is 16 px, from `--field-touch-font-size`, so Safari on iPhone doesn't zoom the page when the field takes focus. Desk sizes don't change.
 
+### Differs from the design
+
+- The hex field grows with the text. The colour sample beside it stays square.
+
 ## Props
 
 | Prop | Type | Default | What it does |

@@ -38,6 +38,10 @@ Use it for an action with a word on it: the one main action of a view, the actio
 - Off, `media-secondary` keeps its glass whole and only its words and icon fade, so it still shows on light art.
 - `aria-disabled` alone gives the same off look and focus ring, for a button whose reason is a line you point to with `aria-describedby`. The button still calls `onClick`, so leave that out.
 
+### Differs from the design
+
+- The height follows the root text size. A full-width label can break a long word to fit its column, with equal space above and below the lines. Other buttons keep one line.
+
 ## Props
 
 | Prop | Type | Default | What it does |

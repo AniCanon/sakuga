@@ -29,6 +29,16 @@ for (const group of ['spacing', 'radius', 'size', 'layout', 'blur', 'opacity', '
 for (const [fam, stack] of Object.entries(d.type.families)) L.push(line('font-' + fam, stack));
 const styles = d.type.groups.flatMap((g) => g.styles.map((s) => [g.family, s]));
 for (const [fam, s] of styles) L.push(line('text-' + s.name, `${s.fontWeight} ${s.fontSize}/${s.lineHeight} var(--font-${fam})`, s.usage));
+/* Only control type follows the reader's root size. Keep its measurements in sync
+   with the same design styles used for fixed-size labels elsewhere. */
+const controlStyles = new Set(['body', 'label', 'label-bold', 'caption', 'caption-strong', 'small', 'small-strong', 'micro', 'subtitle-sm', 'lead', 'subtitle', 'title-1']);
+const rem = (px) => Number.parseFloat(px) / 16 + 'rem';
+for (const [fam, s] of styles) {
+  if (!controlStyles.has(s.name)) continue;
+  const name = 'control-text-' + s.name;
+  L.push(line(name + '-size', rem(s.fontSize)), line(name + '-line-height', rem(s.lineHeight)));
+  L.push(line(name, `${s.fontWeight} var(--${name}-size)/var(--${name}-line-height) var(--font-${fam})`));
+}
 L.push('}');
 for (const [fam, s] of styles) {
   L.push(`.${s.name} {`, `  font-family: var(--font-${fam});`, `  font-size: ${s.fontSize};`, `  line-height: ${s.lineHeight};`,

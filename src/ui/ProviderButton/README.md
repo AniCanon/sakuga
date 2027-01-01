@@ -20,6 +20,10 @@ Use it for signing in or creating an account with Apple or Google.
 - Pressing sinks it to 97% on `motion-instant`, like Button.
 - `busy`, as on Button, while the provider answers: the loader takes the mark's place after `button-busy-delay`, `busyLabel` ("Signing in…") takes the words' place, the fill and the tab stop stay, and a second press does nothing. Disable the other provider meanwhile, so only one sign-in runs.
 
+### Differs from the design
+
+- Both sizes grow taller with the sign-in label, which stays on one line.
+
 ## Props
 
 | Prop | Type | Default | What it does |

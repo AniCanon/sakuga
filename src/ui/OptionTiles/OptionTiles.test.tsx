@@ -198,4 +198,43 @@ describe('OptionTiles rows with a value at the end', () => {
     render(<OptionTiles size="lg" ariaLabel="Packs" value="a" options={[{ value: 'a', label: 'Small', end: '8', endWas: '10' }]} />);
     expect(screen.getByRole('radio').querySelector('.sk-tile__was')?.getAttribute('aria-hidden')).toBe('true');
   });
+
+  it('reads the note once after the current value, below both values when one was replaced', () => {
+    const onChange = vi.fn();
+    render(<OptionTiles size="lg" ariaLabel="Print size" value="large" onChange={onChange} options={[
+      { value: 'small', label: 'Small', end: '€12', endNote: 'about £10' },
+      { value: 'large', label: 'Large', endWas: '€25', endWasLabel: 'instead of', end: '€20', endNote: 'about £16' },
+      { value: 'wide', label: 'Wide', endWas: '€40', end: '€30', endNote: 'about £24', disabled: true },
+    ]} />);
+    const large = screen.getByRole('radio', { name: /^Large\s*instead of €25\s*€20\s*about £16$/, checked: true });
+    const end = large.querySelector('.sk-tile__end')!;
+    expect(end.querySelector('s')?.textContent).toBe('€25');
+    expect(end.lastElementChild).toBe(within(large).getByText('about £16'));
+    fireEvent.click(screen.getByRole('radio', { name: /^Wide\s*€30\s*about £24$/ }));
+    fireEvent.click(screen.getByRole('radio', { name: /^Small\s*€12\s*about £10$/ }));
+    expect(onChange.mock.calls).toEqual([['small']]);
+  });
+
+  it('adds nothing to a neighbour without a note or to a row without its own end', () => {
+    const plain = { value: 'a', label: 'Small', end: '€12' };
+    const { rerender } = render(<OptionTiles size="lg" ariaLabel="Print size" options={[plain]} />);
+    const before = screen.getByRole('radio').outerHTML;
+    rerender(<OptionTiles size="lg" ariaLabel="Print size" options={[
+      plain,
+      { value: 'b', label: 'Large', end: '€20', endNote: 'about £16' },
+      { value: 'c', label: 'Wide', endNote: 'No value' },
+    ]} />);
+    expect(screen.getByRole('radio', { name: /^Small\s*€12$/ }).outerHTML).toBe(before);
+    expect(screen.getByRole('radio', { name: 'Wide' }).querySelector('.sk-tile__end')).toBeNull();
+    expect(screen.queryByText('No value')).toBeNull();
+  });
+
+  it('does not switch large cards to rows for a note alone, and ignores both fields on small tiles', () => {
+    const option = { value: 'a', label: 'Small', endNote: 'about £10' };
+    const { rerender } = render(<OptionTiles size="lg" ariaLabel="Print size" options={[option]} />);
+    expect(screen.getByRole('radiogroup').className).toBe('sk-tiles sk-tiles--lg');
+    expect(screen.queryByText('about £10')).toBeNull();
+    rerender(<OptionTiles ariaLabel="Print size" options={[{ ...option, end: '€12' }]} />);
+    expect(screen.getByRole('radio', { name: 'Small' }).textContent).toBe('Small');
+  });
 });
