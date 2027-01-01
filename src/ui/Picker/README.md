@@ -14,6 +14,7 @@ Use it for choosing one thing from many under a field, with search and groups: a
 
 - Each option has a `label`, an optional `hint`, and one picture: `image` (place art, or a portrait with `shape: 'round'`), `figure` (a person with no portrait: their age figure in the same round slot), `initial`, `placeholder` (the picture's place kept when there is none yet, as Thumb's placeholder, e.g. a series with no cover), `media` (a picture the product draws) or `icon`.
 - `selected` sets the option's label in the strong weight with the check, and no fill; `dim` is for an option that exists but is out of reach: it can't be chosen.
+- An option's `spoken` is the whole row as a screen reader says it, for a row that says by sight what its words don't, such as where it leads. It takes the place of the label and hint for a screen reader only: what shows, what `onSelect` gets and what the page's search matches stay the same. Start it with the `label`.
 - `pictures="square"` gives every option one 36 px square: `image` fills it, `icon` stands on a quiet fill, and `initial` or `placeholder` is a letter in an outline, so all the names share one edge. Rows are at least 52 px, a hairline parts the groups, and a long name wraps, never cut. Use it for a menu of things known by their picture, with their own actions (a new one) among them. A portrait with `shape: 'round'` and a `figure` stay round at the same size.
 - A group's `end` is a value at the end of its title, such as how many it holds. The title is then a quiet line in sentence case, as every title is over square pictures.
 - Group titles say why the options are together ("Already at Sé station"). Put suggestions from the story above plain search results.
@@ -50,6 +51,7 @@ Use it for choosing one thing from many under a field, with search and groups: a
 | `groups[].options` | `PickerOption[]` | required |  |
 | `groups[].options[].label` | `string` | required | The option's name. |
 | `groups[].options[].hint` | `string` |  | A quiet line under the name. |
+| `groups[].options[].spoken` | `string` |  | The whole option as a screen reader hears it, where the name and hint leave out what the page shows by sight: "Night Drive, your library, 24 songs". Start it with `label`, so voice control finds it. It hears the name, then the hint, when left out. |
 | `groups[].options[].image` | `string` |  | Its picture: a place's art, or a portrait with `shape: 'round'`. |
 | `groups[].options[].shape` | `'round'` |  | `round` for a portrait. |
 | `groups[].options[].initial` | `string` |  | Shown in the picture's place when there is none. |
@@ -101,7 +103,7 @@ export function WhoIsInIt() {
 
 ## Accessibility
 
-A dialog named by `label` that, with `onClose`, takes focus, closes on Escape, a press outside or Tab out of it, and gives focus back (after a press or Tab elsewhere, focus stays there). A group is named by its `title` and then its `end`. With search, the field (named "Search", or `search.label`) is a combobox, promising a filtered list only with `search.onChange`, whose active descendant Up and Down move through the options and Enter chooses; without search, the options are one Tab stop that Up and Down move through, Enter or Space choosing; each option reads its label, hint, "out of reach" (unavailable) when `dim` and "selected", and `onSelect` gets the choice; an option with `opens` opens with Right too, and in a level Back is a button named "Back to" its `to`, which Left and Backspace in an empty search also press. Gap: an option with `opens` is read by its hint ("3 views"), with nothing saying it opens a level.
+A dialog named by `label` that, with `onClose`, takes focus, closes on Escape, a press outside or Tab out of it, and gives focus back (after a press or Tab elsewhere, focus stays there). A group is named by its `title` and then its `end`. With search, the field (named "Search", or `search.label`) is a combobox, promising a filtered list only with `search.onChange`, whose active descendant Up and Down move through the options and Enter chooses; without search, the options are one Tab stop that Up and Down move through, Enter or Space choosing; each option reads its label and hint, or its `spoken` in their place, then "out of reach" (unavailable) when `dim` and "selected", and `onSelect` gets the choice; an option with `opens` opens with Right too, and in a level Back is a button named "Back to" its `to`, which Left and Backspace in an empty search also press. Gap: an option with `opens` is read by its hint ("3 views"), with nothing saying it opens a level.
 
 Used on: Web
 Version: 1.6

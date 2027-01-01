@@ -354,3 +354,20 @@ test('Picker sets every square picture at 36 px, so the names share one edge', a
   await open(page, 'sakuga--containers--picker--options');
   expect(await page.getByRole('option').first().locator('.sk-picker__slot').evaluate((e) => [e.clientWidth, getComputedStyle(e).backgroundColor])).toEqual([20, 'rgba(0, 0, 0, 0)']);
 });
+
+test('SliderRow gives every readout one width, so the tracks are one length, and a long one takes two centred lines', async ({ page }) => {
+  await open(page, 'sakuga--forms--sliderrow--value-width');
+  const rows = () => page.locator('.sk-sliderrow').evaluateAll((all) => all.map((row) => {
+    const box = (s: string) => row.querySelector(s)!.getBoundingClientRect(), track = box('.sk-slidertrack'), value = row.querySelector('.sk-sliderrow__value')!, v = value.getBoundingClientRect();
+    return { track: track.width, width: v.width, height: v.height, off: Math.abs(v.top + v.height / 2 - (track.top + track.height / 2)), cut: value.scrollWidth > value.clientWidth };
+  }));
+  const normal = await rows();
+  expect(new Set(normal.map((r) => r.track)).size).toBe(1);
+  expect(normal.map((r) => [r.width, r.height])).toEqual([[72, 16], [72, 16], [72, 32]]);
+  for (const r of normal) expect([r.off < 0.6, r.cut]).toEqual([true, false]);
+  await open(page, 'sakuga--forms--sliderrow--value-width-large-text');
+  const large = await rows();
+  expect(large.map((r) => [r.width, r.height, r.cut])).toEqual([[144, 32, false], [144, 32, false], [144, 64, false]]);
+  expect(new Set(large.map((r) => r.track)).size).toBe(1);
+  expect(large[0].track).toBeGreaterThanOrEqual(160);
+});

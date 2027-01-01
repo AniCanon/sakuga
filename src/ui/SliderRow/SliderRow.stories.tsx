@@ -22,6 +22,7 @@ export const ReadOnly: Story = () => <div style={col}><SliderRow label="Opacity"
 export const Disabled: Story = () => <div style={col}><SliderRow label="Glow" value={0} readout="Off" disabled /></div>;
 
 const signed = (v: number) => (v > 0 ? '+' : v < 0 ? '−' : '') + Math.abs(v);
+const aloud = (v: number) => (v > 0 ? 'plus ' : v < 0 ? 'minus ' : '') + Math.abs(v);
 const pace = (v: number) => ['Very slow', 'Slow', 'Medium', 'Fast', 'Very fast'][v / 50 + 2];
 
 function FromStart({ label, value, start = 0, step = 1, read = signed, size, disabled }: { label: string; value: number; start?: number; step?: number; read?: (v: number) => string; size?: 'lg'; disabled?: boolean }) {
@@ -40,6 +41,24 @@ export const Start: Story = () => (
     <FromStart label="Pace" value={50} step={50} read={pace} />
   </div>
 );
+
+/* The sign said as a word; what shows stays the same */
+export const Spoken: Story = () => {
+  const [v, set] = useState(40);
+  return <div style={col}><SliderRow label="Warmth" value={v} min={-100} max={100} start={0} readout={signed(v)} spoken={aloud(v)} onChange={set} /></div>;
+};
+
+/* One width for every readout, so the tracks are one length whether it is a number, a word or two lines of words */
+const widths = (
+  <>
+    <SliderRow label="Contrast" value={40} min={-100} start={0} readout="+40" valueWidth="4.5rem" />
+    <SliderRow label="Pace" value={50} min={-100} start={0} readout="Fast" valueWidth="4.5rem" />
+    <SliderRow label="Mood" value={-100} min={-100} start={0} readout="Noticeably very cool" valueWidth="4.5rem" />
+  </>
+);
+export const ValueWidth: Story = () => <div style={{ ...col, width: 340 }}>{widths}</div>;
+
+export const ValueWidthLargeText: Story = () => <div className="large-text"><div style={{ ...col, width: 372, gap: 24 }}>{widths}</div></div>;
 
 export const Large: Story = () => (
   <div style={{ ...col, gap: 24 }}>

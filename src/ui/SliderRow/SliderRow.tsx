@@ -12,6 +12,8 @@ export interface SliderRowProps {
   value: number;
   /** As people read it: "+0.2", "−3 dB", or a word ("Loud"). */
   readout: string;
+  /** What a screen reader hears for the value, where signs or short forms read badly aloud: "plus 40" for "+40". It hears `readout` when left out. */
+  spoken?: string;
   /** The track's first value. Default 0. */
   min?: number;
   /** The track's last value. Default 100. */
@@ -22,6 +24,8 @@ export interface SliderRowProps {
   start?: number;
   /** `lg` sets the name and the readout above the track, with a larger knob on a 44 px target: one setting at a time, under a finger. */
   size?: 'lg';
+  /** A width of its own for the readout, such as "4.5rem", so every row of a set has a track of one length: the readout stands at the end and wraps to a second line when it is longer, and the row grows with the page's text size. Not used with `size="lg"`. */
+  valueWidth?: `${number}rem`;
   /** Can't be moved. */
   disabled?: boolean;
   /** Makes the track draggable and arrow-key operable; called with the value, from `min` to `max`. */
@@ -32,7 +36,7 @@ export interface SliderRowProps {
   className?: string;
 }
 
-interface SliderTrackProps extends Omit<SliderRowProps, 'className' | 'size'> {
+interface SliderTrackProps extends Omit<SliderRowProps, 'className' | 'size' | 'valueWidth'> {
   /* What Shift with an arrow, and Page Up and Page Down, move it by */
   leap?: number;
 }
@@ -44,7 +48,7 @@ const REST = 3;
 const tenth = (span: number, step: number) => Math.max(step, Math.round(span / 10 / step) * step);
 
 /* The track alone, for a control that draws its own label and readout: 0–100, or `min` to `max` by `step` */
-export function SliderTrack({ value, label, readout, onChange, onSettle, disabled, min = 0, max = 100, step = 1, start, leap }: SliderTrackProps) {
+export function SliderTrack({ value, label, readout, spoken, onChange, onSettle, disabled, min = 0, max = 100, step = 1, start, leap }: SliderTrackProps) {
   const within = (n: number) => Math.max(min, Math.min(max, n || 0));
   const v = within(value), live = !!onChange && !disabled, ref = useRef<HTMLSpanElement>(null);
   const span = max - min, tidy = (n: number) => +Math.min(max, n).toFixed(4);
@@ -65,7 +69,7 @@ export function SliderTrack({ value, label, readout, onChange, onSettle, disable
     change(start !== undefined && tidy(Math.abs(n - from)) <= tidy(Math.min(REST, REST * step)) ? from : n);
   }, settle);
   const slider = sliderProps({
-    label, value: v, min, max, step, shiftStep: leap ?? step * 10, page: leap ?? tenth(span, step), text: readout, disabled,
+    label, value: v, min, max, step, shiftStep: leap ?? step * 10, page: leap ?? tenth(span, step), text: spoken ?? readout, disabled,
     onChange: onChange && ((n) => change(tidy(n))),
   });
   const keys = live && onSettle ? {
@@ -102,21 +106,22 @@ export function SliderTrack({ value, label, readout, onChange, onSettle, disable
  * Not for a value where one unit matters, such as 1px or 2° (`NumberField`); one setting on or off (`Switch`); the playhead of
  * an episode or a short (`Scrubber`).
  *
- * Accessibility: A slider named by `label` that Tab reaches, its value spoken as the `readout` (the name and readout beside it
- * are hidden, so neither is read twice); with `onChange`, arrows move it by one `step` (ten with Shift, or one on a track of
+ * Accessibility: A slider named by `label` that Tab reaches, its value spoken as `spoken`, or as the `readout` without it
+ * (the name and readout beside it are hidden, so neither is read twice); with `onChange`, arrows move it by one `step` (ten with Shift, or one on a track of
  * few steps), Page Up and Page Down by ten in the same way, and Home and End to either end. The keys never rest on `start`.
  * Without `onChange` it reads as read-only, and `disabled` takes it out of the tab order and marks it disabled.
  *
  * @version 1.1
  * @see README.md for when to use it, its states and its accessibility in full.
  */
-export function SliderRow({ size, className, ...track }: SliderRowProps) {
+export function SliderRow({ size, valueWidth, className, ...track }: SliderRowProps) {
   const { label, readout, disabled, start, min = 0, max = 100, step = 1 } = track;
+  const lg = size === 'lg', width = lg ? undefined : valueWidth;
   return (
-    <div className={cx('sk-sliderrow', start !== undefined && 'has-start', size === 'lg' && 'is-lg', disabled && 'is-off', className)}>
+    <div className={cx('sk-sliderrow', start !== undefined && 'has-start', lg && 'is-lg', width && 'has-value-width', disabled && 'is-off', className)}>
       <span className="sk-sliderrow__label" aria-hidden="true">{label}</span>
       <SliderTrack {...track} leap={Math.min(step * 10, tenth(max - min, step))} />
-      <b className="sk-sliderrow__value" aria-hidden="true">{readout}</b>
+      <b className="sk-sliderrow__value" aria-hidden="true" style={width && { width }}>{readout}</b>
     </div>
   );
 }

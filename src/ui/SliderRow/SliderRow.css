@@ -39,3 +39,9 @@
 .sk-sliderrow.is-lg>.sk-sliderrow__label{color:var(--sliderrow-text-primary)}
 .sk-sliderrow.is-lg>.sk-sliderrow__value{grid-area:1/2}
 .sk-sliderrow.is-lg>.sk-slidertrack{grid-area:2/1/auto/-1;margin:0 calc(var(--slidertrack-thumb-size) / 2)}
+/* A readout with a width of its own: every part's size is set and only the track gives, so a set of rows has tracks of one length. All of it follows the page's text size, and what no longer fits beside the rest goes to a line below */
+:root{--slider-row-label-width:6rem;--slider-row-track-min-width:5rem;--slider-row-font-scaled:var(--control-text-small)}
+.sk-sliderrow.has-value-width{display:flex;flex-wrap:wrap;font:var(--slider-row-font-scaled)}
+.has-value-width>.sk-sliderrow__label{flex:none;width:var(--slider-row-label-width);overflow-wrap:anywhere}
+.has-value-width>.sk-slidertrack{flex:1 1 var(--slider-row-track-min-width)}
+.sk-sliderrow.has-value-width>.sk-sliderrow__value{flex:none;margin-left:auto;font-weight:var(--slider-row-value-font-weight);white-space:normal;overflow-wrap:anywhere}

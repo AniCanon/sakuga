@@ -71,8 +71,8 @@ export interface PickerProps {
  * it, and gives focus back (after a press or Tab elsewhere, focus stays there). A group is named by its title and then its
  * `end`. With search, the field (named "Search", or `search.label`) is a combobox, promising a filtered list only with
  * `search.onChange`, whose active descendant Up and Down move through the options and Enter chooses; without search, the
- * options are one Tab stop that Up and Down move through, Enter or Space choosing; each option reads its label, hint, "out of
- * reach" (unavailable) when `dim` and "selected", and `onSelect` gets the choice; an option with `opens` opens with Right too,
+ * options are one Tab stop that Up and Down move through, Enter or Space choosing; each option reads its label and hint, or its
+ * `spoken` in their place, then "out of reach" (unavailable) when `dim` and "selected", and `onSelect` gets the choice; an option with `opens` opens with Right too,
  * and in a level Back is a button named "Back to" its `to`, which Left and Backspace in an empty search also press.
  *
  * @version 1.6

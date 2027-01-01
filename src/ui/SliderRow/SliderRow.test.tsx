@@ -180,4 +180,22 @@ describe('SliderRow', () => {
     expect(root.className).toBe('sk-sliderrow has-start is-lg');
     expect(screen.getAllByRole('slider', { name: 'Warmth' })).toHaveLength(1);
   });
+
+  it('says spoken in place of the readout, which still shows; without it the readout is said', () => {
+    const { container, rerender } = render(<SliderRow label="Warmth" value={40} readout="+40" spoken="plus 40" />);
+    expect(screen.getByRole('slider').getAttribute('aria-valuetext')).toBe('plus 40');
+    expect(container.querySelector('.sk-sliderrow__value')!.textContent).toBe('+40');
+    rerender(<SliderRow label="Warmth" value={40} readout="+40" />);
+    expect(screen.getByRole('slider').getAttribute('aria-valuetext')).toBe('+40');
+  });
+
+  it('valueWidth sets the readout\'s width on a row, never on a large one; without it the row carries nothing of it', () => {
+    const { container, rerender } = render(<SliderRow label="Warmth" value={40} readout="Warm" valueWidth="4.5rem" />);
+    const row = () => container.firstElementChild!, value = () => container.querySelector<HTMLElement>('.sk-sliderrow__value')!;
+    expect([row().className, value().style.width]).toEqual(['sk-sliderrow has-value-width', '4.5rem']);
+    rerender(<SliderRow label="Warmth" value={40} readout="Warm" valueWidth="4.5rem" size="lg" />);
+    expect([row().className, value().style.width]).toEqual(['sk-sliderrow is-lg', '']);
+    rerender(<SliderRow label="Warmth" value={40} readout="Warm" />);
+    expect([row().className, value().style.width]).toEqual(['sk-sliderrow', '']);
+  });
 });

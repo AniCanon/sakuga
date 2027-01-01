@@ -242,4 +242,16 @@ describe('Picker levels', () => {
     const { container } = render(<Picker groups={groups} />);
     expect(container.querySelector('.is-square, .sk-picker__rule, .is-quiet')).toBeNull();
   });
+
+  it('an option with spoken is heard as that, and still says out of reach and selected; what shows and what is handed over stay', () => {
+    const select = vi.fn();
+    const options = [{ label: 'Night Drive', hint: '24 songs', spoken: 'Night Drive, your library, 24 songs', selected: true }, { label: 'Lisbon', hint: '9 songs', spoken: 'Lisbon, an album, 9 songs', dim: true }, { label: 'Porto', hint: '3 songs' }];
+    render(<Picker groups={[{ options }]} onSelect={select} />);
+    const night = screen.getByRole('option', { name: 'Night Drive, your library, 24 songs', selected: true });
+    expect(night.textContent).toBe('Night Drive24 songs');
+    expect(screen.getByRole('option', { name: 'Lisbon, an album, 9 songs, out of reach' }).getAttribute('aria-disabled')).toBe('true');
+    expect(screen.getAllByRole('option')[2].hasAttribute('aria-label')).toBe(false);
+    fireEvent.click(night);
+    expect(select).toHaveBeenCalledWith(options[0]);
+  });
 });

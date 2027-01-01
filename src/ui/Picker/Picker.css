@@ -37,3 +37,4 @@
 .sk-picker__rule{flex:none;height:var(--picker-rule-width);margin:var(--picker-rule-margin);background:var(--picker-rule)}
 :root,[data-theme]{--picker-square-edge:var(--border-placeholder);--picker-rule:var(--border-hairline)}
 @media (forced-colors:active){.sk-picker__rule{forced-color-adjust:none;background:CanvasText}}
+@media (forced-colors:active){.is-square .sk-picker__initial,.sk-picker.is-square .sk-thumb.is-placeholder{outline:var(--picker-square-edge-width) solid CanvasText;outline-offset:calc(-1 * var(--picker-square-edge-width))}}

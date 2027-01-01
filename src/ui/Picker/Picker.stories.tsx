@@ -50,6 +50,11 @@ export const Square: Story = () => (
   ]} /></div>
 );
 
+/* A row heard whole: where it leads is plain by sight, so its spoken name says it */
+export const Spoken: Story = () => (
+  <Opened label="Listen to" pictures="square" groups={[{ options: [{ label: 'Night Drive', hint: '24 songs', initial: 'N', spoken: 'Night Drive, your library, 24 songs' }, { label: 'Road trip', hint: '12 songs', initial: 'R' }] }]} />
+);
+
 /* A value at the end of a heading */
 export const GroupEnd: Story = () => (
   <Opened label="Move to" groups={[{ title: 'Your albums', end: '2 of 10', options: [{ label: 'Summer 2026', icon: 'bookmark' }, { label: 'Road trip', icon: 'bookmark' }] }]} />
