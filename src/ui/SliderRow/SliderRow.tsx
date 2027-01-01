@@ -67,7 +67,7 @@ export function SliderTrack({ value, label, readout, spoken, onChange, onSettle,
   const drag = usePointerSeek(ref, (f) => {
     const n = tidy(min + Math.round((f * span) / step) * step);
     change(start !== undefined && tidy(Math.abs(n - from)) <= tidy(Math.min(REST, REST * step)) ? from : n);
-  }, settle);
+  }, settle, true);
   const slider = sliderProps({
     label, value: v, min, max, step, shiftStep: leap ?? step * 10, page: leap ?? tenth(span, step), text: spoken ?? readout, disabled,
     onChange: onChange && ((n) => change(tidy(n))),

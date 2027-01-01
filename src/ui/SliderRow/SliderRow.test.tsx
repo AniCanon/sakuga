@@ -12,9 +12,9 @@ function Live({ start = 70, onChange }: { start?: number; onChange?: (v: number)
 }
 
 /* A pointer event jsdom can dispatch: its MouseEvent carries the position, the id is added */
-function pointer(type: string, target: EventTarget, x: number) {
-  const e = new MouseEvent(type, { bubbles: true, cancelable: true, clientX: x, clientY: 2, button: 0 });
-  Object.defineProperty(e, 'pointerId', { value: 1 });
+function pointer(type: string, target: EventTarget, x: number, y = 2, pointerType = 'mouse') {
+  const e = new MouseEvent(type, { bubbles: true, cancelable: true, clientX: x, clientY: y, button: 0 });
+  Object.defineProperties(e, { pointerId: { value: 1 }, pointerType: { value: pointerType } });
   act(() => { target.dispatchEvent(e); });
 }
 
@@ -197,5 +197,21 @@ describe('SliderRow', () => {
     expect([row().className, value().style.width]).toEqual(['sk-sliderrow is-lg', '']);
     rerender(<SliderRow label="Warmth" value={40} readout="Warm" />);
     expect([row().className, value().style.width]).toEqual(['sk-sliderrow', '']);
+  });
+
+  it('a finger moves it sideways or with a tap; a swipe the page takes changes and settles nothing', () => {
+    const { s, settled } = ranged();
+    const touch = (type: string, x: number, y: number) => pointer(type, s, x, y, 'touch');
+    touch('pointerdown', 180, 2);
+    touch('pointermove', 182, 20);
+    touch('pointercancel', 182, 20);
+    expect([s.getAttribute('aria-valuenow'), settled.mock.calls.length]).toEqual(['0', 0]);
+    touch('pointerdown', 120, 2);
+    touch('pointerup', 120, 2);
+    touch('pointerdown', 120, 2);
+    touch('pointermove', 150, 8);
+    touch('pointermove', 170, 60);
+    touch('pointerup', 170, 60);
+    expect(settled.mock.calls).toEqual([[20], [70]]);
   });
 });

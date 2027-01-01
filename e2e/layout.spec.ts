@@ -371,3 +371,28 @@ test('SliderRow gives every readout one width, so the tracks are one length, and
   expect(new Set(large.map((r) => r.track)).size).toBe(1);
   expect(large[0].track).toBeGreaterThanOrEqual(160);
 });
+
+test.describe('SliderRow under a finger', () => {
+  test.use({ hasTouch: true, viewport: { width: 390, height: 640 } });
+  test('a sideways drag follows the finger and leaves the page still; a swipe up scrolls it and leaves the value', async ({ page, context }) => {
+    await open(page, 'sakuga--forms--sliderrow--start');
+    /* A page with somewhere to go, both ways */
+    await page.addStyleTag({ content: '[data-sk-story]{width:900px;height:2400px;padding-top:300px}' });
+    const slider = page.getByRole('slider', { name: 'Saturation' }), cdp = await context.newCDPSession(page);
+    const at = () => page.evaluate(() => [scrollX, scrollY]);
+    const swipe = async (from: [number, number], by: [number, number]) => {
+      const point = (n: number) => [{ x: from[0] + by[0] * n, y: from[1] + by[1] * n }];
+      await cdp.send('Input.dispatchTouchEvent', { type: 'touchStart', touchPoints: point(0) });
+      for (let i = 1; i <= 12; i++) await cdp.send('Input.dispatchTouchEvent', { type: 'touchMove', touchPoints: point(i / 12) });
+      await cdp.send('Input.dispatchTouchEvent', { type: 'touchEnd', touchPoints: [] });
+    };
+    const b = (await slider.boundingBox())!, x = (v: number) => b.x + ((v + 100) / 200) * b.width, y = b.y + 2;
+    await swipe([x(60), y], [x(-50) - x(60), 30]);
+    expect(Math.abs(Number(await slider.getAttribute('aria-valuenow')) + 50)).toBeLessThanOrEqual(1);
+    expect(await at()).toEqual([0, 0]);
+    const before = await slider.getAttribute('aria-valuenow');
+    await swipe([x(40), y], [4, -200]);
+    await expect.poll(async () => (await at())[1]).toBeGreaterThan(100);
+    expect(await slider.getAttribute('aria-valuenow')).toBe(before);
+  });
+});
