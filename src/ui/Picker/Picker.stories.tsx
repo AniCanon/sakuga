@@ -41,6 +41,25 @@ export const Aligned: Story = () => (
   <Opened label="Use in Studio" align="start" groups={[{ options: [{ label: 'As the opening frame', hint: 'The clip starts on this picture', icon: 'image' }, { label: 'As a reference', hint: 'Studio draws from it, the shot is new', icon: 'bookmark' }] }]} />
 );
 
+/* One square for every picture, so the names share an edge: covers, a letter where there is none, and an action among them */
+const cover = (from: string, to: string) => `data:image/svg+xml,${encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 9"><path fill="${from}" d="M0 0h16v9H0z"/><circle cx="8" cy="5" r="3" fill="${to}"/></svg>`)}`;
+export const Square: Story = () => (
+  <div style={{ minHeight: 560 }}><Opened label="Your albums" pictures="square" style={{ width: 264 }} groups={[
+    { options: [{ label: 'Summer 2026', hint: '59 songs', image: cover('#1c3d5a', '#f2c14e') }, { label: 'Road trip', image: cover('#0f5257', '#f78154'), selected: true }, { label: 'New album', icon: 'plus' }] },
+    { title: 'Only yours', end: '12 songs', options: [{ label: 'Everything from the long weekend by the sea', hint: 'Editor', placeholder: 'T' }, { label: 'Birthday', initial: 'B' }, { label: 'New album', icon: 'plus' }] },
+  ]} /></div>
+);
+
+/* A row heard whole: where it leads is plain by sight, so its spoken name says it */
+export const Spoken: Story = () => (
+  <Opened label="Listen to" pictures="square" groups={[{ options: [{ label: 'Night Drive', hint: '24 songs', initial: 'N', spoken: 'Night Drive, your library, 24 songs' }, { label: 'Road trip', hint: '12 songs', initial: 'R' }] }]} />
+);
+
+/* A value at the end of a heading */
+export const GroupEnd: Story = () => (
+  <Opened label="Move to" groups={[{ title: 'Your albums', end: '2 of 10', options: [{ label: 'Summer 2026', icon: 'bookmark' }, { label: 'Road trip', icon: 'bookmark' }] }]} />
+);
+
 /* Levels: a place with more than one view opens onto them in the Picker's place, with Back and its title; a place with one view is that view */
 export const Levels: Story = () => {
   const [place, setPlace] = useState<string | null>(null);

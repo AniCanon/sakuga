@@ -34,6 +34,7 @@ Use it for finding something by its words: in a list, a library, a whole product
 | `results[].options` | `PickerOption[]` | required |  |
 | `results[].options[].label` | `string` | required | The option's name. |
 | `results[].options[].hint` | `string` |  | A quiet line under the name. |
+| `results[].options[].spoken` | `string` |  | The whole option as a screen reader hears it, where the name and hint leave out what the page shows by sight: "Night Drive, your library, 24 songs". Start it with `label`, so voice control finds it. It hears the name, then the hint, when left out. |
 | `results[].options[].image` | `string` |  | Its picture: a place's art, or a portrait with `shape: 'round'`. |
 | `results[].options[].shape` | `'round'` |  | `round` for a portrait. |
 | `results[].options[].initial` | `string` |  | Shown in the picture's place when there is none. |

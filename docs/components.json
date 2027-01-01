@@ -256,7 +256,7 @@
     "iOS",
     "Android"
    ],
-   "version": "1.8",
+   "version": "1.9",
    "url": "https://sakuga.design/components#OptionTiles",
    "accessibility": {
     "standard": "WCAG 2.2 A and AA",
@@ -805,7 +805,7 @@
    "library": "Core",
    "group": "Forms",
    "package": "@anicanon/sakuga/ui",
-   "summary": "SliderRow is a labelled value on a track: the name, the track (0–100) and the readout as a person reads it (`+0.2`, `−3 dB`, `100%`).",
+   "summary": "SliderRow is a labelled value on a track: the name, the track (0–100, or `min` to `max` by `step`) and the readout as a person reads it (`+0.2`, `−3 dB`, `100%`, or a word).",
    "use": "a value set by feel on a track, with its readout in the unit people use: colour, volume, opacity and loudness in the editor.",
    "instead": [
     {
@@ -824,7 +824,7 @@
    "used_on": [
     "Web"
    ],
-   "version": "1.0",
+   "version": "1.1",
    "url": "https://sakuga.design/components#SliderRow",
    "accessibility": {
     "standard": "WCAG 2.2 A and AA",
@@ -834,7 +834,7 @@
     "reviewed": []
    },
    "accessibility_declared": {
-    "design": "A slider named by `label` that Tab reaches, its value spoken as the `readout` (the name and readout beside it are hidden, so neither is read twice); with `onChange`, arrows move it by 1 (10 with Shift), Page Up and Page Down by 10, and Home and End to 0 and 100. Without `onChange` it reads as read-only, and `disabled` takes it out of the tab order and marks it disabled.",
+    "design": "A slider named by `label` that Tab reaches, its value spoken as `spoken`, or as the `readout` without it (the name and readout beside it are hidden, so neither is read twice); with `onChange`, arrows move it by one `step` (ten with Shift, or one on a track of few steps), Page Up and Page Down by ten in the same way, and Home and End to either end. The keys never rest on `start`. Without `onChange` it reads as read-only, and `disabled` takes it out of the tab order and marks it disabled.",
     "gap": ""
    }
   },
@@ -1122,7 +1122,7 @@
     "iOS",
     "Android"
    ],
-   "version": "1.0",
+   "version": "1.1",
    "url": "https://sakuga.design/components#FlowHeader",
    "accessibility": {
     "standard": "WCAG 2.2 A and AA",
@@ -2152,7 +2152,7 @@
    "used_on": [
     "Web"
    ],
-   "version": "1.5",
+   "version": "1.6",
    "url": "https://sakuga.design/components#Picker",
    "accessibility": {
     "standard": "WCAG 2.2 A and AA",
@@ -2162,7 +2162,7 @@
     "reviewed": []
    },
    "accessibility_declared": {
-    "design": "A dialog named by `label` that, with `onClose`, takes focus, closes on Escape, a press outside or Tab out of it, and gives focus back (after a press or Tab elsewhere, focus stays there). With search, the field (named \"Search\", or `search.label`) is a combobox, promising a filtered list only with `search.onChange`, whose active descendant Up and Down move through the options and Enter chooses; without search, the options are one Tab stop that Up and Down move through, Enter or Space choosing; each option reads its label, hint, \"out of reach\" (unavailable) when `dim` and \"selected\", and `onSelect` gets the choice; an option with `opens` opens with Right too, and in a level Back is a button named \"Back to\" its `to`, which Left and Backspace in an empty search also press. Gap: an option with `opens` is read by its hint (\"3 views\"), with nothing saying it opens a level.",
+    "design": "A dialog named by `label` that, with `onClose`, takes focus, closes on Escape, a press outside or Tab out of it, and gives focus back (after a press or Tab elsewhere, focus stays there). A group is named by its `title` and then its `end`. With search, the field (named \"Search\", or `search.label`) is a combobox, promising a filtered list only with `search.onChange`, whose active descendant Up and Down move through the options and Enter chooses; without search, the options are one Tab stop that Up and Down move through, Enter or Space choosing; each option reads its label and hint, or its `spoken` in their place, then \"out of reach\" (unavailable) when `dim` and \"selected\", and `onSelect` gets the choice; an option with `opens` opens with Right too, and in a level Back is a button named \"Back to\" its `to`, which Left and Backspace in an empty search also press. Gap: an option with `opens` is read by its hint (\"3 views\"), with nothing saying it opens a level.",
     "gap": ""
    }
   },

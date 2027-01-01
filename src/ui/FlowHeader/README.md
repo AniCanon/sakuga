@@ -14,6 +14,7 @@ Use it for the top bar of a full-screen flow: close, what is being made and for 
 - `title` and `context`: "New issue · Bad Memories". `closeLabel` says what closing does ("Close. Nothing is created").
 - `steps` and `current` draw a `Stepper` in the middle, only when the flow has more than one step.
 - `slot="end"` (or the children): one more thing at the end, such as a balance.
+- On a phone the bar sits closer: 16 px at each side, 6 px between its parts and 4 px between what stands at the end, so a short title keeps one line at 320 px beside two icon buttons.
 - One way out per screen: this close button. Back lives in `FlowFooter`, and only when a step precedes.
 
 ## Props
@@ -48,4 +49,4 @@ export function FlowHeaderExample() {
 A header element: Tab reaches the close button (named by `closeLabel`, default "Close"; a link with `closeHref`) and then whatever sits at the end. The title and context are a level-1 heading, and the steps are a list named by `stepsLabel` (default "Steps") with the current one marked "current step".
 
 Used on: Web, iOS, Android
-Version: 1.0
+Version: 1.1

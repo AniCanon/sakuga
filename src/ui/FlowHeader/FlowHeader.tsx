@@ -41,7 +41,7 @@ export interface FlowHeaderProps {
  * `closeHref`) and then whatever sits at the end. The title and context are a level-1 heading, and the steps are a list named
  * by `stepsLabel` (default "Steps") with the current one marked "current step".
  *
- * @version 1.0
+ * @version 1.1
  * @see README.md for when to use it, its states and its accessibility in full.
  */
 export function FlowHeader({ title, context, closeLabel, closeHref, onClose, steps, current, stepsLabel, children, className }: FlowHeaderProps) {

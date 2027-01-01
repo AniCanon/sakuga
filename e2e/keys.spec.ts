@@ -80,6 +80,15 @@ test.describe('in forced colours', () => {
     await story(page, 'sakuga--actions--chip--removable');
     expect(await page.locator('.sk-chip.is-removable').first().evaluate((c) => getComputedStyle(c).backgroundColor)).toBe(await system(page, 'Highlight'));
   });
+
+  test('a slider keeps its start and its line in Highlight, and a square Picker keeps its letter edges and the line between groups', async ({ page }) => {
+    await story(page, 'sakuga--forms--sliderrow--start');
+    const highlight = await system(page, 'Highlight');
+    for (const part of ['line', 'start']) expect(await page.locator('.sk-slidertrack__' + part).first().evaluate((e) => getComputedStyle(e).backgroundColor)).toBe(highlight);
+    await story(page, 'sakuga--containers--picker--square');
+    expect(await page.locator('.sk-picker__rule').evaluate((e) => getComputedStyle(e).backgroundColor)).toBe(await system(page, 'CanvasText'));
+    expect(await page.locator('.sk-picker__initial').evaluate((e) => getComputedStyle(e).outlineStyle)).toBe('solid');
+  });
 });
 
 test('under reduced motion a move becomes a short fade: a segment\'s transition is the reduced duration, and a press does not sink', async ({ page }) => {

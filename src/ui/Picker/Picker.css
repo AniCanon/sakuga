@@ -22,3 +22,19 @@
 .sk-picker__opens{flex:none;color:var(--popover-muted)}
 .sk-picker__head{display:flex;align-items:center;gap:var(--picker-head-gap);padding:var(--picker-head-padding)}
 .sk-picker__title{flex:1;min-width:0;font:var(--picker-title-font);color:var(--popover-fg);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+/* A heading with a value at its end, and every heading over square pictures: a quiet line, as it is written */
+:root{--picker-group-quiet-gap:var(--gap-md);--picker-group-quiet-padding-bottom:var(--gap-sm);--picker-group-quiet-font:var(--text-small)}
+.sk-picker__group.is-quiet{display:flex;justify-content:space-between;gap:var(--picker-group-quiet-gap);padding-bottom:var(--picker-group-quiet-padding-bottom);font:var(--picker-group-quiet-font);letter-spacing:normal;text-transform:none;color:var(--popover-muted)}
+.sk-picker__end{flex:none;font-variant-numeric:tabular-nums}
+/* One square for every option's picture, so the names share an edge. A round portrait keeps its shape at the same size */
+:root{--picker-square-size:calc(var(--space-base) * 9);--picker-square-radius:var(--radius-item);--picker-square-opt-gap:var(--gap-lg);--picker-square-opt-min-height:calc(var(--space-base) * 13);--picker-square-icon-size:calc(var(--space-base) * 4.5);--picker-square-letter-font:var(--text-caption-strong);--picker-square-edge-width:var(--line-hairline);--picker-rule-width:var(--line-hairline);--picker-rule-margin:var(--inset-sm)}
+.sk-picker.is-square{--picker-opt-img-width:var(--picker-square-size);--picker-opt-img-height:var(--picker-square-size);--picker-opt-img-round-size:var(--picker-square-size);--picker-opt-img-radius:var(--picker-square-radius);--picker-initial-size:var(--picker-square-size);--picker-initial-font:var(--picker-square-letter-font);--picker-slot-width:var(--picker-square-size);--picker-slot-icon-size:var(--picker-square-icon-size);--picker-face-icon-size:var(--picker-square-icon-size);--picker-opt-gap:var(--picker-square-opt-gap);--picker-list-gap:0}
+.is-square .sk-picker__opt{box-sizing:border-box;min-height:var(--picker-square-opt-min-height)}
+.is-square .sk-picker__label{overflow-wrap:anywhere}
+.is-square .sk-picker__slot{height:var(--picker-square-size);align-items:center;overflow:hidden;border-radius:var(--picker-square-radius);background:var(--popover-slot-bg);color:var(--popover-fg)}
+.is-square .sk-picker__initial,.sk-picker.is-square .sk-thumb.is-placeholder{border-radius:var(--picker-square-radius);background:none;box-shadow:inset 0 0 0 var(--picker-square-edge-width) var(--picker-square-edge)}
+.is-square .sk-thumb__placeholder{font:var(--picker-square-letter-font);color:var(--popover-muted)}
+.sk-picker__rule{flex:none;height:var(--picker-rule-width);margin:var(--picker-rule-margin);background:var(--picker-rule)}
+:root,[data-theme]{--picker-square-edge:var(--border-placeholder);--picker-rule:var(--border-hairline)}
+@media (forced-colors:active){.sk-picker__rule{forced-color-adjust:none;background:CanvasText}}
+@media (forced-colors:active){.is-square .sk-picker__initial,.sk-picker.is-square .sk-thumb.is-placeholder{outline:var(--picker-square-edge-width) solid CanvasText;outline-offset:calc(-1 * var(--picker-square-edge-width))}}

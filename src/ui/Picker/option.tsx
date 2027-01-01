@@ -14,6 +14,8 @@ export interface PickerOption {
   label: string;
   /** A quiet line under the name. */
   hint?: string;
+  /** The whole option as a screen reader hears it, where the name and hint leave out what the page shows by sight: "Night Drive, your library, 24 songs". Start it with `label`, so voice control finds it. It hears the name, then the hint, when left out. */
+  spoken?: string;
   /** Its picture: a place's art, or a portrait with `shape: 'round'`. */
   image?: string;
   /** `round` for a portrait. */
@@ -51,11 +53,12 @@ export function pickerOption<O extends PickerOption>(o: O, n: number, pick: Pick
     : o.media ? <span className="sk-picker__slot">{o.media}</span>
     : o.figure ? <span className="sk-picker__face" aria-hidden="true"><Icon name={o.figure} size="var(--picker-face-icon-size)" /></span>
     : o.icon ? <span className="sk-picker__slot"><Icon name={o.icon} size="var(--picker-slot-icon-size)" /></span> : null;
+  const unavailable = o.dim ? ', ' + tx('outOfReach') : '';
   return (
-    <div key={n} id={pick.id + '-o' + n} data-n={n} role="option" aria-selected={o.selected ? 'true' : 'false'} aria-disabled={o.dim ? 'true' : undefined} className={cx('sk-picker__opt', o.selected && 'is-selected', o.dim && 'is-dim', o.opens && 'is-opens', n === pick.active && 'is-active')}
+    <div key={n} id={pick.id + '-o' + n} data-n={n} role="option" aria-label={o.spoken && o.spoken + unavailable} aria-selected={o.selected ? 'true' : 'false'} aria-disabled={o.dim ? 'true' : undefined} className={cx('sk-picker__opt', o.selected && 'is-selected', o.dim && 'is-dim', o.opens && 'is-opens', n === pick.active && 'is-active')}
       onClick={() => pick.choose(o)} onMouseDown={pick.search ? (e) => e.preventDefault() : undefined}>
       {vis}
-      <span className="sk-picker__label">{o.label}{o.hint && <small>{o.hint}</small>}{o.dim && <span className="sk-sr">{', ' + tx('outOfReach')}</span>}</span>
+      <span className="sk-picker__label">{o.label}{o.hint && <small>{o.hint}</small>}{o.dim && <span className="sk-sr">{unavailable}</span>}</span>
       {o.selected && <Icon name="check" size="var(--picker-check-icon-size)" />}
       {o.opens && !o.selected && <Icon name="chevron-right" size="var(--picker-opens-icon-size)" className="sk-picker__opens" />}
     </div>

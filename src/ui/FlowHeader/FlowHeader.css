@@ -6,3 +6,5 @@
 .sk-flowhead__steps{margin:0 auto}
 .sk-flowhead__end{display:flex;align-items:center;gap:var(--flowhead-end-gap);margin-left:auto}
 .sk-flowhead__steps+.sk-flowhead__end{margin-left:0}
+/* On a phone the bar sits closer, so a short title keeps one line beside what stands at the end */
+@media (max-width:767px){:root{--flowhead-padding-x:var(--inset-lg);--flowhead-gap:var(--gap-sm);--flowhead-end-gap:var(--gap-xs)}}

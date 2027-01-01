@@ -1,4 +1,4 @@
-import { expect, test } from '@playwright/test';
+import { expect, test, type Page } from '@playwright/test';
 
 test('segmentedcontrol indicator follows selection and container resizing', async ({ page }) => {
   await page.goto('/?story=sakuga--actions--segmentedcontrol--full-width&mode=preview');
@@ -270,3 +270,184 @@ for (const { width, height, minRoom } of [
     });
   });
 }
+
+const open = async (page: Page, story: string) => {
+  await page.goto(`/?story=${story}&mode=preview`);
+  await page.waitForSelector('html[data-storyloaded]', { state: 'attached' });
+  await page.evaluate(() => document.fonts.ready);
+};
+
+test('SliderRow draws its start, its line and its large size to the pixel, and a word never wraps', async ({ page }) => {
+  await open(page, 'sakuga--forms--sliderrow--start');
+  const row = (name: string) => page.locator('.sk-sliderrow', { has: page.getByRole('slider', { name }) });
+  const box = async (name: string, part: string) => (await row(name).locator(part).boundingBox())!;
+  const track = await box('Warmth', '.sk-slidertrack'), mark = await box('Warmth', '.sk-slidertrack__start'), line = await box('Warmth', '.sk-slidertrack__line'), knob = await box('Warmth', '.sk-slidertrack__thumb');
+  const middle = (b: { x: number; width: number }) => b.x + b.width / 2;
+  expect([mark.width, mark.height, line.height, knob.width]).toEqual([2, 12, 4, 16]);
+  expect(Math.abs(middle(mark) - middle(track))).toBeLessThan(0.6);
+  expect(Math.abs(line.x - middle(knob))).toBeLessThan(0.6);
+  expect(Math.abs(line.x + line.width - middle(mark))).toBeLessThan(0.6);
+  await expect(row('Contrast').locator('.sk-slidertrack__start, .sk-slidertrack__line')).toHaveCount(0);
+  /* The readout's column is 40 px until a word needs more */
+  expect((await box('Warmth', '.sk-sliderrow__value')).width).toBe(40);
+  await page.getByRole('slider', { name: 'Pace' }).press('End');
+  const word = await box('Pace', '.sk-sliderrow__value');
+  expect(word.width).toBeGreaterThan(40);
+  expect(word.height).toBe(16);
+
+  await open(page, 'sakuga--forms--sliderrow--large');
+  const whole = (await row('Warmth').boundingBox())!, big = await box('Warmth', '.sk-slidertrack__thumb');
+  expect([big.width, big.height]).toEqual([28, 28]);
+  const slider = page.getByRole('slider', { name: 'Warmth' });
+  const reach = await slider.evaluate((e) => parseFloat(getComputedStyle(e, '::before').height));
+  expect(reach).toBe(44);
+  await slider.press('Home');
+  await expect.poll(async () => (await box('Warmth', '.sk-slidertrack__thumb')).x).toBeGreaterThanOrEqual(whole.x - 3);
+});
+
+test('SliderRow rests on its start under a real pointer', async ({ page }) => {
+  await open(page, 'sakuga--forms--sliderrow--start');
+  const slider = page.getByRole('slider', { name: 'Saturation' }), b = (await slider.boundingBox())!;
+  const x = (v: number) => b.x + ((v + 100) / 200) * b.width;
+  await page.mouse.move(x(60), b.y + 2);
+  await page.mouse.down();
+  await page.mouse.move(x(2), b.y + 2, { steps: 4 });
+  await expect(slider).toHaveAttribute('aria-valuenow', '0');
+  await page.mouse.move(x(-30), b.y + 2, { steps: 4 });
+  await page.mouse.up();
+  await expect(slider).not.toHaveAttribute('aria-valuenow', '0');
+});
+
+test('FlowHeader keeps a short title on one line beside two buttons at 320 px, and its desk spacing above a phone', async ({ page }) => {
+  /* The story stands 24 px in from each side */
+  await page.setViewportSize({ width: 320 + 48, height: 640 });
+  await open(page, 'sakuga--navigation--flowheader--buttons');
+  const title = page.getByRole('heading', { name: 'Choose a format' }), line = await title.evaluate((e) => parseFloat(getComputedStyle(e).lineHeight));
+  expect((await title.boundingBox())!.height).toBe(line);
+  const spacing = () => page.locator('.sk-flowhead').evaluate((e) => [getComputedStyle(e).paddingLeft, getComputedStyle(e).columnGap, getComputedStyle(e.querySelector('.sk-flowhead__end')!).columnGap]);
+  expect(await spacing()).toEqual(['16px', '6px', '4px']);
+  await page.setViewportSize({ width: 768, height: 640 });
+  expect(await spacing()).toEqual(['24px', '12px', '12px']);
+});
+
+test('OptionTiles lines its pictures up at the top when one name takes two lines', async ({ page }) => {
+  await open(page, 'sakuga--actions--optiontiles--pictures-long-name');
+  const pics = await page.locator('.sk-tile__pic').evaluateAll((all) => all.map((e) => e.getBoundingClientRect().top));
+  const heights = await page.getByRole('radio').evaluateAll((all) => all.map((e) => e.getBoundingClientRect().height));
+  expect(new Set(pics).size).toBe(1);
+  expect(new Set(heights).size).toBe(1);
+  await open(page, 'sakuga--actions--optiontiles--pictures');
+  expect((await page.getByRole('radio').first().boundingBox())!.height).toBeLessThan(heights[0]);
+});
+
+test('Picker sets every square picture at 36 px, so the names share one edge', async ({ page }) => {
+  await open(page, 'sakuga--containers--picker--square');
+  await page.evaluate(() => Promise.all(document.getAnimations().map((a) => a.finished)));
+  const rows = await page.getByRole('option').evaluateAll((all) => all.map((e) => {
+    const r = e.getBoundingClientRect(), pic = e.firstElementChild!.getBoundingClientRect(), name = e.querySelector('.sk-picker__label')!.getBoundingClientRect();
+    return { pic: [pic.width, pic.height, pic.left - r.left], name: name.left - r.left, tall: r.height };
+  }));
+  expect(new Set(rows.map((r) => r.pic.join())).size).toBe(1);
+  expect(rows[0].pic).toEqual([36, 36, 8]);
+  expect(new Set(rows.map((r) => r.name)).size).toBe(1);
+  expect(Math.min(...rows.map((r) => r.tall))).toBe(52);
+  await open(page, 'sakuga--containers--picker--options');
+  expect(await page.getByRole('option').first().locator('.sk-picker__slot').evaluate((e) => [e.clientWidth, getComputedStyle(e).backgroundColor])).toEqual([20, 'rgba(0, 0, 0, 0)']);
+});
+
+test('SliderRow gives every readout one width, so the tracks are one length, and a long one takes two centred lines', async ({ page }) => {
+  await open(page, 'sakuga--forms--sliderrow--value-width');
+  const rows = () => page.locator('.sk-sliderrow').evaluateAll((all) => all.map((row) => {
+    const box = (s: string) => row.querySelector(s)!.getBoundingClientRect(), track = box('.sk-slidertrack'), value = row.querySelector('.sk-sliderrow__value')!, v = value.getBoundingClientRect();
+    return { track: track.width, width: v.width, height: v.height, off: Math.abs(v.top + v.height / 2 - (track.top + track.height / 2)), cut: value.scrollWidth > value.clientWidth };
+  }));
+  const normal = await rows();
+  expect(new Set(normal.map((r) => r.track)).size).toBe(1);
+  expect(normal.map((r) => [r.width, r.height])).toEqual([[72, 16], [72, 16], [72, 32]]);
+  for (const r of normal) expect([r.off < 0.6, r.cut]).toEqual([true, false]);
+  await open(page, 'sakuga--forms--sliderrow--value-width-large-text');
+  const large = await rows();
+  expect(large.map((r) => [r.width, r.height, r.cut])).toEqual([[144, 32, false], [144, 32, false], [144, 64, false]]);
+  expect(new Set(large.map((r) => r.track)).size).toBe(1);
+  expect(large[0].track).toBeGreaterThanOrEqual(160);
+});
+
+test.describe('a slider under a finger', () => {
+  test.use({ hasTouch: true, viewport: { width: 390, height: 640 } });
+  type Point = [number, number];
+  /* A page with somewhere to go, both ways */
+  const roomy = '[data-sk-story]{width:900px;height:2400px;padding-top:300px}';
+  async function touch(page: Page, story: string, name: string, css = '') {
+    await open(page, story);
+    if (css) await page.addStyleTag({ content: css });
+    const slider = page.getByRole('slider', { name, exact: true }).first(), cdp = await page.context().newCDPSession(page);
+    await slider.scrollIntoViewIfNeeded();
+    const b = (await slider.boundingBox())!, from: Point = [b.x + b.width * 0.7, b.y + b.height / 2];
+    return {
+      slider, left: b.x, width: b.width,
+      value: async () => Number(await slider.getAttribute('aria-valuenow')),
+      settled: () => page.locator('output').textContent(),
+      scrolled: () => page.evaluate(() => [scrollX, scrollY]),
+      /* The finger down 70% along the track, through each place counted from there, and up */
+      async move(...by: Point[]) {
+        const send = (type: 'touchStart' | 'touchMove' | 'touchEnd', at?: Point) => cdp.send('Input.dispatchTouchEvent', { type, touchPoints: at ? [{ x: from[0] + at[0], y: from[1] + at[1] }] : [] });
+        await send('touchStart', [0, 0]);
+        for (const at of by) await send('touchMove', at);
+        await send('touchEnd');
+        await page.evaluate(() => new Promise((done) => requestAnimationFrame(() => requestAnimationFrame(done))));
+      },
+    };
+  }
+  const line = (from: Point, to: Point, steps = 12): Point[] => Array.from({ length: steps }, (_, i) => [from[0] + ((to[0] - from[0]) * (i + 1)) / steps, from[1] + ((to[1] - from[1]) * (i + 1)) / steps]);
+  const settle = 'sakuga--forms--sliderrow--settle';
+
+  for (const aside of [1, 2]) {
+    test(`a swipe up that starts ${aside} px to the side scrolls the page, and changes and settles nothing`, async ({ page }) => {
+      const t = await touch(page, settle, 'Warmth', roomy), before = await t.value();
+      await t.move([aside, 0], ...line([aside, 0], [aside + 20, -200]));
+      await expect.poll(async () => (await t.scrolled())[1]).toBeGreaterThan(100);
+      expect([await t.value(), await t.settled()]).toEqual([before, 'Settled 0 times']);
+    });
+  }
+
+  for (const [taken, css] of [['', ''], [' and the browser leaves it to the slider', '.sk-slidertrack.is-live{touch-action:none}']]) test(`a swipe up where nothing can scroll${taken} changes and settles nothing`, async ({ page }) => {
+    const t = await touch(page, settle, 'Warmth', 'html,body{overflow:hidden;height:100%}' + css), before = await t.value();
+    await t.move(...line([0, 0], [3, -120]));
+    expect([await t.value(), await t.settled(), await t.scrolled()]).toEqual([before, 'Settled 0 times', [0, 0]]);
+  });
+
+  test('a finger that goes more than 8 px down and comes back is no tap', async ({ page }) => {
+    /* The browser takes no swipe here, so the slider alone has to tell it from a tap */
+    const t = await touch(page, settle, 'Warmth', '.sk-slidertrack.is-live{touch-action:none}'), before = await t.value();
+    await t.move(...line([0, 0], [0, 14], 7), ...line([0, 14], [0, 0], 7));
+    expect([await t.value(), await t.settled()]).toEqual([before, 'Settled 0 times']);
+  });
+
+  test('a tap moves it to the finger, and settles once', async ({ page }) => {
+    const t = await touch(page, settle, 'Warmth');
+    await t.move([2, 3]);
+    expect(Math.abs((await t.value()) - 40)).toBeLessThanOrEqual(3);
+    expect(await t.settled()).toBe('Settled 1 time');
+  });
+
+  test('a sideways drag that drifts up follows the finger from 8 px, leaves the page still and settles once', async ({ page }) => {
+    const t = await touch(page, settle, 'Warmth', roomy);
+    await t.move(...line([0, 0], [-t.width * 0.45, -30]));
+    expect(Math.abs((await t.value()) + 50)).toBeLessThanOrEqual(2);
+    expect([await t.settled(), await t.scrolled()]).toEqual(['Settled 1 time', [0, 0]]);
+  });
+
+  for (const [what, story, name] of [
+    ['an Inspector slider', 'sakuga--content--inspector--panel', 'Border'],
+    ['Cropper\'s zoom', 'sakuga--inputs--cropper--zoom', 'Zoom'],
+  ] as const) {
+    test(`${what} keeps its value under a swipe up and follows a sideways drag`, async ({ page }) => {
+      const t = await touch(page, story, name), before = await t.value();
+      await t.move([1, 0], ...line([1, 0], [8, -90]));
+      expect(await t.value()).toBe(before);
+      await t.slider.scrollIntoViewIfNeeded();
+      await t.move(...line([0, 0], [-t.width * 0.4, -6]));
+      expect(await t.value()).not.toBe(before);
+    });
+  }
+});

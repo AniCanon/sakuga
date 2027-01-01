@@ -3,7 +3,7 @@
 :root,[data-theme]{--slidertrack-thumb-elevation:var(--shadow-raised)}
 .sk-slidertrack{position:relative;display:block;height:var(--slidertrack-height);border-radius:var(--slidertrack-radius);background:var(--slidertrack-bg-fill)}
 .sk-slidertrack__thumb{position:absolute;top:var(--slidertrack-thumb-top);width:var(--slidertrack-thumb-size);height:var(--slidertrack-thumb-size);margin-left:var(--slidertrack-thumb-margin-left);border-radius:var(--slidertrack-thumb-radius);background:var(--slidertrack-text-primary);box-shadow:var(--slidertrack-thumb-elevation);transition:transform var(--slidertrack-thumb-duration) var(--slidertrack-thumb-easing)}
-.sk-slidertrack.is-live{cursor:pointer;touch-action:none}
+.sk-slidertrack.is-live{cursor:pointer;touch-action:pan-y}
 .sk-slidertrack.is-live::before{content:"";position:absolute;left:0;right:0;top:var(--slidertrack-before-live-inset);bottom:var(--slidertrack-before-live-inset)}
 .sk-slidertrack.is-live:focus-visible .sk-slidertrack__thumb{transform:scale(var(--slidertrack-thumb-live-scale))}
 @media (hover:hover){.sk-slidertrack.is-live:hover .sk-slidertrack__thumb{transform:scale(var(--slidertrack-thumb-live-scale))}}
@@ -24,3 +24,24 @@
 :root,[data-theme]{--slidertrack-bg-fill:var(--bg-fill);--slidertrack-text-primary:var(--text-primary);--sliderrow-text-secondary:var(--text-secondary)}
 .sk-sliderrow{--sliderrow-text-primary:var(--text-primary)}
 .sk-sliderrow__value{color:var(--sliderrow-text-primary)}
+/* Where the value began: the mark, and the line from it to the knob. The track's fade when it is off takes both with it */
+:root{--slidertrack-start-width:var(--line-strong);--slidertrack-start-height:calc(var(--space-base) * 3);--slidertrack-start-top:calc((var(--slidertrack-height) - var(--slidertrack-start-height)) / 2);--slidertrack-start-margin-left:calc(var(--slidertrack-start-width) / -2)}
+.sk-slidertrack__line,.sk-slidertrack__start{position:absolute;border-radius:var(--slidertrack-radius);background:var(--slidertrack-text-primary)}
+.sk-slidertrack__line{top:0;height:100%}
+.sk-slidertrack__start{top:var(--slidertrack-start-top);width:var(--slidertrack-start-width);height:var(--slidertrack-start-height);margin-left:var(--slidertrack-start-margin-left)}
+@media (forced-colors:active){.sk-slidertrack__line,.sk-slidertrack__start{background:Highlight}}
+@media (forced-colors:active){.sk-sliderrow.is-off :is(.sk-slidertrack__line,.sk-slidertrack__start){background:GrayText}}
+.sk-sliderrow.has-start{grid-template-columns:var(--slider-row-column-1) minmax(0,1fr) minmax(var(--slider-row-column-3),max-content)}
+.sk-sliderrow:is(.has-start,.is-lg) .sk-sliderrow__value{white-space:nowrap}
+/* Large: the name and the readout over the track, which stops half a knob short of each side so the knob never leaves the row */
+:root{--slider-row-font-lg:var(--text-title-4);--slidertrack-thumb-size-lg:calc(var(--space-base) * 7);--slidertrack-target-size-lg:var(--size-target)}
+.sk-sliderrow.is-lg{--slidertrack-thumb-size:var(--slidertrack-thumb-size-lg);--slidertrack-thumb-top:calc((var(--slidertrack-height) - var(--slidertrack-thumb-size)) / 2);--slidertrack-thumb-margin-left:calc(var(--slidertrack-thumb-size) / -2);--slidertrack-target-size:var(--slidertrack-target-size-lg);grid-template:auto var(--slidertrack-target-size)/minmax(0,1fr) auto;row-gap:0;font:var(--slider-row-font-lg)}
+.sk-sliderrow.is-lg>.sk-sliderrow__label{color:var(--sliderrow-text-primary)}
+.sk-sliderrow.is-lg>.sk-sliderrow__value{grid-area:1/2}
+.sk-sliderrow.is-lg>.sk-slidertrack{grid-area:2/1/auto/-1;margin:0 calc(var(--slidertrack-thumb-size) / 2)}
+/* A readout with a width of its own: every part's size is set and only the track gives, so a set of rows has tracks of one length. All of it follows the page's text size, and what no longer fits beside the rest goes to a line below */
+:root{--slider-row-label-width:6rem;--slider-row-track-min-width:5rem;--slider-row-font-scaled:var(--control-text-small)}
+.sk-sliderrow.has-value-width{display:flex;flex-wrap:wrap;font:var(--slider-row-font-scaled)}
+.has-value-width>.sk-sliderrow__label{flex:none;width:var(--slider-row-label-width);overflow-wrap:anywhere}
+.has-value-width>.sk-slidertrack{flex:1 1 var(--slider-row-track-min-width)}
+.sk-sliderrow.has-value-width>.sk-sliderrow__value{flex:none;margin-left:auto;font-weight:var(--slider-row-value-font-weight);white-space:normal;overflow-wrap:anywhere}

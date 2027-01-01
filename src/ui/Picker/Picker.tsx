@@ -39,8 +39,10 @@ export interface PickerProps {
     /** Called with the text as it is typed; with it the field says it filters the list (aria-autocomplete "list"). */
     onChange?: (text: string) => void;
   };
-  /** The options, in groups with an optional heading. */
-  groups: { title?: string; options: PickerOption[] }[];
+  /** The options, in groups with an optional heading. A group's `end` is a value at the end of its heading ("12 albums"), which is then a quiet line in sentence case. */
+  groups: { title?: string; end?: string; options: PickerOption[] }[];
+  /** `square` gives every option one 36 px square for its picture, `icon`, `initial` or `placeholder`, so all the names share an edge; headings are quiet lines and a hairline parts the groups. For a menu of things known by their picture, with their own actions among them. */
+  pictures?: 'square';
   /** As on Popover: pinned under what opened it (default). */
   anchored?: boolean;
   /** As on Popover: lines it up with that edge of what opened it, as wide as its options up to a reading measure. Use it when options carry a hint. */
@@ -66,14 +68,14 @@ export interface PickerProps {
  * choice on a phone (`Sheet`).
  *
  * Accessibility: A dialog named by `label` that, with `onClose`, takes focus, closes on Escape, a press outside or Tab out of
- * it, and gives focus back (after a press or Tab elsewhere, focus stays there). With search, the field (named "Search", or
- * `search.label`) is a combobox, promising a filtered list only with `search.onChange`, whose active descendant Up and Down
- * move through the options and Enter chooses; without search, the options are one Tab stop that Up and Down move through, Enter
- * or Space choosing; each option reads its label, hint, "out of reach" (unavailable) when `dim` and "selected", and `onSelect`
- * gets the choice; an option with `opens` opens with Right too, and in a level Back is a button named "Back to" its `to`, which
- * Left and Backspace in an empty search also press.
+ * it, and gives focus back (after a press or Tab elsewhere, focus stays there). A group is named by its title and then its
+ * `end`. With search, the field (named "Search", or `search.label`) is a combobox, promising a filtered list only with
+ * `search.onChange`, whose active descendant Up and Down move through the options and Enter chooses; without search, the
+ * options are one Tab stop that Up and Down move through, Enter or Space choosing; each option reads its label and hint, or its
+ * `spoken` in their place, then "out of reach" (unavailable) when `dim` and "selected", and `onSelect` gets the choice; an option with `opens` opens with Right too,
+ * and in a level Back is a button named "Back to" its `to`, which Left and Backspace in an empty search also press.
  *
- * @version 1.5
+ * @version 1.6
  * @see README.md for when to use it, its states and its accessibility in full.
  */
 export function Picker(props: PickerProps) {
@@ -137,16 +139,19 @@ export function Picker(props: PickerProps) {
     rove(e);
   }
   let n = 0;
+  const square = props.pictures === 'square';
   const opt = (o: PickerOption) => pickerOption(o, n++, pick, tx);
   return (
-    <Popover id={props.id} label={props.label} className={cx('sk-picker', props.className)} style={props.style} anchored={props.anchored} align={props.align} open={props.open} onClose={props.onClose} onKeyDown={fieldKeys}>
+    <Popover id={props.id} label={props.label} className={cx('sk-picker', square && 'is-square', props.className)} style={props.style} anchored={props.anchored} align={props.align} open={props.open} onClose={props.onClose} onKeyDown={fieldKeys}>
       {props.back && props.back.title && <div className="sk-picker__head"><IconButton icon="chevron-left" variant="plain" label={tx('backTo', { name: props.back.to })} onClick={props.back.onBack} /><span className="sk-picker__title">{props.back.title}</span></div>}
       {props.search && <TextField className="sk-picker__search" label={props.search.label || tx('search')} icon="search" placeholder={props.search.placeholder} value={props.search.onChange ? props.search.value : undefined} defaultValue={props.search.defaultValue ?? (props.search.onChange ? undefined : props.search.value)} onChange={props.search.onChange} />}
       <div ref={box} id={pid + '-list'} className="sk-picker__list" role="listbox" aria-label={props.label || tx('options')} onKeyDown={listKeys}>
         {(props.groups || []).map((g, gi) => {
-          if (!g.title) return <Fragment key={gi}>{(g.options || []).map(opt)}</Fragment>;
+          const rule = square && gi > 0 && <span className="sk-picker__rule" aria-hidden="true" />;
+          if (!g.title) return <Fragment key={gi}>{rule}{(g.options || []).map(opt)}</Fragment>;
           const gid = pid + '-' + gi;
-          return <div key={gi} role="group" aria-labelledby={gid}><span id={gid} className="sk-picker__group">{g.title}</span>{(g.options || []).map(opt)}</div>;
+          const title = <span id={gid} className={cx('sk-picker__group', (square || g.end) && 'is-quiet')}>{g.end ? <><span>{g.title}</span>{' '}<span className="sk-picker__end">{g.end}</span></> : g.title}</span>;
+          return <Fragment key={gi}>{rule}<div role="group" aria-labelledby={gid}>{title}{(g.options || []).map(opt)}</div></Fragment>;
         })}
       </div>
       {props.children}
