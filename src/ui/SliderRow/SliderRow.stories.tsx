@@ -42,6 +42,17 @@ export const Start: Story = () => (
   </div>
 );
 
+/* onSettle hears once for each change that is finished, however many values it passed */
+export const Settle: Story = () => {
+  const [v, set] = useState(-20), [times, count] = useState(0);
+  return (
+    <div style={col}>
+      <SliderRow label="Warmth" value={v} min={-100} max={100} start={0} readout={signed(v)} onChange={set} onSettle={() => count((n) => n + 1)} />
+      <output>{`Settled ${times} ${times === 1 ? 'time' : 'times'}`}</output>
+    </div>
+  );
+};
+
 /* The sign said as a word; what shows stays the same */
 export const Spoken: Story = () => {
   const [v, set] = useState(40);

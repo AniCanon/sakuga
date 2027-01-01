@@ -152,8 +152,36 @@ describe('SliderRow', () => {
     pointer('lostpointercapture', s, 150);
     expect(settled.mock.calls).toEqual([[50]]);
     pointer('pointerdown', s, 130);
-    pointer('pointercancel', s, 130);
+    pointer('lostpointercapture', s, 130);
     expect(settled.mock.calls).toEqual([[50], [30]]);
+  });
+
+  it('a swipe the page takes leaves what an arrow key changed before it, with or without onSettle', () => {
+    for (const onSettle of [undefined, vi.fn()]) {
+      const { s } = ranged({ onSettle });
+      fireEvent.keyDown(s, { key: 'ArrowRight' });
+      fireEvent.keyUp(s, { key: 'ArrowRight' });
+      pointer('pointerdown', s, 150, 2, 'touch');
+      pointer('pointercancel', s, 0, 0, 'touch');
+      expect(s.getAttribute('aria-valuenow')).toBe('1');
+      pointer('pointerdown', s, 150);
+      pointer('pointercancel', s, 0, 0);
+      expect(s.getAttribute('aria-valuenow')).toBe('1');
+      cleanup();
+    }
+  });
+
+  it('a drag the system cancels puts the value back and settles nothing', () => {
+    const { s, settled } = ranged();
+    for (const type of ['mouse', 'pen', 'touch']) {
+      pointer('pointerdown', s, 120, 2, type);
+      pointer('pointermove', s, 160, 2, type);
+      expect(s.getAttribute('aria-valuenow')).toBe('60');
+      pointer('pointercancel', s, 0, 0, type);
+      pointer('lostpointercapture', s, 0, 0, type);
+      expect(s.getAttribute('aria-valuenow')).toBe('0');
+    }
+    expect(settled).not.toHaveBeenCalled();
   });
 
   it('a held key settles once when it is let go, or when focus leaves first; what moves nothing settles nothing', () => {
@@ -209,6 +237,8 @@ describe('SliderRow', () => {
     touch('pointerdown', 120, 2);
     touch('pointerup', 120, 2);
     touch('pointerdown', 120, 2);
+    touch('pointermove', 127, 2);
+    expect(s.getAttribute('aria-valuenow')).toBe('20');
     touch('pointermove', 150, 8);
     touch('pointermove', 170, 60);
     touch('pointerup', 170, 60);

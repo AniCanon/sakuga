@@ -64,10 +64,21 @@ export function SliderTrack({ value, label, readout, spoken, onChange, onSettle,
     moved.current = key.current = null;
     if (n !== null && onSettle) onSettle(n);
   };
+  /* A pointer the system takes away was no choice: the value goes back to where the press found it */
+  const grabbed = useRef<number | null>(null);
+  const release = (cancelled: boolean) => {
+    const back = grabbed.current, n = moved.current;
+    grabbed.current = null;
+    if (!cancelled) { settle(); return; }
+    if (back === null) return;
+    moved.current = key.current = null;
+    if (n !== null && n !== back) onChange!(back);
+  };
   const drag = usePointerSeek(ref, (f) => {
+    if (grabbed.current === null) grabbed.current = v;
     const n = tidy(min + Math.round((f * span) / step) * step);
     change(start !== undefined && tidy(Math.abs(n - from)) <= tidy(Math.min(REST, REST * step)) ? from : n);
-  }, settle, true);
+  }, release, true);
   const slider = sliderProps({
     label, value: v, min, max, step, shiftStep: leap ?? step * 10, page: leap ?? tenth(span, step), text: spoken ?? readout, disabled,
     onChange: onChange && ((n) => change(tidy(n))),

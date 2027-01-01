@@ -372,27 +372,82 @@ test('SliderRow gives every readout one width, so the tracks are one length, and
   expect(large[0].track).toBeGreaterThanOrEqual(160);
 });
 
-test.describe('SliderRow under a finger', () => {
+test.describe('a slider under a finger', () => {
   test.use({ hasTouch: true, viewport: { width: 390, height: 640 } });
-  test('a sideways drag follows the finger and leaves the page still; a swipe up scrolls it and leaves the value', async ({ page, context }) => {
-    await open(page, 'sakuga--forms--sliderrow--start');
-    /* A page with somewhere to go, both ways */
-    await page.addStyleTag({ content: '[data-sk-story]{width:900px;height:2400px;padding-top:300px}' });
-    const slider = page.getByRole('slider', { name: 'Saturation' }), cdp = await context.newCDPSession(page);
-    const at = () => page.evaluate(() => [scrollX, scrollY]);
-    const swipe = async (from: [number, number], by: [number, number]) => {
-      const point = (n: number) => [{ x: from[0] + by[0] * n, y: from[1] + by[1] * n }];
-      await cdp.send('Input.dispatchTouchEvent', { type: 'touchStart', touchPoints: point(0) });
-      for (let i = 1; i <= 12; i++) await cdp.send('Input.dispatchTouchEvent', { type: 'touchMove', touchPoints: point(i / 12) });
-      await cdp.send('Input.dispatchTouchEvent', { type: 'touchEnd', touchPoints: [] });
+  type Point = [number, number];
+  /* A page with somewhere to go, both ways */
+  const roomy = '[data-sk-story]{width:900px;height:2400px;padding-top:300px}';
+  async function touch(page: Page, story: string, name: string, css = '') {
+    await open(page, story);
+    if (css) await page.addStyleTag({ content: css });
+    const slider = page.getByRole('slider', { name, exact: true }).first(), cdp = await page.context().newCDPSession(page);
+    await slider.scrollIntoViewIfNeeded();
+    const b = (await slider.boundingBox())!, from: Point = [b.x + b.width * 0.7, b.y + b.height / 2];
+    return {
+      slider, left: b.x, width: b.width,
+      value: async () => Number(await slider.getAttribute('aria-valuenow')),
+      settled: () => page.locator('output').textContent(),
+      scrolled: () => page.evaluate(() => [scrollX, scrollY]),
+      /* The finger down 70% along the track, through each place counted from there, and up */
+      async move(...by: Point[]) {
+        const send = (type: 'touchStart' | 'touchMove' | 'touchEnd', at?: Point) => cdp.send('Input.dispatchTouchEvent', { type, touchPoints: at ? [{ x: from[0] + at[0], y: from[1] + at[1] }] : [] });
+        await send('touchStart', [0, 0]);
+        for (const at of by) await send('touchMove', at);
+        await send('touchEnd');
+        await page.evaluate(() => new Promise((done) => requestAnimationFrame(() => requestAnimationFrame(done))));
+      },
     };
-    const b = (await slider.boundingBox())!, x = (v: number) => b.x + ((v + 100) / 200) * b.width, y = b.y + 2;
-    await swipe([x(60), y], [x(-50) - x(60), 30]);
-    expect(Math.abs(Number(await slider.getAttribute('aria-valuenow')) + 50)).toBeLessThanOrEqual(1);
-    expect(await at()).toEqual([0, 0]);
-    const before = await slider.getAttribute('aria-valuenow');
-    await swipe([x(40), y], [4, -200]);
-    await expect.poll(async () => (await at())[1]).toBeGreaterThan(100);
-    expect(await slider.getAttribute('aria-valuenow')).toBe(before);
+  }
+  const line = (from: Point, to: Point, steps = 12): Point[] => Array.from({ length: steps }, (_, i) => [from[0] + ((to[0] - from[0]) * (i + 1)) / steps, from[1] + ((to[1] - from[1]) * (i + 1)) / steps]);
+  const settle = 'sakuga--forms--sliderrow--settle';
+
+  for (const aside of [1, 2]) {
+    test(`a swipe up that starts ${aside} px to the side scrolls the page, and changes and settles nothing`, async ({ page }) => {
+      const t = await touch(page, settle, 'Warmth', roomy), before = await t.value();
+      await t.move([aside, 0], ...line([aside, 0], [aside + 20, -200]));
+      await expect.poll(async () => (await t.scrolled())[1]).toBeGreaterThan(100);
+      expect([await t.value(), await t.settled()]).toEqual([before, 'Settled 0 times']);
+    });
+  }
+
+  for (const [taken, css] of [['', ''], [' and the browser leaves it to the slider', '.sk-slidertrack.is-live{touch-action:none}']]) test(`a swipe up where nothing can scroll${taken} changes and settles nothing`, async ({ page }) => {
+    const t = await touch(page, settle, 'Warmth', 'html,body{overflow:hidden;height:100%}' + css), before = await t.value();
+    await t.move(...line([0, 0], [3, -120]));
+    expect([await t.value(), await t.settled(), await t.scrolled()]).toEqual([before, 'Settled 0 times', [0, 0]]);
   });
+
+  test('a finger that goes more than 8 px down and comes back is no tap', async ({ page }) => {
+    /* The browser takes no swipe here, so the slider alone has to tell it from a tap */
+    const t = await touch(page, settle, 'Warmth', '.sk-slidertrack.is-live{touch-action:none}'), before = await t.value();
+    await t.move(...line([0, 0], [0, 14], 7), ...line([0, 14], [0, 0], 7));
+    expect([await t.value(), await t.settled()]).toEqual([before, 'Settled 0 times']);
+  });
+
+  test('a tap moves it to the finger, and settles once', async ({ page }) => {
+    const t = await touch(page, settle, 'Warmth');
+    await t.move([2, 3]);
+    expect(Math.abs((await t.value()) - 40)).toBeLessThanOrEqual(3);
+    expect(await t.settled()).toBe('Settled 1 time');
+  });
+
+  test('a sideways drag that drifts up follows the finger from 8 px, leaves the page still and settles once', async ({ page }) => {
+    const t = await touch(page, settle, 'Warmth', roomy);
+    await t.move(...line([0, 0], [-t.width * 0.45, -30]));
+    expect(Math.abs((await t.value()) + 50)).toBeLessThanOrEqual(2);
+    expect([await t.settled(), await t.scrolled()]).toEqual(['Settled 1 time', [0, 0]]);
+  });
+
+  for (const [what, story, name] of [
+    ['an Inspector slider', 'sakuga--content--inspector--panel', 'Border'],
+    ['Cropper\'s zoom', 'sakuga--inputs--cropper--zoom', 'Zoom'],
+  ] as const) {
+    test(`${what} keeps its value under a swipe up and follows a sideways drag`, async ({ page }) => {
+      const t = await touch(page, story, name), before = await t.value();
+      await t.move([1, 0], ...line([1, 0], [8, -90]));
+      expect(await t.value()).toBe(before);
+      await t.slider.scrollIntoViewIfNeeded();
+      await t.move(...line([0, 0], [-t.width * 0.4, -6]));
+      expect(await t.value()).not.toBe(before);
+    });
+  }
 });
