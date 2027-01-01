@@ -21,5 +21,33 @@ export const ReadOnly: Story = () => <div style={col}><SliderRow label="Opacity"
 
 export const Disabled: Story = () => <div style={col}><SliderRow label="Glow" value={0} readout="Off" disabled /></div>;
 
+const signed = (v: number) => (v > 0 ? '+' : v < 0 ? '−' : '') + Math.abs(v);
+const pace = (v: number) => ['Very slow', 'Slow', 'Medium', 'Fast', 'Very fast'][v / 50 + 2];
+
+function FromStart({ label, value, start = 0, step = 1, read = signed, size, disabled }: { label: string; value: number; start?: number; step?: number; read?: (v: number) => string; size?: 'lg'; disabled?: boolean }) {
+  const [v, set] = useState(value);
+  return <SliderRow label={label} value={v} min={-100} max={100} step={step} start={start} readout={read(v)} size={size} disabled={disabled} onChange={set} />;
+}
+
+/* Settings that start somewhere: at the start, moved either way, from a start off the middle, off, and a word as the readout */
+export const Start: Story = () => (
+  <div style={col}>
+    <FromStart label="Contrast" value={0} />
+    <FromStart label="Warmth" value={-45} />
+    <FromStart label="Saturation" value={60} />
+    <FromStart label="Shadows" value={25} start={-30} />
+    <FromStart label="Grain" value={60} disabled />
+    <FromStart label="Pace" value={50} step={50} read={pace} />
+  </div>
+);
+
+export const Large: Story = () => (
+  <div style={{ ...col, gap: 24 }}>
+    <FromStart label="Warmth" value={-45} size="lg" />
+    <FromStart label="Pace" value={50} step={50} read={pace} size="lg" />
+    <Live label="Volume" start={70} read={volume} />
+  </div>
+);
+
 export const Playground: Story<SliderRowProps> = (args) => <div style={col}><SliderRow {...args} /></div>;
 Playground.args = { label: 'Opacity', value: 80, readout: '80%', disabled: false };

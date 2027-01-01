@@ -168,7 +168,7 @@ function TileMenu(props: OptionTilesProps) {
  * description and the footnote, with icons, art, a stand-in letter and the tick hidden. In a row, a screen reader hears
  * `endWasLabel` and `endWas` when both are present, then `end` followed by `endNote` as part of the same option.
  *
- * @version 1.8
+ * @version 1.9
  * @see README.md for when to use it, its states and its accessibility in full.
  */
 export function OptionTiles(props: OptionTilesProps) {

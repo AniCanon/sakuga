@@ -94,3 +94,5 @@ a.sk-tile{text-decoration:none;color:inherit;cursor:pointer}
 /* Dim the picture and soften the headline and value without fading the note into the card. */
 .sk-tile--lg.has-end-note:disabled{opacity:1;--tile-text-primary:var(--tile-text-secondary);color:var(--tile-text-secondary)}
 .sk-tile--lg.has-end-note:disabled .sk-tile__pic{opacity:var(--option-tile-disabled-opacity-lg)}
+/* Tiles in a row are as tall as the tallest: their pictures start level at the top, so a name that takes two lines never lifts its own */
+.sk-tile:has(>.sk-tile__pic){justify-content:flex-start}

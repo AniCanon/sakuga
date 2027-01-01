@@ -1,13 +1,19 @@
 import { useRef, useState, type PointerEvent, type RefObject } from 'react';
 
-/* Seeking by pointer: the value follows the pointer from press to release (pointer capture) and is never eased. */
-export function usePointerSeek(ref: RefObject<HTMLElement>, seek: (fraction: number) => void) {
+/* Seeking by pointer: the value follows the pointer from press to release (pointer capture) and is never eased.
+   `settled` runs once when the press ends, however it ends. */
+export function usePointerSeek(ref: RefObject<HTMLElement>, seek: (fraction: number) => void, settled?: () => void) {
   const [dragging, setDragging] = useState(false), held = useRef(false);
   function at(e: PointerEvent) {
     const r = ref.current!.getBoundingClientRect();
     return r.width ? Math.min(1, Math.max(0, (e.clientX - r.left) / r.width)) : 0;
   }
-  function end() { if (held.current) { held.current = false; setDragging(false); } }
+  function end() {
+    if (!held.current) return;
+    held.current = false;
+    setDragging(false);
+    if (settled) settled();
+  }
   return {
     dragging,
     handlers: {

@@ -114,6 +114,17 @@ export const Pictures: Story = () => (
   </div>
 );
 
+/* One name takes two lines: every picture still starts level at the top of the row */
+export const PicturesLongName: Story = () => (
+  <div style={{ maxWidth: 300 }}>
+    <One label="Line" start="solid" options={[
+      { value: 'solid', label: 'Solid', art: balloon('M2 12h28') },
+      { value: 'double', label: 'Double with a gap', art: balloon('M2 9h28M2 15h28') },
+      { value: 'wave', label: 'Wave', art: balloon('M2 12q7-10 14 0t14 0') },
+    ]} columns={3} />
+  </div>
+);
+
 export const Menu: Story = () => {
   const [value, setValue] = useState('speech');
   /* Its own anchored surface: it drops under the relative box that holds its button */

@@ -220,4 +220,26 @@ describe('Picker levels', () => {
     fireEvent.keyDown(document.activeElement!, { key: 'ArrowLeft' });
     expect(document.activeElement!.textContent).toContain('Kagari Lighthouse');
   });
+
+  it('a group is named by its title and its end, and its title is then a quiet line; today\'s titles stay as they are', () => {
+    render(<Picker groups={[{ title: 'Albums', end: '2 of 10', options: [{ label: 'Lisbon' }] }, { title: 'Places', options: [{ label: 'Porto' }] }]} />);
+    const albums = screen.getByRole('group', { name: 'Albums 2 of 10' });
+    expect(albums.firstElementChild!.className).toBe('sk-picker__group is-quiet');
+    expect(screen.getByRole('group', { name: 'Places' }).firstElementChild!.outerHTML).toMatch(/^<span id="[^"]+" class="sk-picker__group">Places<\/span>$/);
+  });
+
+  it('square pictures part the groups with a line no one hears, and quieten every title', () => {
+    const { container } = render(<Picker pictures="square" groups={[{ options: [{ label: 'Lisbon', image: 'a.png' }, { label: 'New', icon: 'plus' }] }, { title: 'Yours', options: [{ label: 'Porto', initial: 'P' }] }]} />);
+    expect(container.querySelector('.sk-picker')!.classList.contains('is-square')).toBe(true);
+    const rules = container.querySelectorAll('.sk-picker__rule');
+    expect(rules.length).toBe(1);
+    expect(rules[0].getAttribute('aria-hidden')).toBe('true');
+    expect(screen.getByRole('group', { name: 'Yours' }).firstElementChild!.className).toBe('sk-picker__group is-quiet');
+    expect(screen.getAllByRole('option').map((o) => o.textContent)).toEqual(['Lisbon', 'New', 'PPorto']);
+  });
+
+  it('without pictures nothing is marked square and no line parts the groups', () => {
+    const { container } = render(<Picker groups={groups} />);
+    expect(container.querySelector('.is-square, .sk-picker__rule, .is-quiet')).toBeNull();
+  });
 });

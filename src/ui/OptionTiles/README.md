@@ -21,7 +21,7 @@ Use it for a choice that is clearer seen than read: a shape, a layout or a style
 - Pass `note` with the chosen option's one-line description, so the creator learns what it does.
 - 4 columns for long lists, 3 for short ones.
 
-**Pictures.** An option's `art` replaces its icon with a picture drawn for the choice (a balloon's shape, a sound effect's lettering, a line style), so the choice is seen, not read. Keep the art in ink and the tile's own colours.
+**Pictures.** An option's `art` replaces its icon with a picture drawn for the choice (a balloon's shape, a sound effect's lettering, a line style), so the choice is seen, not read. Keep the art in ink and the tile's own colours. The pictures in a row line up at the top, also when one name takes two lines.
 
 **A tool's kinds.** `menu` draws the tiles as a menu of pictures that opens from a toolbar button (the ways to align text under Align). It is its own anchored surface, so never put it in a `Popover`: place it beside the button, in the same wrapper with `position: relative`, as with any anchored Popover. Pass `open` and `onClose`, and `align` for the edge it lines up with (start by default). The arrows move, Enter or a click chooses and closes, and Escape or a press outside calls `onClose`, with focus going back to the button. When there's no room below, it opens above.
 
@@ -126,4 +126,4 @@ With `menu` the tiles are a menu named by `label`, each a menu item radio ("chec
 In a row, a screen reader hears `endWasLabel` and `endWas` when both are present, then `end` followed by `endNote` as part of the same option.
 
 Used on: Web, iOS, Android
-Version: 1.8
+Version: 1.9

@@ -24,3 +24,18 @@
 :root,[data-theme]{--slidertrack-bg-fill:var(--bg-fill);--slidertrack-text-primary:var(--text-primary);--sliderrow-text-secondary:var(--text-secondary)}
 .sk-sliderrow{--sliderrow-text-primary:var(--text-primary)}
 .sk-sliderrow__value{color:var(--sliderrow-text-primary)}
+/* Where the value began: the mark, and the line from it to the knob. The track's fade when it is off takes both with it */
+:root{--slidertrack-start-width:var(--line-strong);--slidertrack-start-height:calc(var(--space-base) * 3);--slidertrack-start-top:calc((var(--slidertrack-height) - var(--slidertrack-start-height)) / 2);--slidertrack-start-margin-left:calc(var(--slidertrack-start-width) / -2)}
+.sk-slidertrack__line,.sk-slidertrack__start{position:absolute;border-radius:var(--slidertrack-radius);background:var(--slidertrack-text-primary)}
+.sk-slidertrack__line{top:0;height:100%}
+.sk-slidertrack__start{top:var(--slidertrack-start-top);width:var(--slidertrack-start-width);height:var(--slidertrack-start-height);margin-left:var(--slidertrack-start-margin-left)}
+@media (forced-colors:active){.sk-slidertrack__line,.sk-slidertrack__start{background:Highlight}}
+@media (forced-colors:active){.sk-sliderrow.is-off :is(.sk-slidertrack__line,.sk-slidertrack__start){background:GrayText}}
+.sk-sliderrow.has-start{grid-template-columns:var(--slider-row-column-1) minmax(0,1fr) minmax(var(--slider-row-column-3),max-content)}
+.sk-sliderrow:is(.has-start,.is-lg) .sk-sliderrow__value{white-space:nowrap}
+/* Large: the name and the readout over the track, which stops half a knob short of each side so the knob never leaves the row */
+:root{--slider-row-font-lg:var(--text-title-4);--slidertrack-thumb-size-lg:calc(var(--space-base) * 7);--slidertrack-target-size-lg:var(--size-target)}
+.sk-sliderrow.is-lg{--slidertrack-thumb-size:var(--slidertrack-thumb-size-lg);--slidertrack-thumb-top:calc((var(--slidertrack-height) - var(--slidertrack-thumb-size)) / 2);--slidertrack-thumb-margin-left:calc(var(--slidertrack-thumb-size) / -2);--slidertrack-target-size:var(--slidertrack-target-size-lg);grid-template:auto var(--slidertrack-target-size)/minmax(0,1fr) auto;row-gap:0;font:var(--slider-row-font-lg)}
+.sk-sliderrow.is-lg>.sk-sliderrow__label{color:var(--sliderrow-text-primary)}
+.sk-sliderrow.is-lg>.sk-sliderrow__value{grid-area:1/2}
+.sk-sliderrow.is-lg>.sk-slidertrack{grid-area:2/1/auto/-1;margin:0 calc(var(--slidertrack-thumb-size) / 2)}

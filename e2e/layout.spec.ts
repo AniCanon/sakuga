@@ -1,4 +1,4 @@
-import { expect, test } from '@playwright/test';
+import { expect, test, type Page } from '@playwright/test';
 
 test('segmentedcontrol indicator follows selection and container resizing', async ({ page }) => {
   await page.goto('/?story=sakuga--actions--segmentedcontrol--full-width&mode=preview');
@@ -270,3 +270,87 @@ for (const { width, height, minRoom } of [
     });
   });
 }
+
+const open = async (page: Page, story: string) => {
+  await page.goto(`/?story=${story}&mode=preview`);
+  await page.waitForSelector('html[data-storyloaded]', { state: 'attached' });
+  await page.evaluate(() => document.fonts.ready);
+};
+
+test('SliderRow draws its start, its line and its large size to the pixel, and a word never wraps', async ({ page }) => {
+  await open(page, 'sakuga--forms--sliderrow--start');
+  const row = (name: string) => page.locator('.sk-sliderrow', { has: page.getByRole('slider', { name }) });
+  const box = async (name: string, part: string) => (await row(name).locator(part).boundingBox())!;
+  const track = await box('Warmth', '.sk-slidertrack'), mark = await box('Warmth', '.sk-slidertrack__start'), line = await box('Warmth', '.sk-slidertrack__line'), knob = await box('Warmth', '.sk-slidertrack__thumb');
+  const middle = (b: { x: number; width: number }) => b.x + b.width / 2;
+  expect([mark.width, mark.height, line.height, knob.width]).toEqual([2, 12, 4, 16]);
+  expect(Math.abs(middle(mark) - middle(track))).toBeLessThan(0.6);
+  expect(Math.abs(line.x - middle(knob))).toBeLessThan(0.6);
+  expect(Math.abs(line.x + line.width - middle(mark))).toBeLessThan(0.6);
+  await expect(row('Contrast').locator('.sk-slidertrack__start, .sk-slidertrack__line')).toHaveCount(0);
+  /* The readout's column is 40 px until a word needs more */
+  expect((await box('Warmth', '.sk-sliderrow__value')).width).toBe(40);
+  await page.getByRole('slider', { name: 'Pace' }).press('End');
+  const word = await box('Pace', '.sk-sliderrow__value');
+  expect(word.width).toBeGreaterThan(40);
+  expect(word.height).toBe(16);
+
+  await open(page, 'sakuga--forms--sliderrow--large');
+  const whole = (await row('Warmth').boundingBox())!, big = await box('Warmth', '.sk-slidertrack__thumb');
+  expect([big.width, big.height]).toEqual([28, 28]);
+  const slider = page.getByRole('slider', { name: 'Warmth' });
+  const reach = await slider.evaluate((e) => parseFloat(getComputedStyle(e, '::before').height));
+  expect(reach).toBe(44);
+  await slider.press('Home');
+  await expect.poll(async () => (await box('Warmth', '.sk-slidertrack__thumb')).x).toBeGreaterThanOrEqual(whole.x - 3);
+});
+
+test('SliderRow rests on its start under a real pointer', async ({ page }) => {
+  await open(page, 'sakuga--forms--sliderrow--start');
+  const slider = page.getByRole('slider', { name: 'Saturation' }), b = (await slider.boundingBox())!;
+  const x = (v: number) => b.x + ((v + 100) / 200) * b.width;
+  await page.mouse.move(x(60), b.y + 2);
+  await page.mouse.down();
+  await page.mouse.move(x(2), b.y + 2, { steps: 4 });
+  await expect(slider).toHaveAttribute('aria-valuenow', '0');
+  await page.mouse.move(x(-30), b.y + 2, { steps: 4 });
+  await page.mouse.up();
+  await expect(slider).not.toHaveAttribute('aria-valuenow', '0');
+});
+
+test('FlowHeader keeps a short title on one line beside two buttons at 320 px, and its desk spacing above a phone', async ({ page }) => {
+  /* The story stands 24 px in from each side */
+  await page.setViewportSize({ width: 320 + 48, height: 640 });
+  await open(page, 'sakuga--navigation--flowheader--buttons');
+  const title = page.getByRole('heading', { name: 'Choose a format' }), line = await title.evaluate((e) => parseFloat(getComputedStyle(e).lineHeight));
+  expect((await title.boundingBox())!.height).toBe(line);
+  const spacing = () => page.locator('.sk-flowhead').evaluate((e) => [getComputedStyle(e).paddingLeft, getComputedStyle(e).columnGap, getComputedStyle(e.querySelector('.sk-flowhead__end')!).columnGap]);
+  expect(await spacing()).toEqual(['16px', '6px', '4px']);
+  await page.setViewportSize({ width: 768, height: 640 });
+  expect(await spacing()).toEqual(['24px', '12px', '12px']);
+});
+
+test('OptionTiles lines its pictures up at the top when one name takes two lines', async ({ page }) => {
+  await open(page, 'sakuga--actions--optiontiles--pictures-long-name');
+  const pics = await page.locator('.sk-tile__pic').evaluateAll((all) => all.map((e) => e.getBoundingClientRect().top));
+  const heights = await page.getByRole('radio').evaluateAll((all) => all.map((e) => e.getBoundingClientRect().height));
+  expect(new Set(pics).size).toBe(1);
+  expect(new Set(heights).size).toBe(1);
+  await open(page, 'sakuga--actions--optiontiles--pictures');
+  expect((await page.getByRole('radio').first().boundingBox())!.height).toBeLessThan(heights[0]);
+});
+
+test('Picker sets every square picture at 36 px, so the names share one edge', async ({ page }) => {
+  await open(page, 'sakuga--containers--picker--square');
+  await page.evaluate(() => Promise.all(document.getAnimations().map((a) => a.finished)));
+  const rows = await page.getByRole('option').evaluateAll((all) => all.map((e) => {
+    const r = e.getBoundingClientRect(), pic = e.firstElementChild!.getBoundingClientRect(), name = e.querySelector('.sk-picker__label')!.getBoundingClientRect();
+    return { pic: [pic.width, pic.height, pic.left - r.left], name: name.left - r.left, tall: r.height };
+  }));
+  expect(new Set(rows.map((r) => r.pic.join())).size).toBe(1);
+  expect(rows[0].pic).toEqual([36, 36, 8]);
+  expect(new Set(rows.map((r) => r.name)).size).toBe(1);
+  expect(Math.min(...rows.map((r) => r.tall))).toBe(52);
+  await open(page, 'sakuga--containers--picker--options');
+  expect(await page.getByRole('option').first().locator('.sk-picker__slot').evaluate((e) => [e.clientWidth, getComputedStyle(e).backgroundColor])).toEqual([20, 'rgba(0, 0, 0, 0)']);
+});
