@@ -1,6 +1,6 @@
 /* Badge: split from Sakuga Version 215's bundle.css by scripts/css-split.mjs. */
-:root{--badge-height:calc(var(--space-base) * 5);--badge-padding-x:var(--inset-sm);--badge-radius:var(--radius-mark);--badge-font:var(--text-micro);--badge-icon-gap:var(--gap-xs);--badge-icon-padding-left:var(--inset-xs);--badge-icon-size:var(--icon-size-xs)}
-.sk-badge{display:inline-flex;align-items:center;height:var(--badge-height);padding:0 var(--badge-padding-x);border-radius:var(--badge-radius);font:var(--badge-font);background:var(--badge-bg);color:var(--badge-fg);white-space:nowrap}
+:root{--badge-height:calc(var(--space-base) * 5 + max(0px,1lh - var(--text-micro-line-height)));--badge-padding-x:var(--inset-sm);--badge-radius:var(--radius-mark);--badge-font:var(--control-text-micro);--badge-icon-gap:var(--gap-xs);--badge-icon-padding-left:var(--inset-xs);--badge-icon-size:var(--icon-size-xs)}
+.sk-badge{display:inline-flex;align-items:center;height:fit-content;min-height:var(--badge-height);padding:0 var(--badge-padding-x);border-radius:var(--badge-radius);font:var(--badge-font);background:var(--badge-bg);color:var(--badge-fg);white-space:nowrap}
 .sk-badge--new{background:var(--badge-new-bg);color:var(--badge-new-fg)}
 .sk-badge--alert{background:var(--badge-alert-bg);color:var(--badge-alert-fg)}
 .sk-badge--icon{gap:var(--badge-icon-gap);padding-left:var(--badge-icon-padding-left)}

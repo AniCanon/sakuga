@@ -39,6 +39,14 @@ export const Warning: Story = () => (
   </div>
 );
 
+export const LargeText: Story = () => (
+  <div className="large-text">
+    <Badge variant="new">New</Badge>
+    <Badge variant="neutral" dot>Waiting for approval</Badge>
+    <span lang="pt"><Badge variant="warning" icon="warning">Revisão necessária</Badge></span>
+  </div>
+);
+
 export const Playground: Story<BadgeProps> = (args) => <Badge {...args} />;
 Playground.args = { children: 'Rendering', dot: false };
 Playground.argTypes = {

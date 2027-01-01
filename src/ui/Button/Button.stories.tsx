@@ -76,6 +76,16 @@ export const Busy: Story = () => (
   </div>
 );
 
+export const LargeText: Story = () => (
+  <div className="large-text">
+    <Button size="sm">Save</Button>
+    <Button variant="outline" shape="pill">Continue watching</Button>
+    <div className="large-text__column" lang="pt">
+      <Button fullWidth size="lg" icon="play">Assistir ao próximo episódio</Button>
+    </div>
+  </div>
+);
+
 export const Playground: Story<ButtonProps> = (args) => <Button {...args} />;
 Playground.args = { children: 'Generate', disabled: false, fullWidth: false };
 Playground.argTypes = {

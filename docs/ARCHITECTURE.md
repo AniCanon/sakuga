@@ -32,6 +32,7 @@ A page should carry only the components it renders. Each rule below exists to ke
   - the dimension roles (`gap-*`, `inset-*`, `line-*`, `text-*-size`, motion moments).
 
   The roles live in `src/tokens/roles.css`, because the Design System type's compiler drops aliased dimensions.
+- **Control heights are minimums.** The token build derives `--control-text-*` in rem from the same type styles, using a 16 px root. In `base.css`, `--size-control-text-sm`, `-md` and `-lg` add the extra label line height to the original desk or touch size. Use those roles for text controls and keep `--size-control-*` for icon buttons and layout offsets.
 - **Every property is a component token that aliases a role.** No raw values; see Sakuga's README.
 - **Forced-colours rules stay with their component.** The design gives every control its rules, in one block of `bundle.css`; the split hands each component its own.
 - **Hover looks sit inside `@media (hover:hover)`,** as the design has every one; css-split keeps the wrapper.

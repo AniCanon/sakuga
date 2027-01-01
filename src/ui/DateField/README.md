@@ -40,6 +40,10 @@ Use it for a date or a span of dates someone picks or reads by period.
 - `range`, `presets`, `align`, `month` and `weekStartsOn` don't apply.
 - On iPhone and iPad it is three of the system's wheels, in a sheet on iPhone and a popover on iPad. The popover is `datefield-panel-width` (340 pt) wide, under the field's leading edge, never stretched to the field.
 
+### Differs from the design
+
+- The closed field, calendar cells and scrolling date choices grow with the text.
+
 ## Props
 
 | Prop | Type | Default | What it does |

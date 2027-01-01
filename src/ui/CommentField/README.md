@@ -13,6 +13,10 @@ Use it above or below a list of `Comment`.
 - It sits at the top of a comment list on a desk, and at the foot of the comments sheet on a phone, above the keyboard.
 - Touch: on a touch screen (`pointer: coarse`) the text you type is 16 px, from `--field-touch-font-size`, so Safari on iPhone doesn't zoom the page when the field takes focus. Desk sizes don't change.
 
+### Differs from the design
+
+- The writing area follows the root text size, including when the text grows while a comment is being written.
+
 ## Props
 
 | Prop | Type | Default | What it does |

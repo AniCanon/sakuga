@@ -18,6 +18,10 @@ Use it for words a person types, on one line or in a text area: a name, a descri
 - **Error:** `error` is what to fix, in words: "The series already has Issue 3. Pick another number." The control is ringed in `field-error` (the danger text colour, at the focus ring's width), and the message takes the hint's place under it, after a warning mark at `field-error-icon-size`. Set it once the person has tried (on leaving the field or on sending), never while they type, and clear it when the value changes. A Notice can still say it for the whole form.
 - Touch: on a touch screen (`pointer: coarse`) the text you type is 16 px, from `--field-touch-font-size`, so Safari on iPhone doesn't zoom the page when the field takes focus. Desk sizes don't change.
 
+### Differs from the design
+
+- The input grows with the text. In a text area the line height grows too, so the requested rows still fit.
+
 ## Props
 
 | Prop | Type | Default | What it does |

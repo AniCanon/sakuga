@@ -46,6 +46,16 @@ export const Row: Story = () => (
   </div>
 );
 
+export const LargeText: Story = () => (
+  <div className="large-text">
+    <CastAvatar size="xs" name="Jo" role="Art" />
+    <CastAvatar size="sm" name="Alexandra Williams" role="Animation director" />
+    <CastAvatar size="md" name="Maria da Conceição" role="Direção de animação" selected />
+    <CastAvatar size="lg" name="Luísa" role="Produção" />
+    <CastAvatar layout="row" size="xs" name="João" role="Ilustração" />
+  </div>
+);
+
 export const Playground: Story<CastAvatarProps> = (args) => <CastAvatar image={kiko} {...args} />;
 Playground.args = { name: 'Kiko', role: 'Leads the E.R.A.', muted: false, width: 120 };
 Playground.argTypes = {

@@ -21,6 +21,10 @@ Use it for switching between two to five views of the same thing (Following and 
 - `disabled` when no option can be chosen now (Publish while the issue is going out): every segment is disabled, the pill can't slide, and the control sits at `field-disabled-opacity`, the chosen segment still showing. Say why nearby.
 - `media`'s unselected words are `segmented-glass-item-fg` in both themes, never the page's.
 
+### Differs from the design
+
+- Each segment grows taller with its label. The labels stay on one line and the sliding pill follows the selected segment’s height.
+
 ## Props
 
 | Prop | Type | Default | What it does |

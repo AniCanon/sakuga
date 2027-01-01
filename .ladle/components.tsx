@@ -4,6 +4,7 @@ import { useEffect, useState, type ReactNode } from 'react';
 import type { GlobalProvider } from '@ladle/react';
 import '../check/.generated/tokens.css';
 import '../src/fonts/fonts.css';
+import './large-text.css';
 import icons from '../src/icons/icons.svg?url';
 import { applyTheme } from '../src/ui/theme';
 import { Sakuga } from '../src/ui/Sakuga';

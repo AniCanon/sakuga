@@ -25,6 +25,10 @@ Use it for narrowing what a feed or a list shows, one kind at a time; with `vari
 
 - `removable` is a choice already made that a press takes away (a filter): it draws chosen, `onClick` removes it, and it is named "Remove" and its words (`removeLabel` changes the verb). A soft chip with no icon is padded alike on both sides. In a `Chip.Group`, chips given keys arrive and leave by their motion: one added after the group first draws rises in, and one removed (a `removable` chip pressed) keeps its place while it fades out. `variant="soft"` is for multi-select sets such as traits: selected chips take `chip-soft-selected-bg` with an accent edge instead of the solid fill.
 
+### Differs from the design
+
+- Both fills grow with the text. A soft chip keeps its full touch target even when the fill is shorter.
+
 ## Props
 
 It takes no props.

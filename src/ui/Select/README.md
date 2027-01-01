@@ -22,6 +22,10 @@ Use it for one choice from a short list of plain values, in a labelled field tha
 - Touch: on a touch screen (`pointer: coarse`) the text you type is 16 px, from `--field-touch-font-size`, so Safari on iPhone doesn't zoom the page when the field takes focus. Desk sizes don't change.
 - **Swatch:** an option whose name is a colour (a page's paper tone: White `#FFFFFF`, Warm white `#F6F0E3`, Newsprint `#E5E1D7`) takes `swatch`, and a round chip of that colour sits where its icon would, at `select-swatch-size` in the list and `select-value-swatch-size` in the field once chosen. The colour is the thing's own, never a UI token, so it doesn't change with the theme. The chip is round, like `SwatchPicker`'s, so it never reads as a checkbox, and its `select-swatch-edge` hairline lets a white paper show on a light menu. A disabled option's chip is dimmed with its words. An option with both `swatch` and `icon` shows the swatch.
 
+### Differs from the design
+
+- The field and its options grow with the text. The chosen value keeps its single line and ellipsis.
+
 ## Props
 
 | Prop | Type | Default | What it does |

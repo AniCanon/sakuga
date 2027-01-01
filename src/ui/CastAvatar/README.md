@@ -25,6 +25,7 @@ Use it for a person with their name and a one-line role: a member of a team, an 
 ### Differs from the design
 
 - Without `name`, `href`, `onClick` or `selected`, it is an image named by `label`: the design left a plain element with a name and no role, which screen readers may not read and axe refuses (a comment's avatar).
+- The name, role and preset circles grow with the root text size. Small columns keep the ellipsis and larger ones keep the two-line limit. A face given a size in pixels keeps that size.
 
 ## Props
 

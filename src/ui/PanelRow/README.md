@@ -17,6 +17,10 @@ Use it for a folded section of settings: its icon, its name and what it is set t
 - The value says what is set (Close-up · push in · low), not a description.
 - `disabled` is a section that can't be opened now: the row keeps its place and its edge, and its icon, name, value and chevron fade. Add `reason` so Tab still reaches it and it says why, as `Button` does.
 
+### Differs from the design
+
+- The row grows with the text. The value still shortens with an ellipsis when space runs out.
+
 ## Props
 
 | Prop | Type | Default | What it does |

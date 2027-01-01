@@ -21,6 +21,10 @@ Use it for a number where one unit matters, typed or stepped a unit at a time: a
 - The value is a spinbutton: Up and Down step it through `onStep`, as the buttons do. `min` and `max` give the range a screen reader is told.
 - Touch: on a touch screen (`pointer: coarse`) the text you type is 16 px, from `--field-touch-font-size`, so Safari on iPhone doesn't zoom the page when the field takes focus. Desk sizes don't change.
 
+### Differs from the design
+
+- The value and its box grow with the text. The step buttons stay square and centred beside it.
+
 ## Props
 
 | Prop | Type | Default | What it does |

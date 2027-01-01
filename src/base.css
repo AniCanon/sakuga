@@ -99,5 +99,15 @@ html[data-sk-move^=takeover][data-sk-reduced]::view-transition-new(root){animati
 [data-theme]{--thumb-silhouette-bg:var(--bg-canvas);--thumb-silhouette-fg:var(--text-muted)}
 /* A picture that failed: hidden, so the surface of the part shows */
 img[data-sk-broken]{visibility:hidden}
-:root{--swatch-radius:var(--radius-pill);--button-secondary-font-weight:var(--weight-strong);--field-touch-font-size:16px;--field-disabled-opacity:var(--opacity-disabled);--field-error:var(--text-danger);--field-error-ring-width:var(--field-control-focus-inset-ring-width);--field-error-icon-size:var(--field-icon-size);--field-error-gap:var(--field-label-gap)}
+:root{--swatch-radius:var(--radius-pill);--button-secondary-font-weight:var(--weight-strong);--field-touch-font-size:max(var(--text-subtitle-sm-size),var(--control-text-subtitle-sm-size));--field-disabled-opacity:var(--opacity-disabled);--field-error:var(--text-danger);--field-error-ring-width:var(--field-control-focus-inset-ring-width);--field-error-icon-size:var(--field-icon-size);--field-error-gap:var(--field-label-gap)}
 @keyframes sk-slidestage-drift{from{transform:scale(1)}to{transform:scale(var(--stage-drift-scale))}}
+
+/* Add the extra line height to the desk or touch floor. Keep the original
+   scale for square icon buttons, artwork and layout offsets. */
+:root,[data-theme]{
+  --control-line-growth:max(0px,var(--control-text-label-line-height) - var(--text-label-line-height));
+  --control-wrap-padding:min(var(--inset-xs),var(--control-line-growth));
+  --size-control-text-sm:calc(var(--size-control-sm) + var(--control-line-growth));
+  --size-control-text-md:calc(var(--size-control-md) + var(--control-line-growth));
+  --size-control-text-lg:calc(var(--size-control-lg) + var(--control-line-growth));
+}

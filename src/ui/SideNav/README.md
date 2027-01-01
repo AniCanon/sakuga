@@ -22,6 +22,10 @@ Use it for an app's sidebar: the switcher for the current workspace, grouped sec
 - A drag that reaches the end of its list, or starts on its brand or footer, stops there and never scrolls the page.
 - An account picture that fails to load shows the initials, as an account with no picture does.
 
+### Differs from the design
+
+- Navigation rows grow with their labels. Folded rows keep their icon size.
+
 ## Props
 
 | Prop | Type | Default | What it does |

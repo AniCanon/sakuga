@@ -20,6 +20,10 @@ Use it for a small label over artwork (a duration, a view count, New) and, on a 
 - On a surface, not over a picture: `variant="neutral"` for a state (rendering, setup not finished), `attention` for one that waits for you, `outline` for where something comes from (Ep 1, Short), `warning` for something worth a second look ("“Cell four” happens after it"): the outline badge in amber (`badge-warning`, the `warning` role), with the warning icon, in the colour the story map draws the same link. A warning is about the work, never a state in the story: Held, Ransacked and Dead stay `neutral` or `alert`. `dot` puts a dot before a state that is live.
 - Over a picture (in a Thumb or a MediaCard) those four draw as the default, on `badge-bg`, so a badge reads on any picture whatever its variant.
 
+### Differs from the design
+
+- The badge grows with the text and keeps its label on one line, with the icon or dot centred beside it.
+
 ## Props
 
 | Prop | Type | Default | What it does |
