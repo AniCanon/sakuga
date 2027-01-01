@@ -42,7 +42,7 @@ export const Aligned: Story = () => (
 );
 
 /* One square for every picture, so the names share an edge: covers, a letter where there is none, and an action among them */
-const cover = (from: string, to: string) => `data:image/svg+xml,${encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 9"><path fill="${from}" d="M0 0h16v9H0z"/><circle cx="8" cy="5" r="3" fill="${to}"/></svg>`)}`;
+const cover = (from: string, to: string) => `data:image/svg+xml,${encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 9"><rect width="16" height="9" fill="${from}"/><circle cx="8" cy="5" r="3" fill="${to}"/></svg>`)}`;
 export const Square: Story = () => (
   <div style={{ minHeight: 560 }}><Opened label="Your albums" pictures="square" style={{ width: 264 }} groups={[
     { options: [{ label: 'Summer 2026', hint: '59 songs', image: cover('#1c3d5a', '#f2c14e') }, { label: 'Road trip', image: cover('#0f5257', '#f78154'), selected: true }, { label: 'New album', icon: 'plus' }] },
